@@ -203,5 +203,5 @@ Các test này mô tả hành vi cũ của port, trái với mã gốc:
 ## Lần chạy cuối
 
 - `cargo fmt --check` và `cargo clippy -D warnings`: sạch.
-- Test: 191 lõi, 278 app, 2 công cụ, đều đạt.
+- Test: 191 lõi, 281 app, 2 công cụ, đều đạt.
 - App bản release chạy thật ba trận bằng hồ sơ thử: `caves`/`ctf`, `street`/`tdm`, `factory`/`one`. Cả ba chạy đủ 900 khung hình, không có lỗi trong log.
