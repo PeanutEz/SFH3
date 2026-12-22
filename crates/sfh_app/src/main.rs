@@ -568,6 +568,12 @@ fn main() {
         }
         i += 1;
     }
+    if let [_, option, message] = args.as_slice()
+        && option == startup_error::SHOW_ERROR
+    {
+        startup_error::show(message.clone(), render_plugin());
+        return;
+    }
     if options.asset_root.as_os_str().is_empty() {
         let local = PathBuf::from("assets");
         let beside = std::env::current_exe()
@@ -587,6 +593,9 @@ fn main() {
             startup_error::show(message, render_plugin());
         }
         std::process::exit(1);
+    }
+    if !options.smoke && options.capture.is_none() && options.frames.is_none() {
+        startup_error::show_window_on_failure();
     }
     if options.smoke && options.frames.is_none() {
         options.frames = Some(240);
@@ -744,13 +753,11 @@ fn start_cinematics(
     }
 }
 fn read_json<T: for<'a> Deserialize<'a>>(path: PathBuf) -> T {
-    let bytes = std::fs::read(&path).unwrap_or_else(|e| {
-        panic!(
-            "Cannot read {}: {e}. Run asset preparation first.",
-            path.display()
-        )
-    });
-    serde_json::from_slice(&bytes).unwrap_or_else(|e| panic!("Invalid {}: {e}", path.display()))
+    try_read_json(&path).unwrap_or_else(|problem| startup_error::fail(problem))
+}
+fn try_read_json<T: for<'a> Deserialize<'a>>(path: &std::path::Path) -> Result<T, String> {
+    let bytes = std::fs::read(path).map_err(|e| format!("Cannot read {}: {e}", path.display()))?;
+    serde_json::from_slice(&bytes).map_err(|e| format!("Invalid {}: {e}", path.display()))
 }
 fn xy(x: f32, y: f32, z: f32) -> Transform {
     Transform::from_xyz(x - 400., 300. - y, z)
@@ -825,15 +832,25 @@ fn label(
     ));
 }
 
+/// Reads a map and builds its arena. Takes 5-26 ms for the 13 maps (measured on
+/// one PC), so it runs inside the frame that starts the match.
+fn load_map(root: &std::path::Path, manifest: &str) -> Result<(MapDef, World), String> {
+    let map: MapDef = try_read_json(&root.join(manifest))?;
+    let world = try_load_world(root, &map)?;
+    Ok((map, world))
+}
+#[cfg(test)]
 fn load_world(root: &std::path::Path, map: &MapDef) -> World {
-    let img = image::open(root.join(&map.mask))
-        .expect("Cannot open source collision mask")
+    try_load_world(root, map).unwrap()
+}
+fn try_load_world(root: &std::path::Path, map: &MapDef) -> Result<World, String> {
+    let path = root.join(&map.mask);
+    let img = image::open(&path)
+        .map_err(|e| format!("Cannot read {}: {e}", path.display()))?
         .into_rgba8();
-    assert_eq!(
-        img.dimensions(),
-        (map.width, map.height),
-        "Map mask dimensions differ from manifest"
-    );
+    if img.dimensions() != (map.width, map.height) {
+        return Err(format!("Invalid {}: wrong picture size", path.display()));
+    }
     let mask = CollisionMask::new(map.width, map.height, img.into_raw());
     // Arena.spawns holds team-0 nodes; spawnsT1/T2 are CTF-only (Unit.getSpawnNode).
     let shared: Vec<_> = map.spawns.iter().filter(|s| s.team == 0).collect();
@@ -874,7 +891,7 @@ fn load_world(root: &std::path::Path, map: &MapDef) -> World {
             .map(|spawn| (Point::new(spawn.x, spawn.y), spawn.id.clone()))
             .collect(),
     );
-    world
+    Ok(world)
 }
 fn weapon_id(id: &str) -> WeaponId {
     WeaponId::from_name(profile::source_weapon_id(id))
@@ -1081,10 +1098,10 @@ fn setup(
     if let Some(warning) = &save.0.warning {
         warn!("{warning}");
     }
-    let map: MapDef = read_json(options.asset_root.join(&menu.selected_map().manifest));
+    let (map, mut world) = load_map(&options.asset_root, &menu.selected_map().manifest)
+        .unwrap_or_else(|problem| startup_error::fail(problem));
     let character: CharacterDef =
         read_json(options.asset_root.join("derived/scripts/character.json"));
-    let mut world = load_world(&options.asset_root, &map);
     configure_world(&mut world, &map, &menu, &save, &options);
     let map_image: Handle<Image> = assets.load(map.visual.clone());
     let body: Handle<Image> = assets.load(character.atlas.clone());
@@ -1809,7 +1826,15 @@ fn collect_input(
                 menu.notice = "Map assets unavailable for this mission".into();
                 return;
             };
-            let map: MapDef = read_json(options.asset_root.join(&entry.manifest));
+            let (map, mut world) = match load_map(&options.asset_root, &entry.manifest) {
+                Ok(loaded) => loaded,
+                Err(problem) => {
+                    warn!("{problem}");
+                    menu.notice =
+                        "This map's files are damaged. Extract the whole package again.".into();
+                    return;
+                }
+            };
             let match_id = if options.demo {
                 String::new()
             } else {
@@ -1821,7 +1846,6 @@ fn collect_input(
                     }
                 }
             };
-            let mut world = load_world(&options.asset_root, &map);
             configure_world(&mut world, &map, &menu, &save, &options);
             content.map_image = assets.load(map.visual.clone());
             for entity in &terrain {
