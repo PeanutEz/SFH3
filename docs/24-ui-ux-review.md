@@ -2,6 +2,8 @@
 
 Ngày 2026-12-22. Trạng thái: **dừng**. Người dùng quyết định giữ giao diện như bản gốc, không chỉnh thêm. Các mục P1 và P2 về giao diện bên dưới không làm nữa. Ba phần P0 đã làm vẫn còn: hỏi trước khi thoát, báo lỗi file lưu, báo thiếu tài nguyên.
 
+Sau đó người dùng yêu cầu dùng thử và tự sửa lỗi giao diện. Kết quả, gồm cả các mục 6 và 7 bên dưới, nằm trong `UI_ISSUES.md`; kiểu dáng bản gốc vẫn giữ.
+
 ## Cách kiểm tra
 
 - Chụp 20 màn hình từ bản build hiện tại, cửa sổ 1000×750, bằng hồ sơ mới tạo.

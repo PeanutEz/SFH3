@@ -1,6 +1,6 @@
 # FEATURES — đối chiếu app gốc và bản Rust
 
-Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa F-01, giảm bộ nhớ (F-02), hỏi trước khi thoát, báo lỗi file lưu, báo thiếu hoặc hỏng tài nguyên, đường dẫn lưu, clipboard và script đóng gói; các dòng khác chưa sửa. Giao diện giữ như bản gốc theo quyết định của người dùng; không làm các đề xuất chỉnh giao diện trong `docs/24-ui-ux-review.md`.
+Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa F-01, giảm bộ nhớ (F-02), hỏi trước khi thoát, báo lỗi file lưu, báo thiếu hoặc hỏng tài nguyên, đường dẫn lưu, clipboard và script đóng gói; các dòng khác chưa sửa. Giao diện giữ như bản gốc theo quyết định của người dùng; không làm các đề xuất chỉnh giao diện trong `docs/24-ui-ux-review.md`. Lỗi hiển thị và thao tác đã sửa hoặc còn lại nằm trong `UI_ISSUES.md`.
 
 ## Cách đọc
 
