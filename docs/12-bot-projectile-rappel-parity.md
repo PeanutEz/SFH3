@@ -1,5 +1,9 @@
 # Đối chiếu bot, đường đạn và dây đu với source gốc
 
+> Cập nhật 2026-12-22: đường đi của bot đã viết lại theo `AI.as:101-325`, bỏ phần
+> tiếp cận và phục hồi riêng của port. Số liệu CTF ở dưới là của bản cũ; số liệu
+> mới ở [TEST_REPORT.md](../TEST_REPORT.md).
+
 Ngày: 2026-10-31. Nguồn đối chiếu là ActionScript và display list SWF trong
 `SFH3_datas`, giữ nguyên toàn bộ file nguồn.
 
