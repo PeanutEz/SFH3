@@ -1954,23 +1954,6 @@ mod tests {
         assert_eq!(w.units[0].inventory[1], [15, 5]);
     }
     #[test]
-    fn source_closest_waypoint_prefers_actor_floor_to_nearby_overhead_node() {
-        let mut w = arena();
-        w.waypoints = vec![
-            Waypoint {
-                id: "overhead".into(),
-                pos: Vec2::new(2577., 1115.),
-                ..Waypoint::default()
-            },
-            Waypoint {
-                id: "floor".into(),
-                pos: Vec2::new(2300., 1280.),
-                ..Waypoint::default()
-            },
-        ];
-        assert_eq!(w.nearest_waypoint(Vec2::new(2577., 1280.)), Some(1));
-    }
-    #[test]
     fn blocked_final_graph_node_selects_a_connected_route_instead_of_waiting_forever() {
         let mut w = arena();
         w.config.mode = GameMode::Domination;
@@ -2001,9 +1984,11 @@ mod tests {
             },
         ];
         w.units[0].nav = Some(0);
-        let input = w.bot_input(0);
+        w.units[0].hero.dont_stop = true;
+        // AI.EnterFrame presses no direction key on the arrival tick.
+        w.bot_input(0);
         assert_eq!(w.units[0].nav, Some(1));
-        assert!(input.right);
+        assert!(w.bot_input(0).right);
     }
     #[test]
     fn source_jump_boxes_control_takeoff_instead_of_jumping_early_toward_high_node() {
@@ -2043,14 +2028,15 @@ mod tests {
             .position(|f| f.team != w.units[0].team)
             .unwrap();
         w.flags[enemy].home = Vec2::new(400., 299.);
-        w.units[0].ai.flag_run = true;
+        w.units[0].ai.roam = 0;
         w.units[0].spawn_ticks = 0;
         w.units[0].pos = Vec2::new(100., 299.);
         w.units[0].grounded = false;
         w.waypoints = vec![
             Waypoint {
                 id: "above".into(),
-                pos: Vec2::new(100., 200.),
+                // getClosestWp looks less than 100px up or down.
+                pos: Vec2::new(100., 190.),
                 connections: vec!["end".into()],
                 ..Waypoint::default()
             },
@@ -2284,11 +2270,10 @@ impl World {
                 let u = &mut self.units[index];
                 u.pos = Vec2::new(node.x + jitter, node.y);
                 u.vel = Vec2::default();
-                if nav.is_some() {
-                    u.nav = nav;
-                    u.nav_ticks = 0;
-                }
                 u.status.stealth = duration(60);
+                if nav.is_some() {
+                    self.enter_waypoint(index, nav);
+                }
             }
             "firebeam" | "icebeam" => {
                 self.units[index].streak_ticks = 105;

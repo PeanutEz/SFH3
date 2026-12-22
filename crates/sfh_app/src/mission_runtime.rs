@@ -16,16 +16,7 @@ fn setup_entropy() -> u64 {
     })
 }
 
-/// Testable seam for the setup seed: equal (base, nonce) always reproduces a
-/// roster, so tests and replay never touch the wall clock.
-pub fn match_seed(base: u64, nonce: u64) -> u64 {
-    let mut state = base ^ nonce.wrapping_mul(0x9e37_79b9_7f4a_7c15);
-    state ^= state >> 30;
-    state = state.wrapping_mul(0xbf58_476d_1ce4_e5b9);
-    state ^= state >> 27;
-    state = state.wrapping_mul(0x94d0_49bb_1331_11eb);
-    state ^ (state >> 31)
-}
+pub use sfh_core::match_seed;
 
 /// Seed for the next match setup; the counter advances once per roster build,
 /// so two consecutive custom matches cannot receive the same enemy team.

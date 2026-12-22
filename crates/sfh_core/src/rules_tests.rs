@@ -361,3 +361,19 @@ fn an_empty_killstreak_weapon_returns_to_the_primary() {
     assert_eq!(w.units[0].weapon_slot, 0);
     assert_eq!(w.units[0].streak_charge, 0.);
 }
+
+// X-18: setJug calls Status.heal(999), which returns for a dead unit.
+#[test]
+fn a_dead_unit_that_becomes_the_juggernaut_is_not_healed() {
+    let mut w = versus(GameMode::OneManArmy, 1);
+    w.set_juggernaut(0);
+    w.kill(1, 0);
+    w.kill(0, 1);
+    assert_eq!(w.juggernaut, Some(1));
+    assert!(w.units[1].dead);
+    assert_eq!(w.units[1].hp, 0.);
+    w.units[0].dead = false;
+    w.units[0].hp = 5.;
+    w.set_juggernaut(0);
+    assert_eq!(w.units[0].hp, w.units[0].hp_max.min(1004.));
+}

@@ -7,6 +7,10 @@ mod catalog;
 mod combat_feedback_tests;
 mod heroes;
 mod ladders;
+#[cfg(test)]
+mod navigation_tests;
+#[cfg(test)]
+mod property_tests;
 mod rays;
 #[cfg(test)]
 mod rules_tests;
@@ -1095,7 +1099,7 @@ impl Unit {
             slide: 0.,
             nav: None,
             nav_ticks: 0,
-            ai: ai::BotState::default(),
+            ai: ai::BotState::new(),
         }
     }
     /// Guns.swapGuns when a flag is taken (sidearm) or given back (primary).
@@ -1606,6 +1610,16 @@ impl Unit {
     }
 }
 
+/// Spread a (base, nonce) pair over the whole seed space, so that small or
+/// consecutive seeds do not start with similar random numbers.
+pub fn match_seed(base: u64, nonce: u64) -> u64 {
+    let mut state = base ^ nonce.wrapping_mul(0x9e37_79b9_7f4a_7c15);
+    state ^= state >> 30;
+    state = state.wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    state ^= state >> 27;
+    state = state.wrapping_mul(0x94d0_49bb_1331_11eb);
+    state ^ (state >> 31)
+}
 fn next_random(rng: &mut u64) -> f64 {
     *rng ^= *rng << 13;
     *rng ^= *rng >> 7;
@@ -1658,6 +1672,7 @@ pub struct World {
     pub turrets: Vec<Turret>,
     objective_nodes: Option<([Vec2; 2], Vec<Vec2>)>,
     team_spawns: Option<[Vec<Vec2>; 2]>,
+    flag_waypoints: Option<[String; 2]>,
     /// Arena.ctfFlip: CTF swaps flag homes and spawnsT1/T2 half the time.
     pub ctf_flip: bool,
     spawn_waypoints: Vec<(Vec2, String)>,
@@ -1702,6 +1717,7 @@ impl World {
             turrets: vec![],
             objective_nodes: None,
             team_spawns: None,
+            flag_waypoints: None,
             ctf_flip: false,
             spawn_waypoints: vec![],
             rng: 0x53464833,
@@ -1837,6 +1853,10 @@ impl World {
         self.score_limit = config.score_limit;
         self.config = config;
         self.reset();
+    }
+    /// NodeCtfFlag.id: the waypoint bots route to for each team's flag.
+    pub fn set_flag_waypoints(&mut self, ids: [String; 2]) {
+        self.flag_waypoints = Some(ids);
     }
     /// Supply exact objective nodes extracted from the map; resets this match.
     pub fn set_objectives(&mut self, flags: [Vec2; 2], holdpoints: Vec<Vec2>) {
@@ -2006,7 +2026,11 @@ impl World {
             unit.team = usize::from(i == index);
             unit.jug_scale = if i == index { 0.3 } else { 0. };
         }
-        self.units[index].hp = self.units[index].hp_max;
+        // Status.heal(999) ignores dead units.
+        let unit = &mut self.units[index];
+        if !unit.dead {
+            unit.hp = (unit.hp + 999.).min(unit.hp_max);
+        }
         self.juggernaut = Some(index);
         self.events.push(Event::Juggernaut { unit: index });
     }
@@ -2163,27 +2187,6 @@ impl World {
             }
         }
     }
-    fn objective_destination(&self, index: usize) -> Option<Vec2> {
-        let unit = &self.units[index];
-        match self.config.mode {
-            GameMode::CaptureTheFlag => {
-                if self.flags.iter().any(|f| f.carrier == Some(index)) {
-                    return self
-                        .flags
-                        .iter()
-                        .find(|f| f.team == unit.team)
-                        .map(|f| f.home);
-                }
-                // AI.shrugUppityHose: only a committed flag run paths to the
-                // enemy flag node; otherwise bots wander the waypoint graph.
-                let enemy_flag = self.flags.iter().find(|f| f.team != unit.team)?;
-                unit.ai.flag_run.then_some(enemy_flag.home)
-            }
-            // Source DOM bots never path to holdpoints; they roam and stop
-            // while standing in one (AI.as:347-367).
-            _ => None,
-        }
-    }
     #[cfg(test)]
     fn update_objectives(&mut self) {
         for index in 0..self.units.len() {
@@ -2304,11 +2307,7 @@ impl World {
         to
     }
     fn nearest_waypoint(&self, pos: Vec2) -> Option<usize> {
-        // The native controller does not reproduce Flash's exact waypoint
-        // arrival/collision ordering. Keep a distance-weighted graph entry so
-        // crossing a ledge can rejoin a nearby transition instead of choosing
-        // a far-away same-height node and circling with a captured flag.
-        // Source action boxes and graph connections still govern each route.
+        // Only for worlds without the source's explicit waypoint ids.
         self.waypoints
             .iter()
             .enumerate()
@@ -2318,65 +2317,13 @@ impl World {
             })
             .map(|(i, _)| i)
     }
-    fn approach_waypoint(&self, pos: Vec2) -> Option<usize> {
-        self.waypoints
-            .iter()
-            .enumerate()
-            .filter(|(_, node)| {
-                self.line_clear(
-                    Vec2::new(node.pos.x, node.pos.y - 40.),
-                    Vec2::new(pos.x, pos.y - 40.),
-                )
-            })
-            .min_by(|(_, a), (_, b)| {
-                let cost = |p: Vec2| (p.x - pos.x).abs() + (p.y - pos.y).abs() * 2.;
-                cost(a.pos).total_cmp(&cost(b.pos))
-            })
-            .map(|(index, _)| index)
-            .or_else(|| self.nearest_waypoint(pos))
-    }
-    fn route_step(&self, start: usize, end: usize) -> usize {
-        use std::collections::VecDeque;
-        if start == end {
-            return end;
-        }
-        let mut previous = vec![usize::MAX; self.waypoints.len()];
-        let mut queue = VecDeque::new();
-        previous[start] = start;
-        queue.push_back(start);
-        while let Some(current) = queue.pop_front() {
-            for connection in &self.waypoints[current].connections {
-                if let Some(next) = self.waypoints.iter().position(|w| &w.id == connection) {
-                    if previous[next] != usize::MAX {
-                        continue;
-                    }
-                    previous[next] = current;
-                    if next == end {
-                        let mut step = end;
-                        while previous[step] != start {
-                            step = previous[step]
-                        }
-                        return step;
-                    }
-                    queue.push_back(next);
-                }
-            }
-        }
-        start
-    }
-    /// Advances exactly one gameplay tick. Events are replaced each tick.
     /// Run all roster members through the same objective-aware AI for attract
     /// mode or deterministic headless map audits.
     pub fn step_bots(&mut self) {
         if self.finished {
             return;
         }
-        let input = if self.controlled_unit < self.units.len() {
-            self.bot_input(self.controlled_unit)
-        } else {
-            Input::default()
-        };
-        self.step_internal(input, true);
+        self.step_internal(Input::default(), true);
     }
     /// Advances exactly one gameplay tick. Events are replaced each tick.
     pub fn step(&mut self, input: Input) {
@@ -2454,6 +2401,9 @@ impl World {
                 {
                     self.kill(index, index);
                 }
+                if !self.is_human(index) {
+                    self.bot_waypoint_timer(index);
+                }
                 self.update_status(index);
                 continue;
             }
@@ -2470,7 +2420,7 @@ impl World {
                         },
                         ..Input::default()
                     }
-                } else if index == self.controlled_unit {
+                } else if index == self.controlled_unit && !all_bots {
                     input
                 } else {
                     self.bot_input(index)
@@ -3497,7 +3447,10 @@ impl World {
         let mut unit = Unit::new(Vec2::new(spawn.x + jitter, spawn.y), team);
         unit.status_frame = old.status_frame;
         unit.gun_game = old.gun_game;
-        unit.nav = self.spawn_waypoint(spawn);
+        // The AI object outlives its unit: only the waypoint changes.
+        unit.ai = old.ai.clone();
+        unit.target = old.target;
+        unit.nav = old.nav;
         Self::equip(&mut unit, old.loadout[0]);
         if self.config.heroes.get(index).is_some() || old.hero != HeroConfig::default() {
             unit.configure_hero(old.hero.clone());
@@ -3516,6 +3469,7 @@ impl World {
         unit.captures = captures;
         unit.headshots = headshots;
         self.units[index] = unit;
+        self.enter_waypoint(index, self.spawn_waypoint(spawn));
         // HeroConfig carries the persistent equipment; Gun Game replaces that
         // equipment at the current individual/team score after every spawn.
         self.update_gun_game();
@@ -4146,29 +4100,8 @@ mod tests {
         assert_eq!(a.0, 30);
     }
     #[test]
-    fn bot_graph_route_and_occluded_line_of_sight_are_used() {
+    fn occluded_line_of_sight_is_detected() {
         let mut world = duel(floor());
-        world.waypoints = vec![
-            Waypoint {
-                id: "a".into(),
-                pos: Vec2::new(100., 299.),
-                connections: vec!["b".into()],
-                ..Waypoint::default()
-            },
-            Waypoint {
-                id: "b".into(),
-                pos: Vec2::new(300., 250.),
-                connections: vec!["c".into()],
-                ..Waypoint::default()
-            },
-            Waypoint {
-                id: "c".into(),
-                pos: Vec2::new(500., 299.),
-                connections: vec![],
-                ..Waypoint::default()
-            },
-        ];
-        assert_eq!(world.route_step(0, 2), 1);
         assert!(world.line_clear(Vec2::new(100., 200.), Vec2::new(500., 200.)));
         rectangle(&mut world.mask, 300, 100, 20, 200, [102, 102, 102, 255]);
         assert!(!world.line_clear(Vec2::new(100., 200.), Vec2::new(500., 200.)));
@@ -4418,24 +4351,6 @@ mod tests {
         }
     }
     #[test]
-    fn ctf_bot_keeps_running_objective_while_all_opponents_are_dead() {
-        let mut world = mode_world(GameMode::CaptureTheFlag);
-        world.flags[0].home = Vec2::new(100., 299.5);
-        world.flags[1].home = Vec2::new(700., 299.5);
-        world.units[0].pos = Vec2::new(350., 299.5);
-        world.units[1].dead = true;
-        let input = world.bot_input(0);
-        assert!(input.right);
-        assert!(!input.fire);
-        world.flags[1].carrier = Some(0);
-        let input = world.bot_input(0);
-        assert!(
-            input.left,
-            "carrier must return home instead of following enemy flag home"
-        );
-        assert!(!input.right);
-    }
-    #[test]
     fn primary_pistol_uses_pistol_reload_and_fire_clip_durations() {
         let mut world = mode_world(GameMode::Deathmatch);
         world.units.truncate(1);
@@ -4515,156 +4430,6 @@ mod tests {
         world.update_pickups();
         assert!(world.units[0].hp > 1.);
         assert!(world.pickups[0].taken_ticks > 0);
-    }
-    #[test]
-    fn bot_below_final_objective_rejoins_graph_instead_of_jumping_in_place() {
-        let mut world = mode_world(GameMode::CaptureTheFlag);
-        world.units[0].ai.flag_run = true;
-        world.units[0].pos = Vec2::new(500., 299.5);
-        world.units[0].nav = Some(2);
-        world.flags[1].home = Vec2::new(500., 100.);
-        world.waypoints = vec![
-            Waypoint {
-                id: "low".into(),
-                pos: Vec2::new(500., 299.5),
-                connections: vec!["step".into()],
-                ..Default::default()
-            },
-            Waypoint {
-                id: "step".into(),
-                pos: Vec2::new(700., 200.),
-                connections: vec!["goal".into()],
-                ..Default::default()
-            },
-            Waypoint {
-                id: "goal".into(),
-                pos: Vec2::new(500., 100.),
-                connections: vec!["step".into()],
-                ..Default::default()
-            },
-        ];
-        assert!(world.bot_input(0).right);
-        assert_eq!(world.units[0].nav, Some(1));
-    }
-    #[test]
-    fn objective_approach_ignores_closer_waypoint_separated_by_solid_platform() {
-        let mut world = mode_world(GameMode::Domination);
-        rectangle(&mut world.mask, 400, 180, 200, 20, [102, 102, 102, 255]);
-        world.waypoints = vec![
-            Waypoint {
-                id: "above".into(),
-                pos: Vec2::new(500., 179.),
-                ..Default::default()
-            },
-            Waypoint {
-                id: "below".into(),
-                pos: Vec2::new(300., 260.),
-                ..Default::default()
-            },
-        ];
-        assert_eq!(world.nearest_waypoint(Vec2::new(500., 260.)), Some(0));
-        assert_eq!(world.approach_waypoint(Vec2::new(500., 260.)), Some(1));
-    }
-    #[test]
-    fn bot_finishes_local_objective_approach_beyond_final_graph_node() {
-        let mut world = mode_world(GameMode::CaptureTheFlag);
-        world.units[0].ai.flag_run = true;
-        world.units[0].pos = Vec2::new(300., 299.5);
-        world.waypoints = vec![Waypoint {
-            id: "end".into(),
-            pos: world.units[0].pos,
-            ..Default::default()
-        }];
-        world.flags[1].home = Vec2::new(550., 299.5);
-        let input = world.bot_input(0);
-        assert!(
-            input.right,
-            "bot must leave final graph node to enter objective box"
-        );
-    }
-    #[test]
-    fn final_upward_approach_waits_for_ledge_before_jumping() {
-        let mut world = mode_world(GameMode::CaptureTheFlag);
-        // Isolate graph takeoff from the source AI's random wait/crouch decisions.
-        world.units[0].hero.dont_stop = true;
-        world.units[0].ai.flag_run = true;
-        world.flags[1].home = Vec2::new(700., 220.);
-        world.waypoints = vec![Waypoint {
-            id: "end".into(),
-            pos: world.flags[1].home,
-            ..Default::default()
-        }];
-        world.units[0].pos = Vec2::new(100., 299.5);
-        world.units[0].grounded = true;
-        assert!(
-            !world.bot_input(0).jump,
-            "do not waste jump far before takeoff edge"
-        );
-        rectangle(&mut world.mask, 300, 300, 700, 100, [0, 0, 0, 0]);
-        world.units[0].pos.x = 275.;
-        assert!(
-            world.bot_input(0).jump,
-            "jump once the edge is within takeoff distance"
-        );
-    }
-    #[test]
-    fn native_carrier_route_rejoins_near_transition_before_distant_same_height_node() {
-        let mut world = mode_world(GameMode::CaptureTheFlag);
-        world.units[0].pos = Vec2::new(100., 299.5);
-        world.units[0].grounded = true;
-        world.flags[0].home = Vec2::new(900., 199.5);
-        world.flags[1].carrier = Some(0);
-        world.waypoints = vec![
-            Waypoint {
-                id: "transition".into(),
-                pos: Vec2::new(180., 199.5),
-                connections: vec!["home".into()],
-                ..Default::default()
-            },
-            Waypoint {
-                id: "far_floor".into(),
-                pos: Vec2::new(1000., 299.5),
-                connections: vec!["home".into()],
-                ..Default::default()
-            },
-            Waypoint {
-                id: "home".into(),
-                pos: world.flags[0].home,
-                connections: vec!["transition".into()],
-                ..Default::default()
-            },
-        ];
-        let input = world.bot_input(0);
-        assert_eq!(
-            world.units[0].nav,
-            Some(0),
-            "graph re-entry must not discard the nearby transition merely because it is one jump higher"
-        );
-        assert!(input.right);
-    }
-    #[test]
-    fn carrier_local_ledge_jump_is_not_disabled_by_a_distant_graph_action_box() {
-        let mut world = mode_world(GameMode::CaptureTheFlag);
-        world.flags[0].home = Vec2::new(700., 220.);
-        world.flags[1].carrier = Some(0);
-        world.units[0].pos = Vec2::new(275., 299.5);
-        world.units[0].grounded = true;
-        rectangle(&mut world.mask, 300, 300, 700, 100, [0, 0, 0, 0]);
-        world.waypoints = vec![Waypoint {
-            id: "home".into(),
-            pos: world.flags[0].home,
-            actions: vec![WaypointAction {
-                pos: Vec2::new(0., 0.),
-                size: Vec2::new(20., 20.),
-                action: "j".into(),
-            }],
-            ..Default::default()
-        }];
-        let input = world.bot_input(0);
-        assert!(
-            input.right && input.jump,
-            "a carrier at the takeoff edge must still complete the local flag approach"
-        );
     }
     #[test]
     fn ffa_source_missions_allow_seven_enemies_and_total_roster_stays_bounded() {
