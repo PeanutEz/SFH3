@@ -39,8 +39,7 @@ def node_metadata(arena):
         elif sid == 3025:
             groups["waypoints"].append({**common, "id": pieces[0], "connectors": list(pieces[1])})
         elif sid == 3020:
-            ab = p.transformed_bounds(p.bounds(sid), child["matrix"])
-            groups["actions"].append({**common, "action": pieces[0], "connectors": list(pieces[1]), "width": ab[1] - ab[0], "height": ab[3] - ab[2], "bounds": list(ab)})
+            groups["actions"].append({**common, "action": pieces[0], "connectors": list(pieces[1]), **p.action_size(child["matrix"])})
         elif sid == 3066:
             groups["pickups"].append({**common, "kind": pieces[0], "respawn_seconds": int(pieces[1])})
         elif sid == 3057:

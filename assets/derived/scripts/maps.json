@@ -17,7 +17,7 @@
       "width": 2872,
       "height": 1148,
       "source_frame": 3,
-      "manifest_sha256": "3663c50247021ceaa6e7cfaf3a7032412c86f4e6c839b97d44d61a9a8e336661",
+      "manifest_sha256": "18cb49c1dd6634fdbb1edf55752ae8a159adecbe3846e4e5c90de8b79c8a3704",
       "mask_sha256": "e6733e3f8959fc1fe5ce830dec489c068418caf904313106f4f0597abd6e3634",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -32,7 +32,7 @@
       "width": 1711,
       "height": 970,
       "source_frame": 2,
-      "manifest_sha256": "7ac26b376a2bad3c2934603fe00c60bd456ba0d1498b6d38b9fa48185311c271",
+      "manifest_sha256": "0d08661c9385f035150657880e82599e98bf6772645e172c8ddc2253aa2d3a5e",
       "mask_sha256": "d30336938cf53837be469b37ed244537835a1e1f9f232fa1c55038f3d4008716",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -47,7 +47,7 @@
       "width": 3648,
       "height": 1863,
       "source_frame": 5,
-      "manifest_sha256": "f830ce1a36b29ea3d5930a4482e7edffabe2990d4c7aec9f6c5447ab08b2fcea",
+      "manifest_sha256": "01f0f38477349ccaeeef29b7d26bd60cd6690324faed130ea4b73d4083a75b5f",
       "mask_sha256": "a28bc02fc62919ce5080f0a711f34667bfaa32348ac89b859a2770cef142497b",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -62,7 +62,7 @@
       "width": 2756,
       "height": 1270,
       "source_frame": 4,
-      "manifest_sha256": "69356b1d52184bc5fdaca3854877cc4a3176bf91c97625b3ccfdd63d7e02c777",
+      "manifest_sha256": "859e1e9865a33208ddac3b3f6102d4da31b08f3cc0e820f80b3cebde93fc474c",
       "mask_sha256": "5eaf4cc7ac7a1920c54955ac8ca09e8b3a1389a02b69a85c5c45dbf650e556d6",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -77,7 +77,7 @@
       "width": 3687,
       "height": 1272,
       "source_frame": 6,
-      "manifest_sha256": "dd87b9ec4e0186020ae2043725776b527c31549dafa7c87126e98b0fa3ab5c06",
+      "manifest_sha256": "60e450191ac5df82ebcf1e100ba73cc00ff886578461cde0daf85eadeadfb50e",
       "mask_sha256": "f91fe1aae0583a7455c0a32cbb94253a8373f58eea26d2031e4fd08c6900e359",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -92,7 +92,7 @@
       "width": 3745,
       "height": 939,
       "source_frame": 7,
-      "manifest_sha256": "b489ce524b376977e2ddcb4de52e2e81d41e4783f7c32719895d3ffbbb9d8657",
+      "manifest_sha256": "2eefeea1e94838662b296b0ea06adfcb798645b3e158a317fbd02dd1869a838b",
       "mask_sha256": "a1c65e50a4da5b059c91583c658fafe430b0107b90b6c5bb09de7afde449a82c",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -107,7 +107,7 @@
       "width": 1744,
       "height": 771,
       "source_frame": 8,
-      "manifest_sha256": "5b6e941a506b1b83faf74b88521c418447b690608f495ad21ab76f1f76abb99d",
+      "manifest_sha256": "9db45bea1a60aee7688d4fdfebec04ad955733037fba900112f4ce6ca0d74d80",
       "mask_sha256": "9d5077d23c88e4b7e82ad9af8e85247664778e641f4a3e87bcb678edb3c47838",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -122,7 +122,7 @@
       "width": 3590,
       "height": 1118,
       "source_frame": 9,
-      "manifest_sha256": "dd5e5f78b954059d6eb71293626c41f71d10a9f343ca778679317eeda7367a72",
+      "manifest_sha256": "02f6af03d6a150487ae842614c25c55119eb0d2bab00ba8d75e29f54ec1abe5e",
       "mask_sha256": "0d80175c1c2286b535225ae7c3899c38a871e79641b162f1cf5fed76ceffd5c9",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -137,7 +137,7 @@
       "width": 3280,
       "height": 1369,
       "source_frame": 10,
-      "manifest_sha256": "bd50c005f2ec951358d7f0f31e882e52e7095ea31b1dbe032ddd454b961fa50c",
+      "manifest_sha256": "03c6ef98bb7a9b8d45ea01b1bd1408578d551f49f501c0d1e519a5dcd1c2c3d8",
       "mask_sha256": "3b9db47ad62f2095bdd9e12ab08d847557af478f51f3534a087161897de41049",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -152,7 +152,7 @@
       "width": 2872,
       "height": 1369,
       "source_frame": 11,
-      "manifest_sha256": "1a06f6866005df3346b6c27f3b9b072552351a088ca676288c84b370697492d7",
+      "manifest_sha256": "0609ff31a6d9aa875782a08276417790f7630e177f9653070e9f5830385798e2",
       "mask_sha256": "446e7aaf19d1abe415ac2f313c91817c48fde3973a794dba7ae8fc7870caed54",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -167,7 +167,7 @@
       "width": 2754,
       "height": 1203,
       "source_frame": 12,
-      "manifest_sha256": "be30bd95c1894f7e4b9ad56b84cfca39bf600a6872a4493ec835fe53db1b2fff",
+      "manifest_sha256": "3352edbb360bb1b29495e1fbbad7cc90cfc19a330aa8550e98b4bd989615b9fe",
       "mask_sha256": "24f12c78208a131f30766f1f8a2f71f416f74938eb55d7438b2aaef9d608b548",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -182,7 +182,7 @@
       "width": 2874,
       "height": 1425,
       "source_frame": 13,
-      "manifest_sha256": "3e5c97bcd67c988cf889991e93fff6bda29474a0d6921ae224db29901b24264e",
+      "manifest_sha256": "58d57952abf697afd27dc68b2f9b3cb73b1bd2a83747e3d47ff14edfa6261fdc",
       "mask_sha256": "e8693d6c1b64c1de3842919fbc30f40af18449f3319848fbf8bb0cb46dcab672",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
@@ -197,7 +197,7 @@
       "width": 3011,
       "height": 1148,
       "source_frame": 14,
-      "manifest_sha256": "90fca7705ab5ba2db6847b266f9ec33d91ff782b99b1f6f7ccbd28ed77d90941",
+      "manifest_sha256": "d559eb0f17490dc4277a75255ef8a820ffa1a222cdf907ff16f3f1818aa89926",
       "mask_sha256": "dd5036221ee3ee5e783ff8991e6758b840dec7dea589a33e48ba626557b05a73",
       "runtime_limitations": [
         "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
