@@ -173,7 +173,7 @@ Mục tiêu đề nghị cho bước 3, đấu `tdm` 5v5 cùng đội hình, đ�
 
 **Trạng thái (2026-12-22):** đã sửa X-01 đến X-19. X-14 viết lại theo `AI.as:101-325`; số đo trước và sau nằm trong `TEST_REPORT.md`.
 
-Đặc điểm của dữ liệu gốc, giữ nguyên theo Q2: trên map `street`, bốn ô nhảy từ tầng dưới lên (hai ô `e`, hai ô `d`) kết thúc ở y = 902,06–904,06, còn chân bot trên sàn ở khoảng y = 904,5–905. Bot vì vậy không bao giờ ở trong ô và không lên được từ tầng dưới; trận `ctf` ở đây luôn 0–0. Màn `street` của bản gốc chỉ dùng `tdm`, `gg`, `tgg`. **Chưa rõ** Flash thật có đúng như vậy không, vì không có bản Flash để đối chiếu.
+Đặc điểm của dữ liệu gốc, giữ nguyên theo Q2: trên map `street`, bốn ô nhảy từ tầng dưới lên (hai ô `e`, hai ô `d`) kết thúc ở y = 902,06–904,06, còn chân bot trên sàn ở khoảng y = 904,5–905. Bot vì vậy không bao giờ ở trong ô và không lên được từ tầng dưới; trận `ctf` toàn bot ở đây luôn 0–0. **Quyết định (2026-12-22): giữ như gốc, không dời ô nhảy.** Màn `street` của bản gốc chỉ dùng `tdm`, `gg`, `tgg`. **Chưa rõ** Flash thật có đúng như vậy không, vì không có bản Flash để đối chiếu.
 
 ### 8.2 Có trong port, không có trong bản gốc
 

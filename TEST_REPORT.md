@@ -9,7 +9,7 @@ Ngày: 2026-12-22. Nhánh `feature/phase-3-p0`. Luật và mã luật nằm tron
 - Đã sửa 19 chỗ lệch với bản gốc (X-01 đến X-19).
 - 12.740 trận bot đấu bot: 12.522 trận xong, 218 trận hết giờ (đều là `ctf`), 0 hòa, 0 trận rơi vào trạng thái sai.
 - Bot cấp cao thắng bot cấp thấp rõ rệt.
-- Còn một vấn đề mở: trên map `street`, `ctf` không bao giờ có điểm.
+- Trên map `street`, bot không ghi được điểm `ctf`. Giữ như dữ liệu gốc theo quyết định ngày 2026-12-22.
 
 ## Lệnh
 
@@ -193,7 +193,7 @@ Các test này mô tả hành vi cũ của port, trái với mã gốc:
 
 ## Rủi ro còn lại
 
-1. **`street` + `ctf` luôn 0–0.** Ô nhảy ở tầng dưới nằm cao hơn chân bot khoảng 0,5–3 px theo dữ liệu gốc, nên bot không lên được tầng trên. Campaign không dùng `street` cho `ctf`, nhưng Custom chọn được. Chưa rõ Flash có như vậy không. Người chơi không bị giới hạn này vì tự bấm nhảy; bot bản cũ, vốn nhảy tự do, từng xong 1/5 trận ở đây.
+1. **`street` + `ctf` toàn bot luôn 0–0, giữ như gốc theo quyết định ngày 2026-12-22.** Ô nhảy ở tầng dưới nằm cao hơn chân bot khoảng 0,5–3 px theo dữ liệu gốc, nên bot không lên được tầng trên. Campaign không dùng `street` cho `ctf`, nhưng Custom chọn được. Chưa rõ Flash có như vậy không. Người chơi không bị giới hạn này vì tự bấm nhảy; bot bản cũ, vốn nhảy tự do, từng xong 1/5 trận ở đây.
 2. **Chưa so với Flash chạy thật.** Mọi kết luận dựa trên mã và dữ liệu gốc.
 3. **`bot_difficulty` không có tác dụng.** Giữ lại theo quyết định ngày 2026-12-22.
 4. **`dom` ít phụ thuộc cấp** hơn các chế độ khác; `tgg` có lợi thế thứ tự khoảng 3 điểm. Cả hai theo cách bản gốc hoạt động, chưa chỉnh cân bằng.
