@@ -83,7 +83,7 @@ fn saved_squad_cosmetics_survive_deploy_switch_respawn_and_restart() {
     assert!(world.set_controlled_unit(1));
     check(&world);
     world.units[1].dead = true;
-    world.units[1].respawn_ticks = 1;
+    world.units[1].respawn_ticks = 0;
     world.step(Input::default());
     assert!(!world.units[1].dead);
     check(&world);
