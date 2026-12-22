@@ -53,6 +53,8 @@ struct Options {
     score: Option<u32>,
     profile_path: Option<PathBuf>,
     seconds: Option<u64>,
+    /// Repeat the enemy team and match randomness of an earlier match.
+    match_seed: Option<u64>,
     menu_page: Option<String>,
     preview_item: Option<u64>,
     preview_pointer: Option<Vec2>,
@@ -557,13 +559,17 @@ fn main() {
                 i += 1;
                 options.seconds = args.get(i).and_then(|s| s.parse().ok());
             }
+            "--match-seed" => {
+                i += 1;
+                options.match_seed = args.get(i).and_then(|s| s.parse().ok());
+            }
             "--profile" => {
                 i += 1;
                 options.profile_path = args.get(i).map(PathBuf::from);
             }
             "--help" | "-h" => {
                 println!(
-                    "SFH3 Rust\n--demo --smoke-test --frames N --capture PATH --asset-root PATH\n--start --map ID --mode ID --score N --seconds N --profile PATH\nA/D move, W/Space jump, S crouch, mouse aim/fire, R reload, Q switch, Esc/P pause, M mute, Tab scoreboard.\nMenu: click tabs/items, H heroes, I inventory, S store, W workshop, C custom, arrows map/mode, F difficulty, Enter select/deploy. E killstreak, 1-5 squad, [/] music. Pause/results: H menu."
+                    "SFH3 Rust\n--demo --smoke-test --frames N --capture PATH --asset-root PATH\n--start --map ID --mode ID --score N --seconds N --match-seed N --profile PATH\nA/D move, W/Space jump, S crouch, mouse aim/fire, R reload, Q switch, Esc/P pause, M mute, Tab scoreboard.\nMenu: click tabs/items, H heroes, I inventory, S store, W workshop, C custom, arrows map/mode, F difficulty, Enter select/deploy. E killstreak, 1-5 squad, [/] music. Pause/results: H menu."
                 );
                 return;
             }
@@ -949,6 +955,12 @@ fn configure_world(
                 .map_or(menu.custom.enemies, |s| s.len())
         })
         .clamp(1, if mode.is_team() { 5 } else { 10 - allies });
+    let seed = options
+        .match_seed
+        .unwrap_or_else(mission_runtime::next_match_seed);
+    if !options.demo && !options.smoke {
+        info!("Match seed {seed}; --match-seed {seed} repeats its enemy team and randomness");
+    }
     let heroes = if options.demo || options.smoke {
         // Captures with --demo/--smoke-test keep a stable roster seed.
         mission_runtime::roster_with_seed(
@@ -961,7 +973,7 @@ fn configure_world(
     } else {
         // MatchSettings.setupMatch rebuilds the enemy team on every deploy
         // (UT.rand/UT.randEl = Math.random), so each match gets a new seed.
-        mission_runtime::roster(menu, &save.0.profile, allies, enemies)
+        mission_runtime::roster_with_seed(menu, &save.0.profile, allies, enemies, seed)
     };
     let mut config = MatchConfig {
         mode,
@@ -1008,12 +1020,7 @@ fn configure_world(
         start_delay_ticks: START_DELAY_TICKS,
         campaign: menu.campaign && menu.daily.is_none(),
         // Flash Math.random differs every match; demo/smoke stay reproducible.
-        seed: (!options.demo && !options.smoke).then(|| {
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .map(|d| d.as_nanos() as u64)
-                .unwrap_or(1)
-        }),
+        seed: (!options.demo && !options.smoke).then(|| mission_runtime::match_seed(seed, 1)),
         ..Default::default()
     };
     custom_runtime::apply_match_config(menu, &save.0.profile, &mut config);

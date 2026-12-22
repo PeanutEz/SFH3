@@ -729,6 +729,7 @@ pub(super) fn advance(
     }
     order.clear();
     let mut torsos = Vec::new();
+    let mut unit_torsos: Vec<Option<(u32, Point)>> = vec![None; game.world.units.len()];
     for (entity, mut corpse) in &mut corpses {
         corpse.age += 1;
         let map = assets.maps.iter().find(|m| m.id == corpse.map);
@@ -749,12 +750,22 @@ pub(super) fn advance(
             continue;
         }
         if let Some(torso) = corpse.bodies.first() {
+            let torso = Point::new(torso.pos.x as f64, torso.pos.y as f64);
             order.push(entity);
-            torsos.push(Point::new(torso.pos.x as f64, torso.pos.y as f64));
+            torsos.push(torso);
+            if let Some(newest) = unit_torsos.get_mut(corpse.unit_index)
+                && newest.is_none_or(|(age, _)| corpse.age < age)
+            {
+                *newest = Some((corpse.age, torso));
+            }
         }
     }
     game.corpse_focus = newest.map(|(_, torso)| torso);
     game.world.corpses = torsos;
+    // AI.as:547-548: bots aim at the dead target's ragdoll.
+    for (unit, torso) in game.world.units.iter_mut().zip(unit_torsos) {
+        unit.corpse = torso.map(|(_, pos)| pos);
+    }
 }
 pub(super) fn present(
     game: Res<Match>,

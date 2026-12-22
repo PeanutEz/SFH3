@@ -40,6 +40,7 @@ pub fn capture_seed(menu: &Frontend) -> u64 {
     ((menu.mission + 1) * 997) as u64
 }
 
+#[cfg(test)]
 pub fn roster(
     menu: &Frontend,
     profile: &profile::Profile,
@@ -132,7 +133,6 @@ pub fn roster_with_seed(
         return heroes;
     }
     let requirement = profile::mission_level(menu.mission, (menu.difficulty + 1) as u8);
-    let mut class_counts = HashMap::<String, usize>::new();
     for index in 0..enemies {
         let preset = mission
             .and_then(|m| m.units.as_ref())
@@ -157,21 +157,9 @@ pub fn roster_with_seed(
                 .filter(|s| !s.is_empty())
                 .unwrap_or("eng")
         } else {
-            // Prefer the least represented role. Randomize ties so each match
-            // keeps a different composition without four identical bot roles.
-            let minimum = classes
-                .iter()
-                .map(|id| class_counts.get(*id).copied().unwrap_or(0))
-                .min()
-                .unwrap_or(0);
-            let available: Vec<_> = classes
-                .iter()
-                .copied()
-                .filter(|id| class_counts.get(*id).copied().unwrap_or(0) == minimum)
-                .collect();
-            available[(random.next() * available.len() as f64) as usize]
+            // MatchSettings.as:201,246,287: UT.randEl for every enemy.
+            classes[(random.next() * classes.len() as f64) as usize]
         };
-        *class_counts.entry(class.to_string()).or_default() += 1;
         let specific = if let Some(preset) = preset {
             preset["specific"].as_str().unwrap_or("")
         } else {
@@ -442,24 +430,32 @@ mod tests {
         assert!(heroes[0].has("stealth_"));
     }
 
+    /// X-07: MatchSettings.as draws every enemy class with its own UT.randEl,
+    /// so classes may repeat and each one is equally likely.
     #[test]
-    fn generated_enemy_roles_are_balanced_without_changing_presets() {
+    fn generated_enemy_classes_are_independent_uniform_draws() {
         let (profile, mut menu) = fixture();
         menu.campaign = false;
         menu.daily = None;
-        for seed in 1..40 {
-            let heroes = roster_with_seed(&menu, &profile, 1, 16, seed);
-            let mut counts = HashMap::new();
-            for hero in &heroes[1..] {
-                *counts.entry(hero.class.id()).or_insert(0) += 1;
+        let mut counts = HashMap::new();
+        let mut repeated = 0;
+        for seed in 1..=2000u64 {
+            let heroes = roster_with_seed(&menu, &profile, 1, 5, match_seed(seed, 7));
+            let ids: Vec<_> = heroes[1..].iter().map(|hero| hero.class.id()).collect();
+            let distinct: std::collections::HashSet<_> = ids.iter().collect();
+            repeated += usize::from(distinct.len() < 5);
+            for id in ids {
+                *counts.entry(id).or_insert(0i32) += 1;
             }
-            assert_eq!(counts.len(), 8);
-            assert!(counts.values().all(|count| *count == 2));
-            let five = roster_with_seed(&menu, &profile, 1, 5, seed);
-            let roles: std::collections::HashSet<_> =
-                five[1..].iter().map(|hero| hero.class.id()).collect();
-            assert_eq!(roles.len(), 5);
         }
+        // 10,000 draws over 8 classes: mean 1250, sigma 33.
+        assert_eq!(counts.len(), 8);
+        assert!(
+            counts.values().all(|n| (n - 1250).abs() < 165),
+            "{counts:?}"
+        );
+        // Five independent draws repeat a class with probability 0.795.
+        assert!((1500..1680).contains(&repeated), "{repeated} of 2000");
     }
 
     #[test]
