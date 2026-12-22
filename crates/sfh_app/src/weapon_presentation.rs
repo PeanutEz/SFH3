@@ -72,21 +72,11 @@ pub fn icon_path(id: &str, rarity: u8) -> String {
         rarity.min(5)
     )
 }
-pub fn native_path(id: &str, rarity: u8) -> String {
-    format!(
-        "derived/sprites/weapon_variants_{}_r{}_native.png",
-        stem(id),
-        rarity.min(5)
-    )
-}
 pub fn background_path(rarity: u8) -> String {
     format!(
         "derived/images/weapon_variants_background_r{}.png",
         rarity.min(5)
     )
-}
-pub fn stars_path(count: u32) -> String {
-    format!("derived/images/weapon_variants_stars_{}.png", count.min(5))
 }
 pub fn rarity_name(rarity: u8) -> &'static str {
     [

@@ -734,10 +734,10 @@ impl Profile {
                         .find(|a| a.id == id && a.is_armor() == armor);
                     if attachment.is_none() || !equipped.insert(id) {
                         *slot = None;
-                    } else if let Some(item) = attachment {
-                        if !hero.skills.contains(&item.perk_id) {
-                            hero.skills.push(item.perk_id.clone());
-                        }
+                    } else if let Some(item) = attachment
+                        && !hero.skills.contains(&item.perk_id)
+                    {
+                        hero.skills.push(item.perk_id.clone());
                     }
                 }
             }
@@ -791,10 +791,10 @@ impl Profile {
         let mut order = BTreeSet::new();
         self.store_order
             .retain(|kind| *kind <= 12 && order.insert(*kind));
-        if let Some(date) = &self.last_daily {
-            if let Ok(daily) = daily_descriptor(date) {
-                self.daily_receipts.insert(daily.date);
-            }
+        if let Some(date) = &self.last_daily
+            && let Ok(daily) = daily_descriptor(date)
+        {
+            self.daily_receipts.insert(daily.date);
         }
         // SD.nextStoreRow always refills the store to twelve offers. A save that
         // lost an unreadable offer keeps no dead slot: refill it instead of
@@ -852,10 +852,10 @@ impl Profile {
             {
                 self.achievements.insert(definition.id.clone());
             }
-            if self.achievements.contains(&definition.id) {
-                if let Some(unlock) = &definition.unlock {
-                    self.unlocked_modifiers.insert(unlock.clone());
-                }
+            if self.achievements.contains(&definition.id)
+                && let Some(unlock) = &definition.unlock
+            {
+                self.unlocked_modifiers.insert(unlock.clone());
             }
         }
     }
@@ -956,6 +956,8 @@ pub struct MatchReward {
 pub struct HeroMatchResult {
     pub hero_id: u64,
     pub raw_xp: u64,
+    /// Recorded with the result; no rule reads it yet.
+    #[allow(dead_code)]
     pub deaths: u32,
 }
 
@@ -1148,10 +1150,10 @@ impl ProfileStore {
         let Some(notice) = self.profile.pending_rewards.first().cloned() else {
             return Ok(());
         };
-        if let (true, RewardNotice::Item { item_id }) = (sell, &notice) {
-            if self.profile.item(*item_id).is_some() {
-                self.sell_item(*item_id)?;
-            }
+        if let (true, RewardNotice::Item { item_id }) = (sell, &notice)
+            && self.profile.item(*item_id).is_some()
+        {
+            self.sell_item(*item_id)?;
         }
         let mut candidate = self.profile.clone();
         if let RewardNotice::HeldItem { item } = &notice {
@@ -1173,6 +1175,7 @@ impl ProfileStore {
     }
     /// Menu.as bt_akqhero: SD.gotAkq = true and "$akq" queued as a unique
     /// recruit (GetItem.InitUniqueClass), given by the next hire.
+    #[cfg(test)]
     pub fn claim_knight(&mut self) -> io::Result<()> {
         if self.profile.got_akq {
             return Err(invalid("Knight already claimed"));
@@ -1192,6 +1195,7 @@ impl ProfileStore {
         }
         self.recruit_hero_impl("", "", true)
     }
+    #[cfg(test)]
     pub fn recruit_hero(&mut self, class_id: &str, name: &str) -> io::Result<u64> {
         self.recruit_hero_impl(class_id, name, false)
     }
@@ -1667,6 +1671,7 @@ impl ProfileStore {
         };
         Some((title.into(), body))
     }
+    #[cfg(test)]
     pub fn save(&mut self) -> io::Result<()> {
         let mut candidate = self.profile.clone();
         candidate.validate();
@@ -1679,33 +1684,13 @@ impl ProfileStore {
         candidate.settings.muted = muted;
         self.commit(candidate)
     }
+    #[cfg(test)]
     pub fn set_audio(&mut self, music: bool, sound: bool, voices: bool) -> io::Result<()> {
         let mut candidate = self.profile.clone();
         candidate.settings.music = music;
         candidate.settings.sound = sound;
         candidate.settings.voices = voices;
         self.commit(candidate)
-    }
-    pub fn set_music(&mut self, music: bool) -> io::Result<()> {
-        self.set_audio(
-            music,
-            self.profile.settings.sound,
-            self.profile.settings.voices,
-        )
-    }
-    pub fn set_sound(&mut self, sound: bool) -> io::Result<()> {
-        self.set_audio(
-            self.profile.settings.music,
-            sound,
-            self.profile.settings.voices,
-        )
-    }
-    pub fn set_voices(&mut self, voices: bool) -> io::Result<()> {
-        self.set_audio(
-            self.profile.settings.music,
-            self.profile.settings.sound,
-            voices,
-        )
     }
     pub fn set_settings(&mut self, settings: Settings) -> io::Result<()> {
         let mut candidate = self.profile.clone();
@@ -1714,6 +1699,7 @@ impl ProfileStore {
     }
     /// Requisition one of the supported normal level-1 guns at its source cost.
     /// Ownership is permanent; purchasing an owned gun never charges again.
+    #[cfg(test)]
     pub fn purchase_weapon(&mut self, weapon: &str) -> io::Result<()> {
         if !WEAPON_IDS.contains(&weapon) {
             return Err(invalid("Unsupported weapon"));
@@ -1732,6 +1718,7 @@ impl ProfileStore {
         candidate.inventory.push(item);
         self.commit(candidate)
     }
+    #[cfg(test)]
     pub fn equip_weapon(&mut self, weapon: &str) -> io::Result<()> {
         if !self.profile.owns_weapon(weapon) {
             return Err(invalid("Weapon is not owned or supported"));
@@ -1751,12 +1738,11 @@ impl ProfileStore {
                 .heroes
                 .iter_mut()
                 .find(|hero| hero.id == candidate.squad[0])
-            {
-                if weapon_definition(weapon).is_some_and(|def| {
+                && weapon_definition(weapon).is_some_and(|def| {
                     class_weapon_types(&hero.class_id, false).contains(&def.weapon_type)
-                }) {
-                    hero.primary_item = Some(item_id);
-                }
+                })
+            {
+                hero.primary_item = Some(item_id);
             }
         }
         self.commit(candidate)
@@ -1788,6 +1774,7 @@ impl ProfileStore {
     }
     /// Both the reward and receipt are saved in one transaction. Failed saves do
     /// not mutate memory; retrying a successful ID returns None, including reloads.
+    #[cfg(test)]
     pub fn record_match(
         &mut self,
         match_id: &str,
@@ -1795,6 +1782,7 @@ impl ProfileStore {
     ) -> io::Result<Option<MatchReward>> {
         self.record_match_inner(match_id, result, None, None, None)
     }
+    #[cfg(test)]
     pub fn record_squad_match(
         &mut self,
         match_id: &str,
@@ -1843,6 +1831,7 @@ impl ProfileStore {
     ) -> io::Result<Option<MatchReward>> {
         self.record_match_inner(match_id, result, Some(heroes), Some(stats), None)
     }
+    #[cfg(test)]
     pub fn record_daily_match(
         &mut self,
         match_id: &str,
@@ -1887,8 +1876,8 @@ impl ProfileStore {
                 return Ok(None);
             }
         }
-        if let Some(stats) = stats {
-            if stats.counters.keys().any(|key| {
+        if let Some(stats) = stats
+            && (stats.counters.keys().any(|key| {
                 !matches!(
                     key.as_str(),
                     "enemies" | "eng" | "mer" | "gun" | "sni" | "jug" | "eli" | "med" | "nin"
@@ -1896,10 +1885,9 @@ impl ProfileStore {
             }) || stats
                 .secrets
                 .iter()
-                .any(|id| !matches!(id.as_str(), "secret1" | "secret2" | "secret3"))
-            {
-                return Err(invalid("Unsupported original achievement event"));
-            }
+                .any(|id| !matches!(id.as_str(), "secret1" | "secret2" | "secret3")))
+        {
+            return Err(invalid("Unsupported original achievement event"));
         }
         if let Some(heroes) = heroes {
             let ids: BTreeSet<_> = heroes.iter().map(|h| h.hero_id).collect();
@@ -1913,10 +1901,10 @@ impl ProfileStore {
                 ));
             }
         }
-        if let Some(mission) = result.mission {
-            if !self.profile.mission_unlocked(mission) {
-                return Err(invalid("Mission is locked or out of range"));
-            }
+        if let Some(mission) = result.mission
+            && !self.profile.mission_unlocked(mission)
+        {
+            return Err(invalid("Mission is locked or out of range"));
         }
         let mut candidate = self.profile.clone();
         candidate.validate();
@@ -3362,8 +3350,10 @@ mod tests {
         // Fixed seeds: Profile::default is time-seeded, and a run of empty
         // draws across a reshuffle used to end the row early only sometimes.
         for seed in 1..=500u64 {
-            let mut profile = Profile::default();
-            profile.rng_state = seed.wrapping_mul(0x9e37_79b9_7f4a_7c15);
+            let mut profile = Profile {
+                rng_state: seed.wrapping_mul(0x9e37_79b9_7f4a_7c15),
+                ..Default::default()
+            };
             profile.shop.clear();
             profile.attachment_shop.clear();
             profile.store_order.clear();

@@ -2417,7 +2417,7 @@ impl World {
                 self.units[i].status_visual = None;
                 continue;
             }
-            let nearby = self.tick % 5 == 0
+            let nearby = self.tick.is_multiple_of(5)
                 && self.units[i].hero.has("stealth")
                 && (0..self.units.len()).any(|j| {
                     self.enemies(i, j)
@@ -2477,7 +2477,7 @@ impl World {
             ] {
                 *ticks = ticks.saturating_sub(1);
             }
-            if regen_boost && self.tick % 3 == 0 {
+            if regen_boost && self.tick.is_multiple_of(3) {
                 u.hp = (u.hp + u.hp_max * 0.01).min(u.hp_max);
             } else if !regen_boost {
                 // Status.as:1038-1057 runs even during AI's frozen early
@@ -2485,12 +2485,14 @@ impl World {
                 if u.regen_delay > 0 {
                     u.regen_delay -= 1;
                 } else if !u.hero.has("regen0")
-                    && self.tick % (if u.hero.has("regen2") { 3 } else { 9 }) == 0
+                    && self
+                        .tick
+                        .is_multiple_of(if u.hero.has("regen2") { 3 } else { 9 })
                 {
                     u.hp = (u.hp + u.hp_max * 0.01).min(u.hp_max);
                 }
             }
-            if u.hero.has("energy") && self.tick % 90 == 0 {
+            if u.hero.has("energy") && self.tick.is_multiple_of(90) {
                 u.add_ammo(0.01);
             }
             if u.in_water {
@@ -2573,7 +2575,7 @@ impl World {
                 }
             }
             // Source getDamageAtLevel("fire"/"acid") returns the level multiplier itself.
-            if self.tick % 10 == 0 {
+            if self.tick.is_multiple_of(10) {
                 if fire {
                     self.status_hit(
                         i,
@@ -2605,7 +2607,10 @@ impl World {
                     );
                 }
             }
-            if self.tick % 90 == 0 && self.units[i].hero.has("aura") && self.config.mode.is_team() {
+            if self.tick.is_multiple_of(90)
+                && self.units[i].hero.has("aura")
+                && self.config.mode.is_team()
+            {
                 for j in 0..self.units.len() {
                     if i != j
                         && !self.enemies(i, j)
@@ -2624,7 +2629,7 @@ impl World {
             }
             // Status.as:1108-1125 grants a timed, non-stacking buff. Moving
             // away from the Gunslinger does not immediately remove it.
-            if self.tick % 15 == 0
+            if self.tick.is_multiple_of(15)
                 && self.units[i].hero.has("inspire")
                 && (self.config.mode.is_team() || self.config.mode == GameMode::OneManArmy)
             {
@@ -2650,7 +2655,7 @@ impl World {
                     }
                 }
             }
-            if self.units[i].status.element > 0 && self.tick % 20 != 0 {
+            if self.units[i].status.element > 0 && !self.tick.is_multiple_of(20) {
                 for j in 0..self.units.len() {
                     if self.enemies(i, j)
                         && !self.units[j].dead

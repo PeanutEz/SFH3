@@ -87,19 +87,6 @@ pub mod hud_kit {
         ));
     }
 
-    fn outline_width(commands: &mut Commands, r: [f32; 4], tint: Color, width: f32, z: f32) {
-        let [x, y, w, h] = r;
-        rect(commands, [x, y, w, width], tint, z);
-        rect(commands, [x, y + h - width, w, width], tint, z);
-        rect(commands, [x, y + width, width, h - width * 2.], tint, z);
-        rect(
-            commands,
-            [x + w - width, y + width, width, h - width * 2.],
-            tint,
-            z,
-        );
-    }
-
     /// A class/streak/mode badge scaled to fit and centred in `r`.
     pub fn badge(
         commands: &mut Commands,
@@ -819,9 +806,7 @@ pub mod hud_kit {
                 );
             }
         }
-        let charge = if ready {
-            1.
-        } else if p.streak_ticks > 0 {
+        let charge = if ready || p.streak_ticks > 0 {
             1.
         } else if streak_id.is_empty() {
             0.

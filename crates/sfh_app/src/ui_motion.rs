@@ -304,24 +304,23 @@ pub fn remember_hover(
     let mut next = Map::with_capacity(motion.hover.len());
     for (mut visual, sprite) in &mut buttons {
         let key = hover_key(&visual.base);
-        if visual.is_added() {
-            if let Some(&progress) = motion.hover.get(&key) {
-                if progress > 0.001 {
-                    visual.progress = progress;
-                    // Same themed fill as `render` (not pressed).
-                    let (_, amount) = button_feedback(progress, false);
-                    let base = visual.tint.to_srgba();
-                    let lift = 0.14 * amount;
-                    let shade = |v: f32| (v + (1. - v) * lift).clamp(0., 1.);
-                    if let Some(mut sprite) = sprite {
-                        sprite.color = Color::srgba(
-                            shade(base.red),
-                            shade(base.green),
-                            shade(base.blue),
-                            base.alpha,
-                        );
-                    }
-                }
+        if visual.is_added()
+            && let Some(&progress) = motion.hover.get(&key)
+            && progress > 0.001
+        {
+            visual.progress = progress;
+            // Same themed fill as `render` (not pressed).
+            let (_, amount) = button_feedback(progress, false);
+            let base = visual.tint.to_srgba();
+            let lift = 0.14 * amount;
+            let shade = |v: f32| (v + (1. - v) * lift).clamp(0., 1.);
+            if let Some(mut sprite) = sprite {
+                sprite.color = Color::srgba(
+                    shade(base.red),
+                    shade(base.green),
+                    shade(base.blue),
+                    base.alpha,
+                );
             }
         }
         next.insert(key, visual.progress);
@@ -366,10 +365,10 @@ pub fn apply(
     // a redraw already supplied fresh resting hitboxes.
     let previous_hits = std::mem::take(&mut motion.hero_hits);
     for hit in &mut ui.hits {
-        if let Some(previous) = hero_hit_key(&hit.action).and_then(|key| previous_hits.get(&key)) {
-            if hit.rect == previous.moved {
-                hit.rect = previous.base;
-            }
+        if let Some(previous) = hero_hit_key(&hit.action).and_then(|key| previous_hits.get(&key))
+            && hit.rect == previous.moved
+        {
+            hit.rect = previous.base;
         }
     }
 
@@ -605,8 +604,8 @@ pub fn apply(
     motion.hero_pointer_active = menu && ui.page == "heroes";
     motion.hero_offsets = [Vec2::ZERO; 2];
     if motion.hero_pointer_active {
-        for index in 0..2 {
-            motion.hero_offsets[index] = Vec2::new(
+        for (index, offset) in motion.hero_offsets.iter_mut().enumerate() {
+            *offset = Vec2::new(
                 hero_elapsed.map_or(0., |t| hero_side_offset(t, index == 0)),
                 slide.unwrap_or(0.),
             );
@@ -639,24 +638,26 @@ pub fn apply(
         let mut scale = 1.;
         let mut alpha = 1.;
         let mut width = None;
-        if let Some(dy) = slide {
-            if p.z > 100.05 && p.z < 119. && stage_y > CONTENT_TOP && stage_y < CONTENT_BOTTOM - 3.
-            {
-                offset.y -= dy;
-            }
+        if let Some(dy) = slide
+            && p.z > 100.05
+            && p.z < 119.
+            && stage_y > CONTENT_TOP
+            && stage_y < CONTENT_BOTTOM - 3.
+        {
+            offset.y -= dy;
         }
         if menu && ui.page == "heroes" && p.z >= 104. && p.z < 114. {
             let stage_x = p.x + 400.;
             let roster_title = (ROSTER_TITLE_Z - 0.05..ROSTER_TITLE_Z + 0.05).contains(&p.z);
             if roster_title || (510. ..=570.).contains(&stage_y) {
                 offset.y -= motion.hero_roster_y + 3.45 - 518.35;
-            } else if stage_y >= 110. && stage_y <= 505. {
-                if let Some(t) = hero_elapsed {
-                    if stage_x < 230. {
-                        offset.x += hero_side_offset(t, true);
-                    } else if stage_x > 570. {
-                        offset.x += hero_side_offset(t, false);
-                    }
+            } else if (110. ..=505.).contains(&stage_y)
+                && let Some(t) = hero_elapsed
+            {
+                if stage_x < 230. {
+                    offset.x += hero_side_offset(t, true);
+                } else if stage_x > 570. {
+                    offset.x += hero_side_offset(t, false);
                 }
             }
         }
@@ -695,28 +696,28 @@ pub fn apply(
                 offset += p.truncate() * (scale - 1.);
             }
         }
-        if let Some(a) = tooltip_a {
-            if p.z >= TOOLTIP_Z_MIN {
-                let (x, y) = (p.x + 400., stage_y);
-                let inside = tooltips.iter().any(|(z, r)| {
-                    p.z >= z - 0.001
-                        && p.z <= z + TOOLTIP_Z_SPAN
-                        && x >= r[0] - 1.
-                        && x <= r[0] + r[2] + 1.
-                        && y >= r[1] - 1.
-                        && y <= r[1] + r[3] + 1.
-                });
-                if inside {
-                    alpha *= a;
-                }
+        if let Some(a) = tooltip_a
+            && p.z >= TOOLTIP_Z_MIN
+        {
+            let (x, y) = (p.x + 400., stage_y);
+            let inside = tooltips.iter().any(|(z, r)| {
+                p.z >= z - 0.001
+                    && p.z <= z + TOOLTIP_Z_SPAN
+                    && x >= r[0] - 1.
+                    && x <= r[0] + r[2] + 1.
+                    && y >= r[1] - 1.
+                    && y <= r[1] + r[3] + 1.
+            });
+            if inside {
+                alpha *= a;
             }
         }
-        if let (Some(slide), Some(e)) = (tab, underline_entity) {
-            if e == entity {
-                let (x, w) = slide.current(now);
-                offset.x += x - (p.x + 400.);
-                width = Some(w);
-            }
+        if let (Some(slide), Some(e)) = (tab, underline_entity)
+            && e == entity
+        {
+            let (x, w) = slide.current(now);
+            offset.x += x - (p.x + 400.);
+            width = Some(w);
         }
         if offset == Vec2::ZERO && scale == 1. && alpha >= 1. && width.is_none() {
             continue;
@@ -744,12 +745,12 @@ pub fn apply(
                 }
             }
         }
-        if let Some(mut text) = text {
-            if alpha < 1. {
-                record.text_color = Some(text.0);
-                let a = text.0.alpha() * alpha;
-                text.0.set_alpha(a);
-            }
+        if let Some(mut text) = text
+            && alpha < 1.
+        {
+            record.text_color = Some(text.0);
+            let a = text.0.alpha() * alpha;
+            text.0.set_alpha(a);
         }
         applied.insert(entity, record);
     }
@@ -919,7 +920,7 @@ mod tests {
 
     #[test]
     fn transitions_finish_within_budget_and_rest_clean() {
-        assert!(PAGE_FADE <= 0.22 && PAGE_SLIDE <= PAGE_FADE);
+        const { assert!(PAGE_FADE <= 0.22 && PAGE_SLIDE <= PAGE_FADE) };
         assert!((page_overlay_alpha(0.) - OVERLAY_PEAK).abs() < 1e-6);
         assert!((page_slide(0.) - SLIDE_PX).abs() < 1e-6);
         assert_eq!(page_overlay_alpha(PAGE_FADE), 0.);

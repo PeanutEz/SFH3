@@ -215,6 +215,7 @@ impl Frontend {
             scores[(current as i32 + direction).rem_euclid(scores.len() as i32) as usize];
         self.score_override = None;
     }
+    #[cfg(test)]
     pub fn set_custom_modifier(
         &mut self,
         id: &str,

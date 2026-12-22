@@ -176,6 +176,7 @@ pub fn corpse_initial_force(modifier_id: &str, weapon_force: f64) -> f64 {
         weapon_force
     }
 }
+#[cfg(test)]
 pub fn corpse_hit_force(modifier_id: &str, weapon_force: f64) -> f64 {
     if modifier_id == "sky9" {
         weapon_force * 1.5
@@ -256,8 +257,10 @@ mod tests {
         menu.custom.modifier = "clips".into();
         menu.custom.enemies = 9;
         menu.score_override = Some(100);
-        let mut config = MatchConfig::default();
-        config.mode = GameMode::TeamDeathmatch;
+        let mut config = MatchConfig {
+            mode: GameMode::TeamDeathmatch,
+            ..Default::default()
+        };
         apply_match_config(&menu, &profile, &mut config);
         assert_eq!(config.enemy_team_size, 5);
         assert_eq!(config.score_limit, 100);

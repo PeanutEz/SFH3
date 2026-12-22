@@ -8,6 +8,12 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
+# Bevy systems take one argument per resource or query, and those queries are
+# long types. Splitting them only to please these two lints hides the data flow.
+[workspace.lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
 [profile.dev]
 opt-level = 1
 debug = 0

@@ -17,7 +17,7 @@ Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa F-01, giảm bộ nh
 |---|---|---|---|---|
 | F-01 Khởi động ổn định | Trước: sập trong khoảng 3 giây, `memory allocation of 8388608 bytes failed`. Sau khi thêm `asset_reader.rs` và bỏ bản sao RAM của ảnh giao diện: 9/9 lần chạy bản cuối không sập (một lần mở như người chơi, 20 giây), 410 test Rust đạt. Mới thử trên một máy (RTX 3060, 16 GB RAM); đỉnh bộ nhớ cam kết 6,7–7,5 GB nên máy ít RAM vẫn có thể sập, xem F-02 | Một phần | P0 | Trung bình |
 | F-02 Giảm bộ nhớ ảnh | Hoạt cảnh lớn và cắt cảnh nay nạp theo màn hình (`on_demand_art.rs`). Đo trên một máy: mức ổn định 5,3 xuống 4,3 GB, đỉnh 6,4–6,6 xuống 5,1–5,6 GB. Phần ảnh còn lại vẫn nạp lúc mở; chưa thử máy 8 GB RAM | Một phần | P0 | Khó |
-| F-03 Build, clippy, test trên máy này | rustc 1.100.1 và VS Build Tools 2022. Build, fmt đạt; 410 test Rust đạt. `clippy -D warnings` **không đạt**: khoảng 200 cảnh báo có sẵn. 19/24 file test Python còn lỗi vì thiếu thư viện hệ thống Cairo (`libcairo-2.dll`) | Một phần | P0 | Dễ |
+| F-03 Build, clippy, test trên máy này | rustc 1.100.1 và VS Build Tools 2022. Build, fmt, `clippy -D warnings` và 419 test Rust đạt. Hai luật `too_many_arguments`, `type_complexity` tắt trong `Cargo.toml` vì không hợp với Bevy. 19/24 file test Python còn lỗi vì thiếu thư viện hệ thống Cairo (`libcairo-2.dll`) | Một phần | P0 | Dễ |
 | F-04 CI và gói cho 3 hệ điều hành | Không có `.github/`; chỉ có `package.ps1` và `tools/portable_launcher.rs` cho Windows | Thiếu | P0 | Khó |
 | F-05 Quyền phân phối tài nguyên gốc | Gói game chứa hình, âm thanh, font của SFH3; repo không có giấy phép | Chưa rõ | P0 | Chưa rõ |
 | F-06 Dung lượng gói | `assets/derived` 3,6 GB | Một phần | P1 | Trung bình |
