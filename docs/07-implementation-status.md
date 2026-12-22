@@ -528,3 +528,5 @@ Bộ đóng gói trong `tools/package_single_exe.py` gắn EXE game, assets, lau
 Bản trước sập khi mở trên máy Windows 11, 16 GB RAM, RTX 3060 với `memory allocation of 8388608 bytes failed`. `crates/sfh_app/src/asset_reader.rs` thay bộ đọc file mặc định của Bevy: mỗi file được đọc trọn trong một lần, không còn hàng nghìn bộ đệm 8 MiB cùng lúc. Ảnh giao diện và cắt cảnh nạp qua `display_texture`, bỏ bản sao trên RAM sau khi lên GPU. Ảnh bộ phận nhân vật vẫn giữ trên RAM vì `gameplay_status.rs` đọc điểm ảnh để vẽ viền.
 
 Đã chạy 9 lần không sập, gồm menu và một trận trên Frigate. Đỉnh bộ nhớ cam kết còn 6,7–7,5 GB vì app vẫn nạp toàn bộ ảnh lúc mở; chưa thử trên máy 8 GB RAM hay GPU khác. Bản đóng gói ngày 2026-11-03 chưa có sửa đổi này.
+
+`on_demand_art.rs` giữ bốn nhóm hoạt cảnh lớn (nhân vật ở title, kết trận và lên cấp, khung máy quay thưởng, nâng cấp ở Workshop) chỉ khi màn hình cần đến; ảnh cắt cảnh chỉ nạp khi cắt cảnh chạy. Đo 12 giây mỗi lần, cùng máy: title giảm từ 5,3 xuống 4,3 GB khi ổn định (đỉnh 6,4 xuống 5,1 GB), trong trận từ 5,4 xuống 4,3 GB (đỉnh 6,6 xuống 5,6 GB). Các ảnh còn lại vẫn nạp lúc mở.

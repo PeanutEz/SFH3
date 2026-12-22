@@ -16,6 +16,8 @@ mod itembox_ui;
 mod menu_actor;
 #[path = "mission_ui.rs"]
 mod mission_ui;
+#[path = "on_demand_art.rs"]
+pub mod on_demand;
 #[path = "progression_ui.rs"]
 mod progression_ui;
 #[path = "results_ui.rs"]
@@ -519,6 +521,8 @@ pub struct OriginalUi {
     screens: HashMap<String, UiScreen>,
     images: HashMap<String, Handle<Image>>,
     /// ItemBox.bg (symbol2189) painted rect per `item_bg_*` image, source units.
+    /// Large animation groups held in `images` only while they are needed.
+    on_demand: on_demand::OnDemandArt,
     item_backgrounds: HashMap<String, [f32; 4]>,
     font: Handle<Font>,
     font_book: Handle<Font>,
@@ -665,26 +669,24 @@ impl OriginalUi {
             .collect();
         let mut screens = HashMap::new();
         let mut images = HashMap::new();
+        let mut on_demand = on_demand::OnDemandArt::default();
         let mut item_backgrounds = HashMap::new();
         for screen in catalog.screens {
-            images.insert(
-                screen.id.clone(),
-                display_texture(assets, screen.image.clone()),
-            );
+            on_demand.add(&mut images, assets, &screen.id, &screen.image);
             screens.insert(screen.id.clone(), screen);
         }
         // Workshop upgradedisplay (symbol2762) success 2-42 / fail 44-87.
         for frame in (2..=42).chain(44..=87) {
             let path = format!("derived/images/ui_upgrade_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("upgrade_{frame}"), display_texture(assets, path));
+                on_demand.add(&mut images, assets, &format!("upgrade_{frame}"), &path);
             }
         }
         // PostGame.levelup (symbol2102): 30 stage-sized frames.
         for frame in 1..=30 {
             let path = format!("derived/images/ui_levelup_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("levelup_{frame}"), display_texture(assets, path));
+                on_demand.add(&mut images, assets, &format!("levelup_{frame}"), &path);
             }
         }
         // NewSkill (symbol2071) arrow for heroes with an unchosen perk.
@@ -730,10 +732,7 @@ impl OriginalUi {
             screens: Vec<UiScreen>,
         }
         for screen in read_json::<SlotCatalog>(root.join("derived/scripts/slots.json")).screens {
-            images.insert(
-                screen.id.clone(),
-                display_texture(assets, screen.image.clone()),
-            );
+            on_demand.add(&mut images, assets, &screen.id, &screen.image);
             screens.insert(screen.id.clone(), screen);
         }
         // tools/prepare_ui_panels.py: Heroes box_left/box_right, ItemBox
@@ -741,10 +740,7 @@ impl OriginalUi {
         let panels = root.join("derived/scripts/ui_panels.json");
         if panels.exists() {
             for screen in read_json::<SlotCatalog>(panels).screens {
-                images.insert(
-                    screen.id.clone(),
-                    display_texture(assets, screen.image.clone()),
-                );
+                on_demand.add(&mut images, assets, &screen.id, &screen.image);
                 screens.insert(screen.id.clone(), screen);
             }
         }
@@ -907,6 +903,7 @@ impl OriginalUi {
             hud_start_variants,
             screens,
             images,
+            on_demand,
             item_backgrounds,
             icons,
             portraits,

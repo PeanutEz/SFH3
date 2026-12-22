@@ -178,7 +178,10 @@ pub(crate) fn fixture(screen: Screen) -> (App, PathBuf) {
     app.init_asset::<Image>()
         .init_asset::<Font>()
         .init_asset::<AudioSource>();
-    let ui = original_ui::OriginalUi::load(&root, app.world().resource::<AssetServer>());
+    let assets = app.world().resource::<AssetServer>();
+    let mut ui = original_ui::OriginalUi::load(&root, assets);
+    let page = ui.page.clone();
+    ui.stream_art(assets, screen, &page);
     let map: MapDef = read_json(root.join("derived/scripts/factory.json"));
     let character: CharacterDef = read_json(root.join("derived/scripts/character.json"));
     app.insert_resource(Content {
