@@ -28,5 +28,6 @@ Run each from the project root: `python tools/resvg_exports/<script>.py .`
 | export_map_decor.py | images/map_decor_*.png and map_decor.json: live Arena children (symbol 3454) of every map, or only `--map ID` |
 | export_tutorial.py | frames/ui_menu_tutorial_{1..6}.png without the hand, images/ui_tutorial_hand.png with its slide, images/ui_getitem_spinner.png, and their `ui.json` records |
 | export_fire2.py | `fire2` clips for isDual weapons (melee stab, second dual pistol) in weapons.json, their arm atlases, gameplay_actors.json and the Engineer entry of class_weapons.json |
+| export_map_actions.py | the `actions` boxes (NodeAiAction, symbol 3020) of the 13 map manifests and their hashes in maps.json, no rasterizing |
 
 Delete any `assets/derived/shapes/ui_*.svg` intermediates the rasterizer leaves.
