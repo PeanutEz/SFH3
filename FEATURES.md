@@ -1,6 +1,6 @@
 # FEATURES — đối chiếu app gốc và bản Rust
 
-Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa lỗi sập khi mở (F-01) sau khảo sát; các dòng khác chưa sửa.
+Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa F-01, giảm bộ nhớ (F-02), hỏi trước khi thoát, báo lỗi file lưu và báo thiếu tài nguyên; các dòng khác chưa sửa.
 
 ## Cách đọc
 
@@ -23,7 +23,7 @@ Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa lỗi sập khi mở
 | F-06 Dung lượng gói | `assets/derived` 3,6 GB | Một phần | P1 | Trung bình |
 | F-07 Đường dẫn save theo từng OS | `profile.rs:2175`: Windows dùng LOCALAPPDATA, Linux dùng XDG; macOS rơi về `~/.local/share` thay vì `~/Library/Application Support` | Một phần | P1 | Dễ |
 | F-08 Clipboard trên macOS và Linux | `clipboard.rs:88-95` luôn trả lỗi ngoài Windows, nên copy/paste mã đội không dùng được | Thiếu | P1 | Trung bình |
-| F-09 Báo lỗi khi thiếu hoặc hỏng tài nguyên | `main.rs:569-589` chỉ in ra stderr rồi thoát; `read_json`, `load_world` dùng panic | Một phần | P1 | Trung bình |
+| F-09 Báo lỗi khi thiếu hoặc hỏng tài nguyên | Thiếu file: mở cửa sổ nêu tên file, thư mục và cách sửa (`startup_error.rs`, đã thử với thư mục rỗng). File có nhưng hỏng: `read_json`, `load_world` vẫn panic | Một phần | P1 | Trung bình |
 | F-10 Không chặn luồng giao diện | `load_world` (`main.rs:830`) đọc và giải nén mask đồng bộ; không thấy tác vụ nền nào trong `sfh_app` | Một phần | P1 | Trung bình |
 
 ## 2. Mở game
@@ -35,6 +35,7 @@ Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa lỗi sập khi mở
 | Logo Armor Games, Not Doppler, Sky9 | `Main.as` renderDone đến logoSky9Done; không thấy trong Rust | Thiếu | P2 | Trung bình |
 | Intro, bỏ qua được | `Cutscene.as:147`; `cinematics.rs:131`, BC 10 | Chưa rõ | P1 | Dễ |
 | Title và nút PLAY | `Logo_Splash.as`; `title_ui.rs`, `original_ui.rs:2412` | Chưa rõ | P1 | Dễ |
+| Hỏi trước khi thoát (phần thêm, app gốc chạy trong trình duyệt) | `dialog_ui.rs`; duyệt ở `docs/24-ui-ux-review.md` mục 1. Đã thử bằng bàn phím trên game thật; chuột chưa thử | Một phần | P0 | Dễ |
 
 ## 3. Menu
 
@@ -107,7 +108,7 @@ Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa lỗi sập khi mở
 |---|---|---|---|---|
 | Slot đội trống, thiếu captain | `Menu.as:981-1148,1638`; BC 07 | Chưa rõ | P1 | Dễ |
 | Thiếu tiền, không đủ level, kho đầy | `GetItem.as`, `ItemBox.as`; BC 07, 15 | Chưa rõ | P1 | Dễ |
-| Save lỗi, hỏng hoặc từ bản mới hơn | `profile.rs:1553-1600`. Đã thử file hỏng: game mở hồ sơ mới, nhưng cảnh báo bị che và tự mất (`docs/24-ui-ux-review.md` mục 2) | Một phần | P0 | Dễ |
+| Save lỗi, hỏng hoặc từ bản mới hơn | `profile.rs` `load_at`, `problem_message`; hộp thoại `dialog_ui.rs`. Đã thử trên game thật: file hỏng (giữ bản `.corrupt-…`), khôi phục từ `.bak`, file từ bản mới hơn (không bị ghi đè). Chưa có nút Retry khi lưu lỗi | Một phần | P1 | Dễ |
 | Chuyển vào trận khi map chưa tải xong | Rust nạp map ngay lúc deploy (`main.rs:1814`); không thấy màn hình chờ riêng | Một phần | P1 | Trung bình |
 
 ## 8. Kết quả kiểm tra lần này

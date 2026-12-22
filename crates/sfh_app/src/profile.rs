@@ -1661,7 +1661,7 @@ impl ProfileStore {
                 format!("Your save file could not be read and there is no usable backup, so the game started a new profile.\n \n{kept}"),
             ),
             SaveProblem::NewerVersion => (
-                "Save file is from a newer version",
+                "Save from a newer version",
                 format!("Update the game to use this save. Until then you cannot start a match or save progress, and the file stays unchanged.\n \nFolder:\n{folder}"),
             ),
         };

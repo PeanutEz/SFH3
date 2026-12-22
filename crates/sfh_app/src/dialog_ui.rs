@@ -34,6 +34,8 @@ enum Choice {
 
 const CARD_WIDTH: f32 = 460.;
 const LINE: f32 = 17.;
+/// Fits capitals and digits, the widest glyphs, inside the card.
+const LINE_CHARS: usize = 46;
 const BUTTON: [f32; 2] = [130., 32.];
 /// Above every menu layer, below the loading screen and cinematics.
 const Z: f32 = 140.;
@@ -51,7 +53,7 @@ impl Dialog {
             Dialog::Notice { title, body } => (
                 title,
                 body.lines()
-                    .map(|line| ui_theme::wrap(&break_long_words(line, 54), 54))
+                    .map(|line| ui_theme::wrap(&break_long_words(line, LINE_CHARS), LINE_CHARS))
                     .collect::<Vec<_>>()
                     .join("\n"),
             ),
@@ -239,7 +241,7 @@ mod tests {
                 .text()
                 .1
                 .lines()
-                .all(|line| line.chars().count() <= 54)
+                .all(|line| line.chars().count() <= LINE_CHARS)
         );
         let card = dialog.card();
         assert!(card[1] > 0. && card[1] + card[3] < 600.);
