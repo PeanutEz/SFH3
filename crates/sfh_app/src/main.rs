@@ -27,6 +27,7 @@ mod gameplay_actor;
 mod hud_portraits;
 #[cfg(test)]
 mod input_tests;
+mod map_decor;
 mod mission_runtime;
 mod music;
 mod objectives;
@@ -182,6 +183,8 @@ struct BackgroundDef {
 }
 #[derive(Deserialize)]
 struct MapDef {
+    #[serde(default)]
+    id: String,
     width: u32,
     height: u32,
     visual: String,
@@ -690,7 +693,7 @@ fn main() {
             (
                 ensure_character_art,
                 ensure_class_arms,
-                present,
+                (present, map_decor::present).chain(),
                 squad_preview_background,
                 gameplay_actor::present,
                 show_menu,
@@ -1383,6 +1386,7 @@ fn setup(
             String::new()
         })
     };
+    commands.insert_resource(map_decor::Scenery::load(&options.asset_root));
     commands.insert_resource(objectives::Objectives::load(
         &options.asset_root,
         &assets,
@@ -3767,7 +3771,8 @@ fn present(
                     let mut t = xy(
                         ((to.x + from.x) * 0.5 - camera.x) as f32,
                         ((to.y + from.y) * 0.5 - camera.y) as f32,
-                        20.,
+                        // Arena.midCont: under the front scenery (map_decor).
+                        19.5,
                     );
                     t.rotation = Quat::from_rotation_z(-dy.atan2(dx));
                     commands.spawn((

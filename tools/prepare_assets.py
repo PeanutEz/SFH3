@@ -769,7 +769,7 @@ def main():
     dump(asset_path('conversion-report.json'), report)
     # Keep separate content readers usable independently while this command
     # remains the complete reproducible asset preparation entry point.
-    for script in ("prepare_maps.py", "prepare_radar.py", "prepare_missions.py", "prepare_catalog_weapons.py", "prepare_class_weapons.py", "prepare_pickups.py", "prepare_characters.py", "prepare_ui.py", "prepare_ui_panels.py", "prepare_slots.py", "prepare_cinematics.py", "prepare_effects.py", "prepare_music.py", "prepare_objectives.py", "prepare_perks.py", "prepare_map_runtime.py", "prepare_map_particles.py", "prepare_heads.py", "prepare_weapon_variants.py", "prepare_menu_actors.py", "prepare_gameplay_actors.py", "prepare_ragdolls.py", "prepare_reference_poses.py"):
+    for script in ("prepare_maps.py", "prepare_radar.py", "prepare_missions.py", "prepare_catalog_weapons.py", "prepare_class_weapons.py", "prepare_pickups.py", "prepare_characters.py", "prepare_ui.py", "prepare_ui_panels.py", "prepare_slots.py", "prepare_cinematics.py", "prepare_effects.py", "prepare_music.py", "prepare_objectives.py", "prepare_perks.py", "prepare_map_runtime.py", "prepare_map_particles.py", "prepare_map_decor.py", "prepare_heads.py", "prepare_weapon_variants.py", "prepare_menu_actors.py", "prepare_gameplay_actors.py", "prepare_ragdolls.py", "prepare_reference_poses.py"):
         subprocess.run([sys.executable, str(ROOT / "tools" / script)], check=True)
     subprocess.run([sys.executable,str(ROOT/'tools/prepare_commerce.py')],check=True)
     subprocess.run([sys.executable,str(ROOT/'tools/prepare_itembox.py')],check=True)
