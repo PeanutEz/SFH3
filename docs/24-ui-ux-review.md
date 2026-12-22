@@ -1,6 +1,6 @@
 # Đánh giá và đề xuất UI/UX
 
-Ngày 2026-12-22. Trạng thái: **chờ duyệt, chưa sửa code giao diện**.
+Ngày 2026-12-22. Trạng thái: **dừng**. Người dùng quyết định giữ giao diện như bản gốc, không chỉnh thêm. Các mục P1 và P2 về giao diện bên dưới không làm nữa. Ba phần P0 đã làm vẫn còn: hỏi trước khi thoát, báo lỗi file lưu, báo thiếu tài nguyên.
 
 ## Cách kiểm tra
 
