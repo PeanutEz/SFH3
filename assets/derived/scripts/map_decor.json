@@ -1,0 +1,1835 @@
+{
+  "schema_version": 1,
+  "source": "Arena symbol3454 display list (Arena.as Init)",
+  "maps": [
+    {
+      "id": "factory",
+      "decor": [
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_factory_behind_1.png",
+          "width": 168,
+          "height": 58,
+          "density": 2,
+          "columns": 6,
+          "rows": 1,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              1220.0,
+              654.0
+            ]
+          ],
+          "source_symbol": 3125
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_factory_front_1.png",
+          "width": 2180,
+          "height": 368,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              429,
+              377
+            ]
+          ],
+          "source_symbol": 3129
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "decor": [
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_street_front_1.png",
+          "width": 1711,
+          "height": 231,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0,
+              739
+            ]
+          ],
+          "source_symbol": 3067
+        }
+      ]
+    },
+    {
+      "id": "canyon",
+      "decor": [
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_canyon_behind_1.png",
+          "width": 116,
+          "height": 143,
+          "density": 1,
+          "columns": 35,
+          "rows": 3,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102
+          ],
+          "fps": 30,
+          "loop_from": 1,
+          "random_start": true,
+          "places": [
+            [
+              998.0,
+              662.0
+            ],
+            [
+              1824.9,
+              474.05
+            ],
+            [
+              2088.9,
+              1074.75
+            ],
+            [
+              958.95,
+              1099.7
+            ],
+            [
+              1732.95,
+              723.75
+            ],
+            [
+              2718.9,
+              924.75
+            ],
+            [
+              2506.85,
+              514.8
+            ],
+            [
+              218.05,
+              818.75
+            ],
+            [
+              1422.9,
+              1048.7
+            ]
+          ],
+          "source_symbol": 3224
+        }
+      ]
+    },
+    {
+      "id": "caves",
+      "decor": [
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_caves_behind_1.png",
+          "width": 287,
+          "height": 27,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              392.0,
+              1109.0
+            ],
+            [
+              634.4,
+              1110.15
+            ],
+            [
+              860.55,
+              1111.3
+            ],
+            [
+              1527.55,
+              1109.0
+            ],
+            [
+              1769.95,
+              1110.15
+            ],
+            [
+              1983.4,
+              1114.05
+            ],
+            [
+              2199.8,
+              1111.3
+            ]
+          ],
+          "source_symbol": 3146
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_caves_behind_2.png",
+          "width": 287,
+          "height": 27,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              2136.0,
+              1135.0
+            ],
+            [
+              1868.0,
+              1133.6
+            ],
+            [
+              1585.5,
+              1134.75
+            ],
+            [
+              809.2,
+              1133.6
+            ],
+            [
+              595.75,
+              1137.5
+            ],
+            [
+              379.35,
+              1134.75
+            ]
+          ],
+          "source_symbol": 3146
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_1.png",
+          "width": 2756,
+          "height": 101,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0,
+              1169
+            ]
+          ],
+          "source_symbol": 3149
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_2.png",
+          "width": 288,
+          "height": 39,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              374.0,
+              1160.0
+            ],
+            [
+              622.5,
+              1153.65
+            ],
+            [
+              868.05,
+              1161.0
+            ],
+            [
+              1563.55,
+              1152.3
+            ],
+            [
+              1807.1,
+              1156.95
+            ],
+            [
+              2055.95,
+              1147.45
+            ],
+            [
+              2293.95,
+              1156.95
+            ]
+          ],
+          "source_symbol": 3146
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_3.png",
+          "width": 323,
+          "height": 203,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              556.0,
+              922.0
+            ]
+          ],
+          "source_symbol": 3154
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_4.png",
+          "width": 295,
+          "height": 130,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              1701.0,
+              1036.0
+            ],
+            [
+              1963.7,
+              1036.0
+            ]
+          ],
+          "source_symbol": 3154
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_5.png",
+          "width": 272,
+          "height": 181,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0.0,
+              1021.0
+            ]
+          ],
+          "source_symbol": 3154
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_6.png",
+          "width": 222,
+          "height": 113,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              2506.0,
+              1076.0
+            ]
+          ],
+          "source_symbol": 3154
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_7.png",
+          "width": 195,
+          "height": 121,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              908.0,
+              998.0
+            ]
+          ],
+          "source_symbol": 3154
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_8.png",
+          "width": 206,
+          "height": 142,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              1260.0,
+              649.0
+            ]
+          ],
+          "source_symbol": 3154
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_9.png",
+          "width": 212,
+          "height": 146,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              1263.0,
+              908.0
+            ]
+          ],
+          "source_symbol": 3154
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_caves_front_10.png",
+          "width": 2756,
+          "height": 356,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0,
+              914
+            ]
+          ],
+          "source_symbol": 3155
+        }
+      ]
+    },
+    {
+      "id": "forest",
+      "decor": [
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_forest_front_1.png",
+          "width": 1364,
+          "height": 459,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0,
+              813
+            ]
+          ],
+          "source_symbol": 3210
+        }
+      ],
+      "skipped_text_symbols": [
+        3233
+      ]
+    },
+    {
+      "id": "cavesb",
+      "decor": [
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_cavesb_behind_1.png",
+          "width": 3745,
+          "height": 224,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0,
+              715
+            ]
+          ],
+          "source_symbol": 3252
+        }
+      ]
+    },
+    {
+      "id": "cqc",
+      "decor": [
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_cqc_behind_1.png",
+          "width": 1731,
+          "height": 230,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0,
+              541
+            ]
+          ],
+          "source_symbol": 3264
+        }
+      ]
+    },
+    {
+      "id": "frigate",
+      "decor": [
+        {
+          "layer": "back",
+          "image": "derived/images/map_decor_frigate_back_1.png",
+          "width": 1137,
+          "height": 239,
+          "density": 1,
+          "columns": 3,
+          "rows": 3,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              -24.0,
+              911.0
+            ],
+            [
+              2508.6,
+              911.0
+            ]
+          ],
+          "source_symbol": 3276
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_frigate_front_1.png",
+          "width": 3590,
+          "height": 179,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0,
+              939
+            ]
+          ],
+          "source_symbol": 3306
+        }
+      ]
+    },
+    {
+      "id": "construction",
+      "decor": [
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_construction_front_1.png",
+          "width": 3280,
+          "height": 479,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0,
+              890
+            ]
+          ],
+          "source_symbol": 3337
+        }
+      ]
+    },
+    {
+      "id": "junkyard",
+      "decor": [
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_junkyard_front_1.png",
+          "width": 169,
+          "height": 58,
+          "density": 2,
+          "columns": 6,
+          "rows": 1,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              1357.0,
+              280.0
+            ]
+          ],
+          "source_symbol": 3125
+        }
+      ]
+    },
+    {
+      "id": "temple",
+      "decor": [
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_temple_behind_1.png",
+          "width": 238,
+          "height": 27,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              858.0,
+              1137.0
+            ],
+            [
+              1059.25,
+              1138.15
+            ],
+            [
+              1259.9,
+              1137.0
+            ]
+          ],
+          "source_symbol": 3146
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_temple_behind_2.png",
+          "width": 25,
+          "height": 122,
+          "density": 2,
+          "columns": 17,
+          "rows": 1,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "fps": 30,
+          "loop_from": 1,
+          "random_start": true,
+          "places": [
+            [
+              470.0,
+              873.0
+            ],
+            [
+              470.0,
+              948.85
+            ],
+            [
+              23.8,
+              580.2
+            ],
+            [
+              23.8,
+              656.05
+            ],
+            [
+              23.8,
+              724.55
+            ],
+            [
+              23.8,
+              800.4
+            ],
+            [
+              1013.75,
+              968.2
+            ],
+            [
+              1013.75,
+              1044.05
+            ]
+          ],
+          "source_symbol": 3370
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_temple_behind_3.png",
+          "width": 41,
+          "height": 122,
+          "density": 2,
+          "columns": 17,
+          "rows": 1,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "fps": 30,
+          "loop_from": 1,
+          "random_start": true,
+          "places": [
+            [
+              1459.0,
+              1014.0
+            ],
+            [
+              1459.0,
+              1089.85
+            ],
+            [
+              1304.35,
+              1016.05
+            ],
+            [
+              1306.4,
+              1069.35
+            ],
+            [
+              1333.0,
+              1029.95
+            ],
+            [
+              1335.05,
+              1083.25
+            ]
+          ],
+          "source_symbol": 3370
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_temple_behind_4.png",
+          "width": 21,
+          "height": 68,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              1995,
+              1094
+            ]
+          ],
+          "source_symbol": 3371
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_temple_behind_5.png",
+          "width": 49,
+          "height": 37,
+          "density": 2,
+          "columns": 10,
+          "rows": 1,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              459.0,
+              1039.0
+            ],
+            [
+              26.4,
+              902.1
+            ],
+            [
+              1004.45,
+              1115.0
+            ],
+            [
+              1290.4,
+              1120.1
+            ],
+            [
+              1320.15,
+              1119.05
+            ],
+            [
+              1343.7,
+              1119.05
+            ],
+            [
+              1447.25,
+              1120.05
+            ],
+            [
+              1464.7,
+              1120.05
+            ]
+          ],
+          "source_symbol": 3382
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_temple_behind_6.png",
+          "width": 122,
+          "height": 26,
+          "density": 2,
+          "columns": 16,
+          "rows": 2,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "fps": 30,
+          "loop_from": 1,
+          "random_start": true,
+          "places": [
+            [
+              411.0,
+              1061.0
+            ]
+          ],
+          "source_symbol": 3370
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_temple_behind_7.png",
+          "width": 49,
+          "height": 71,
+          "density": 2,
+          "columns": 8,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              1978.0,
+              1037.0
+            ],
+            [
+              2465.25,
+              701.5
+            ],
+            [
+              1875.35,
+              809.0
+            ],
+            [
+              1540.5,
+              803.2
+            ]
+          ],
+          "source_symbol": 3392
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_temple_behind_8.png",
+          "width": 946,
+          "height": 176,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              1557,
+              758
+            ]
+          ],
+          "source_symbol": 3371
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_temple_front_1.png",
+          "width": 676,
+          "height": 35,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              874,
+              1168
+            ]
+          ],
+          "source_symbol": 3395
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_temple_front_2.png",
+          "width": 236,
+          "height": 33,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              869.0,
+              1157.0
+            ],
+            [
+              1285.0,
+              1163.0
+            ]
+          ],
+          "source_symbol": 3146
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_temple_front_3.png",
+          "width": 237,
+          "height": 33,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              1062.0,
+              1163.0
+            ]
+          ],
+          "source_symbol": 3146
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_temple_front_4.png",
+          "width": 237,
+          "height": 150,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              859.0,
+              1008.0
+            ],
+            [
+              1079.6,
+              1008.0
+            ],
+            [
+              1306.55,
+              1008.0
+            ]
+          ],
+          "source_symbol": 3154
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_temple_front_5.png",
+          "width": 195,
+          "height": 121,
+          "density": 2,
+          "columns": 4,
+          "rows": 1,
+          "sequence": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              409.0,
+              968.0
+            ]
+          ],
+          "source_symbol": 3154
+        }
+      ]
+    },
+    {
+      "id": "volcano",
+      "decor": [
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_volcano_behind_1.png",
+          "width": 679,
+          "height": 999,
+          "density": 1,
+          "columns": 6,
+          "rows": 6,
+          "sequence": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7,
+            8,
+            8,
+            9,
+            9,
+            10,
+            10,
+            11,
+            11,
+            12,
+            12,
+            13,
+            13,
+            14,
+            14,
+            15,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            19,
+            20,
+            20,
+            21,
+            21,
+            22,
+            22,
+            23,
+            23,
+            24,
+            24,
+            25,
+            25,
+            26,
+            26,
+            27,
+            27,
+            28,
+            28,
+            29,
+            29,
+            30,
+            30,
+            31,
+            31,
+            32,
+            32,
+            33,
+            33
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              118.0,
+              232.0
+            ]
+          ],
+          "source_symbol": 3423
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_volcano_behind_2.png",
+          "width": 412,
+          "height": 286,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              370,
+              198
+            ]
+          ],
+          "source_symbol": 3424
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_volcano_behind_3.png",
+          "width": 103,
+          "height": 146,
+          "density": 2,
+          "columns": 14,
+          "rows": 1,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7,
+            8,
+            8,
+            9,
+            9,
+            10,
+            10,
+            11,
+            11,
+            12,
+            12,
+            13,
+            13,
+            13,
+            13
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              215.0,
+              1205.0
+            ]
+          ],
+          "source_symbol": 3436
+        },
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_volcano_behind_4.png",
+          "width": 174,
+          "height": 247,
+          "density": 2,
+          "columns": 11,
+          "rows": 2,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7,
+            8,
+            8,
+            9,
+            9,
+            10,
+            10,
+            11,
+            11,
+            12,
+            12,
+            13,
+            13,
+            13,
+            13
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              516.0,
+              28.0
+            ]
+          ],
+          "source_symbol": 3436
+        },
+        {
+          "layer": "front",
+          "image": "derived/images/map_decor_volcano_front_1.png",
+          "width": 2874,
+          "height": 410,
+          "density": 1,
+          "columns": 1,
+          "rows": 1,
+          "sequence": [
+            0
+          ],
+          "fps": 30,
+          "loop_from": 0,
+          "random_start": false,
+          "places": [
+            [
+              0,
+              1015
+            ]
+          ],
+          "source_symbol": 3440
+        }
+      ]
+    },
+    {
+      "id": "gorge",
+      "decor": [
+        {
+          "layer": "behind",
+          "image": "derived/images/map_decor_gorge_behind_1.png",
+          "width": 116,
+          "height": 143,
+          "density": 1,
+          "columns": 35,
+          "rows": 3,
+          "sequence": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102
+          ],
+          "fps": 30,
+          "loop_from": 1,
+          "random_start": true,
+          "places": [
+            [
+              573.0,
+              193.0
+            ],
+            [
+              177.95,
+              550.85
+            ],
+            [
+              627.25,
+              560.9
+            ],
+            [
+              917.75,
+              555.9
+            ],
+            [
+              1190.15,
+              580.0
+            ],
+            [
+              1748.0,
+              553.85
+            ]
+          ],
+          "source_symbol": 3224
+        }
+      ]
+    }
+  ],
+  "fidelity_notes": [
+    "Placements, layers, colour transforms and timeline frames come from the source display list.",
+    "Translucent pixels are re-encoded for linear blending against the static map below them; moving units behind a front layer are approximate."
+  ]
+}

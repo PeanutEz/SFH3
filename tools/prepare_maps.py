@@ -137,7 +137,7 @@ def prepare_map(map_id, settings):
     manifest["name"] = settings["name"]
     manifest["source_settings"] = settings
     manifest["backgrounds"] = []
-    manifest["runtime_limitations"] = ["Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter."]
+    manifest["runtime_limitations"] = ["The map picture is static as in Arena.Init; live scenery is in map_decor.json. Original lighting remains incomplete. Source ambient particles run separately from the static map converter."]
     if manifest["physics_props"]:
         manifest["runtime_limitations"].append("Original physics prop nodes are recorded; their dynamic physics is not included in the static collision mask.")
     p.dump(asset_path(f'{map_id}_displaylist.json'), {"arena": arena, "wall": wall_children})

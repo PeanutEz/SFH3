@@ -38,6 +38,8 @@ GROUPS = [
      "Source clips for represented combat/pickup/skill events; catalog presence does not guarantee every clip is triggered, especially gore and scripted effects."),
     ("ambient", ["map_particles"], ["Stats_MapParticles.as", "Particle.as"], ["ambient.rs", "effects.rs"],
      "53 original map emitter placements; lighting, blend/glow and original Math.random sequence remain unverified."),
+    ("map_decor", ["map_decor"], ["Arena.as"], ["map_decor.rs"],
+     "Live Arena children of all 13 maps; the large Volcano lava clip runs at half rate."),
     ("objectives_radar", ["objectives", "radar"], ["NodeCtfFlag.as", "NodeHoldpoint.as", "Radar.as", "Hud.as"], ["objectives.rs", "radar.rs", "music.rs"],
      "CTF/DOM visuals and radar, CTF audio; source blur/glow not reproduced."),
     ("ragdolls", ["ragdolls"], ["PhysActor.as", "PhysWorld.as"], ["ragdoll.rs", "main.rs"],
