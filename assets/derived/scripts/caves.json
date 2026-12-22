@@ -1,0 +1,1549 @@
+{
+  "schema_version": 1,
+  "id": "caves",
+  "width": 2756,
+  "height": 1270,
+  "origin": [
+    0,
+    0
+  ],
+  "visual": "derived/images/caves_visual.png",
+  "mask": "derived/images/caves_mask.png",
+  "source": {
+    "symbol": 3454,
+    "frame": 4,
+    "wall_symbol": 3148,
+    "visual_symbol": 3141,
+    "image_matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      13.65,
+      0.15
+    ],
+    "wall_matrix": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "box_bounds": [
+      0.0,
+      2756.9930384804497,
+      0.0,
+      1270.0051670936869
+    ],
+    "renderer": "registered original sprite PNG",
+    "png_export_padding": 0,
+    "png_origin": [
+      -346.0686569213867,
+      -236.7
+    ],
+    "image_bounds": [
+      -346.0686569213867,
+      3072.157392883301,
+      -236.7,
+      1394.3
+    ]
+  },
+  "fidelity_notes": [
+    "Collision preserves source RGBA geometry, nested placement matrices and clip-depth ranges; edges rasterized by resvg, not compared against Flash BitmapData.draw.",
+    "First timeline pose is used for animated scenery; ActionScript, particles, lights and dynamic physics are not emulated by the asset converter."
+  ],
+  "spawns": [
+    {
+      "instance_name": "a_1",
+      "source_symbol": 3028,
+      "depth": 4526,
+      "x": 128.35,
+      "y": 764.9,
+      "id": "a",
+      "team": 1
+    },
+    {
+      "instance_name": "e_2",
+      "source_symbol": 3028,
+      "depth": 4529,
+      "x": 2666.5,
+      "y": 728.05,
+      "id": "e",
+      "team": 2
+    },
+    {
+      "instance_name": "a_1",
+      "source_symbol": 3028,
+      "depth": 4532,
+      "x": 175.35,
+      "y": 764.9,
+      "id": "a",
+      "team": 1
+    },
+    {
+      "instance_name": "a_1",
+      "source_symbol": 3028,
+      "depth": 4535,
+      "x": 225.35,
+      "y": 764.9,
+      "id": "a",
+      "team": 1
+    },
+    {
+      "instance_name": "b_1",
+      "source_symbol": 3028,
+      "depth": 4538,
+      "x": 464.3,
+      "y": 585.9,
+      "id": "b",
+      "team": 1
+    },
+    {
+      "instance_name": "b_1",
+      "source_symbol": 3028,
+      "depth": 4541,
+      "x": 535.3,
+      "y": 563.9,
+      "id": "b",
+      "team": 1
+    },
+    {
+      "instance_name": "b_1",
+      "source_symbol": 3028,
+      "depth": 4544,
+      "x": 600.3,
+      "y": 560.9,
+      "id": "b",
+      "team": 1
+    },
+    {
+      "instance_name": "b_1",
+      "source_symbol": 3028,
+      "depth": 4547,
+      "x": 671.3,
+      "y": 566.9,
+      "id": "b",
+      "team": 1
+    },
+    {
+      "instance_name": "j_1",
+      "source_symbol": 3028,
+      "depth": 4550,
+      "x": 229.35,
+      "y": 1057.85,
+      "id": "j",
+      "team": 1
+    },
+    {
+      "instance_name": "j_1",
+      "source_symbol": 3028,
+      "depth": 4553,
+      "x": 299.35,
+      "y": 1057.85,
+      "id": "j",
+      "team": 1
+    },
+    {
+      "instance_name": "e_2",
+      "source_symbol": 3028,
+      "depth": 4556,
+      "x": 2617.5,
+      "y": 740.05,
+      "id": "e",
+      "team": 2
+    },
+    {
+      "instance_name": "e_2",
+      "source_symbol": 3028,
+      "depth": 4559,
+      "x": 2563.5,
+      "y": 755.05,
+      "id": "e",
+      "team": 2
+    },
+    {
+      "instance_name": "d_2",
+      "source_symbol": 3028,
+      "depth": 4562,
+      "x": 2389.5,
+      "y": 606.05,
+      "id": "d",
+      "team": 2
+    },
+    {
+      "instance_name": "d_2",
+      "source_symbol": 3028,
+      "depth": 4565,
+      "x": 2305.5,
+      "y": 615.05,
+      "id": "d",
+      "team": 2
+    },
+    {
+      "instance_name": "d_2",
+      "source_symbol": 3028,
+      "depth": 4568,
+      "x": 2234.5,
+      "y": 620.05,
+      "id": "d",
+      "team": 2
+    },
+    {
+      "instance_name": "d_2",
+      "source_symbol": 3028,
+      "depth": 4571,
+      "x": 2161.5,
+      "y": 626.05,
+      "id": "d",
+      "team": 2
+    },
+    {
+      "instance_name": "m_2",
+      "source_symbol": 3028,
+      "depth": 4574,
+      "x": 2668.5,
+      "y": 1054.0,
+      "id": "m",
+      "team": 2
+    },
+    {
+      "instance_name": "m_2",
+      "source_symbol": 3028,
+      "depth": 4577,
+      "x": 2610.5,
+      "y": 1065.0,
+      "id": "m",
+      "team": 2
+    },
+    {
+      "instance_name": "a_0",
+      "source_symbol": 3028,
+      "depth": 4604,
+      "x": 260.75,
+      "y": 764.15,
+      "id": "a",
+      "team": 0
+    },
+    {
+      "instance_name": "j_0",
+      "source_symbol": 3028,
+      "depth": 4607,
+      "x": 314.75,
+      "y": 1059.1,
+      "id": "j",
+      "team": 0
+    },
+    {
+      "instance_name": "i_0",
+      "source_symbol": 3028,
+      "depth": 4610,
+      "x": 722.7,
+      "y": 861.15,
+      "id": "i",
+      "team": 0
+    },
+    {
+      "instance_name": "b_0",
+      "source_symbol": 3028,
+      "depth": 4613,
+      "x": 887.7,
+      "y": 598.15,
+      "id": "b",
+      "team": 0
+    },
+    {
+      "instance_name": "c_0",
+      "source_symbol": 3028,
+      "depth": 4616,
+      "x": 1379.65,
+      "y": 471.15,
+      "id": "c",
+      "team": 0
+    },
+    {
+      "instance_name": "d_0",
+      "source_symbol": 3028,
+      "depth": 4619,
+      "x": 1861.6,
+      "y": 664.15,
+      "id": "d",
+      "team": 0
+    },
+    {
+      "instance_name": "e_0",
+      "source_symbol": 3028,
+      "depth": 4622,
+      "x": 2595.6,
+      "y": 746.15,
+      "id": "e",
+      "team": 0
+    },
+    {
+      "instance_name": "f_0",
+      "source_symbol": 3028,
+      "depth": 4625,
+      "x": 2229.65,
+      "y": 921.15,
+      "id": "f",
+      "team": 0
+    },
+    {
+      "instance_name": "m_0",
+      "source_symbol": 3028,
+      "depth": 4628,
+      "x": 2581.6,
+      "y": 1069.1,
+      "id": "m",
+      "team": 0
+    },
+    {
+      "instance_name": "g_0",
+      "source_symbol": 3028,
+      "depth": 4631,
+      "x": 1609.7,
+      "y": 796.15,
+      "id": "g",
+      "team": 0
+    },
+    {
+      "instance_name": "h_0",
+      "source_symbol": 3028,
+      "depth": 4634,
+      "x": 1151.7,
+      "y": 764.15,
+      "id": "h",
+      "team": 0
+    },
+    {
+      "instance_name": "d_0",
+      "source_symbol": 3028,
+      "depth": 4637,
+      "x": 2299.55,
+      "y": 616.15,
+      "id": "d",
+      "team": 0
+    },
+    {
+      "instance_name": "b_0",
+      "source_symbol": 3028,
+      "depth": 4640,
+      "x": 548.7,
+      "y": 565.15,
+      "id": "b",
+      "team": 0
+    }
+  ],
+  "waypoints": [
+    {
+      "instance_name": "a_bi",
+      "source_symbol": 3025,
+      "depth": 4390,
+      "x": 261.6,
+      "y": 766.4,
+      "id": "a",
+      "connectors": [
+        "b",
+        "i"
+      ]
+    },
+    {
+      "instance_name": "b_ach",
+      "source_symbol": 3025,
+      "depth": 4394,
+      "x": 717.55,
+      "y": 572.4,
+      "id": "b",
+      "connectors": [
+        "a",
+        "c",
+        "h"
+      ]
+    },
+    {
+      "instance_name": "c_bd",
+      "source_symbol": 3025,
+      "depth": 4398,
+      "x": 1378.5,
+      "y": 470.4,
+      "id": "c",
+      "connectors": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "instance_name": "d_ceg",
+      "source_symbol": 3025,
+      "depth": 4402,
+      "x": 2070.45,
+      "y": 637.4,
+      "id": "d",
+      "connectors": [
+        "c",
+        "e",
+        "g"
+      ]
+    },
+    {
+      "instance_name": "e_df",
+      "source_symbol": 3025,
+      "depth": 4406,
+      "x": 2596.45,
+      "y": 748.4,
+      "id": "e",
+      "connectors": [
+        "d",
+        "f"
+      ]
+    },
+    {
+      "instance_name": "f_egm",
+      "source_symbol": 3025,
+      "depth": 4410,
+      "x": 2228.45,
+      "y": 919.35,
+      "id": "f",
+      "connectors": [
+        "e",
+        "g",
+        "m"
+      ]
+    },
+    {
+      "instance_name": "g_fhdl",
+      "source_symbol": 3025,
+      "depth": 4414,
+      "x": 1608.45,
+      "y": 795.35,
+      "id": "g",
+      "connectors": [
+        "f",
+        "h",
+        "d",
+        "l"
+      ]
+    },
+    {
+      "instance_name": "h_gbil",
+      "source_symbol": 3025,
+      "depth": 4418,
+      "x": 1150.45,
+      "y": 762.35,
+      "id": "h",
+      "connectors": [
+        "g",
+        "b",
+        "i",
+        "l"
+      ]
+    },
+    {
+      "instance_name": "i_hak",
+      "source_symbol": 3025,
+      "depth": 4422,
+      "x": 724.5,
+      "y": 862.35,
+      "id": "i",
+      "connectors": [
+        "h",
+        "a",
+        "k"
+      ]
+    },
+    {
+      "instance_name": "j_il",
+      "source_symbol": 3025,
+      "depth": 4426,
+      "x": 315.55,
+      "y": 1061.3,
+      "id": "j",
+      "connectors": [
+        "i",
+        "l"
+      ]
+    },
+    {
+      "instance_name": "k_l",
+      "source_symbol": 3025,
+      "depth": 4430,
+      "x": 500.5,
+      "y": 1190.3,
+      "id": "k",
+      "connectors": [
+        "l"
+      ]
+    },
+    {
+      "instance_name": "l_n",
+      "source_symbol": 3025,
+      "depth": 4434,
+      "x": 1390.45,
+      "y": 1094.3,
+      "id": "l",
+      "connectors": [
+        "n"
+      ]
+    },
+    {
+      "instance_name": "m_lf",
+      "source_symbol": 3025,
+      "depth": 4438,
+      "x": 2582.35,
+      "y": 1067.3,
+      "id": "m",
+      "connectors": [
+        "l",
+        "f"
+      ]
+    },
+    {
+      "instance_name": "n_gh",
+      "source_symbol": 3025,
+      "depth": 4442,
+      "x": 1390.45,
+      "y": 812.35,
+      "id": "n",
+      "connectors": [
+        "g",
+        "h"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "instance_name": "j_b",
+      "source_symbol": 3020,
+      "depth": 3547,
+      "x": 294.7,
+      "y": 705.15,
+      "action": "j",
+      "connectors": [
+        "b"
+      ],
+      "width": 134.4445068359375,
+      "height": 74.14109802246094,
+      "bounds": [
+        229.3055419921875,
+        363.750048828125,
+        704.0754913330078,
+        778.2165893554687
+      ]
+    },
+    {
+      "instance_name": "j_c",
+      "source_symbol": 3020,
+      "depth": 3551,
+      "x": 965.65,
+      "y": 561.15,
+      "action": "j",
+      "connectors": [
+        "c"
+      ],
+      "width": 134.44450683593766,
+      "height": 74.14109802246094,
+      "bounds": [
+        900.2555419921874,
+        1034.700048828125,
+        560.0754913330078,
+        634.2165893554687
+      ]
+    },
+    {
+      "instance_name": "j_c",
+      "source_symbol": 3020,
+      "depth": 3555,
+      "x": 1734.6,
+      "y": 612.15,
+      "action": "j",
+      "connectors": [
+        "c"
+      ],
+      "width": 134.44450683593755,
+      "height": 74.14109802246094,
+      "bounds": [
+        1669.2055419921874,
+        1803.650048828125,
+        611.0754913330078,
+        685.2165893554687
+      ]
+    },
+    {
+      "instance_name": "j_d",
+      "source_symbol": 3020,
+      "depth": 4274,
+      "x": 2498.55,
+      "y": 697.15,
+      "action": "j",
+      "connectors": [
+        "d"
+      ],
+      "width": 134.44450683593732,
+      "height": 74.14109802246094,
+      "bounds": [
+        2433.155541992188,
+        2567.600048828125,
+        696.0754913330078,
+        770.2165893554687
+      ]
+    },
+    {
+      "instance_name": "j_e",
+      "source_symbol": 3020,
+      "depth": 4286,
+      "x": 2290.55,
+      "y": 878.1,
+      "action": "j",
+      "connectors": [
+        "e"
+      ],
+      "width": 134.44450683593732,
+      "height": 74.14109802246094,
+      "bounds": [
+        2225.155541992188,
+        2359.600048828125,
+        877.0254913330078,
+        951.1665893554688
+      ]
+    },
+    {
+      "instance_name": "j_h",
+      "source_symbol": 3020,
+      "depth": 4342,
+      "x": 1498.6,
+      "y": 723.15,
+      "action": "j",
+      "connectors": [
+        "h"
+      ],
+      "width": 134.44450683593755,
+      "height": 74.14109802246094,
+      "bounds": [
+        1433.2055419921874,
+        1567.650048828125,
+        722.0754913330078,
+        796.2165893554687
+      ]
+    },
+    {
+      "instance_name": "j_g",
+      "source_symbol": 3020,
+      "depth": 4346,
+      "x": 1206.6,
+      "y": 693.15,
+      "action": "j",
+      "connectors": [
+        "g"
+      ],
+      "width": 134.44450683593755,
+      "height": 74.14109802246094,
+      "bounds": [
+        1141.2055419921874,
+        1275.650048828125,
+        692.0754913330078,
+        766.2165893554687
+      ]
+    },
+    {
+      "instance_name": "j_b",
+      "source_symbol": 3020,
+      "depth": 4350,
+      "x": 1071.65,
+      "y": 706.15,
+      "action": "j",
+      "connectors": [
+        "b"
+      ],
+      "width": 134.44450683593755,
+      "height": 74.14109802246094,
+      "bounds": [
+        1006.2555419921875,
+        1140.700048828125,
+        705.0754913330078,
+        779.2165893554687
+      ]
+    },
+    {
+      "instance_name": "j_d",
+      "source_symbol": 3020,
+      "depth": 4354,
+      "x": 1635.6,
+      "y": 745.15,
+      "action": "j",
+      "connectors": [
+        "d"
+      ],
+      "width": 134.44450683593755,
+      "height": 74.14109802246094,
+      "bounds": [
+        1570.2055419921874,
+        1704.650048828125,
+        744.0754913330078,
+        818.2165893554687
+      ]
+    },
+    {
+      "instance_name": "j_f",
+      "source_symbol": 3020,
+      "depth": 4358,
+      "x": 2495.55,
+      "y": 1017.05,
+      "action": "j",
+      "connectors": [
+        "f"
+      ],
+      "width": 134.44450683593732,
+      "height": 74.14109802246094,
+      "bounds": [
+        2430.155541992188,
+        2564.600048828125,
+        1015.9754913330078,
+        1090.1165893554687
+      ]
+    },
+    {
+      "instance_name": "j_m",
+      "source_symbol": 3020,
+      "depth": 4362,
+      "x": 2396.55,
+      "y": 1126.05,
+      "action": "j",
+      "connectors": [
+        "m"
+      ],
+      "width": 134.44450683593732,
+      "height": 74.14109802246094,
+      "bounds": [
+        2331.155541992188,
+        2465.600048828125,
+        1124.9754913330078,
+        1199.1165893554687
+      ]
+    },
+    {
+      "instance_name": "j_a",
+      "source_symbol": 3020,
+      "depth": 4366,
+      "x": 632.65,
+      "y": 829.15,
+      "action": "j",
+      "connectors": [
+        "a"
+      ],
+      "width": 134.44450683593755,
+      "height": 74.14109802246094,
+      "bounds": [
+        567.2555419921874,
+        701.700048828125,
+        828.0754913330078,
+        902.2165893554687
+      ]
+    },
+    {
+      "instance_name": "j_i",
+      "source_symbol": 3020,
+      "depth": 4370,
+      "x": 350.65,
+      "y": 1009.1,
+      "action": "j",
+      "connectors": [
+        "i"
+      ],
+      "width": 134.4445068359375,
+      "height": 74.14109802246082,
+      "bounds": [
+        285.2555419921875,
+        419.700048828125,
+        1008.0254913330078,
+        1082.1665893554687
+      ]
+    },
+    {
+      "instance_name": "j_j",
+      "source_symbol": 3020,
+      "depth": 4374,
+      "x": 434.65,
+      "y": 1124.1,
+      "action": "j",
+      "connectors": [
+        "j"
+      ],
+      "width": 134.4445068359375,
+      "height": 74.14109802246094,
+      "bounds": [
+        369.2555419921875,
+        503.700048828125,
+        1123.0254913330077,
+        1197.1665893554687
+      ]
+    },
+    {
+      "instance_name": "j_l",
+      "source_symbol": 3020,
+      "depth": 4378,
+      "x": 1059.6,
+      "y": 1122.1,
+      "action": "j",
+      "connectors": [
+        "l"
+      ],
+      "width": 199.65861816406255,
+      "height": 74.14109802246094,
+      "bounds": [
+        962.4850830078124,
+        1162.143701171875,
+        1121.0254913330077,
+        1195.1665893554687
+      ]
+    },
+    {
+      "instance_name": "j_l",
+      "source_symbol": 3020,
+      "depth": 4382,
+      "x": 1539.6,
+      "y": 1126.1,
+      "action": "j",
+      "connectors": [
+        "l"
+      ],
+      "width": 201.460693359375,
+      "height": 74.14109802246094,
+      "bounds": [
+        1441.608544921875,
+        1643.06923828125,
+        1125.0254913330077,
+        1199.1665893554687
+      ]
+    },
+    {
+      "instance_name": "j_n",
+      "source_symbol": 3020,
+      "depth": 4386,
+      "x": 1354.6,
+      "y": 1033.15,
+      "action": "j",
+      "connectors": [
+        "n"
+      ],
+      "width": 134.44450683593755,
+      "height": 74.14109802246094,
+      "bounds": [
+        1289.2055419921874,
+        1423.650048828125,
+        1032.075491333008,
+        1106.2165893554688
+      ]
+    }
+  ],
+  "pickups": [
+    {
+      "instance_name": "armor_15",
+      "source_symbol": 3066,
+      "depth": 4716,
+      "x": 813.5,
+      "y": 576.55,
+      "kind": "armor",
+      "respawn_seconds": 15
+    },
+    {
+      "instance_name": "armor_15",
+      "source_symbol": 3066,
+      "depth": 4723,
+      "x": 1982.1,
+      "y": 639.8,
+      "kind": "armor",
+      "respawn_seconds": 15
+    },
+    {
+      "instance_name": "ammo_15",
+      "source_symbol": 3066,
+      "depth": 4730,
+      "x": 2043.95,
+      "y": 1193.9,
+      "kind": "ammo",
+      "respawn_seconds": 15
+    },
+    {
+      "instance_name": "ammo_15",
+      "source_symbol": 3066,
+      "depth": 4737,
+      "x": 775.55,
+      "y": 1193.9,
+      "kind": "ammo",
+      "respawn_seconds": 15
+    }
+  ],
+  "ctf_flags": [
+    {
+      "instance_name": "a__1",
+      "source_symbol": 3057,
+      "depth": 4680,
+      "x": 260.85,
+      "y": 768.15,
+      "id": "a",
+      "team": 1
+    },
+    {
+      "instance_name": "e__2",
+      "source_symbol": 3057,
+      "depth": 4688,
+      "x": 2603.3,
+      "y": 744.2,
+      "id": "e",
+      "team": 2
+    }
+  ],
+  "holdpoints": [
+    {
+      "instance_name": "",
+      "source_symbol": 3041,
+      "depth": 4670,
+      "x": 915.05,
+      "y": 813.1,
+      "id": "A",
+      "letter": "A"
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3041,
+      "depth": 4706,
+      "x": 1257.75,
+      "y": 1100.65,
+      "id": "B",
+      "letter": "B"
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3041,
+      "depth": 4696,
+      "x": 1962.5,
+      "y": 864.7,
+      "id": "C",
+      "letter": "C"
+    }
+  ],
+  "physics_props": [
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3481,
+      "x": 1451.45,
+      "y": 1202.05,
+      "matrix": [
+        37.71429443359375,
+        0.0,
+        0.0,
+        0.5662689208984375,
+        1451.45,
+        1202.05
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3483,
+      "x": 1460.6,
+      "y": 36.5,
+      "matrix": [
+        37.93470764160156,
+        0.0,
+        0.0,
+        0.5662689208984375,
+        1460.6,
+        36.5
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3485,
+      "x": 2728.1,
+      "y": 553.95,
+      "matrix": [
+        0.987823486328125,
+        0.0,
+        0.0,
+        12.871994018554688,
+        2728.1,
+        553.95
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3487,
+      "x": 38.4,
+      "y": 599.0,
+      "matrix": [
+        0.987548828125,
+        0.0,
+        0.0,
+        13.958175659179688,
+        38.4,
+        599.0
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3489,
+      "x": 898.6,
+      "y": 935.1,
+      "matrix": [
+        2.3243408203125,
+        -2.649749755859375,
+        0.434814453125,
+        0.381439208984375,
+        898.6,
+        935.1
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3491,
+      "x": 263.5,
+      "y": 862.85,
+      "matrix": [
+        3.6652679443359375,
+        -1.706634521484375,
+        0.1832275390625,
+        0.3935546875,
+        263.5,
+        862.85
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3493,
+      "x": 226.8,
+      "y": 785.55,
+      "matrix": [
+        4.778564453125,
+        -0.0184173583984375,
+        0.001800537109375,
+        0.4646453857421875,
+        226.8,
+        785.55
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3495,
+      "x": 160.95,
+      "y": 996.45,
+      "matrix": [
+        0.023590087890625,
+        1.846038818359375,
+        -0.6234130859375,
+        0.007965087890625,
+        160.95,
+        996.45
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3497,
+      "x": 273.2,
+      "y": 1138.95,
+      "matrix": [
+        2.5891571044921875,
+        0.0155181884765625,
+        -0.0117950439453125,
+        1.973876953125,
+        273.2,
+        1138.95
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3499,
+      "x": 1465.15,
+      "y": 1141.5,
+      "matrix": [
+        -1.982757568359375,
+        -0.1549072265625,
+        -0.0695343017578125,
+        0.88970947265625,
+        1465.15,
+        1141.5
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3501,
+      "x": 2648.95,
+      "y": 1144.25,
+      "matrix": [
+        -2.9285888671875,
+        0.37457275390625,
+        0.25042724609375,
+        1.9580078125,
+        2648.95,
+        1144.25
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3503,
+      "x": 962.5,
+      "y": 834.4,
+      "matrix": [
+        7.0292205810546875,
+        -1.76812744140625,
+        0.150238037109375,
+        0.597320556640625,
+        962.5,
+        834.4
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3505,
+      "x": 2529.8,
+      "y": 852.75,
+      "matrix": [
+        1.186248779296875,
+        1.1751708984375,
+        -0.3055419921875,
+        0.30841064453125,
+        2529.8,
+        852.75
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3507,
+      "x": 1264.5,
+      "y": 519.95,
+      "matrix": [
+        2.640350341796875,
+        -0.828857421875,
+        0.1300048828125,
+        0.4141845703125,
+        1264.5,
+        519.95
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3509,
+      "x": 2583.95,
+      "y": 768.05,
+      "matrix": [
+        2.7891845703125,
+        -0.663787841796875,
+        0.100494384765625,
+        0.42236328125,
+        2583.95,
+        768.05
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3511,
+      "x": 1390.15,
+      "y": 570.3,
+      "matrix": [
+        -5.7183685302734375,
+        -0.365753173828125,
+        0.0276947021484375,
+        -0.4332275390625,
+        1390.15,
+        570.3
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3513,
+      "x": 697.1,
+      "y": 992.05,
+      "matrix": [
+        2.68646240234375,
+        0.0160980224609375,
+        -0.010223388671875,
+        1.71099853515625,
+        697.1,
+        992.05
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3515,
+      "x": 2005.35,
+      "y": 1005.4,
+      "matrix": [
+        8.259628295898438,
+        0.04949951171875,
+        -0.008209228515625,
+        1.37579345703125,
+        2005.35,
+        1005.4
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3517,
+      "x": 1926.4,
+      "y": 891.85,
+      "matrix": [
+        -10.070358276367188,
+        -2.155120849609375,
+        0.12890625,
+        -0.602264404296875,
+        1926.4,
+        891.85
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3519,
+      "x": 1657.0,
+      "y": 902.25,
+      "matrix": [
+        -0.917236328125,
+        -1.6766357421875,
+        0.5074462890625,
+        -0.277587890625,
+        1657.0,
+        902.25
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3521,
+      "x": 1499.85,
+      "y": 530.65,
+      "matrix": [
+        -3.22119140625,
+        -1.2049560546875,
+        0.152099609375,
+        -0.406585693359375,
+        1499.85,
+        530.65
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3523,
+      "x": 2639.4,
+      "y": 838.75,
+      "matrix": [
+        -1.683349609375,
+        1.515380859375,
+        -0.2904510498046875,
+        -0.322662353515625,
+        2639.4,
+        838.75
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3525,
+      "x": 1267.1,
+      "y": 1141.55,
+      "matrix": [
+        -2.991943359375,
+        0.16998291015625,
+        0.05059814453125,
+        0.8909912109375,
+        1267.1,
+        1141.55
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3527,
+      "x": 220.85,
+      "y": 179.2,
+      "matrix": [
+        2.4850311279296875,
+        3.425537109375,
+        -0.8501129150390625,
+        0.5620269775390625,
+        220.85,
+        179.2
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3529,
+      "x": 420.75,
+      "y": 179.2,
+      "matrix": [
+        -2.485015869140625,
+        3.425537109375,
+        0.8501129150390625,
+        0.5620269775390625,
+        420.75,
+        179.2
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3531,
+      "x": 1940.25,
+      "y": 179.2,
+      "matrix": [
+        2.62030029296875,
+        3.425537109375,
+        -0.896392822265625,
+        0.5620269775390625,
+        1940.25,
+        179.2
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3533,
+      "x": 2151.05,
+      "y": 179.2,
+      "matrix": [
+        -2.62030029296875,
+        3.425537109375,
+        0.896392822265625,
+        0.5620269775390625,
+        2151.05,
+        179.2
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3535,
+      "x": 2415.15,
+      "y": 140.3,
+      "matrix": [
+        1.9890594482421875,
+        2.600311279296875,
+        -0.680450439453125,
+        0.4266357421875,
+        2415.15,
+        140.3
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3537,
+      "x": 2575.2,
+      "y": 140.3,
+      "matrix": [
+        -1.9890594482421875,
+        2.600311279296875,
+        0.680450439453125,
+        0.4266357421875,
+        2575.2,
+        140.3
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3539,
+      "x": 1377.65,
+      "y": 114.35,
+      "matrix": [
+        1.9890594482421875,
+        2.600311279296875,
+        -0.680450439453125,
+        0.4266357421875,
+        1377.65,
+        114.35
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3541,
+      "x": 1537.7,
+      "y": 114.35,
+      "matrix": [
+        -1.9890594482421875,
+        2.600311279296875,
+        0.680450439453125,
+        0.4266357421875,
+        1537.7,
+        114.35
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3543,
+      "x": 872.9,
+      "y": 149.4,
+      "matrix": [
+        1.72247314453125,
+        3.23907470703125,
+        -0.804107666015625,
+        0.3739013671875,
+        872.9,
+        149.4
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    },
+    {
+      "instance_name": "",
+      "source_symbol": 3015,
+      "depth": 3545,
+      "x": 1025.0,
+      "y": 147.5,
+      "matrix": [
+        -2.01318359375,
+        3.06689453125,
+        0.76629638671875,
+        0.4462890625,
+        1025.0,
+        147.5
+      ],
+      "class": "NodePhysBox",
+      "runtime_supported": false
+    }
+  ],
+  "name": "Caves",
+  "source_settings": {
+    "map": "caves",
+    "bg1": "caves1",
+    "bg2": "caves2",
+    "sky": "caves",
+    "particles": "caves",
+    "name": "Caves",
+    "phys": "",
+    "extra": ""
+  },
+  "backgrounds": [
+    {
+      "image": "derived/images/caves_bg_sky.png",
+      "layer": "sky",
+      "width": 1168,
+      "height": 812,
+      "origin": [
+        0,
+        0
+      ],
+      "source_symbol": 3466,
+      "source_frame": 4,
+      "source_label": "caves"
+    },
+    {
+      "image": "derived/images/caves_bg_far.png",
+      "layer": "far",
+      "width": 1395,
+      "height": 798,
+      "origin": [
+        -90,
+        -14
+      ],
+      "source_symbol": 3514,
+      "source_frame": 7,
+      "source_label": "caves2",
+      "usebox_width": 1240.2571875711903,
+      "usebox_height": 730.1939146365971
+    },
+    {
+      "image": "derived/images/caves_bg_near.png",
+      "layer": "near",
+      "width": 1852,
+      "height": 1061,
+      "origin": [
+        -99,
+        -81
+      ],
+      "source_symbol": 3514,
+      "source_frame": 6,
+      "source_label": "caves1",
+      "usebox_width": 1657.0153405766937,
+      "usebox_height": 893.7538771293127
+    }
+  ],
+  "runtime_limitations": [
+    "Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter.",
+    "Original physics prop nodes are recorded; their dynamic physics is not included in the static collision mask."
+  ],
+  "unsupported_placement_effects": []
+}

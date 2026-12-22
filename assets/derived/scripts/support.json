@@ -1,0 +1,12 @@
+{
+  "sounds": {
+    "S_XM8": "derived/sounds/fire.mp3",
+    "S_RifleReload": "derived/sounds/reload.mp3",
+    "S_Click": "derived/sounds/click.mp3",
+    "M_Menu": "derived/sounds/menu.mp3",
+    "S_Die1": "derived/sounds/death.mp3",
+    "S_P99": "derived/sounds/secondary_shot.mp3",
+    "S_PistolReload": "derived/sounds/secondary_reload.mp3"
+  },
+  "font": "derived/fonts/QTypeSquare-Bold.ttf"
+}

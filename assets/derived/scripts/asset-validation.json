@@ -1,0 +1,170 @@
+{
+  "status": "pass",
+  "checks_passed": 10667,
+  "errors": [],
+  "source_swf_sha256": "f00128c98622155ea319e69cd12c5067af68e86d30feac2998b3ad6004b3e47e",
+  "world_dimensions": [
+    2872,
+    1148
+  ],
+  "spawns": 31,
+  "waypoints": 17,
+  "action_zones": 18,
+  "body_frames": 325,
+  "resolved_resources": 2069,
+  "known_visual_deviations": [],
+  "maps": [
+    {
+      "id": "factory",
+      "dimensions": [
+        2872,
+        1148
+      ],
+      "spawns": 31,
+      "waypoints": 17,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "street",
+      "dimensions": [
+        1711,
+        970
+      ],
+      "spawns": 28,
+      "waypoints": 10,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "canyon",
+      "dimensions": [
+        3648,
+        1863
+      ],
+      "spawns": 24,
+      "waypoints": 11,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "caves",
+      "dimensions": [
+        2756,
+        1270
+      ],
+      "spawns": 31,
+      "waypoints": 14,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "forest",
+      "dimensions": [
+        3687,
+        1272
+      ],
+      "spawns": 33,
+      "waypoints": 17,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "cavesb",
+      "dimensions": [
+        3745,
+        939
+      ],
+      "spawns": 31,
+      "waypoints": 12,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "cqc",
+      "dimensions": [
+        1744,
+        771
+      ],
+      "spawns": 32,
+      "waypoints": 8,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "frigate",
+      "dimensions": [
+        3590,
+        1118
+      ],
+      "spawns": 29,
+      "waypoints": 16,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "construction",
+      "dimensions": [
+        3280,
+        1369
+      ],
+      "spawns": 27,
+      "waypoints": 13,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "junkyard",
+      "dimensions": [
+        2872,
+        1369
+      ],
+      "spawns": 24,
+      "waypoints": 16,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "temple",
+      "dimensions": [
+        2754,
+        1203
+      ],
+      "spawns": 33,
+      "waypoints": 14,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "volcano",
+      "dimensions": [
+        2874,
+        1425
+      ],
+      "spawns": 28,
+      "waypoints": 16,
+      "flags": 2,
+      "holdpoints": 3
+    },
+    {
+      "id": "gorge",
+      "dimensions": [
+        3011,
+        1148
+      ],
+      "spawns": 31,
+      "waypoints": 17,
+      "flags": 2,
+      "holdpoints": 3
+    }
+  ],
+  "map_visual_deviations": {
+    "junkyard": [
+      "filter type 1 not implemented"
+    ]
+  },
+  "mission_records": 60,
+  "weapon_variants": 57,
+  "pickup_variants": 6,
+  "evidence": "Generated metadata and raw asset validation, not observed Flash runtime parity."
+}

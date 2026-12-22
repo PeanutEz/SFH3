@@ -1,0 +1,2244 @@
+{
+  "schema_version": 1,
+  "sounds": [
+    {
+      "id": "S_Acid",
+      "path": "derived/sounds/sound_S_Acid.mp3",
+      "source": "scripts/_assets/145_S_Acid.mp3",
+      "definition": "scripts/S_Acid.as",
+      "sha256": "f2100085396c2f17bc73f986610a9d3a114d4357a27332f6c0197d00240476b1",
+      "references": []
+    },
+    {
+      "id": "S_AcidHit",
+      "path": "derived/sounds/sound_S_AcidHit.mp3",
+      "source": "scripts/_assets/144_S_AcidHit.mp3",
+      "definition": "scripts/S_AcidHit.as",
+      "sha256": "b6328518ce83f487bd0b89ae4e9b597c114cbd7c2e3ed00c32eb22aac5d14cb3",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 432,
+          "code": "addItem(9,\"Freeze Ray\",\"\",\"Sub Zero\",0.9,4,300,20,80,1,10,10,30,S_AcidHit,Bullet_Proj_Frames,[\"Ice\",0.7,3,1],{"
+        },
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 442,
+          "code": "addItem(9,\"Acid Hound\",\"\",\"Liquifier\",0.8,3,300,20,80,1,10,10,30,S_AcidHit,Bullet_Proj_Frames,[\"acid\",0.7,3,1],{"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 1044,
+          "code": "this.game.playScreenSound(S_AcidHit,x,y);"
+        }
+      ]
+    },
+    {
+      "id": "S_AK12",
+      "path": "derived/sounds/sound_S_AK12.mp3",
+      "source": "scripts/_assets/143_S_AK12.mp3",
+      "definition": "scripts/S_AK12.as",
+      "sha256": "b2c6faa92cde524f9fea2222a7251ee0770b989d7d17c6f0525e777fbfb24704",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 296,
+          "code": "addItem(3,\"AK12\",\"\",\"Iron Curtain\",1.2,12,32,60,60,1,9,17,-8,S_AK12,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{},\"Highest Impact\",{\"acid\":0.1},\"Chance to Poison Enemies\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Ammo",
+      "path": "derived/sounds/sound_S_Ammo.mp3",
+      "source": "scripts/_assets/142_S_Ammo.mp3",
+      "definition": "scripts/S_Ammo.as",
+      "sha256": "0f05d8523cbbb1179d27990a26e3d39441b91047c81ee552439e5705ee9d7693",
+      "references": [
+        {
+          "source": "scripts/Menu.as",
+          "line": 1881,
+          "code": "SH.playSound(S_Ammo);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1910,
+          "code": "SH.playSound(S_Ammo);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2053,
+          "code": "SH.playSound(S_Ammo);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2068,
+          "code": "SH.playSound(S_Ammo);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2544,
+          "code": "SH.playSound(S_Ammo);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2549,
+          "code": "SH.playSound(S_Ammo);"
+        },
+        {
+          "source": "scripts/NodePickup.as",
+          "line": 166,
+          "code": "SH.playSound(S_Ammo);"
+        },
+        {
+          "source": "scripts/NodePickup.as",
+          "line": 190,
+          "code": "SH.playSound(S_Ammo);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 942,
+          "code": "this.game.playScreenSound(S_Ammo,x,y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 1058,
+          "code": "this.game.playScreenSound(S_Ammo,x,y);"
+        }
+      ]
+    },
+    {
+      "id": "S_ARX",
+      "path": "derived/sounds/sound_S_ARX.mp3",
+      "source": "scripts/_assets/141_S_ARX.mp3",
+      "definition": "scripts/S_ARX.as",
+      "sha256": "51c5504ca2ff724d715e7a463aa8ebc063af72fec8306e452cb98a11963b1315",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 298,
+          "code": "addItem(3,\"ARX 160\",\"\",\"Future Soldier\",1.2,9,40,66,75,2,8,15,-8,S_ARX,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{},\"Largest Ammo, Burst Fire\",{\"burst\":5},\"5 Round Burst\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Axe",
+      "path": "derived/sounds/sound_S_Axe.mp3",
+      "source": "scripts/_assets/140_S_Axe.mp3",
+      "definition": "scripts/S_Axe.as",
+      "sha256": "657a159e1ecc540ab0904d4b420e2ca4861330fcff1c71b68bcf8acf7ca38a72",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 254,
+          "code": "addItem(2,\"Axe\",\"\",\"Big Willy\",1,45,0,7,100,0,6,8,-8,S_Axe,Bullet_Melee_Basic,[],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Betsy",
+      "path": "derived/sounds/sound_S_Betsy.mp3",
+      "source": "scripts/_assets/139_S_Betsy.mp3",
+      "definition": "scripts/S_Betsy.as",
+      "sha256": "ae0acb3d9b86546989206137866c24e3a4cf2f5640fc53d531cf461f19832f65",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 480,
+          "code": "addItem(11,\"Betsy\",\"\",\"Golden Betsy\",0,20,20,40,30,1,7,15,15,S_Betsy,Bullet_Line_Bend,[false,8,16776960,0.3,4,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Bizon",
+      "path": "derived/sounds/sound_S_Bizon.mp3",
+      "source": "scripts/_assets/138_S_Bizon.mp3",
+      "definition": "scripts/S_Bizon.as",
+      "sha256": "a7630bb975dc226745663aab4fdc6c6262c2efba2043ccd8f4fcbf124f002837",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 217,
+          "code": "addItem(1,\"Bizon\",\"\",\"Righteous Bizon\",0.8,6,64,66,50,1,8,15,-8,S_Bizon,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{\"bp\":true},\"Balanced\",{\"fire\":0.05},\"Chance to Ignite Enemies\");"
+        }
+      ]
+    },
+    {
+      "id": "S_BM9",
+      "path": "derived/sounds/sound_S_BM9.mp3",
+      "source": "scripts/_assets/137_S_BM9.mp3",
+      "definition": "scripts/S_BM9.as",
+      "sha256": "4c381fa129a7cafc3c2415ee9385b502b659528bda308b632070fe4f76bc11a8",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 299,
+          "code": "addItem(4,\"BM9\",\"\",\"Tequilas\",0.8,10,24,66,70,0,8,15,-8,S_BM9,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_BulpupBReload",
+      "path": "derived/sounds/sound_S_BulpupBReload.mp3",
+      "source": "scripts/_assets/167_S_BulpupBReload.mp3",
+      "definition": "scripts/S_BulpupBReload.as",
+      "sha256": "a4a6444b5f0f5442e02a78f7a3af1e2ccf415d34ac91f2d86b7fcdf60c1c749c",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 171,
+          "code": "this.unit.game.playScreenSound(S_BulpupBReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_BulpupReload",
+      "path": "derived/sounds/sound_S_BulpupReload.mp3",
+      "source": "scripts/_assets/168_S_BulpupReload.mp3",
+      "definition": "scripts/S_BulpupReload.as",
+      "sha256": "8f670ce2ce90f4f6d56cc01149902d9ca706b6efae3a132381646cf76728fd7a",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 168,
+          "code": "this.unit.game.playScreenSound(S_BulpupReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_Buy",
+      "path": "derived/sounds/sound_S_Buy.mp3",
+      "source": "scripts/_assets/166_S_Buy.mp3",
+      "definition": "scripts/S_Buy.as",
+      "sha256": "af86a4559cc1369f1374bcf4a2857b872a9d121dfccdd63c06af5814813670b7",
+      "references": [
+        {
+          "source": "scripts/GetItem.as",
+          "line": 429,
+          "code": "SH.playSound(S_Buy);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 485,
+          "code": "SH.playSound(S_Buy);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 231,
+          "code": "SH.playSound(S_Buy);"
+        }
+      ]
+    },
+    {
+      "id": "S_Click",
+      "path": "derived/sounds/sound_S_Click.mp3",
+      "source": "scripts/_assets/171_S_Click.mp3",
+      "definition": "scripts/S_Click.as",
+      "sha256": "9232bb6f471ffa2bb5bdc6d21b6e96a511088c4dcb6441282aea7c7093b8103a",
+      "references": [
+        {
+          "source": "scripts/GetItem.as",
+          "line": 423,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 480,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 505,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 513,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 541,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 550,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 559,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 566,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 594,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1776,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1781,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1786,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1859,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1870,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1888,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1899,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1917,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1934,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1951,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1958,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1965,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1972,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1979,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1986,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1993,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2000,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2009,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2020,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2031,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2042,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2083,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2092,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2099,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2130,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2142,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2154,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2169,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2184,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2192,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2200,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2227,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2265,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2274,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2349,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2358,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2382,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2393,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2417,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2433,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2460,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2470,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2509,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2514,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2523,
+          "code": "SH.playSound(S_Click);"
+        },
+        {
+          "source": "scripts/PostGame.as",
+          "line": 462,
+          "code": "SH.playSound(S_Click);"
+        }
+      ]
+    },
+    {
+      "id": "S_ClickBack",
+      "path": "derived/sounds/sound_S_ClickBack.mp3",
+      "source": "scripts/_assets/172_S_ClickBack.mp3",
+      "definition": "scripts/S_ClickBack.as",
+      "sha256": "7582deec6e975ba6335136c965309e15045308f43e3de3fcdf7a37f6092c6036",
+      "references": []
+    },
+    {
+      "id": "S_ClickGo",
+      "path": "derived/sounds/sound_S_ClickGo.mp3",
+      "source": "scripts/_assets/173_S_ClickGo.mp3",
+      "definition": "scripts/S_ClickGo.as",
+      "sha256": "f29d3c954f895a0692ded87eab41bdf158c2e26b0e1c6443099561f57d6ce68f",
+      "references": []
+    },
+    {
+      "id": "S_Club",
+      "path": "derived/sounds/sound_S_Club.mp3",
+      "source": "scripts/_assets/136_S_Club.mp3",
+      "definition": "scripts/S_Club.as",
+      "sha256": "bc82221b465d084a8bb6de4cbd66f33507373e6accc131e71c3972933b05873a",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 243,
+          "code": "addItem(2,\"Club\",\"\",\"Sky9 Iron\",1.1,65,0,11,100,0,3,8,-8,S_Club,Bullet_Melee_Basic,[],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Commando",
+      "path": "derived/sounds/sound_S_Commando.mp3",
+      "source": "scripts/_assets/135_S_Commando.mp3",
+      "definition": "scripts/S_Commando.as",
+      "sha256": "168a2c4b5bddd0db384ab0cc8b846083f4fbf5305cdcc56f47033cad05206d02",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 377,
+          "code": "addItem(8,\"MK32\",\"\",\"Bam Bam\",0.9,38,12,66,60,1,5,8,-8,S_Commando,Bullet_Proj_Bounce,[\"grenade\",3,4,1.5],{"
+        },
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 401,
+          "code": "addItem(8,\"M202\",\"\",\"Bennett\\'s Doom\",1.1,40,4,80,80,1,7,8,-8,S_Commando,Bullet_Proj_Basic,[\"gas_rocket\",2,0],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Crossbow",
+      "path": "derived/sounds/sound_S_Crossbow.mp3",
+      "source": "scripts/_assets/134_S_Crossbow.mp3",
+      "definition": "scripts/S_Crossbow.as",
+      "sha256": "904f34249505238927a4754526447fa885412fe9858271ec17c2cc7c9c2dd3eb",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 207,
+          "code": "addItem(0,\"Crossbow\",\"\",\"Bolt Sticker\",1.3,55,1,76,80,0,1,15,-8,S_Crossbow,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_DB12",
+      "path": "derived/sounds/sound_S_DB12.mp3",
+      "source": "scripts/_assets/133_S_DB12.mp3",
+      "definition": "scripts/S_DB12.as",
+      "sha256": "a96b397a681a7168854f9846e1239c89ca43aa909f405b0fbe454ec64c631bbb",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 343,
+          "code": "addItem(6,\"DB12\",\"\",\"Boomstick 2.0\",1.3,50,4,25,55,2,9.5,15,-8,S_DB12,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{\"burst\":2},\"Burst Fire\",{\"crit\":0.2},\"+20% Critical Chance\");"
+        }
+      ]
+    },
+    {
+      "id": "S_DEagle",
+      "path": "derived/sounds/sound_S_DEagle.mp3",
+      "source": "scripts/_assets/132_S_DEagle.mp3",
+      "definition": "scripts/S_DEagle.as",
+      "sha256": "312f706c64ae87c43ffa22c7152a708ab2f77684de619fafd23085be0b20cff0",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 212,
+          "code": "addItem(0,\"Desert Eagle\",\"\",\"Jericho\",1,25,7,60,60,0,2,15,-8,S_DEagle,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Deploy",
+      "path": "derived/sounds/sound_S_Deploy.mp3",
+      "source": "scripts/_assets/152_S_Deploy.mp3",
+      "definition": "scripts/S_Deploy.as",
+      "sha256": "66484c14cba8967c09ff454f1eb6ece50cda829c32d29005ce81f9d63dd7bbd6",
+      "references": [
+        {
+          "source": "scripts/Killstreak_Turret.as",
+          "line": 74,
+          "code": "game.playScreenSound(S_Deploy,x,y);"
+        },
+        {
+          "source": "scripts/MBFZ3_Mar23MERGED__fla/TurretMove_80.as",
+          "line": 17,
+          "code": "SH.playSound(S_Deploy);"
+        }
+      ]
+    },
+    {
+      "id": "S_Die1",
+      "path": "derived/sounds/sound_S_Die1.mp3",
+      "source": "scripts/_assets/67_S_Die1.mp3",
+      "definition": "scripts/S_Die1.as",
+      "sha256": "f72c892be5277e835288e6e6e4da816bedbb0ad8ab2386096aa7c744b3b228d3",
+      "references": [
+        {
+          "source": "scripts/GetItem.as",
+          "line": 602,
+          "code": "SH.playSound(S_Die1);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2532,
+          "code": "SH.playSound(S_Die1);"
+        }
+      ]
+    },
+    {
+      "id": "S_Die6",
+      "path": "derived/sounds/sound_S_Die6.mp3",
+      "source": "scripts/_assets/60_S_Die6.mp3",
+      "definition": "scripts/S_Die6.as",
+      "sha256": "f5b3ecbf826f07f0f39054f2076450b43fb8e3b5a403d42f60c7cec11a3a2643",
+      "references": [
+        {
+          "source": "scripts/Menu.as",
+          "line": 2220,
+          "code": "SH.playSound(S_Die6);"
+        }
+      ]
+    },
+    {
+      "id": "S_DSR",
+      "path": "derived/sounds/sound_S_DSR.mp3",
+      "source": "scripts/_assets/131_S_DSR.mp3",
+      "definition": "scripts/S_DSR.as",
+      "sha256": "ea345c7be1fa43bfa3245f054db3d00e38e1e5d77e887acd9a555380130590c8",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 471,
+          "code": "addItem(10,\"DSR1\",\"\",\"Precision Shot\",0.8,30,60,60,80,1,6,20,-8,S_DSR,Bullet_Proj_Bounce,[\"snowFall\",4,3,1],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Empty",
+      "path": "derived/sounds/sound_S_Empty.mp3",
+      "source": "scripts/_assets/130_S_Empty.mp3",
+      "definition": "scripts/S_Empty.as",
+      "sha256": "83db84d18e097d64fce7c87d465c9dfd9c8b93b18b0e027d1b7dfcd6e4bcdfc9",
+      "references": [
+        {
+          "source": "scripts/Menu.as",
+          "line": 1765,
+          "code": "SH.playSound(S_Empty);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2114,
+          "code": "SH.playSound(S_Empty);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2207,
+          "code": "SH.playSound(S_Empty);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2246,
+          "code": "SH.playSound(S_Empty);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2369,
+          "code": "SH.playSound(S_Empty);"
+        },
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 505,
+          "code": "addItem(11,\"Empty\",\"\",\"\",0,50,0,0,0,0,0,0,0,S_Empty,null,null,{});"
+        }
+      ]
+    },
+    {
+      "id": "S_Equip",
+      "path": "derived/sounds/sound_S_Equip.mp3",
+      "source": "scripts/_assets/66_S_Equip.mp3",
+      "definition": "scripts/S_Equip.as",
+      "sha256": "767dd38e3d513eaece6ace08fdc513ca1b88b9f6f80bbc9788b1b871fc851b80",
+      "references": [
+        {
+          "source": "scripts/GetItem.as",
+          "line": 391,
+          "code": "SH.playSound(S_Equip);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 406,
+          "code": "SH.playSound(S_Equip);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 519,
+          "code": "SH.playSound(S_Equip);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2292,
+          "code": "SH.playSound(S_Equip);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2313,
+          "code": "SH.playSound(S_Equip);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2321,
+          "code": "SH.playSound(S_Equip);"
+        },
+        {
+          "source": "scripts/NodeCtfFlag.as",
+          "line": 53,
+          "code": "_unit.game.playScreenSound(S_Equip,_unit.x,_unit.y);"
+        },
+        {
+          "source": "scripts/NodePickup.as",
+          "line": 122,
+          "code": "SH.playSound(S_Equip);"
+        },
+        {
+          "source": "scripts/NodePickup.as",
+          "line": 142,
+          "code": "SH.playSound(S_Equip);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 974,
+          "code": "SH.playSound(S_Equip);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 989,
+          "code": "this.game.playScreenSound(S_Equip,x,y);"
+        }
+      ]
+    },
+    {
+      "id": "S_Error",
+      "path": "derived/sounds/sound_S_Error.mp3",
+      "source": "scripts/_assets/65_S_Error.mp3",
+      "definition": "scripts/S_Error.as",
+      "sha256": "8e36a418d16fe4fb1dd570861b1eca10a7f7337a4adcdf08e2708e3a79b5303c",
+      "references": [
+        {
+          "source": "scripts/GetItem.as",
+          "line": 211,
+          "code": "SH.playSound(S_Error);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 601,
+          "code": "SH.playSound(S_Error);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2062,
+          "code": "SH.playSound(S_Error);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2289,
+          "code": "SH.playSound(S_Error);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2452,
+          "code": "SH.playSound(S_Error);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 320,
+          "code": "SH.playSound(S_Error);"
+        }
+      ]
+    },
+    {
+      "id": "S_FAL",
+      "path": "derived/sounds/sound_S_FAL.mp3",
+      "source": "scripts/_assets/129_S_FAL.mp3",
+      "definition": "scripts/S_FAL.as",
+      "sha256": "1b4198817f4e601e8c19328ef361c5964e799672588783f2df006fbb1320caa7",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 297,
+          "code": "addItem(3,\"FAL OSW\",\"\",\"Peacekeeper\",1,20,18,80,80,0,5,15,-8,S_FAL,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{},\"Most Accurate, Semi-Auto\",{\"headDmg\":0.5},\"+50% Headshot Damage\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Fart",
+      "path": "derived/sounds/sound_S_Fart.mp3",
+      "source": "scripts/_assets/163_S_Fart.mp3",
+      "definition": "scripts/S_Fart.as",
+      "sha256": "3fc0cd2741f767f1694d4318b36b65caa8c17f69304e2baf7e439d7c8718271f",
+      "references": [
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 227,
+          "code": "SH.playSound(S_Fart);"
+        }
+      ]
+    },
+    {
+      "id": "S_FastReload",
+      "path": "derived/sounds/sound_S_FastReload.mp3",
+      "source": "scripts/_assets/162_S_FastReload.mp3",
+      "definition": "scripts/S_FastReload.as",
+      "sha256": "9ec48a8402ad429fcf02299c1e3507481552ad48c9a47a2df0979de280fc0397",
+      "references": []
+    },
+    {
+      "id": "S_Fire",
+      "path": "derived/sounds/sound_S_Fire.mp3",
+      "source": "scripts/_assets/128_S_Fire.mp3",
+      "definition": "scripts/S_Fire.as",
+      "sha256": "ecb9f242d9b3696f2a364b295a793d551d6c1165de045ae664238ce10eebdf4f",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 418,
+          "code": "addItem(9,\"Flame Thrower\",\"\",\"Afterburner\",1.2,2,300,20,80,1,10,10,15,S_Fire,Bullet_Proj_Frames,[\"FT\",0.7,-3,1],{"
+        }
+      ]
+    },
+    {
+      "id": "S_FiveSeven",
+      "path": "derived/sounds/sound_S_FiveSeven.mp3",
+      "source": "scripts/_assets/127_S_FiveSeven.mp3",
+      "definition": "scripts/S_FiveSeven.as",
+      "sha256": "cdb8ec9e417c6d33de326016bde104d1d2aed9fe9cb65ea10b7a87f3bc9042e3",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 205,
+          "code": "addItem(0,\"Five Seven\",\"\",\"Popper\",0.8,7,12,56,60,2,8,12,-8,S_FiveSeven,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{},\"Fastest Fire Rate,Burst Fire\",{\"burst\":5},\"5 Round Burst Fire\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Flame",
+      "path": "derived/sounds/sound_S_Flame.mp3",
+      "source": "scripts/_assets/126_S_Flame.mp3",
+      "definition": "scripts/S_Flame.as",
+      "sha256": "29b07c3097586dfe3f7f88bb06282f9eb228235dcb07fc317825bd0753c15e29",
+      "references": []
+    },
+    {
+      "id": "S_FMG",
+      "path": "derived/sounds/sound_S_FMG.mp3",
+      "source": "scripts/_assets/125_S_FMG.mp3",
+      "definition": "scripts/S_FMG.as",
+      "sha256": "c9484ca9b91695fdf655102426cddb3da8e27291e8b010054be82a731b83b2b8",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 320,
+          "code": "addItem(4,\"FMG9\",\"\",\"Ballers\",1,12,60,70,60,1,8,15,-8,S_FMG,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{\"isDual\":true},\"Longest Range\",{"
+        }
+      ]
+    },
+    {
+      "id": "S_Freeze",
+      "path": "derived/sounds/sound_S_Freeze.mp3",
+      "source": "scripts/_assets/124_S_Freeze.mp3",
+      "definition": "scripts/S_Freeze.as",
+      "sha256": "38a30ad3ff2cd431ff5b9d1e7fc31bdab4c81c821a0396338738a128057b83c7",
+      "references": []
+    },
+    {
+      "id": "S_G36R",
+      "path": "derived/sounds/sound_S_G36R.mp3",
+      "source": "scripts/_assets/123_S_G36R.mp3",
+      "definition": "scripts/S_G36R.as",
+      "sha256": "ac0b710bbfa9855f38655442467991d8903a7dfdb8c31665f9262385d6be0030",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 335,
+          "code": "addItem(5,\"G36R\",\"\",\"Wildcat\",1.1,17,24,90,70,1,6,20,-8,S_G36R,Bullet_Line_Sniper,[true,3.5,13421772,0.3,1.5,15658734,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_GunClick",
+      "path": "derived/sounds/sound_S_GunClick.mp3",
+      "source": "scripts/_assets/58_S_GunClick.mp3",
+      "definition": "scripts/S_GunClick.as",
+      "sha256": "b2d0a639ba8148074045a32b5423695cb4d8ee2c1c0d6849a8e58a4bbfd43f7b",
+      "references": [
+        {
+          "source": "scripts/Guns.as",
+          "line": 545,
+          "code": "this.unit.game.playScreenSound(S_GunClick,this.unit.x,this.unit.y);"
+        }
+      ]
+    },
+    {
+      "id": "S_Hazard(1)",
+      "path": "derived/sounds/sound_S_Hazard(1).mp3",
+      "source": "scripts/_assets/169_S_Hazard.mp3",
+      "definition": "scripts/S_Hazard(1).as",
+      "sha256": "0fb1ea4aa9096b4950a793b28f3143e0d3d38973f7fff6b740561db5e4063256",
+      "references": []
+    },
+    {
+      "id": "S_Hazard",
+      "path": "derived/sounds/sound_S_Hazard.mp3",
+      "source": "scripts/_assets/169_S_Hazard.mp3",
+      "definition": "scripts/S_Hazard.as",
+      "sha256": "0fb1ea4aa9096b4950a793b28f3143e0d3d38973f7fff6b740561db5e4063256",
+      "references": []
+    },
+    {
+      "id": "S_HBadger(1)",
+      "path": "derived/sounds/sound_S_HBadger(1).mp3",
+      "source": "scripts/_assets/122_S_HBadger.mp3",
+      "definition": "scripts/S_HBadger(1).as",
+      "sha256": "a31d514b935c4c03cb07c1e01ae857b19b1b03cda5851478168303444c9ac239",
+      "references": []
+    },
+    {
+      "id": "S_HBadger",
+      "path": "derived/sounds/sound_S_HBadger.mp3",
+      "source": "scripts/_assets/122_S_HBadger.mp3",
+      "definition": "scripts/S_HBadger.as",
+      "sha256": "a31d514b935c4c03cb07c1e01ae857b19b1b03cda5851478168303444c9ac239",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 288,
+          "code": "addItem(3,\"Honey Badger\",\"\",\"Crazy Badger\",1,10,30,66,70,1,8,15,-8,S_HBadger,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Heal(1)",
+      "path": "derived/sounds/sound_S_Heal(1).mp3",
+      "source": "scripts/_assets/59_S_Heal.mp3",
+      "definition": "scripts/S_Heal(1).as",
+      "sha256": "a075f2745482224768e3cbdb80309af5d944c143f5ee8d38c740efee8f921fbd",
+      "references": []
+    },
+    {
+      "id": "S_Heal",
+      "path": "derived/sounds/sound_S_Heal.mp3",
+      "source": "scripts/_assets/59_S_Heal.mp3",
+      "definition": "scripts/S_Heal.as",
+      "sha256": "a075f2745482224768e3cbdb80309af5d944c143f5ee8d38c740efee8f921fbd",
+      "references": [
+        {
+          "source": "scripts/NodePickup.as",
+          "line": 82,
+          "code": "SH.playSound(S_Heal);"
+        },
+        {
+          "source": "scripts/NodePickup.as",
+          "line": 102,
+          "code": "SH.playSound(S_Heal);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 951,
+          "code": "SH.playSound(S_Heal);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 966,
+          "code": "this.game.playScreenSound(S_Heal,x,y);"
+        }
+      ]
+    },
+    {
+      "id": "S_HeavyReload(1)",
+      "path": "derived/sounds/sound_S_HeavyReload(1).mp3",
+      "source": "scripts/_assets/158_S_HeavyReload.mp3",
+      "definition": "scripts/S_HeavyReload(1).as",
+      "sha256": "668380a991ea52b27245d2238a16452f3966769551476c615ff59ad5827cb8be",
+      "references": []
+    },
+    {
+      "id": "S_HeavyReload",
+      "path": "derived/sounds/sound_S_HeavyReload.mp3",
+      "source": "scripts/_assets/158_S_HeavyReload.mp3",
+      "definition": "scripts/S_HeavyReload.as",
+      "sha256": "668380a991ea52b27245d2238a16452f3966769551476c615ff59ad5827cb8be",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 156,
+          "code": "this.unit.game.playScreenSound(S_HeavyReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_HMG(1)",
+      "path": "derived/sounds/sound_S_HMG(1).mp3",
+      "source": "scripts/_assets/121_S_HMG.mp3",
+      "definition": "scripts/S_HMG(1).as",
+      "sha256": "6400cc4cf96639e6967c15daa9814e42034e588647bd74cd70c585c7df2b9807",
+      "references": []
+    },
+    {
+      "id": "S_HMG",
+      "path": "derived/sounds/sound_S_HMG.mp3",
+      "source": "scripts/_assets/121_S_HMG.mp3",
+      "definition": "scripts/S_HMG.as",
+      "sha256": "6400cc4cf96639e6967c15daa9814e42034e588647bd74cd70c585c7df2b9807",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 358,
+          "code": "addItem(7,\"HMG50\",\"\",\"Ratatouille\",1,9,60,30,60,1,7,15,5,S_HMG,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{\"frameMenu\":\"idle\"},\"Most Accurate\",{\"acid\":0.05},\"Chance to Poison Enemies\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Ice(1)",
+      "path": "derived/sounds/sound_S_Ice(1).mp3",
+      "source": "scripts/_assets/120_S_Ice.mp3",
+      "definition": "scripts/S_Ice(1).as",
+      "sha256": "083141d3cf35ca18fc767df947e0ecb00886e807352638c63722c9311263eca1",
+      "references": []
+    },
+    {
+      "id": "S_Ice",
+      "path": "derived/sounds/sound_S_Ice.mp3",
+      "source": "scripts/_assets/120_S_Ice.mp3",
+      "definition": "scripts/S_Ice.as",
+      "sha256": "083141d3cf35ca18fc767df947e0ecb00886e807352638c63722c9311263eca1",
+      "references": [
+        {
+          "source": "scripts/Status.as",
+          "line": 850,
+          "code": "this.unit.game.playScreenSound(S_Ice,this.unit.x,this.unit.y);"
+        }
+      ]
+    },
+    {
+      "id": "S_Interv(1)",
+      "path": "derived/sounds/sound_S_Interv(1).mp3",
+      "source": "scripts/_assets/119_S_Interv.mp3",
+      "definition": "scripts/S_Interv(1).as",
+      "sha256": "a3efd8d60990e156460af88497063de463bc1f349fb629a14feb123c635f5d53",
+      "references": []
+    },
+    {
+      "id": "S_Interv",
+      "path": "derived/sounds/sound_S_Interv.mp3",
+      "source": "scripts/_assets/119_S_Interv.mp3",
+      "definition": "scripts/S_Interv.as",
+      "sha256": "a3efd8d60990e156460af88497063de463bc1f349fb629a14feb123c635f5d53",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 324,
+          "code": "addItem(5,\"Intervention\",\"\",\"Rehab\",1.4,60,5,80,90,0,2,20,-8,S_Interv,Bullet_Line_Sniper,[true,3.5,13421772,0.3,1.5,15658734,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Ion(1)",
+      "path": "derived/sounds/sound_S_Ion(1).mp3",
+      "source": "scripts/_assets/118_S_Ion.mp3",
+      "definition": "scripts/S_Ion(1).as",
+      "sha256": "8e5b8f9af3b4d0c60977dac592c7fa4af9a1d65628f3fcf401c114267f485816",
+      "references": []
+    },
+    {
+      "id": "S_Ion",
+      "path": "derived/sounds/sound_S_Ion.mp3",
+      "source": "scripts/_assets/118_S_Ion.mp3",
+      "definition": "scripts/S_Ion.as",
+      "sha256": "8e5b8f9af3b4d0c60977dac592c7fa4af9a1d65628f3fcf401c114267f485816",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 451,
+          "code": "addItem(10,\"Ion Cannon\",\"\",\"Paralyzer\",0.9,60,80,20,60,1,7,15,-8,S_Ion,Bullet_Line_Bend,[true,10,10079232,0.5,5,13434828,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Jet(1)",
+      "path": "derived/sounds/sound_S_Jet(1).mp3",
+      "source": "scripts/_assets/161_S_Jet.mp3",
+      "definition": "scripts/S_Jet(1).as",
+      "sha256": "67d98da5d929edf46f51d946a59f9708b9122c6fb494ed8bcbede8c4bc7215ab",
+      "references": []
+    },
+    {
+      "id": "S_Jet",
+      "path": "derived/sounds/sound_S_Jet.mp3",
+      "source": "scripts/_assets/161_S_Jet.mp3",
+      "definition": "scripts/S_Jet.as",
+      "sha256": "67d98da5d929edf46f51d946a59f9708b9122c6fb494ed8bcbede8c4bc7215ab",
+      "references": []
+    },
+    {
+      "id": "S_Judge(1)",
+      "path": "derived/sounds/sound_S_Judge(1).mp3",
+      "source": "scripts/_assets/117_S_Judge.mp3",
+      "definition": "scripts/S_Judge(1).as",
+      "sha256": "0af209b498ac707289f23cac7bd10e26de7684c047643ce87e3e6e8f96a31e35",
+      "references": []
+    },
+    {
+      "id": "S_Judge",
+      "path": "derived/sounds/sound_S_Judge.mp3",
+      "source": "scripts/_assets/117_S_Judge.mp3",
+      "definition": "scripts/S_Judge.as",
+      "sha256": "0af209b498ac707289f23cac7bd10e26de7684c047643ce87e3e6e8f96a31e35",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 303,
+          "code": "addItem(4,\"Judge\",\"\",\"Executioners\",0.9,30,12,50,80,0,5,15,-8,S_Judge,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Karthus",
+      "path": "derived/sounds/sound_S_Karthus.mp3",
+      "source": "scripts/_assets/71_S_Karthus.mp3",
+      "definition": "scripts/S_Karthus.as",
+      "sha256": "681da248bb8cd1ae8d75706d95489716330150c4c3de75fa01615146b5b640a0",
+      "references": [
+        {
+          "source": "scripts/Game.as",
+          "line": 223,
+          "code": "SH.playSound(S_Karthus);"
+        }
+      ]
+    },
+    {
+      "id": "S_Katana(1)",
+      "path": "derived/sounds/sound_S_Katana(1).mp3",
+      "source": "scripts/_assets/116_S_Katana.mp3",
+      "definition": "scripts/S_Katana(1).as",
+      "sha256": "15eb4498316c31f2be146064e9f00d21a7c35525bb003907404516ac2c6a5105",
+      "references": []
+    },
+    {
+      "id": "S_Katana",
+      "path": "derived/sounds/sound_S_Katana.mp3",
+      "source": "scripts/_assets/116_S_Katana.mp3",
+      "definition": "scripts/S_Katana.as",
+      "sha256": "15eb4498316c31f2be146064e9f00d21a7c35525bb003907404516ac2c6a5105",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 264,
+          "code": "addItem(2,\"Katana\",\"\",\"Hattori Hanzo\",1.4,70,0,10,100,0,2,8,-8,S_Katana,Bullet_Melee_Basic,[],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Killstreak",
+      "path": "derived/sounds/sound_S_Killstreak.mp3",
+      "source": "scripts/_assets/157_S_Killstreak.mp3",
+      "definition": "scripts/S_Killstreak.as",
+      "sha256": "9b012386ea39446066acfd5920c06f85b765fc70d2ccacff402b12834e0a6671",
+      "references": []
+    },
+    {
+      "id": "S_Knife(1)",
+      "path": "derived/sounds/sound_S_Knife(1).mp3",
+      "source": "scripts/_assets/115_S_Knife.mp3",
+      "definition": "scripts/S_Knife(1).as",
+      "sha256": "64d5abeb5e5cef5dd9d2ec4dd51015e56dbf35bff7e05198003e9a6e273f681e",
+      "references": []
+    },
+    {
+      "id": "S_Knife",
+      "path": "derived/sounds/sound_S_Knife.mp3",
+      "source": "scripts/_assets/115_S_Knife.mp3",
+      "definition": "scripts/S_Knife.as",
+      "sha256": "64d5abeb5e5cef5dd9d2ec4dd51015e56dbf35bff7e05198003e9a6e273f681e",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 233,
+          "code": "addItem(2,\"Knife\",\"\",\"First Blood\",0.8,35,0,5,100,0,7,8,-8,S_Knife,Bullet_Melee_Basic,[],{"
+        }
+      ]
+    },
+    {
+      "id": "S_L115(1)",
+      "path": "derived/sounds/sound_S_L115(1).mp3",
+      "source": "scripts/_assets/114_S_L115.mp3",
+      "definition": "scripts/S_L115(1).as",
+      "sha256": "0f761a897942a3918f447341470b2d47090d78724e3c63897da26a79f2db800e",
+      "references": []
+    },
+    {
+      "id": "S_L115",
+      "path": "derived/sounds/sound_S_L115.mp3",
+      "source": "scripts/_assets/114_S_L115.mp3",
+      "definition": "scripts/S_L115.as",
+      "sha256": "0f761a897942a3918f447341470b2d47090d78724e3c63897da26a79f2db800e",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 329,
+          "code": "addItem(5,\"L115\",\"\",\"AWP\",1.4,70,3,80,90,0,1,20,-8,S_L115,Bullet_Line_Sniper,[true,3.5,13421772,0.3,1.5,15658734,0.6],{},\"Highest Impact\",{\"headDmg\":0.5},\"+50% Headshot Damage\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Laser(1)",
+      "path": "derived/sounds/sound_S_Laser(1).mp3",
+      "source": "scripts/_assets/113_S_Laser.mp3",
+      "definition": "scripts/S_Laser(1).as",
+      "sha256": "a47f1f2e6af001716b76685c0180d640242979ef5eaf8445230020a53ca40d1a",
+      "references": []
+    },
+    {
+      "id": "S_Laser",
+      "path": "derived/sounds/sound_S_Laser.mp3",
+      "source": "scripts/_assets/113_S_Laser.mp3",
+      "definition": "scripts/S_Laser.as",
+      "sha256": "a47f1f2e6af001716b76685c0180d640242979ef5eaf8445230020a53ca40d1a",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 458,
+          "code": "addItem(10,\"Laser Cutter\",\"\",\"Decimator\",1,15,100,30,50,1,8,15,-8,S_Laser,Bullet_Line_Basic,[true,4.5,16711680,0.3,1.5,16711680,0.8],{"
+        }
+      ]
+    },
+    {
+      "id": "S_LauncherReload",
+      "path": "derived/sounds/sound_S_LauncherReload.mp3",
+      "source": "scripts/_assets/156_S_LauncherReload.mp3",
+      "definition": "scripts/S_LauncherReload.as",
+      "sha256": "3f5135db7c58272d401b3a1cb47b4526cacb75e560b2cb6f4c212b115092f5f8",
+      "references": []
+    },
+    {
+      "id": "S_Lynx",
+      "path": "derived/sounds/sound_S_Lynx.mp3",
+      "source": "scripts/_assets/112_S_Lynx.mp3",
+      "definition": "scripts/S_Lynx.as",
+      "sha256": "f300d7eda616f29c2bf5065c156390d995eff09b60799ae2bed0782ee98c58d9",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 328,
+          "code": "addItem(5,\"Lynx\",\"\",\"Farsight\",1.3,40,6,100,75,0,4,20,-8,S_Lynx,Bullet_Line_Sniper,[true,3.5,13421772,0.3,1.5,15658734,0.6],{},\"Longest Range\",{\"vision\":1.5},\"+100% Increased Vision\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Magnum2Reload",
+      "path": "derived/sounds/sound_S_Magnum2Reload.mp3",
+      "source": "scripts/_assets/155_S_Magnum2Reload.mp3",
+      "definition": "scripts/S_Magnum2Reload.as",
+      "sha256": "7fe7b1e9caf84eca8fc29f26d76320c865addd11be6f3175797a7e6c7e934900",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 134,
+          "code": "this.unit.game.playScreenSound(S_Magnum2Reload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_MagnumReload",
+      "path": "derived/sounds/sound_S_MagnumReload.mp3",
+      "source": "scripts/_assets/154_S_MagnumReload.mp3",
+      "definition": "scripts/S_MagnumReload.as",
+      "sha256": "b20e35e3349541b527b0711bdb51d423d7402badd29141477f79b5152c449cee",
+      "references": []
+    },
+    {
+      "id": "S_Medal",
+      "path": "derived/sounds/sound_S_Medal.mp3",
+      "source": "scripts/_assets/170_S_Medal.mp3",
+      "definition": "scripts/S_Medal.as",
+      "sha256": "7b9734e12eeeacc4a0b84ae93821b78b6b1cdab04facdb14ae2b57994055bb96",
+      "references": []
+    },
+    {
+      "id": "S_Microwave",
+      "path": "derived/sounds/sound_S_Microwave.mp3",
+      "source": "scripts/_assets/111_S_Microwave.mp3",
+      "definition": "scripts/S_Microwave.as",
+      "sha256": "48cce268b35d2d5cebb0ef8a7bfbe6c2c4482a5e9d2bf3ecb85fa0d9bb15a345",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 427,
+          "code": "addItem(9,\"Flak Cannon\",\"Microwave\",\"Bad News\",1,6,300,20,90,1,10,10,30,S_Microwave,Bullet_Line_Laser,[10,16777164,0.7,5,13434879,0.5],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Mine1",
+      "path": "derived/sounds/sound_S_Mine1.mp3",
+      "source": "scripts/_assets/72_S_Mine1.mp3",
+      "definition": "scripts/S_Mine1.as",
+      "sha256": "49454d57a8f2c22ac2ddaf836ec88d8646b2300927028eeca68af1a82623b3c7",
+      "references": []
+    },
+    {
+      "id": "S_MK14",
+      "path": "derived/sounds/sound_S_MK14.mp3",
+      "source": "scripts/_assets/110_S_MK14.mp3",
+      "definition": "scripts/S_MK14.as",
+      "sha256": "6ae087eb782f04c223e1b79c659dacf20dda7504480bec44863ed7130b8e60e6",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 330,
+          "code": "addItem(5,\"MK14\",\"\",\"Marksman\",1,20,12,70,90,0,5,20,-8,S_MK14,Bullet_Line_Sniper,[true,3.5,13421772,0.3,1.5,15658734,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_MK32",
+      "path": "derived/sounds/sound_S_MK32.mp3",
+      "source": "scripts/_assets/109_S_MK32.mp3",
+      "definition": "scripts/S_MK32.as",
+      "sha256": "909e0c788c46bb94addf68542a2f468676b093ce9950c9c70fe4808574316c61",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 389,
+          "code": "addItem(8,\"GL06\",\"\",\"Thumper\",1.1,70,2,66,90,0,1,8,-8,S_MK32,Bullet_Proj_Stick,[\"grenade\",3,4,1.5],{"
+        }
+      ]
+    },
+    {
+      "id": "S_MK48",
+      "path": "derived/sounds/sound_S_MK48.mp3",
+      "source": "scripts/_assets/108_S_MK48.mp3",
+      "definition": "scripts/S_MK48.as",
+      "sha256": "412c006dbd488db61a5f4fbbaaae05758bcae16247d4ab2b4cd88c7fdb9c1a1e",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 349,
+          "code": "addItem(7,\"MK48\",\"\",\"LAW Giver\",0.8,8,70,30,50,1,8,15,5,S_MK48,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_MpistolBReload",
+      "path": "derived/sounds/sound_S_MpistolBReload.mp3",
+      "source": "scripts/_assets/151_S_MpistolBReload.mp3",
+      "definition": "scripts/S_MpistolBReload.as",
+      "sha256": "f430c716ff47511cce0d0b6066baded3e9462972dfecc85df68a38f07bb14ab6",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 138,
+          "code": "this.unit.game.playScreenSound(S_MpistolBReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_MTAR",
+      "path": "derived/sounds/sound_S_MTAR.mp3",
+      "source": "scripts/_assets/107_S_MTAR.mp3",
+      "definition": "scripts/S_MTAR.as",
+      "sha256": "2b5216a1a879cf8d4b0bdb69f802fd955535ec08fb1609d34f11e81f3a731abe",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 223,
+          "code": "addItem(1,\"MTAR\",\"\",\"Tavor\",1,8,35,60,60,2,7,15,-8,S_MTAR,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_MTS",
+      "path": "derived/sounds/sound_S_MTS.mp3",
+      "source": "scripts/_assets/106_S_MTS.mp3",
+      "definition": "scripts/S_MTS.as",
+      "sha256": "8ec8eb306bb53217707ce64011f8be3bb4c7ee324ec633510200ec2577dbd899",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 342,
+          "code": "addItem(6,\"MTS 255\",\"\",\"Old Yeller\",1.1,60,3,15,35,0,3,15,-8,S_MTS,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{},\"Highest Impact\",{\"fire\":1},\"Ignites Enemies\");"
+        }
+      ]
+    },
+    {
+      "id": "S_P90",
+      "path": "derived/sounds/sound_S_P90.mp3",
+      "source": "scripts/_assets/105_S_P90.mp3",
+      "definition": "scripts/S_P90.as",
+      "sha256": "fff8ef471cf5af1ead862d7dae18356be2d28dac105300676ae67f5fc82f003d",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 228,
+          "code": "addItem(1,\"P90\",\"\",\"RCP 90\",1,5,60,56,50,1,9,15,-8,S_P90,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_P99",
+      "path": "derived/sounds/sound_S_P99.mp3",
+      "source": "scripts/_assets/104_S_P99.mp3",
+      "definition": "scripts/S_P99.as",
+      "sha256": "0f0a010832ef2f5d425c8193428a03bf418cdb4fdce8b1e8d1175edaac5eca96",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 206,
+          "code": "addItem(0,\"P99\",\"\",\"Licence to Kill\",0.8,15,10,66,75,0,4,15,-8,S_P99,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{\"loud\":-40},\"Low Detection\",{\"headDmg\":0.5},\"50% Headshot Damage\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Panzer",
+      "path": "derived/sounds/sound_S_Panzer.mp3",
+      "source": "scripts/_assets/103_S_Panzer.mp3",
+      "definition": "scripts/S_Panzer.as",
+      "sha256": "4d7c7acb6f12df07b0e3decb5c839d9a6658c48d8f6ce03ae43bb07beb499e02",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 369,
+          "code": "addItem(8,\"SMAWG\",\"\",\"Dragon\\'s Breath\",1,120,1,60,70,0,1,8,-8,S_Panzer,Bullet_Proj_Basic,[\"gas_rocket\",7,0.5],{"
+        },
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 385,
+          "code": "addItem(8,\"Panzer\",\"\",\"Tank Buster\",1.2,110,1,70,80,0,1,8,-8,S_Panzer,Bullet_Proj_Follow,[\"gas_rocket\",2,0,180,3],{"
+        },
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 513,
+          "code": "addItem(11,\"sentry\",\"Rocket Sentry\",\"\",1.5,45,0,66,0,1,5,0,0,S_Panzer,Bullet_Proj_Follow,[\"gas_rocket\",2,0,160,7],{"
+        }
+      ]
+    },
+    {
+      "id": "S_PistolReload",
+      "path": "derived/sounds/sound_S_PistolReload.mp3",
+      "source": "scripts/_assets/149_S_PistolReload.mp3",
+      "definition": "scripts/S_PistolReload.as",
+      "sha256": "920ef2458269903259edc0d0e4b4f64129c2bdda2980e13df4fa5521dd15e3f6",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 131,
+          "code": "this.unit.game.playScreenSound(S_PistolReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_Powerup",
+      "path": "derived/sounds/sound_S_Powerup.mp3",
+      "source": "scripts/_assets/62_S_Powerup.mp3",
+      "definition": "scripts/S_Powerup.as",
+      "sha256": "61736269cae6497800bd7ea0f50379847afc5dd96de1698ec0d801d4cf90dbcb",
+      "references": [
+        {
+          "source": "scripts/MBFZ3_Mar23MERGED__fla/CreditsMC_86.as",
+          "line": 21,
+          "code": "SH.playSound(S_Powerup);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 537,
+          "code": "SH.playSound(S_Powerup);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 1824,
+          "code": "SH.playSound(S_Powerup);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 999,
+          "code": "SH.playSound(S_Powerup);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 1014,
+          "code": "this.game.playScreenSound(S_Powerup,x,y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 1023,
+          "code": "SH.playSound(S_Powerup);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 1038,
+          "code": "this.game.playScreenSound(S_Powerup,x,y);"
+        }
+      ]
+    },
+    {
+      "id": "S_Pulse",
+      "path": "derived/sounds/sound_S_Pulse.mp3",
+      "source": "scripts/_assets/102_S_Pulse.mp3",
+      "definition": "scripts/S_Pulse.as",
+      "sha256": "4d69e65c94e64202ec9ccfe634b26fe72e3d1472196b509664c035cfae01db28",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 464,
+          "code": "addItem(10,\"Pulse Rifle\",\"\",\"Futurama\",1.1,22,70,46,80,1,5,15,-8,S_Pulse,Bullet_Proj_Basic,[\"bulletsparkIce\",3,0],{"
+        }
+      ]
+    },
+    {
+      "id": "S_R870",
+      "path": "derived/sounds/sound_S_R870.mp3",
+      "source": "scripts/_assets/101_S_R870.mp3",
+      "definition": "scripts/S_R870.as",
+      "sha256": "0fa2c90e0c39a10632db063a91ada0cdedb53a63bbf3b9861ee64c6463336a53",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 340,
+          "code": "addItem(6,\"R870\",\"\",\"Defriender\",0.8,55,8,37,50,0,3,15,-8,S_R870,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{\"bp\":true},\"Longest Range\",{\"range\":50},\"+30% Increased Range\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Radar",
+      "path": "derived/sounds/sound_S_Radar.mp3",
+      "source": "scripts/_assets/148_S_Radar.mp3",
+      "definition": "scripts/S_Radar.as",
+      "sha256": "26d69a583d6edf7f49023e3be87712b2bbf55952ba661d5d5b1077345582147f",
+      "references": [
+        {
+          "source": "scripts/CutsceneBg.as",
+          "line": 49,
+          "code": "SH.playSound(S_Radar);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 851,
+          "code": "this.game.playScreenSound(S_Radar,x,y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 884,
+          "code": "this.game.playScreenSound(S_Radar,x,y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 917,
+          "code": "this.game.playScreenSound(S_Radar,x,y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 926,
+          "code": "this.game.playScreenSound(S_Radar,x,y);"
+        }
+      ]
+    },
+    {
+      "id": "S_Rail",
+      "path": "derived/sounds/sound_S_Rail.mp3",
+      "source": "scripts/_assets/100_S_Rail.mp3",
+      "definition": "scripts/S_Rail.as",
+      "sha256": "0dd7ff94a303f9e6b923baa9c7fcec9b7f8ee6fbefe12f29b5eed596bd55730f",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 475,
+          "code": "addItem(10,\"Rail Gun\",\"\",\"Fortune\\'s 500\",1.2,50,24,66,80,0,3,15,-8,S_Rail,Bullet_Line_Electric,[true,3.5,52479,0.4,2.5,39423,0.5,1.5,13434879,0.4],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Reflect1",
+      "path": "derived/sounds/sound_S_Reflect1.mp3",
+      "source": "scripts/_assets/160_S_Reflect1.mp3",
+      "definition": "scripts/S_Reflect1.as",
+      "sha256": "b5e2c93b616e2efc8cbc2f4330642b5f548fad9ce437f18a88b2a7a41f45d0e0",
+      "references": [
+        {
+          "source": "scripts/Bullet.as",
+          "line": 150,
+          "code": "this.game.playScreenSound(UT.randEl([S_Reflect1,S_Reflect2,S_Reflect3]),this.x,this.y);"
+        }
+      ]
+    },
+    {
+      "id": "S_Reflect2",
+      "path": "derived/sounds/sound_S_Reflect2.mp3",
+      "source": "scripts/_assets/159_S_Reflect2.mp3",
+      "definition": "scripts/S_Reflect2.as",
+      "sha256": "026386159f87bb20aefbafde182cd49caad186cc1b4ea6e858cb76752315ebaf",
+      "references": [
+        {
+          "source": "scripts/Bullet.as",
+          "line": 150,
+          "code": "this.game.playScreenSound(UT.randEl([S_Reflect1,S_Reflect2,S_Reflect3]),this.x,this.y);"
+        }
+      ]
+    },
+    {
+      "id": "S_Reflect3",
+      "path": "derived/sounds/sound_S_Reflect3.mp3",
+      "source": "scripts/_assets/153_S_Reflect3.mp3",
+      "definition": "scripts/S_Reflect3.as",
+      "sha256": "73a18734bf2eb6b2ce0a58cf2148b4774dc8865c503e8856f3b1da017ade4e9b",
+      "references": [
+        {
+          "source": "scripts/Bullet.as",
+          "line": 150,
+          "code": "this.game.playScreenSound(UT.randEl([S_Reflect1,S_Reflect2,S_Reflect3]),this.x,this.y);"
+        }
+      ]
+    },
+    {
+      "id": "S_RifleReload",
+      "path": "derived/sounds/sound_S_RifleReload.mp3",
+      "source": "scripts/_assets/147_S_RifleReload.mp3",
+      "definition": "scripts/S_RifleReload.as",
+      "sha256": "ab151c0c7adce177fabef0b47e283e17af7f86b7e2dbd9cebce0a95fe6f9bee9",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 141,
+          "code": "this.unit.game.playScreenSound(S_RifleReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_rocketExplode",
+      "path": "derived/sounds/sound_S_rocketExplode.mp3",
+      "source": "scripts/_assets/164_S_rocketExplode.mp3",
+      "definition": "scripts/S_rocketExplode.as",
+      "sha256": "c6b8206669eb3bd1ab71f0706b9405e6209360d9596d057a143c5e29ef262183",
+      "references": [
+        {
+          "source": "scripts/Killstreak_Turret.as",
+          "line": 218,
+          "code": "game.playScreenSound(S_rocketExplode,x,y);"
+        },
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 654,
+          "code": "item.hitSound = S_rocketExplode;"
+        }
+      ]
+    },
+    {
+      "id": "S_RocketReload",
+      "path": "derived/sounds/sound_S_RocketReload.mp3",
+      "source": "scripts/_assets/146_S_RocketReload.mp3",
+      "definition": "scripts/S_RocketReload.as",
+      "sha256": "467170e70de256893a0ca721734c6ef3f08d6397e9a3d00bea460b2816f2afd0",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 162,
+          "code": "this.unit.game.playScreenSound(S_RocketReload,this.unit.x,this.unit.y,true);"
+        },
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 165,
+          "code": "this.unit.game.playScreenSound(S_RocketReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_SAW",
+      "path": "derived/sounds/sound_S_SAW.mp3",
+      "source": "scripts/_assets/99_S_SAW.mp3",
+      "definition": "scripts/S_SAW.as",
+      "sha256": "f7b9d1d28f9f5e1b661b10561beb61e1c557f95ec7d313901e7d7820e0eb2933",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 353,
+          "code": "addItem(7,\"SAW\",\"\",\"Chain SAW\",1.3,7,80,30,35,1,9.5,15,15,S_SAW,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Sheep",
+      "path": "derived/sounds/sound_S_Sheep.mp3",
+      "source": "scripts/_assets/84_S_Sheep.mp3",
+      "definition": "scripts/S_Sheep.as",
+      "sha256": "e3fa3de3e674d5c3ae7f55d76765c364e64c98e6150a2db1794a5e5818adebe8",
+      "references": []
+    },
+    {
+      "id": "S_Shot",
+      "path": "derived/sounds/sound_S_Shot.mp3",
+      "source": "scripts/_assets/74_S_Shot.mp3",
+      "definition": "scripts/S_Shot.as",
+      "sha256": "b1acb3db3e11ee1e9aaa008a898ac44aa7cece436b96af0bf15580e35ab87144",
+      "references": [
+        {
+          "source": "scripts/Logo_Splash.as",
+          "line": 34,
+          "code": "SH.playSound(S_Shot);"
+        },
+        {
+          "source": "scripts/Menu.as",
+          "line": 2257,
+          "code": "SH.playSound(S_Shot);"
+        }
+      ]
+    },
+    {
+      "id": "S_ShotgunBReload",
+      "path": "derived/sounds/sound_S_ShotgunBReload.mp3",
+      "source": "scripts/_assets/82_S_ShotgunBReload.mp3",
+      "definition": "scripts/S_ShotgunBReload.as",
+      "sha256": "10970184f6664d0dd7b00baec64bc573fb57cf2180f6671f18b79531b61cb183",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 153,
+          "code": "this.unit.game.playScreenSound(S_ShotgunBReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_ShotgunReload",
+      "path": "derived/sounds/sound_S_ShotgunReload.mp3",
+      "source": "scripts/_assets/83_S_ShotgunReload.mp3",
+      "definition": "scripts/S_ShotgunReload.as",
+      "sha256": "769723cbb25def9906ff9a756df0b721cae228276de21e8b769397b9cf0c1d5b",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 150,
+          "code": "this.unit.game.playScreenSound(S_ShotgunReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_Shuriken",
+      "path": "derived/sounds/sound_S_Shuriken.mp3",
+      "source": "scripts/_assets/98_S_Shuriken.mp3",
+      "definition": "scripts/S_Shuriken.as",
+      "sha256": "5c4e25f9c8be52980b6568c3323f80d3599fa24afcc2cbe161ea33964bf16557",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 492,
+          "code": "addItem(11,\"Shuriken\",\"Deadily Shuriken\",\"Multi-Shurikens\",0,55,3,50,80,0,8,8,-8,S_Shuriken,Bullet_Proj_Basic,[\"knifeSpin\",7,0.5],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Skill",
+      "path": "derived/sounds/sound_S_Skill.mp3",
+      "source": "scripts/_assets/61_S_Skill.mp3",
+      "definition": "scripts/S_Skill.as",
+      "sha256": "30ce5aa01a99a1a521c17de09a8df2ba7f0b081c4cf8aedf8b2fa13882d176ed",
+      "references": [
+        {
+          "source": "scripts/Menu.as",
+          "line": 2446,
+          "code": "SH.playSound(S_Skill);"
+        },
+        {
+          "source": "scripts/NodeCtfFlag.as",
+          "line": 70,
+          "code": "_unit.game.playScreenSound(S_Skill,_unit.x,_unit.y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 936,
+          "code": "this.game.playScreenSound(S_Skill,x,y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 1065,
+          "code": "this.game.playScreenSound(S_Skill,x,y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 1071,
+          "code": "this.game.playScreenSound(S_Skill,x,y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 1078,
+          "code": "this.game.playScreenSound(S_Skill,x,y);"
+        },
+        {
+          "source": "scripts/Unit.as",
+          "line": 1085,
+          "code": "this.game.playScreenSound(S_Skill,x,y);"
+        }
+      ]
+    },
+    {
+      "id": "S_SlotClick",
+      "path": "derived/sounds/sound_S_SlotClick.mp3",
+      "source": "scripts/_assets/81_S_SlotClick.mp3",
+      "definition": "scripts/S_SlotClick.as",
+      "sha256": "20f36838c476f3710bd830fc0996c69e31b7231416feb56bac822956dcd104d7",
+      "references": [
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 200,
+          "code": "SH.playSound(S_SlotClick);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 206,
+          "code": "SH.playSound(S_SlotClick);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 212,
+          "code": "SH.playSound(S_SlotClick);"
+        }
+      ]
+    },
+    {
+      "id": "S_SlotPull",
+      "path": "derived/sounds/sound_S_SlotPull.mp3",
+      "source": "scripts/_assets/80_S_SlotPull.mp3",
+      "definition": "scripts/S_SlotPull.as",
+      "sha256": "c207658e457ecf7de4ecc26272330528f7cf8d2959e079b5ab5cc0b11351c5c8",
+      "references": []
+    },
+    {
+      "id": "S_SlotSpin",
+      "path": "derived/sounds/sound_S_SlotSpin.mp3",
+      "source": "scripts/_assets/79_S_SlotSpin.mp3",
+      "definition": "scripts/S_SlotSpin.as",
+      "sha256": "0caeae03366b3249d0774acefdd88e5ef739a9e1694611f07d8e19d8407c0089",
+      "references": [
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 182,
+          "code": "this.slotSound = SH.playSound(S_SlotSpin);"
+        }
+      ]
+    },
+    {
+      "id": "S_SMGReload",
+      "path": "derived/sounds/sound_S_SMGReload.mp3",
+      "source": "scripts/_assets/75_S_SMGReload.mp3",
+      "definition": "scripts/S_SMGReload.as",
+      "sha256": "2eade471c69ca5e7f39e8fd05e7b600487bbf41d1734241690c81492b8f0e02c",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 146,
+          "code": "this.unit.game.playScreenSound(S_SMGReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_SniperReload",
+      "path": "derived/sounds/sound_S_SniperReload.mp3",
+      "source": "scripts/_assets/73_S_SniperReload.mp3",
+      "definition": "scripts/S_SniperReload.as",
+      "sha256": "88298858fb6e22c30e0e61412f62333b1d6c96c2bb1bb7d733d9eae0102fec44",
+      "references": [
+        {
+          "source": "scripts/UnitMC.as",
+          "line": 159,
+          "code": "this.unit.game.playScreenSound(S_SniperReload,this.unit.x,this.unit.y,true);"
+        }
+      ]
+    },
+    {
+      "id": "S_SOff",
+      "path": "derived/sounds/sound_S_SOff.mp3",
+      "source": "scripts/_assets/97_S_SOff.mp3",
+      "definition": "scripts/S_SOff.as",
+      "sha256": "b2cf06955f5bde4b0fb9812c9a39b5fb0238ec0923eddc5153f0f2a42fedb9f3",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 309,
+          "code": "addItem(4,\"Sawed-Off\",\"\",\"Hand Cannons\",1.3,35,4,40,40,0,4,15,-8,S_SOff,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Stomp",
+      "path": "derived/sounds/sound_S_Stomp.mp3",
+      "source": "scripts/_assets/165_S_Stomp.mp3",
+      "definition": "scripts/S_Stomp.as",
+      "sha256": "f6d7dd0c216b7b077f373ceb41e4a3eef10de0c1db8b159b79ba80f215a1d3a5",
+      "references": []
+    },
+    {
+      "id": "S_Stun",
+      "path": "derived/sounds/sound_S_Stun.mp3",
+      "source": "scripts/_assets/96_S_Stun.mp3",
+      "definition": "scripts/S_Stun.as",
+      "sha256": "424a1ce5446dde2bde9356bc0fae93b415c1b663175e9cd418e854459a6a091d",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 277,
+          "code": "addItem(2,\"Stun Baton\",\"\",\"Sick Stick\",1.4,65,0,5,100,0,3,8,-8,S_Stun,Bullet_Melee_Basic,[],{"
+        }
+      ]
+    },
+    {
+      "id": "S_TAC12",
+      "path": "derived/sounds/sound_S_TAC12.mp3",
+      "source": "scripts/_assets/95_S_TAC12.mp3",
+      "definition": "scripts/S_TAC12.as",
+      "sha256": "b24600e057155323c3f68e029f5efe0711e5ef9b20c40b55be5d2bd50227e2ed",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 341,
+          "code": "addItem(6,\"TAC 12\",\"\",\"Ice Chamber\",1,45,12,25,20,0,3,15,-8,S_TAC12,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{},\"Longest Range\",{\"ice\":1},\"Freezes Enemies\");"
+        },
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 508,
+          "code": "addItem(11,\"turret\",\"Shotgun Turret\",\"\",1,65,0,30,0,1,7,0,0,S_TAC12,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_TAC45",
+      "path": "derived/sounds/sound_S_TAC45.mp3",
+      "source": "scripts/_assets/94_S_TAC45.mp3",
+      "definition": "scripts/S_TAC45.as",
+      "sha256": "e33afd0d4953ca0fcb549a960a89908399871d92666e9c20c848730c168660a6",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 204,
+          "code": "addItem(0,\"TAC 45\",\"\",\"45 Tactical\",0.8,12,12,66,70,0,5,12,-8,S_TAC45,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{\"bp\":true},\"Balanced\",{\"crit\":0.1},\"+10% Critical Chance\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Tesla",
+      "path": "derived/sounds/sound_S_Tesla.mp3",
+      "source": "scripts/_assets/93_S_Tesla.mp3",
+      "definition": "scripts/S_Tesla.as",
+      "sha256": "f546ba79adad6a3c55f1a051bbc0ebd1a942da355acc35ff6a3c33584b3a9d77",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 408,
+          "code": "addItem(9,\"Tesla\",\"\",\"Edison\\'s Bane\",1,3,300,20,80,1,10,10,30,S_Tesla,Bullet_Line_Zapper,[5572351,633087],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Twist",
+      "path": "derived/sounds/sound_S_Twist.mp3",
+      "source": "scripts/_assets/70_S_Twist.mp3",
+      "definition": "scripts/S_Twist.as",
+      "sha256": "5a1bc9b0396e74573a72fa2018948c4acb7ccf3253ae16288b9305303b56d04e",
+      "references": [
+        {
+          "source": "scripts/CutsceneBg.as",
+          "line": 54,
+          "code": "SH.playSound(S_Twist);"
+        }
+      ]
+    },
+    {
+      "id": "S_UMP",
+      "path": "derived/sounds/sound_S_UMP.mp3",
+      "source": "scripts/_assets/92_S_UMP.mp3",
+      "definition": "scripts/S_UMP.as",
+      "sha256": "a78563818f98f0562b1ec32f887ef79f24295c52bec80b24f16c3e6814857b9c",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 219,
+          "code": "addItem(1,\"UMP 45\",\"\",\"Cleaner\",0.8,7,30,76,70,1,7,15,-8,S_UMP,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{},\"Most Accurate\",{"
+        }
+      ]
+    },
+    {
+      "id": "S_USAS",
+      "path": "derived/sounds/sound_S_USAS.mp3",
+      "source": "scripts/_assets/91_S_USAS.mp3",
+      "definition": "scripts/S_USAS.as",
+      "sha256": "b1b1272adc56d1b5443e20bafc4800865d25e6454791fc0dba9fd7598e94c8ca",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 344,
+          "code": "addItem(6,\"USAS12\",\"\",\"Closing Time\",1.4,25,12,20,40,1,7,15,-8,S_USAS,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Uzi",
+      "path": "derived/sounds/sound_S_Uzi.mp3",
+      "source": "scripts/_assets/90_S_Uzi.mp3",
+      "definition": "scripts/S_Uzi.as",
+      "sha256": "301930b2a9b10bc13e8d7e94e866d67209c394e494278d62d37d9166b1748eb2",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 319,
+          "code": "addItem(4,\"Uzi\",\"\",\"Avengers\",1,10,64,50,50,1,9,15,-8,S_Uzi,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{\"isDual\":true},\"Fastest Fire Rate\",{\"fire\":0.05},\"Chance to Ignite Enemies\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Vector",
+      "path": "derived/sounds/sound_S_Vector.mp3",
+      "source": "scripts/_assets/89_S_Vector.mp3",
+      "definition": "scripts/S_Vector.as",
+      "sha256": "8b37afcd93b1cc19e2c24b281875970ba9f121bc9616c0443018ad04ae50d73e",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 218,
+          "code": "addItem(1,\"Vector\",\"\",\"Greaser\",1.3,2,25,50,60,1,9.5,15,-8,S_Vector,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{\"unequip\":\"legup1\"},\"Fastest Fire Rate\",{\"acid\":0.05},\"Chance to Poison Enemies\");"
+        }
+      ]
+    },
+    {
+      "id": "S_Vulcan",
+      "path": "derived/sounds/sound_S_Vulcan.mp3",
+      "source": "scripts/_assets/88_S_Vulcan.mp3",
+      "definition": "scripts/S_Vulcan.as",
+      "sha256": "a13c887c0a2fdf738353803d8314b5ffaf32013f021cf2f1f77f7889328749e8",
+      "references": [
+        {
+          "source": "scripts/MBFZ3_Mar23MERGED__fla/GunFireFlash_82.as",
+          "line": 17,
+          "code": "SH.playSound(S_Vulcan);"
+        },
+        {
+          "source": "scripts/MBFZ3_Mar23MERGED__fla/GunFireFlash_82.as",
+          "line": 22,
+          "code": "SH.playSound(S_Vulcan);"
+        },
+        {
+          "source": "scripts/MBFZ3_Mar23MERGED__fla/GunFireFlash_82.as",
+          "line": 27,
+          "code": "SH.playSound(S_Vulcan);"
+        },
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 364,
+          "code": "addItem(7,\"Vulcan\",\"\",\"Raven\",1.4,6,100,40,40,1,9,15,15,S_Vulcan,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Win1",
+      "path": "derived/sounds/sound_S_Win1.mp3",
+      "source": "scripts/_assets/78_S_Win1.mp3",
+      "definition": "scripts/S_Win1.as",
+      "sha256": "0b5673315318dd68ad5c9e790121d8d6884afec9bec0de11f1371723ef1e4b00",
+      "references": [
+        {
+          "source": "scripts/GetItem.as",
+          "line": 290,
+          "code": "SH.playSound(S_Win1);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 309,
+          "code": "SH.playSound(S_Win1);"
+        },
+        {
+          "source": "scripts/PostGame.as",
+          "line": 252,
+          "code": "SH.playSound(S_Win1);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 235,
+          "code": "SH.playSound(S_Win1);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 239,
+          "code": "SH.playSound(S_Win1);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 243,
+          "code": "SH.playSound(S_Win1);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 247,
+          "code": "SH.playSound(S_Win1);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 251,
+          "code": "SH.playSound(S_Win1);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 265,
+          "code": "SH.playSound(S_Win1);"
+        }
+      ]
+    },
+    {
+      "id": "S_Win2",
+      "path": "derived/sounds/sound_S_Win2.mp3",
+      "source": "scripts/_assets/77_S_Win2.mp3",
+      "definition": "scripts/S_Win2.as",
+      "sha256": "fab0a9788168297d0cd6bfbb3beaaf0bf04f121042f4528b45b0e7a3035d4956",
+      "references": [
+        {
+          "source": "scripts/GetItem.as",
+          "line": 199,
+          "code": "SH.playSound(S_Win2);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 246,
+          "code": "SH.playSound(S_Win2);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 336,
+          "code": "SH.playSound(S_Win2);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 358,
+          "code": "SH.playSound(S_Win2);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 622,
+          "code": "SH.playSound(S_Win2);"
+        }
+      ]
+    },
+    {
+      "id": "S_Win3",
+      "path": "derived/sounds/sound_S_Win3.mp3",
+      "source": "scripts/_assets/76_S_Win3.mp3",
+      "definition": "scripts/S_Win3.as",
+      "sha256": "c83b349e44918b9d5878cf76a71ccdfc27dfd3c2da519dd668a8f50c29fc7720",
+      "references": [
+        {
+          "source": "scripts/GetItem.as",
+          "line": 258,
+          "code": "SH.playSound(S_Win3);"
+        },
+        {
+          "source": "scripts/GetItem.as",
+          "line": 270,
+          "code": "SH.playSound(S_Win3);"
+        },
+        {
+          "source": "scripts/SlotMachine.as",
+          "line": 257,
+          "code": "SH.playSound(S_Win3);"
+        }
+      ]
+    },
+    {
+      "id": "S_XM8",
+      "path": "derived/sounds/sound_S_XM8.mp3",
+      "source": "scripts/_assets/87_S_XM8.mp3",
+      "definition": "scripts/S_XM8.as",
+      "sha256": "be40bb37bf8f61049a06594c40430717c77b024431afcaaba050269e72a0cd96",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 295,
+          "code": "addItem(3,\"XM8A1\",\"\",\"Harbinger\",1,11,30,66,70,1,7,15,-8,S_XM8,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{},\"Balanced\",{\"crit\":0.3},\"+15% Crit Chance\");"
+        }
+      ]
+    },
+    {
+      "id": "S_XMG",
+      "path": "derived/sounds/sound_S_XMG.mp3",
+      "source": "scripts/_assets/86_S_XMG.mp3",
+      "definition": "scripts/S_XMG.as",
+      "sha256": "54eb09707878d18746dec51284a67200f356da3e596e4c481073491de17309cd",
+      "references": [
+        {
+          "source": "scripts/Stats_Guns.as",
+          "line": 359,
+          "code": "addItem(7,\"XMG\",\"\",\"Mobile Turret\",1.1,7,70,40,40,1,9,15,15,S_XMG,Bullet_Line_Basic,[true,3.5,16777156,0.3,1.5,16777156,0.6],{"
+        }
+      ]
+    },
+    {
+      "id": "S_Zap",
+      "path": "derived/sounds/sound_S_Zap.mp3",
+      "source": "scripts/_assets/85_S_Zap.mp3",
+      "definition": "scripts/S_Zap.as",
+      "sha256": "55d1c72bf02ed60bf4a8cbf999ecb892641c6924e39372e7434fea6fa168d360",
+      "references": []
+    }
+  ],
+  "source": "S_*.as Embed declarations and identifier references in scripts/**/*.as",
+  "fidelity_notes": [
+    "References include direct calls and table entries; not every reference is a runtime playback event.",
+    "Runtime event mapping is explicit in music.rs; unrepresented scripted events remain unused."
+  ]
+}

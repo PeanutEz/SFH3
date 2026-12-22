@@ -1,0 +1,14 @@
+{
+  "id": "starter1",
+  "frame": 83,
+  "face": 3,
+  "skin": 2,
+  "hair": 13,
+  "texture": "derived/sprites/head_eng_color3.png",
+  "width": 128,
+  "height": 128,
+  "pivot": [
+    64,
+    64
+  ]
+}

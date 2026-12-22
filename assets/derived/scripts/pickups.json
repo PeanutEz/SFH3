@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "pickups": [
+    {
+      "id": "health",
+      "texture": "derived/images/pickup_health.png",
+      "width": 71,
+      "height": 71,
+      "pivot": [
+        35.5,
+        35.5
+      ],
+      "hover_offset_y": -30,
+      "bob_amplitude": 4,
+      "source_symbol": 3055,
+      "source_frame": 3,
+      "source_label": "health",
+      "bh_source_symbol": 4189,
+      "bh_source_frame": 28,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        35.6,
+        35.6
+      ]
+    },
+    {
+      "id": "healthbig",
+      "texture": "derived/images/pickup_healthbig.png",
+      "width": 71,
+      "height": 71,
+      "pivot": [
+        35.5,
+        35.5
+      ],
+      "hover_offset_y": -30,
+      "bob_amplitude": 4,
+      "source_symbol": 3055,
+      "source_frame": 4,
+      "source_label": "healthbig",
+      "bh_source_symbol": 4189,
+      "bh_source_frame": 28,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        35.6,
+        35.6
+      ]
+    },
+    {
+      "id": "armor",
+      "texture": "derived/sprites/pickup_armor.png",
+      "width": 71,
+      "height": 71,
+      "pivot": [
+        35.5,
+        35.5
+      ],
+      "hover_offset_y": -30,
+      "bob_amplitude": 4,
+      "source_symbol": 3055,
+      "source_frame": 5,
+      "source_label": "armor",
+      "bh_source_symbol": 4189,
+      "bh_source_frame": 28,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        35.6,
+        35.6
+      ]
+    },
+    {
+      "id": "armorbig",
+      "texture": "derived/sprites/pickup_armorbig.png",
+      "width": 71,
+      "height": 71,
+      "pivot": [
+        35.5,
+        35.5
+      ],
+      "hover_offset_y": -30,
+      "bob_amplitude": 4,
+      "source_symbol": 3055,
+      "source_frame": 6,
+      "source_label": "armorbig",
+      "bh_source_symbol": 4189,
+      "bh_source_frame": 28,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        35.6,
+        35.6
+      ]
+    },
+    {
+      "id": "ammo",
+      "texture": "derived/images/pickup_ammo.png",
+      "width": 71,
+      "height": 71,
+      "pivot": [
+        35.5,
+        35.5
+      ],
+      "hover_offset_y": -30,
+      "bob_amplitude": 4,
+      "source_symbol": 3055,
+      "source_frame": 1,
+      "source_label": "ammo",
+      "bh_source_symbol": 4189,
+      "bh_source_frame": 28,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        35.6,
+        35.6
+      ]
+    },
+    {
+      "id": "ammobig",
+      "texture": "derived/images/pickup_ammobig.png",
+      "width": 71,
+      "height": 71,
+      "pivot": [
+        35.5,
+        35.5
+      ],
+      "hover_offset_y": -30,
+      "bob_amplitude": 4,
+      "source_symbol": 3055,
+      "source_frame": 2,
+      "source_label": "ammobig",
+      "bh_source_symbol": 4189,
+      "bh_source_frame": 28,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        35.6,
+        35.6
+      ]
+    }
+  ],
+  "nodes": {
+    "green": {
+      "texture": "derived/images/pickup_node_green.png",
+      "width": 81,
+      "height": 124,
+      "pivot": [
+        40.631283569335935,
+        110.8
+      ],
+      "source_symbol": 3066,
+      "source_frame": 3
+    },
+    "yellow": {
+      "texture": "derived/images/pickup_node_yellow.png",
+      "width": 81,
+      "height": 124,
+      "pivot": [
+        40.631283569335935,
+        110.8
+      ],
+      "source_symbol": 3066,
+      "source_frame": 4
+    },
+    "white": {
+      "texture": "derived/images/pickup_node_white.png",
+      "width": 81,
+      "height": 124,
+      "pivot": [
+        40.631283569335935,
+        110.8
+      ],
+      "source_symbol": 3066,
+      "source_frame": 5
+    }
+  },
+  "rim": {
+    "texture": "derived/images/pickup_rim.png",
+    "width": 198,
+    "height": 198,
+    "pivot": [
+      100.95,
+      99.0
+    ],
+    "placement": [
+      0.19610595703125,
+      0.0,
+      0.0,
+      0.052093505859375,
+      -19.2,
+      -5.8
+    ],
+    "ring_offset": [
+      96.5,
+      99.0
+    ],
+    "frames": 96,
+    "colors": {
+      "green": [
+        51,
+        255,
+        0
+      ],
+      "yellow": [
+        255,
+        204,
+        0
+      ],
+      "white": [
+        255,
+        255,
+        255
+      ]
+    },
+    "source_symbol": 3034
+  },
+  "fidelity_notes": [
+    "Source NodePickup.EnterFrame draws BH.pickups0 centered at node y-30 with a four-pixel bob.",
+    "Node names beginning '$' strip that prefix for icon lookup and omit the ground ring.",
+    "Ground pads and rims (NodePickup 3066) are exported per colour; the runtime spins and tints the rim and halves the node alpha while taken."
+  ],
+  "unsupported_placement_effects": []
+}

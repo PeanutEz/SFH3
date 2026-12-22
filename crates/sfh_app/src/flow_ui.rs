@@ -1,0 +1,796 @@
+//! Source-shaped settings, onboarding and confirmation flows, plus the shared
+//! menu chrome (title bar, tab row, status bar) and themed buttons.
+use super::ui_theme::{self as theme, Align, palette, size};
+use super::*;
+use crate::weapon_presentation;
+
+/// Opaque panel fill used where a baked plate graphic must be fully hidden.
+pub(super) const SOLID: Color = Color::srgb(0.17, 0.17, 0.17);
+/// Dark text on yellow primary buttons.
+pub(super) const INK: Color = Color::srgb(0.05, 0.04, 0.0);
+const CHROME_Z: f32 = 110.6;
+
+#[derive(Clone, Copy, PartialEq)]
+pub(super) enum Kind {
+    Normal,
+    Selected,
+    Primary,
+    Danger,
+    /// Outlined destructive action (secondary emphasis).
+    DangerGhost,
+    /// Locked control: drawn but not clickable.
+    Disabled,
+}
+
+/// Themed button visual for an existing hit (or none). Fill lightens on hover
+/// through `NativeButtonVisual`.
+pub(super) fn button_visual(
+    ui: &OriginalUi,
+    c: &mut Commands,
+    rect: [f32; 4],
+    title: &str,
+    kind: Kind,
+    text_size: f32,
+    z: f32,
+    hit: Option<usize>,
+) {
+    let (fill, border, text, font) = match kind {
+        Kind::Normal => (
+            palette::BG_ROW,
+            palette::BORDER,
+            palette::TEXT,
+            &ui.font_medium,
+        ),
+        Kind::Selected => (
+            palette::BG_ROW_HOVER,
+            palette::ACCENT_DIM,
+            palette::TEXT,
+            &ui.font_medium,
+        ),
+        Kind::Primary => (palette::ACCENT, palette::ACCENT, INK, &ui.font_black),
+        Kind::Danger => (
+            Color::srgb(0.55, 0.13, 0.14),
+            palette::DANGER,
+            palette::TEXT,
+            &ui.font_black,
+        ),
+        Kind::DangerGhost => (SOLID, palette::DANGER, palette::DANGER, &ui.font_medium),
+        Kind::Disabled => (SOLID, palette::BORDER, palette::DISABLED, &ui.font_medium),
+    };
+    let base = xy(rect[0] + rect[2] * 0.5, rect[1] + rect[3] * 0.5, z);
+    let mut fill_entity = c.spawn((
+        Sprite::from_color(fill, Vec2::new(rect[2], rect[3])),
+        base,
+        OriginalUiArt,
+    ));
+    if let Some(hit) = hit {
+        fill_entity.insert(NativeButtonVisual {
+            hit,
+            base,
+            tint: fill,
+            progress: 0.,
+        });
+    }
+    theme::outline(c, rect, border, 1., z + 0.01);
+    if kind == Kind::Selected {
+        theme::rect_sprite(
+            c,
+            [rect[0], rect[1], 3., rect[3]],
+            palette::ACCENT,
+            z + 0.02,
+        );
+    }
+    theme::label(
+        c,
+        font,
+        title,
+        rect,
+        text_size,
+        text,
+        Align::Center,
+        z + 0.03,
+    );
+}
+
+/// Themed button that also registers its hit.
+pub(super) fn button(
+    ui: &mut OriginalUi,
+    c: &mut Commands,
+    rect: [f32; 4],
+    title: &str,
+    action: Action,
+    kind: Kind,
+    text_size: f32,
+    z: f32,
+) {
+    let hit = ui.hits.len();
+    button_visual(ui, c, rect, title, kind, text_size, z, Some(hit));
+    ui.hits.push(Hit { rect, action });
+}
+
+/// Screens whose baked SimpleButton hover art is hidden under native panels.
+/// The sponsor bar, main tabs and footer icons stay source art everywhere.
+pub(super) fn restyled(_screen: &str, _rect: [f32; 4]) -> bool {
+    false
+}
+
+/// Menu.as sponsor bar, main tabs and footer are baked into every source
+/// plate (frame 2913, with Menu.Init's gold tint on the current tab), and the
+/// tabs/footer icons keep their SimpleButton over/down art. Only the dynamic
+/// footer fields are drawn here: Menu.Init `txt_day.text = SD.day` and
+/// `txt_funds.text = "$" + SD.money` (font 23, 16 px, #00ffff / #ffcc00).
+pub(super) fn chrome(
+    ui: &mut OriginalUi,
+    c: &mut Commands,
+    p: &profile::Profile,
+    page: &str,
+    _early: bool,
+) {
+    // Menu's footer occludes heroCont while it slides below y=572.
+    // Portraits are runtime sprites, so the still plate alone cannot do this.
+    let z = 118.;
+    if let (Some(image), Some(piece)) =
+        (ui.images.get("menu_footer"), ui.screens.get("menu_footer"))
+    {
+        ui.image(
+            c,
+            image,
+            [-piece.pivot[0], -piece.pivot[1], piece.width, piece.height],
+            z - 0.05,
+        );
+    }
+    // Explicit readability request: cover the baked luminous DAY/FUNDS text
+    // with a calm footer. Sharp labels and dark value fields keep contrast
+    // stable over the source silver strip, including large balances.
+    let ink = Color::srgb(0.07, 0.11, 0.16);
+    theme::rect_sprite(c, [325., 572., 475., 28.], Color::srgb(0.72, 0.76, 0.83), z);
+    ui.typed_text(
+        c,
+        "DAY",
+        [335., 577., 38., 18.],
+        &ui.font_medium,
+        13.,
+        ink,
+        -1,
+        z + 0.05,
+    );
+    theme::rect_sprite(c, [376., 576., 62., 21.], ink, z + 0.02);
+    ui.typed_text(
+        c,
+        p.day.to_string(),
+        [380., 576., 54., 21.],
+        &ui.font_black,
+        15.,
+        Color::srgb(0., 0.95, 0.95),
+        0,
+        z + 0.05,
+    );
+    ui.typed_text(
+        c,
+        "FUNDS",
+        [602., 577., 55., 18.],
+        &ui.font_medium,
+        13.,
+        ink,
+        -1,
+        z + 0.05,
+    );
+    theme::rect_sprite(c, [659., 576., 132., 21.], ink, z + 0.02);
+    let shown = progression_ui::readable_funds(&ui.progress.funds_text(false));
+    let font_size = if shown.len() > 11 { 11. } else { 15. };
+    let entity = ui.typed_text(
+        c,
+        shown,
+        [664., 576., 122., 21.],
+        &ui.font_black,
+        font_size,
+        Color::srgb(1., 0.8, 0.),
+        1,
+        z + 0.05,
+    );
+    c.entity(entity)
+        .insert(progression_ui::AnimatedValue::MenuFunds);
+    // Options (Menu.as:2507 bt_back): the optionsTut plate bakes the back
+    // arrow (symbol 2584); the regular Options plate needs the same piece.
+    if let Some(i) = ui
+        .hits
+        .iter()
+        .position(|h| h.rect[1] > 565. && matches!(h.action, Action::Back))
+    {
+        let rect = ui
+            .screens
+            .get("optionsTut")
+            .and_then(|s| s.nodes.iter().find(|n| n.name == "bt_back"))
+            .map(|n| [n.x, n.y, n.width, n.height])
+            .unwrap_or([59.95, 573.85, 64.75, 28.05]);
+        ui.hits[i].rect = rect;
+        if let (Some(image), Some(piece)) = (
+            ui.images.get("options_back").cloned(),
+            ui.screens.get("options_back"),
+        ) {
+            // Piece origin (-0.45, 0) under bt_back's matrix (60.4, 573.85).
+            ui.image(
+                c,
+                &image,
+                [rect[0], rect[1], piece.width, piece.height],
+                z + 0.05,
+            );
+        }
+    }
+}
+
+fn picture(ui: &OriginalUi, c: &mut Commands, id: &str, z: f32) {
+    if let Some(im) = ui.images.get(id) {
+        ui.image(c, im, [0., 0., 800., 600.], z);
+    }
+}
+fn modal_hits(ui: &mut OriginalUi) {
+    ui.hits.clear();
+    ui.inventory_motion.clear_hits();
+    ui.hits.push(Hit {
+        rect: [0., 0., 800., 600.],
+        action: Action::CancelDismiss,
+    });
+}
+/// Label, row y (source bt_* node) for each preference, grouped by section.
+pub(super) fn preference_label(name: &str) -> &'static str {
+    match name {
+        "qual" => "Quality",
+        "eff" => "Effects",
+        "glow" => "Lights and Glows",
+        "music" => "Music",
+        "sound" => "Sound Effects",
+        "shake" => "Screen Shake",
+        "bloody" => "Bloody Screen",
+        "gore" => "Gore",
+        "right" => "Right-Click",
+        _ => "",
+    }
+}
+
+/// One settings row: muted label on the left, value on the right, the whole
+/// row is the click target.
+pub(super) fn preference_row(
+    ui: &mut OriginalUi,
+    c: &mut Commands,
+    rect: [f32; 4],
+    name: &str,
+    value: &str,
+    action: Action,
+    value_x: f32,
+    z: f32,
+) {
+    let hit = ui.hits.len();
+    let base = xy(rect[0] + rect[2] * 0.5, rect[1] + rect[3] * 0.5, z);
+    c.spawn((
+        Sprite::from_color(palette::BG_ROW, Vec2::new(rect[2], rect[3])),
+        base,
+        NativeButtonVisual {
+            hit,
+            base,
+            tint: palette::BG_ROW,
+            progress: 0.,
+        },
+        OriginalUiArt,
+    ));
+    let text_size = if rect[3] >= 20. {
+        size::LABEL
+    } else {
+        size::BODY
+    };
+    theme::label(
+        c,
+        &ui.font_medium,
+        name,
+        [rect[0] + 10., rect[1], value_x - rect[0] - 10., rect[3]],
+        text_size,
+        palette::MUTED,
+        Align::Left,
+        z + 0.02,
+    );
+    theme::label(
+        c,
+        &ui.font_black,
+        value.to_uppercase(),
+        [value_x, rect[1], rect[0] + rect[2] - value_x - 10., rect[3]],
+        text_size,
+        palette::TEXT,
+        Align::Right,
+        z + 0.02,
+    );
+    ui.hits.push(Hit { rect, action });
+}
+
+/// Menu.as:1414-1433 `options`: the plate bakes every row label and the
+/// black value strips; Init writes txt_<name> (Xoireqe 12 px, white,
+/// centred) and bt_<name> cycles the setting. Delete is inline:
+/// bt_delete swaps txt_delete for txt_deleteyes / txt_deleteno.
+pub(super) fn options(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile) {
+    // Options has a single return action; hidden navigation must not retain hitboxes.
+    ui.hits.clear();
+    let z = 106.5;
+    let screen = "options";
+    for (name, value, key) in preference_values(&p.settings) {
+        let r = ui.rect(&format!("bt_{name}"), [428.4, 128., 230., 19.]);
+        ui.source_field(c, screen, &format!("txt_{name}"), value, [0., 0.], z + 0.2);
+        ui.hits.push(Hit {
+            rect: r,
+            action: Action::Preference(key),
+        });
+        // Port addition (no source control): volume steps for music and
+        // sound effects, set on the row's grey label strip in the row font.
+        let level = match name {
+            "music" => Some(("music", p.settings.music_volume)),
+            "sound" => Some(("sound", p.settings.sound_volume)),
+            _ => None,
+        };
+        if let Some((target, level)) = level {
+            let ink = Color::srgb(0.1, 0.1, 0.1);
+            for (text, rect, step) in [
+                ("-", [300., r[1], 16., r[3]], -1),
+                ("+", [372., r[1], 16., r[3]], 1),
+            ] {
+                ui.typed_text(c, text, rect, &ui.font_black, 14., ink, 0, z + 0.3);
+                ui.hits.push(Hit {
+                    rect,
+                    action: Action::Volume(target, step),
+                });
+            }
+            ui.typed_text(
+                c,
+                format!("{}%", level as u32 * 10),
+                [316., r[1], 56., r[3]],
+                &ui.font_medium,
+                12.,
+                ink,
+                0,
+                z + 0.3,
+            );
+        }
+    }
+    ui.hits.push(Hit {
+        rect: [59.95, 573.85, 64.75, 28.05],
+        action: Action::Back,
+    });
+    if ui.reset_pending {
+        ui.source_field(c, screen, "txt_deleteyes", "DELETE", [0., 0.], z + 0.2);
+        ui.source_field(c, screen, "txt_deleteno", "Cancel", [0., 0.], z + 0.2);
+        let yes = ui.rect("bt_deleteyes", [335.85, 500.05, 90., 19.]);
+        let no = ui.rect("bt_deleteno", [431.4, 500.05, 225.8, 19.]);
+        ui.hits.push(Hit {
+            rect: yes,
+            action: Action::ResetConfirm,
+        });
+        ui.hits.push(Hit {
+            rect: no,
+            action: Action::ResetCancel,
+        });
+    } else {
+        ui.source_field(c, screen, "txt_delete", "DELETE Data", [0., 0.], z + 0.2);
+        let r = ui.rect("bt_delete", [465.8, 500.05, 159.9, 19.]);
+        ui.hits.push(Hit {
+            rect: r,
+            action: Action::ResetPrompt,
+        });
+    }
+}
+pub(super) fn recruit(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile) {
+    if !ui.recruiting {
+        return;
+    }
+    let full = p.heroes.len() >= 15;
+    let hired = p.last_hire_day == Some(p.day);
+    let afford = p.credits >= p.hire_price() && !hired && !full;
+    let screen = if p.credits < p.hire_price() {
+        "recruit_modal_error"
+    } else {
+        "recruit_modal"
+    };
+    // GetItem.InitHire uses its original 800x600 stage. Preserve the source
+    // letterbox, silhouette, banner and button geometry instead of stretching
+    // the middle strip vertically to fill the window.
+    picture(ui, c, screen, 119.5);
+    ui.source_field(
+        c,
+        "recruit_modal",
+        "txt_title",
+        format!("Hire a new hero for ${}?", p.hire_price()),
+        [0., 0.],
+        121.,
+    );
+    ui.source_field(
+        c,
+        "recruit_modal",
+        "txt_desc",
+        if hired {
+            "You have already hired a hero today."
+        } else if full {
+            "Your roster is full (15 heroes)."
+        } else {
+            "(You can only hire 1 hero per day)"
+        },
+        [0., 0.],
+        121.,
+    );
+    modal_hits(ui);
+    if afford {
+        ui.hits.push(Hit {
+            rect: getitem_button(ui, "recruit_modal", "bt_hire", GETITEM_LEFT),
+            action: Action::Recruit,
+        });
+    }
+    ui.hits.push(Hit {
+        rect: getitem_button(ui, "recruit_modal", "bt_cancel", GETITEM_RIGHT),
+        action: Action::RecruitPanel,
+    });
+}
+
+pub(super) fn recruit_rect(rect: [f32; 4]) -> [f32; 4] {
+    rect
+}
+
+/// GetItem (symbol 2408) at a settled frame: `panel_getitem_<label>` from
+/// tools/prepare_ui_panels.py, or `new_class_modal` (unlock, frame 137).
+/// The frame bakes its black bands, ink banner, grey field and answer
+/// buttons; txt_title is Xoireqe 25 px #ffcc00, centred.
+fn getitem_frame(ui: &OriginalUi, c: &mut Commands, id: &str, title: &str) {
+    if let Some(image) = ui.images.get(id).cloned() {
+        ui.image(c, &image, [0., 0., 800., 600.], 119.5);
+    } else {
+        ui.plate_at(
+            c,
+            [0., 51., 800., 520.],
+            Color::srgba(0.5, 0.5, 0.5, 0.9),
+            119.5,
+        );
+    }
+    ui.source_field(c, "new_class_modal", "txt_title", title, [0., 0.], 121.);
+}
+/// Hit rect of a GetItem button on `id`'s frame.
+fn getitem_button(ui: &OriginalUi, id: &str, name: &str, fallback: [f32; 4]) -> [f32; 4] {
+    ui.screens
+        .get(id)
+        .and_then(|s| s.nodes.iter().find(|n| n.name == name))
+        .map(|n| [n.x, n.y, n.width, n.height])
+        .unwrap_or(fallback)
+}
+const GETITEM_LEFT: [f32; 4] = [285.6, 448.35, 108.2, 37.];
+const GETITEM_RIGHT: [f32; 4] = [396.65, 448.35, 108.2, 37.];
+pub(super) fn overlays(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, m: &Frontend) {
+    if ui.page == "options" {
+        return;
+    }
+    if !ui.recruiting && ui.reward_notice(p).is_none() {
+        let tutorial = p
+            .menu_tutorial(&ui.page, m.mission)
+            .filter(|frame| *frame != 1 || (m.campaign && m.daily.is_none()));
+        if let Some(frame) = tutorial {
+            if frame == 1 {
+                ui.plate_at(c, [0., 30., 800., 42.], Color::BLACK, 114.);
+            }
+            picture(ui, c, &format!("menu_tutorial_{frame}"), 115.);
+            if frame == 3 {
+                ui.hits.push(Hit {
+                    rect: [0., 520., 175., 51.],
+                    action: Action::RecruitPanel,
+                });
+            }
+        }
+    }
+    recruit(ui, c, p);
+    if let Some(notice) = ui.reward_notice(p).cloned() {
+        reward_popup(ui, c, p, &notice);
+    } else if let Some((question, action)) = ui.confirm.clone() {
+        if !item_prompt(ui, c, p, &question, &action) {
+            confirm_popup(ui, c, &question, action);
+        }
+    }
+}
+
+/// GetItem buy/sell from a box: the question as a banner, the item's card in
+/// the middle and the two choices under it. False when there is no item card.
+fn item_prompt(
+    ui: &mut OriginalUi,
+    c: &mut Commands,
+    p: &profile::Profile,
+    question: &str,
+    action: &Action,
+) -> bool {
+    // Below txt_title (y 138-192) and above the answer buttons (y 448).
+    let card = [291., 200., 218., 218.];
+    let shown = match action {
+        Action::Buy | Action::Sell | Action::BuyAttachment | Action::SellAttachment => {
+            inventory_ui::prompt_card(ui, c, p, action, card)
+        }
+        _ => false,
+    };
+    if !shown {
+        return false;
+    }
+    // GetItem.setBuy / setSell: `buy` (bt_buyYes/bt_buyNo) or `sell`
+    // (bt_sellYes/bt_sellNo) frame, question in txt_title.
+    let sell = matches!(action, Action::Sell | Action::SellAttachment);
+    let id = if sell {
+        "panel_getitem_sell"
+    } else {
+        "panel_getitem_buy"
+    };
+    getitem_frame(ui, c, id, question);
+    modal_hits(ui);
+    let (yes, no) = if sell {
+        ("bt_sellYes", "bt_sellNo")
+    } else {
+        ("bt_buyYes", "bt_buyNo")
+    };
+    let yes = getitem_button(ui, id, yes, GETITEM_LEFT);
+    let no = getitem_button(ui, id, no, GETITEM_RIGHT);
+    ui.hits.push(Hit {
+        rect: yes,
+        action: Action::Confirmed(Box::new(action.clone())),
+    });
+    ui.hits.push(Hit {
+        rect: no,
+        action: Action::ConfirmNo,
+    });
+    true
+}
+
+/// GetItem.InitBuild `build` frame: question plus bt_build / bt_cancel.
+fn confirm_popup(ui: &mut OriginalUi, c: &mut Commands, question: &str, action: Action) {
+    let id = "panel_getitem_build";
+    getitem_frame(ui, c, id, question);
+    if let Action::Blueprint(weapon_id) = &action {
+        // item2 "blueprint" frame (ItemContainer 2345), as on the reward popup.
+        let key = format!("mission_item_blueprint_{weapon_id}");
+        if let (Some(image), Some(piece)) = (ui.images.get(&key).cloned(), ui.screens.get(&key)) {
+            let scale = (230. / piece.width).min(120. / piece.height);
+            let (w, h) = (piece.width * scale, piece.height * scale);
+            ui.image(c, &image, [391. - w * 0.5, 300. - h * 0.5, w, h], 121.);
+        }
+    }
+    modal_hits(ui);
+    let yes = getitem_button(ui, id, "bt_build", GETITEM_LEFT);
+    let no = getitem_button(ui, id, "bt_cancel", GETITEM_RIGHT);
+    ui.hits.push(Hit {
+        rect: yes,
+        action: Action::Confirmed(Box::new(action)),
+    });
+    ui.hits.push(Hit {
+        rect: no,
+        action: Action::ConfirmNo,
+    });
+}
+
+/// GetItem.InitItem popups queued in SD.mapItem (`get` and `unlock` frames).
+fn reward_popup(
+    ui: &mut OriginalUi,
+    c: &mut Commands,
+    p: &profile::Profile,
+    notice: &profile::RewardNotice,
+) {
+    use profile::RewardNotice as N;
+    let class_name = |id: &str| ClassId::from_id(id).map(|c| c.name()).unwrap_or("Hero");
+    let class_text = |id: &str| {
+        ui.screens
+            .get("new_class_modal")
+            .and_then(|s| s.class_text.get(id))
+            .and_then(|v| v.get("description"))
+            .and_then(|v| v.as_str())
+            .map(String::from)
+    };
+    let item = match notice {
+        N::Item { item_id } => p.item(*item_id).cloned(),
+        N::HeldItem { item } => Some(item.clone()),
+        _ => None,
+    };
+    let (heading, body, icon): (String, String, Option<Handle<Image>>) = match notice {
+        N::Class { class_id } => (
+            format!("New Class: {}!", class_name(class_id)),
+            class_text(class_id).unwrap_or_else(|| {
+                format!("{}s can now be randomly recruited from the Heroes menu!", class_name(class_id))
+            }),
+            class_icon(ui, class_id),
+        ),
+        N::UniqueClass { class_id } => {
+            let name = class_name(class_id);
+            (
+                format!("Unique Hero: {name}!"),
+                format!("A Unique {name} is waiting to be recruited! Recruit a new Hero to gain this special Unique Hero!"),
+                class_icon(ui, class_id),
+            )
+        }
+        N::Hired { hero_id, unique } => {
+            let hero = p.heroes.iter().find(|h| h.id == *hero_id);
+            let name = hero.map(|h| h.name.clone()).unwrap_or_default();
+            let class_id = hero.map(|h| h.class_id.clone()).unwrap_or_default();
+            (
+                format!("{name} recruited!"),
+                if *unique {
+                    format!("{name} is a Unique Hero. As one of the best Heroes in the world, {name} will fight by your side.")
+                } else {
+                    // Stats_Classes desc: the class-modal text minus its
+                    // "...can now be randomly recruited...!" lead sentence.
+                    let desc = class_text(&class_id).unwrap_or_default();
+                    let desc = desc.split_once("! ").map_or(desc.as_str(), |(_, rest)| rest);
+                    format!("Recruited {name}, the {}. {desc}", class_name(&class_id))
+                },
+                class_icon(ui, &class_id),
+            )
+        }
+        N::Gold { amount } => (
+            format!("${amount} earned!"),
+            "You've earned some Funds! You can use them to build blueprints, recruit heroes, or buy/upgrade weapons!".into(),
+            None,
+        ),
+        N::Features => (
+            "Base Expanded!".into(),
+            "You are now able to visit the store, play the slot machine and can upgrade and enhance your weapons!".into(),
+            ui.badges.get("shop").cloned(),
+        ),
+        N::Blueprint { weapon_id } => (
+            format!("{} blueprint Acquired!", gun_type(weapon_id)),
+            "Build this blueprint in the Workshop to unlock it in the store, slot machine, and as random rewards!".into(),
+            blueprint_icon(ui, weapon_id),
+        ),
+        N::Item { .. } | N::HeldItem { .. } => match &item {
+            Some(item) => (
+                // GetItem.setGet: "<gun type> Acquired!".
+                format!("{} Acquired!", gun_type(&item.weapon_id)),
+                if ui.reward_sell_confirm {
+                    format!("Sell {} {} for ${}?", item.rarity_name(), item.weapon_id, item.sell_price())
+                } else {
+                    format!("{} {}  /  LVL {}", item.rarity_name(), item.weapon_id, item.level)
+                },
+                ui.weapon_icon(&item.weapon_id, item.rarity).cloned(),
+            ),
+            None => ("Item Acquired!".into(), String::new(), None),
+        },
+    };
+    // GetItem frames: `get` (bt_take/bt_sell) for a gun, `sell`
+    // (bt_sellYes/No) once Sell was pressed, `unlock` (bt_okay) otherwise.
+    let frame = match (&item, ui.reward_sell_confirm) {
+        (Some(_), true) => "panel_getitem_sell",
+        (Some(_), false) => "panel_getitem_get",
+        (None, _) => "new_class_modal",
+    };
+    let title = if item.is_some() && ui.reward_sell_confirm {
+        body.clone()
+    } else {
+        heading.clone()
+    };
+    getitem_frame(ui, c, frame, &title);
+    if frame == "new_class_modal" {
+        if let (Some(image), Some(piece)) = (
+            ui.images.get("unlock_shine"),
+            ui.screens.get("unlock_shine"),
+        ) {
+            menu_actor::draw_unlock_shine(c, image, piece, ui.animation_tick);
+        }
+    }
+    // GetItem item2 frames from ItemContainer 2345 (exported as mission_item_*):
+    // gold, features, class3 (unique) and blueprint.
+    let source_art = match notice {
+        N::Gold { .. } => Some("mission_item_gold".to_string()),
+        N::Features => Some("mission_item_features".to_string()),
+        N::UniqueClass { class_id } => Some(format!("mission_item_class3_{class_id}")),
+        N::Hired {
+            hero_id,
+            unique: true,
+        } => p
+            .heroes
+            .iter()
+            .find(|h| h.id == *hero_id)
+            .map(|h| format!("mission_item_class3_{}", h.class_id)),
+        N::Blueprint { weapon_id } => Some(format!("mission_item_blueprint_{weapon_id}")),
+        _ => None,
+    }
+    .and_then(|id| {
+        Some((
+            ui.images.get(&id)?.clone(),
+            ui.screens.get(&id)?.width,
+            ui.screens.get(&id)?.height,
+        ))
+    });
+    // GetItem `get`: the gun's ItemBox (item, scale 1.2 about 395.5,338.6);
+    // `unlock`: ItemContainer item2 centred under the shine (391, 243).
+    if let Some(item) = item.as_ref() {
+        inventory_ui::reward_card(ui, c, item, [281., 200., 238., 218.]);
+    } else if let Some((image, w, h)) = source_art {
+        let scale = (230. / w).min(120. / h);
+        let (w, h) = (w * scale, h * scale);
+        ui.image(c, &image, [391. - w * 0.5, 243. - h * 0.5, w, h], 121.);
+    } else if let Some(im) = icon {
+        // item2.classicon (symbol 2034) bounds on the unlock frame.
+        let rect = getitem_button(
+            ui,
+            "new_class_modal",
+            "item2.classicon",
+            [334., 185., 109., 109.],
+        );
+        ui.image(c, &im, rect, 121.);
+    }
+    if item.is_none() {
+        // txt_desc: font 20 (QTypeSquare Book) 18 px, white, centred.
+        ui.source_field(
+            c,
+            "new_class_modal",
+            "txt_desc",
+            wrap(&body, 40),
+            [0., 0.],
+            121.,
+        );
+    }
+    modal_hits(ui);
+    if item.is_some() {
+        // GetItem `get`: bt_take / bt_sell, then bt_sellYes / bt_sellNo.
+        let buttons = if ui.reward_sell_confirm {
+            [
+                ("bt_sellYes", Action::RewardSellConfirm(true)),
+                ("bt_sellNo", Action::RewardSellConfirm(false)),
+            ]
+        } else {
+            [
+                ("bt_take", Action::DismissUnlock),
+                ("bt_sell", Action::RewardSell),
+            ]
+        };
+        for (i, (name, action)) in buttons.into_iter().enumerate() {
+            let rect = getitem_button(
+                ui,
+                frame,
+                name,
+                if i == 0 { GETITEM_LEFT } else { GETITEM_RIGHT },
+            );
+            ui.hits.push(Hit { rect, action });
+        }
+    } else {
+        let rect = getitem_button(ui, frame, "bt_okay", [335.6, 448.4, 108.2, 37.]);
+        ui.hits.push(Hit {
+            rect,
+            action: Action::DismissUnlock,
+        });
+    }
+}
+
+fn class_icon(ui: &OriginalUi, class: &str) -> Option<Handle<Image>> {
+    ui.images
+        .get(&format!("class_large_{class}"))
+        .or_else(|| ui.badges.get(class))
+        .cloned()
+}
+
+/// GetItem.setBlueprint uses item frame "blueprint" with one GunMC, even for
+/// dual weapons; only ItemBox.InitGun switches to the two-gun "gun2" frame
+/// that the derived dual `icon` reproduces. Use the converter's single_icon
+/// when the icon catalog has registered it. (guns.json pictures are not a
+/// substitute: they omit the GunMC `part` layer that blueprints also show.)
+fn blueprint_icon(ui: &OriginalUi, weapon_id: &str) -> Option<Handle<Image>> {
+    ui.icons
+        .get(&weapon_presentation::single_icon_path(weapon_id, 0))
+        .or_else(|| ui.weapon_icon(weapon_id, 0))
+        .cloned()
+}
+
+/// Stats_Guns.getGunType
+fn gun_type(weapon_id: &str) -> &'static str {
+    profile::weapon_definition(weapon_id)
+        .and_then(|w| profile::GUN_TYPE_NAMES.get(w.weapon_type as usize).copied())
+        .unwrap_or("Weapon")
+}
+
+fn wrap(text: &str, max: usize) -> String {
+    let mut result = String::new();
+    let mut count = 0;
+    for word in text.split_whitespace() {
+        if count > 0 && count + word.len() + 1 > max {
+            result.push('\n');
+            count = 0;
+        } else if count > 0 {
+            result.push(' ');
+            count += 1;
+        }
+        result.push_str(word);
+        count += word.len();
+    }
+    result
+}

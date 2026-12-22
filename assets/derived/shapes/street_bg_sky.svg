@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1168" height="812" viewBox="0 0 1168 812"><g transform="translate(0 0)"><g><g transform="matrix(1.0 0.0 0.0 1.0 0.0 0.0)"><g transform="translate(0.0 0.0)"><g transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)">
+    <path d="M0.0 811.55 L0.0 0.0 1168.0 0.0 1168.0 811.55 0.0 811.55" fill="url(#s3456i1_gradient0)" fill-rule="evenodd" stroke="none" />
+  </g>
+  <defs>
+    <linearGradient gradientTransform="matrix(0.0, 0.3244, -1.1602, 0.0, 2183.75, 395.4)" gradientUnits="userSpaceOnUse" id="s3456i1_gradient0" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <stop offset="0.0" stop-color="#2e2c71" />
+      <stop offset="1.0" stop-color="#4b5292" />
+      <stop offset="1.0" stop-color="#68a4e2" />
+      <stop offset="1.0" stop-color="#68a4e2" />
+    </linearGradient>
+  </defs>
+</g></g></g></g></svg>

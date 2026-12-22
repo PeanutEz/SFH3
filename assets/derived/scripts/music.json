@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "menu": {
+    "id": "M_Menu",
+    "name": "Strike Force Heroes 3 menu",
+    "path": "derived/sounds/music_menu.mp3",
+    "source": "scripts/_assets/68_M_Menu.mp3",
+    "sha256": "a60f882d35355d04b2596f3945c2d7a18b0935fb31e7b41649a3839ae2523081"
+  },
+  "tracks": [
+    {
+      "id": "M_Rush",
+      "name": "Rush",
+      "path": "derived/sounds/music_rush.mp3",
+      "source": "scripts/_assets/63_M_Rush.mp3",
+      "sha256": "fb45b85ff4fdbfa1a153c6b4727cf4d42d5f4f63cde59c4cfec7b3938d21a246"
+    },
+    {
+      "id": "M_Rocket",
+      "name": "Rocket Race",
+      "path": "derived/sounds/music_rocket.mp3",
+      "source": "scripts/_assets/53_M_Rocket.mp3",
+      "sha256": "7b504ae0b5e0414b15027dec2095cdc46ad58ac246d40daab239952b211d1cbf"
+    },
+    {
+      "id": "M_Rage",
+      "name": "Relentless Rage",
+      "path": "derived/sounds/music_rage.mp3",
+      "source": "scripts/_assets/54_M_Rage.mp3",
+      "sha256": "b14690a0de88d50813e8c475743525c69a2be38131c04143b877a01d3f0d7332"
+    },
+    {
+      "id": "M_Action",
+      "name": "CTP v1",
+      "path": "derived/sounds/music_action.mp3",
+      "source": "scripts/_assets/55_M_Action.mp3",
+      "sha256": "519a4bb5aff0b0b50e69594e847f03f534262aba5fe071a524e360b3644d5668"
+    },
+    {
+      "id": "M_Epic",
+      "name": "CTP v2",
+      "path": "derived/sounds/music_epic.mp3",
+      "source": "scripts/_assets/64_M_Epic.mp3",
+      "sha256": "39281f979645fffddbef339dec3a6159b3317962d7cc0e0707fc11233747c159"
+    },
+    {
+      "id": "M_Speed",
+      "name": "CTP v3",
+      "path": "derived/sounds/music_speed.mp3",
+      "source": "scripts/_assets/69_M_Speed.mp3",
+      "sha256": "0082be1a97bd068f4b1066c0f90ae4902d3c185a26bf69bee0832fa07eb5e918"
+    }
+  ],
+  "special": [
+    {
+      "id": "M_SFH",
+      "name": "Strike Force Heroes",
+      "path": "derived/sounds/music_sfh.mp3",
+      "source": "scripts/_assets/57_M_SFH.mp3",
+      "sha256": "dbb5b05eff149a7ce9ff4b6ee4d47d3e8f9d77a4e34d5553be0fefa33167d48c"
+    },
+    {
+      "id": "M_French",
+      "name": "French",
+      "path": "derived/sounds/music_french.mp3",
+      "source": "scripts/_assets/56_M_French.mp3",
+      "sha256": "4b80733a3754295b0ad66004a5006f65f148d7ad96bd53d5e12b352f5877e3ae"
+    },
+    {
+      "id": "M_Mute",
+      "name": "Silence",
+      "path": "derived/sounds/music_mute.mp3",
+      "source": "scripts/_assets/150_M_Mute.mp3",
+      "sha256": "558626ff81508968f9c6901c447d56538736a99e11906d4446f2f844a8e90018"
+    }
+  ],
+  "source_song_list": [
+    "M_Rush",
+    "M_Rocket",
+    "M_Rage",
+    "M_Action",
+    "M_Epic",
+    "M_Speed"
+  ],
+  "volume": 0.8,
+  "loop": true,
+  "source": "SH.Init songList/songNames; Stats_Missions scripted song overrides"
+}

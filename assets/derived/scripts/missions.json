@@ -1,0 +1,4200 @@
+{
+  "schema_version": 1,
+  "source_sha256": "87984f7439e1a99fdd35ef216dc1eed4a638a7c401903056de26c44739afacbd",
+  "source": "Stats_Missions.Init + addItem; defaults from Stats_Misc.getGameMode",
+  "missions": [
+    {
+      "id": "mission_01",
+      "index": 0,
+      "number": 1,
+      "source_num": 0,
+      "name": "Mission 1",
+      "challenge": "",
+      "kind": "mission",
+      "map": "factory",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 7,
+      "team1": 1,
+      "team2": 1,
+      "rewards_source": [
+        "gun",
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {
+        "tut1": 1,
+        "raiseLvl": -1
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        7,
+        "",
+        1,
+        1,
+        [
+          "gun",
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        {
+          "tut1": 1,
+          "raiseLvl": -1
+        }
+      ],
+      "unsupported_scripted_features": [
+        "extra:tut1",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 0
+      }
+    },
+    {
+      "id": "mission_02",
+      "index": 1,
+      "number": 2,
+      "source_num": 1,
+      "name": "Mission 2",
+      "challenge": "",
+      "kind": "mission",
+      "map": "frigate",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 2,
+      "team2": 2,
+      "rewards_source": [
+        0,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {
+        "tut2": 1
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        2,
+        2,
+        [
+          0,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        {
+          "tut2": 1
+        }
+      ],
+      "unsupported_scripted_features": [
+        "extra:tut2"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 1
+      }
+    },
+    {
+      "id": "mission_03",
+      "index": 2,
+      "number": 3,
+      "source_num": 2,
+      "name": "Mission 3",
+      "challenge": "",
+      "kind": "mission",
+      "map": "junkyard",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 15,
+      "team1": 2,
+      "team2": 2,
+      "rewards_source": [
+        "features",
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        15,
+        "",
+        2,
+        2,
+        [
+          "features",
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 2
+      }
+    },
+    {
+      "id": "mission_04",
+      "index": 3,
+      "number": 4,
+      "source_num": 3,
+      "name": "Mission 4",
+      "challenge": "",
+      "kind": "mission",
+      "map": "temple",
+      "mode": "tgg",
+      "mode_name": "Team Gun Game",
+      "score": 25,
+      "team1": 3,
+      "team2": 3,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        3,
+        3,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 3
+      }
+    },
+    {
+      "id": "mission_05",
+      "index": 4,
+      "number": 5,
+      "source_num": 0,
+      "name": "Doctors of Doom",
+      "challenge": "Doctors of Doom",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 15,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "med",
+        "random2",
+        "$med"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "eMed",
+          "name": "",
+          "extra": {
+            "permRegen": 1,
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eMed",
+          "name": "",
+          "extra": {
+            "permRegen": 1,
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eMed",
+          "name": "",
+          "extra": {
+            "permRegen": 1,
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eMed",
+          "name": "",
+          "extra": {
+            "permRegen": 1,
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eMed",
+          "name": "",
+          "extra": {
+            "permRegen": 1,
+            "statMod": 0.2
+          }
+        }
+      ],
+      "description": "Enemies have Super Healing",
+      "extra": {
+        "raiseLvl": 2
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "Doctors of Doom",
+        "tdm",
+        15,
+        "street",
+        5,
+        5,
+        [
+          "med",
+          "random2",
+          "$med"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "eMed",
+            "name": "",
+            "extra": {
+              "permRegen": 1,
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eMed",
+            "name": "",
+            "extra": {
+              "permRegen": 1,
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eMed",
+            "name": "",
+            "extra": {
+              "permRegen": 1,
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eMed",
+            "name": "",
+            "extra": {
+              "permRegen": 1,
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eMed",
+            "name": "",
+            "extra": {
+              "permRegen": 1,
+              "statMod": 0.2
+            }
+          }
+        ],
+        "Enemies have Super Healing",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 4
+      }
+    },
+    {
+      "id": "mission_06",
+      "index": 5,
+      "number": 6,
+      "source_num": 4,
+      "name": "Mission 5",
+      "challenge": "",
+      "kind": "mission",
+      "map": "canyon",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 3,
+      "team2": 3,
+      "rewards_source": [
+        -1,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        3,
+        3,
+        [
+          -1,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 5
+      }
+    },
+    {
+      "id": "mission_07",
+      "index": 6,
+      "number": 7,
+      "source_num": 5,
+      "name": "Mission 6",
+      "challenge": "",
+      "kind": "mission",
+      "map": "frigate",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 4,
+      "team2": 4,
+      "rewards_source": [
+        "jug",
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        4,
+        4,
+        [
+          "jug",
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 6
+      }
+    },
+    {
+      "id": "mission_08",
+      "index": 7,
+      "number": 8,
+      "source_num": 6,
+      "name": "Mission 7",
+      "challenge": "",
+      "kind": "mission",
+      "map": "gorge",
+      "mode": "one",
+      "mode_name": "One Man Army",
+      "score": 10,
+      "team1": 1,
+      "team2": 7,
+      "rewards_source": [
+        -1,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        4,
+        4,
+        [
+          -1,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 7
+      }
+    },
+    {
+      "id": "mission_09",
+      "index": 8,
+      "number": 9,
+      "source_num": 7,
+      "name": "Mission 8",
+      "challenge": "",
+      "kind": "mission",
+      "map": "forest",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 8
+      }
+    },
+    {
+      "id": "mission_10",
+      "index": 9,
+      "number": 10,
+      "source_num": 1,
+      "name": "Reverse Perfection",
+      "challenge": "Reverse Perfection",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "gg",
+      "mode_name": "Gun Game",
+      "score": 25,
+      "team1": 1,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "$gun"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        },
+        {
+          "class": "",
+          "specific": "",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        },
+        {
+          "class": "",
+          "specific": "",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        },
+        {
+          "class": "",
+          "specific": "",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        },
+        {
+          "class": "",
+          "specific": "",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        }
+      ],
+      "description": "Gun Game, custom weapons",
+      "extra": {
+        "gungame": "reverse",
+        "raiseLvl": 2
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "Reverse Perfection",
+        "gg",
+        25,
+        "street",
+        1,
+        5,
+        [
+          "random2",
+          "random2",
+          "$gun"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          },
+          {
+            "class": "",
+            "specific": "",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          },
+          {
+            "class": "",
+            "specific": "",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          },
+          {
+            "class": "",
+            "specific": "",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          },
+          {
+            "class": "",
+            "specific": "",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          }
+        ],
+        "Gun Game, custom weapons",
+        null,
+        {
+          "gungame": "reverse"
+        }
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "extra:gungame",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 9
+      }
+    },
+    {
+      "id": "mission_11",
+      "index": 10,
+      "number": 11,
+      "source_num": 8,
+      "name": "Mission 9",
+      "challenge": "",
+      "kind": "mission",
+      "map": "temple",
+      "mode": "gg",
+      "mode_name": "Gun Game",
+      "score": 15,
+      "team1": 1,
+      "team2": 7,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 10
+      }
+    },
+    {
+      "id": "mission_12",
+      "index": 11,
+      "number": 12,
+      "source_num": 9,
+      "name": "Mission 10",
+      "challenge": "",
+      "kind": "mission",
+      "map": "caves",
+      "mode": "tgg",
+      "mode_name": "Team Gun Game",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 11
+      }
+    },
+    {
+      "id": "mission_13",
+      "index": 12,
+      "number": 13,
+      "source_num": 10,
+      "name": "Mission 11",
+      "challenge": "",
+      "kind": "mission",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 12
+      }
+    },
+    {
+      "id": "mission_14",
+      "index": 13,
+      "number": 14,
+      "source_num": 11,
+      "name": "Mission 12",
+      "challenge": "",
+      "kind": "mission",
+      "map": "forest",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 13
+      }
+    },
+    {
+      "id": "mission_15",
+      "index": 14,
+      "number": 15,
+      "source_num": 2,
+      "name": "Ninja Nights",
+      "challenge": "Ninja Nights",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 10,
+      "team1": 4,
+      "team2": 4,
+      "rewards_source": [
+        "nin",
+        "random2",
+        "$nin"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "eNin",
+          "name": "",
+          "extra": {
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eNin",
+          "name": "",
+          "extra": {
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eNin",
+          "name": "",
+          "extra": {
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eNin",
+          "name": "",
+          "extra": {
+            "statMod": 0.2
+          }
+        }
+      ],
+      "description": "Enemies are Invisible",
+      "extra": {
+        "raiseLvl": 2
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "Ninja Nights",
+        "tdm",
+        10,
+        "street",
+        4,
+        4,
+        [
+          "nin",
+          "random2",
+          "$nin"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "eNin",
+            "name": "",
+            "extra": {
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eNin",
+            "name": "",
+            "extra": {
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eNin",
+            "name": "",
+            "extra": {
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eNin",
+            "name": "",
+            "extra": {
+              "statMod": 0.2
+            }
+          }
+        ],
+        "Enemies are Invisible",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 14
+      }
+    },
+    {
+      "id": "mission_16",
+      "index": 15,
+      "number": 16,
+      "source_num": 12,
+      "name": "Mission 13",
+      "challenge": "",
+      "kind": "mission",
+      "map": "caves",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 15
+      }
+    },
+    {
+      "id": "mission_17",
+      "index": 16,
+      "number": 17,
+      "source_num": 13,
+      "name": "Mission 14",
+      "challenge": "",
+      "kind": "mission",
+      "map": "junkyard",
+      "mode": "tgg",
+      "mode_name": "Team Gun Game",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 16
+      }
+    },
+    {
+      "id": "mission_18",
+      "index": 17,
+      "number": 18,
+      "source_num": 14,
+      "name": "Mission 15",
+      "challenge": "",
+      "kind": "mission",
+      "map": "construction",
+      "mode": "one",
+      "mode_name": "One Man Army",
+      "score": 10,
+      "team1": 1,
+      "team2": 7,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 17
+      }
+    },
+    {
+      "id": "mission_19",
+      "index": 18,
+      "number": 19,
+      "source_num": 15,
+      "name": "Mission 16",
+      "challenge": "",
+      "kind": "mission",
+      "map": "cqc",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 18
+      }
+    },
+    {
+      "id": "mission_20",
+      "index": 19,
+      "number": 20,
+      "source_num": 3,
+      "name": "Raze Protocol",
+      "challenge": "Raze Protocol",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 10,
+      "team1": 4,
+      "team2": 4,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "skills": {
+              "turret1": 1,
+              "turret2": 1,
+              "coating": 1,
+              "energy": 1,
+              "proof": 1,
+              "boots": 1,
+              "gunplay": 1,
+              "inspire": 1,
+              "magnet": 1,
+              "assist": 1,
+              "deflect": 1,
+              "bomb": 1,
+              "aura": 1,
+              "love": 1,
+              "stealth": 1,
+              "dodge": 1
+            }
+          }
+        },
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "skills": {
+              "turret1": 1,
+              "turret2": 1,
+              "coating": 1,
+              "energy": 1,
+              "proof": 1,
+              "boots": 1,
+              "gunplay": 1,
+              "inspire": 1,
+              "magnet": 1,
+              "assist": 1,
+              "deflect": 1,
+              "bomb": 1,
+              "aura": 1,
+              "love": 1,
+              "stealth": 1,
+              "dodge": 1
+            }
+          }
+        },
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "skills": {
+              "turret1": 1,
+              "turret2": 1,
+              "coating": 1,
+              "energy": 1,
+              "proof": 1,
+              "boots": 1,
+              "gunplay": 1,
+              "inspire": 1,
+              "magnet": 1,
+              "assist": 1,
+              "deflect": 1,
+              "bomb": 1,
+              "aura": 1,
+              "love": 1,
+              "stealth": 1,
+              "dodge": 1
+            }
+          }
+        },
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "skills": {
+              "turret1": 1,
+              "turret2": 1,
+              "coating": 1,
+              "energy": 1,
+              "proof": 1,
+              "boots": 1,
+              "gunplay": 1,
+              "inspire": 1,
+              "magnet": 1,
+              "assist": 1,
+              "deflect": 1,
+              "bomb": 1,
+              "aura": 1,
+              "love": 1,
+              "stealth": 1,
+              "dodge": 1
+            }
+          }
+        }
+      ],
+      "description": "Everyone has ALL possible traits",
+      "extra": {
+        "raiseLvl": 2
+      },
+      "squad_extra": {
+        "skills": {
+          "turret1": 1,
+          "turret2": 1,
+          "coating": 1,
+          "energy": 1,
+          "proof": 1,
+          "boots": 1,
+          "gunplay": 1,
+          "inspire": 1,
+          "magnet": 1,
+          "assist": 1,
+          "deflect": 1,
+          "bomb": 1,
+          "aura": 1,
+          "love": 1,
+          "stealth": 1,
+          "dodge": 1
+        }
+      },
+      "source_arguments": [
+        "Raze Protocol",
+        "tdm",
+        10,
+        "street",
+        4,
+        4,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "skills": {
+                "turret1": 1,
+                "turret2": 1,
+                "coating": 1,
+                "energy": 1,
+                "proof": 1,
+                "boots": 1,
+                "gunplay": 1,
+                "inspire": 1,
+                "magnet": 1,
+                "assist": 1,
+                "deflect": 1,
+                "bomb": 1,
+                "aura": 1,
+                "love": 1,
+                "stealth": 1,
+                "dodge": 1
+              }
+            }
+          },
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "skills": {
+                "turret1": 1,
+                "turret2": 1,
+                "coating": 1,
+                "energy": 1,
+                "proof": 1,
+                "boots": 1,
+                "gunplay": 1,
+                "inspire": 1,
+                "magnet": 1,
+                "assist": 1,
+                "deflect": 1,
+                "bomb": 1,
+                "aura": 1,
+                "love": 1,
+                "stealth": 1,
+                "dodge": 1
+              }
+            }
+          },
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "skills": {
+                "turret1": 1,
+                "turret2": 1,
+                "coating": 1,
+                "energy": 1,
+                "proof": 1,
+                "boots": 1,
+                "gunplay": 1,
+                "inspire": 1,
+                "magnet": 1,
+                "assist": 1,
+                "deflect": 1,
+                "bomb": 1,
+                "aura": 1,
+                "love": 1,
+                "stealth": 1,
+                "dodge": 1
+              }
+            }
+          },
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "skills": {
+                "turret1": 1,
+                "turret2": 1,
+                "coating": 1,
+                "energy": 1,
+                "proof": 1,
+                "boots": 1,
+                "gunplay": 1,
+                "inspire": 1,
+                "magnet": 1,
+                "assist": 1,
+                "deflect": 1,
+                "bomb": 1,
+                "aura": 1,
+                "love": 1,
+                "stealth": 1,
+                "dodge": 1
+              }
+            }
+          }
+        ],
+        "Everyone has ALL possible traits",
+        {
+          "skills": {
+            "turret1": 1,
+            "turret2": 1,
+            "coating": 1,
+            "energy": 1,
+            "proof": 1,
+            "boots": 1,
+            "gunplay": 1,
+            "inspire": 1,
+            "magnet": 1,
+            "assist": 1,
+            "deflect": 1,
+            "bomb": 1,
+            "aura": 1,
+            "love": 1,
+            "stealth": 1,
+            "dodge": 1
+          }
+        },
+        null
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "squad_traits",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 19
+      }
+    },
+    {
+      "id": "mission_21",
+      "index": 20,
+      "number": 21,
+      "source_num": 16,
+      "name": "Mission 17",
+      "challenge": "",
+      "kind": "mission",
+      "map": "factory",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 20
+      }
+    },
+    {
+      "id": "mission_22",
+      "index": 21,
+      "number": 22,
+      "source_num": 17,
+      "name": "Mission 18",
+      "challenge": "",
+      "kind": "mission",
+      "map": "forest",
+      "mode": "tgg",
+      "mode_name": "Team Gun Game",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 21
+      }
+    },
+    {
+      "id": "mission_23",
+      "index": 22,
+      "number": 23,
+      "source_num": 18,
+      "name": "Mission 19",
+      "challenge": "",
+      "kind": "mission",
+      "map": "volcano",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 22
+      }
+    },
+    {
+      "id": "mission_24",
+      "index": 23,
+      "number": 24,
+      "source_num": 19,
+      "name": "Mission 20",
+      "challenge": "",
+      "kind": "mission",
+      "map": "forest",
+      "mode": "gg",
+      "mode_name": "Gun Game",
+      "score": 15,
+      "team1": 1,
+      "team2": 7,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 23
+      }
+    },
+    {
+      "id": "mission_25",
+      "index": 24,
+      "number": 25,
+      "source_num": 4,
+      "name": "Rocket Race 4.0",
+      "challenge": "Rocket Race 4.0",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "gg",
+      "mode_name": "Gun Game",
+      "score": 20,
+      "team1": 1,
+      "team2": 5,
+      "rewards_source": [
+        "mer",
+        "random2",
+        "$mer"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "eMer",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        },
+        {
+          "class": "",
+          "specific": "eMer",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        },
+        {
+          "class": "",
+          "specific": "eMer",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        },
+        {
+          "class": "",
+          "specific": "eMer",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        },
+        {
+          "class": "",
+          "specific": "eMer",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.4
+          }
+        }
+      ],
+      "description": "Like Gun Game, but more Boom!",
+      "extra": {
+        "gungame": "rocket",
+        "raiseLvl": 2
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "Rocket Race 4.0",
+        "gg",
+        20,
+        "street",
+        1,
+        5,
+        [
+          "mer",
+          "random2",
+          "$mer"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "eMer",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          },
+          {
+            "class": "",
+            "specific": "eMer",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          },
+          {
+            "class": "",
+            "specific": "eMer",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          },
+          {
+            "class": "",
+            "specific": "eMer",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          },
+          {
+            "class": "",
+            "specific": "eMer",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.4
+            }
+          }
+        ],
+        "Like Gun Game, but more Boom!",
+        null,
+        {
+          "gungame": "rocket"
+        }
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "extra:gungame",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 24
+      }
+    },
+    {
+      "id": "mission_26",
+      "index": 25,
+      "number": 26,
+      "source_num": 20,
+      "name": "Mission 21",
+      "challenge": "",
+      "kind": "mission",
+      "map": "temple",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 25
+      }
+    },
+    {
+      "id": "mission_27",
+      "index": 26,
+      "number": 27,
+      "source_num": 21,
+      "name": "Mission 22",
+      "challenge": "",
+      "kind": "mission",
+      "map": "factory",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 26
+      }
+    },
+    {
+      "id": "mission_28",
+      "index": 27,
+      "number": 28,
+      "source_num": 22,
+      "name": "Mission 23",
+      "challenge": "",
+      "kind": "mission",
+      "map": "volcano",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 27
+      }
+    },
+    {
+      "id": "mission_29",
+      "index": 28,
+      "number": 29,
+      "source_num": 23,
+      "name": "Mission 24",
+      "challenge": "",
+      "kind": "mission",
+      "map": "caves",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 28
+      }
+    },
+    {
+      "id": "mission_30",
+      "index": 29,
+      "number": 30,
+      "source_num": 5,
+      "name": "Going Streaking!",
+      "challenge": "Going Streaking!",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 10,
+      "team1": 4,
+      "team2": 4,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "$eng"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.2
+          }
+        }
+      ],
+      "description": "All Killstreaks are earned 2x quicker",
+      "extra": {
+        "raiseLvl": 2
+      },
+      "squad_extra": {
+        "skills": {
+          "streak_": 1
+        }
+      },
+      "source_arguments": [
+        "Going Streaking!",
+        "tdm",
+        10,
+        "street",
+        4,
+        4,
+        [
+          "random2",
+          "random2",
+          "$eng"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.2
+            }
+          }
+        ],
+        "All Killstreaks are earned 2x quicker",
+        {
+          "skills": {
+            "streak_": 1
+          }
+        },
+        null
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "squad_traits",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 29
+      }
+    },
+    {
+      "id": "mission_31",
+      "index": 30,
+      "number": 31,
+      "source_num": 24,
+      "name": "Mission 25",
+      "challenge": "",
+      "kind": "mission",
+      "map": "junkyard",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 30
+      }
+    },
+    {
+      "id": "mission_32",
+      "index": 31,
+      "number": 32,
+      "source_num": 25,
+      "name": "Mission 26",
+      "challenge": "",
+      "kind": "mission",
+      "map": "cavesb",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 31
+      }
+    },
+    {
+      "id": "mission_33",
+      "index": 32,
+      "number": 33,
+      "source_num": 26,
+      "name": "Mission 27",
+      "challenge": "",
+      "kind": "mission",
+      "map": "construction",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 32
+      }
+    },
+    {
+      "id": "mission_34",
+      "index": 33,
+      "number": 34,
+      "source_num": 27,
+      "name": "Mission 28",
+      "challenge": "",
+      "kind": "mission",
+      "map": "cavesb",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 33
+      }
+    },
+    {
+      "id": "mission_35",
+      "index": 34,
+      "number": 35,
+      "source_num": 6,
+      "name": "Watch Your Back",
+      "challenge": "Watch Your Back",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 15,
+      "team1": 1,
+      "team2": 5,
+      "rewards_source": [
+        "sni",
+        "random2",
+        "$sni"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "eSni",
+          "name": "",
+          "extra": {
+            "kills": 2,
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eSni",
+          "name": "",
+          "extra": {
+            "kills": 2,
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eSni",
+          "name": "",
+          "extra": {
+            "kills": 2,
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eSni",
+          "name": "",
+          "extra": {
+            "kills": 3,
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "eSni",
+          "name": "",
+          "extra": {
+            "kills": 3,
+            "statMod": 0.2
+          }
+        }
+      ],
+      "description": "You are Invisible",
+      "extra": {
+        "raiseLvl": 2
+      },
+      "squad_extra": {
+        "skills": {
+          "stealth_": 1
+        }
+      },
+      "source_arguments": [
+        "Watch Your Back",
+        "tdm",
+        15,
+        "street",
+        1,
+        5,
+        [
+          "sni",
+          "random2",
+          "$sni"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "eSni",
+            "name": "",
+            "extra": {
+              "kills": 2,
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eSni",
+            "name": "",
+            "extra": {
+              "kills": 2,
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eSni",
+            "name": "",
+            "extra": {
+              "kills": 2,
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eSni",
+            "name": "",
+            "extra": {
+              "kills": 3,
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "eSni",
+            "name": "",
+            "extra": {
+              "kills": 3,
+              "statMod": 0.2
+            }
+          }
+        ],
+        "You are Invisible",
+        {
+          "skills": {
+            "stealth_": 1
+          }
+        },
+        null
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "squad_traits",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 34
+      }
+    },
+    {
+      "id": "mission_36",
+      "index": 35,
+      "number": 36,
+      "source_num": 28,
+      "name": "Mission 29",
+      "challenge": "",
+      "kind": "mission",
+      "map": "temple",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 35
+      }
+    },
+    {
+      "id": "mission_37",
+      "index": 36,
+      "number": 37,
+      "source_num": 29,
+      "name": "Mission 30",
+      "challenge": "",
+      "kind": "mission",
+      "map": "factory",
+      "mode": "one",
+      "mode_name": "One Man Army",
+      "score": 10,
+      "team1": 1,
+      "team2": 7,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 36
+      }
+    },
+    {
+      "id": "mission_38",
+      "index": 37,
+      "number": 38,
+      "source_num": 30,
+      "name": "Mission 31",
+      "challenge": "",
+      "kind": "mission",
+      "map": "volcano",
+      "mode": "tgg",
+      "mode_name": "Team Gun Game",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 37
+      }
+    },
+    {
+      "id": "mission_39",
+      "index": 38,
+      "number": 39,
+      "source_num": 31,
+      "name": "Mission 32",
+      "challenge": "",
+      "kind": "mission",
+      "map": "forest",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 38
+      }
+    },
+    {
+      "id": "mission_40",
+      "index": 39,
+      "number": 40,
+      "source_num": 7,
+      "name": "The Hitman",
+      "challenge": "The Hitman",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 10,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "$jug"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "enemy",
+          "name": "",
+          "extra": {
+            "statMod": 0.2
+          }
+        },
+        {
+          "class": "",
+          "specific": "hitman",
+          "name": "",
+          "extra": {
+            "statMod": 2,
+            "raiseLvl": 5,
+            "scale": 0.5
+          }
+        }
+      ],
+      "description": "Beware the Hitman",
+      "extra": {
+        "raiseLvl": 2
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "The Hitman",
+        "tdm",
+        10,
+        "street",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "$jug"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "enemy",
+            "name": "",
+            "extra": {
+              "statMod": 0.2
+            }
+          },
+          {
+            "class": "",
+            "specific": "hitman",
+            "name": "",
+            "extra": {
+              "statMod": 2,
+              "raiseLvl": 5,
+              "scale": 0.5
+            }
+          }
+        ],
+        "Beware the Hitman",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 39
+      }
+    },
+    {
+      "id": "mission_41",
+      "index": 40,
+      "number": 41,
+      "source_num": 32,
+      "name": "Mission 33",
+      "challenge": "",
+      "kind": "mission",
+      "map": "frigate",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 40
+      }
+    },
+    {
+      "id": "mission_42",
+      "index": 41,
+      "number": 42,
+      "source_num": 33,
+      "name": "Mission 34",
+      "challenge": "",
+      "kind": "mission",
+      "map": "gorge",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 41
+      }
+    },
+    {
+      "id": "mission_43",
+      "index": 42,
+      "number": 43,
+      "source_num": 34,
+      "name": "Mission 35",
+      "challenge": "",
+      "kind": "mission",
+      "map": "caves",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 42
+      }
+    },
+    {
+      "id": "mission_44",
+      "index": 43,
+      "number": 44,
+      "source_num": 35,
+      "name": "Mission 36",
+      "challenge": "",
+      "kind": "mission",
+      "map": "volcano",
+      "mode": "dm",
+      "mode_name": "Deathmatch",
+      "score": 10,
+      "team1": 1,
+      "team2": 7,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 43
+      }
+    },
+    {
+      "id": "mission_45",
+      "index": 44,
+      "number": 45,
+      "source_num": 8,
+      "name": "Elemental Fury",
+      "challenge": "Elemental Fury",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 10,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "eli",
+        "random2",
+        "$eli"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "eEli0",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.25
+          }
+        },
+        {
+          "class": "",
+          "specific": "eEli1",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.25
+          }
+        },
+        {
+          "class": "",
+          "specific": "eEli2",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.25
+          }
+        },
+        {
+          "class": "",
+          "specific": "eEli3",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.25
+          }
+        },
+        {
+          "class": "",
+          "specific": "eEli4",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.25
+          }
+        }
+      ],
+      "description": "Face a team of Powerful Elites",
+      "extra": {
+        "raiseLvl": 2
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "Elemental Fury",
+        "tdm",
+        10,
+        "street",
+        5,
+        5,
+        [
+          "eli",
+          "random2",
+          "$eli"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "eEli0",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.25
+            }
+          },
+          {
+            "class": "",
+            "specific": "eEli1",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.25
+            }
+          },
+          {
+            "class": "",
+            "specific": "eEli2",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.25
+            }
+          },
+          {
+            "class": "",
+            "specific": "eEli3",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.25
+            }
+          },
+          {
+            "class": "",
+            "specific": "eEli4",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.25
+            }
+          }
+        ],
+        "Face a team of Powerful Elites",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 44
+      }
+    },
+    {
+      "id": "mission_46",
+      "index": 45,
+      "number": 46,
+      "source_num": 36,
+      "name": "Mission 37",
+      "challenge": "",
+      "kind": "mission",
+      "map": "canyon",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 45
+      }
+    },
+    {
+      "id": "mission_47",
+      "index": 46,
+      "number": 47,
+      "source_num": 37,
+      "name": "Mission 38",
+      "challenge": "",
+      "kind": "mission",
+      "map": "volcano",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 46
+      }
+    },
+    {
+      "id": "mission_48",
+      "index": 47,
+      "number": 48,
+      "source_num": 38,
+      "name": "Mission 39",
+      "challenge": "",
+      "kind": "mission",
+      "map": "cavesb",
+      "mode": "tgg",
+      "mode_name": "Team Gun Game",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 47
+      }
+    },
+    {
+      "id": "mission_49",
+      "index": 48,
+      "number": 49,
+      "source_num": 39,
+      "name": "Mission 40",
+      "challenge": "",
+      "kind": "mission",
+      "map": "canyon",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 48
+      }
+    },
+    {
+      "id": "mission_50",
+      "index": 49,
+      "number": 50,
+      "source_num": 9,
+      "name": "Next Generation",
+      "challenge": "Next Generation",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 10,
+      "team1": 5,
+      "team2": 4,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "$nin",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak__": 1
+            },
+            "statMod": 0.3
+          }
+        },
+        {
+          "class": "",
+          "specific": "$med",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak__": 1
+            },
+            "statMod": 0.3
+          }
+        },
+        {
+          "class": "",
+          "specific": "$gun",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak__": 1
+            },
+            "statMod": 0.3
+          }
+        },
+        {
+          "class": "",
+          "specific": "$eli",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak__": 1
+            },
+            "statMod": 0.3
+          }
+        }
+      ],
+      "description": "The Best of the Best",
+      "extra": {
+        "raiseLvl": 3
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "Next Generation",
+        "tdm",
+        10,
+        "street",
+        5,
+        4,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "$nin",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak__": 1
+              },
+              "statMod": 0.3
+            }
+          },
+          {
+            "class": "",
+            "specific": "$med",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak__": 1
+              },
+              "statMod": 0.3
+            }
+          },
+          {
+            "class": "",
+            "specific": "$gun",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak__": 1
+              },
+              "statMod": 0.3
+            }
+          },
+          {
+            "class": "",
+            "specific": "$eli",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak__": 1
+              },
+              "statMod": 0.3
+            }
+          }
+        ],
+        "The Best of the Best",
+        null,
+        {
+          "raiseLvl": 3
+        }
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 49
+      }
+    },
+    {
+      "id": "mission_51",
+      "index": 50,
+      "number": 51,
+      "source_num": 40,
+      "name": "Mission 41",
+      "challenge": "",
+      "kind": "mission",
+      "map": "gorge",
+      "mode": "tgg",
+      "mode_name": "Team Gun Game",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 50
+      }
+    },
+    {
+      "id": "mission_52",
+      "index": 51,
+      "number": 52,
+      "source_num": 41,
+      "name": "Mission 42",
+      "challenge": "",
+      "kind": "mission",
+      "map": "junkyard",
+      "mode": "ctf",
+      "mode_name": "Capture the Flag",
+      "score": 3,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 51
+      }
+    },
+    {
+      "id": "mission_53",
+      "index": 52,
+      "number": 53,
+      "source_num": 42,
+      "name": "Mission 43",
+      "challenge": "",
+      "kind": "mission",
+      "map": "temple",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 52
+      }
+    },
+    {
+      "id": "mission_54",
+      "index": 53,
+      "number": 54,
+      "source_num": 43,
+      "name": "Mission 44",
+      "challenge": "",
+      "kind": "mission",
+      "map": "street",
+      "mode": "tgg",
+      "mode_name": "Team Gun Game",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 53
+      }
+    },
+    {
+      "id": "mission_55",
+      "index": 54,
+      "number": 55,
+      "source_num": 10,
+      "name": "Veteran Heroes",
+      "challenge": "Veteran Heroes",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 10,
+      "team1": 5,
+      "team2": 4,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "$eng",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.5
+          }
+        },
+        {
+          "class": "",
+          "specific": "$sni",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.5
+          }
+        },
+        {
+          "class": "",
+          "specific": "$jug",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.5
+          }
+        },
+        {
+          "class": "",
+          "specific": "$mer",
+          "name": "",
+          "extra": {
+            "skills": {
+              "streak_": 1
+            },
+            "statMod": 0.5
+          }
+        }
+      ],
+      "description": "Defeat the OG Heroes",
+      "extra": {
+        "raiseLvl": 3
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "Veteran Heroes",
+        "tdm",
+        10,
+        "street",
+        5,
+        4,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "$eng",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.5
+            }
+          },
+          {
+            "class": "",
+            "specific": "$sni",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.5
+            }
+          },
+          {
+            "class": "",
+            "specific": "$jug",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.5
+            }
+          },
+          {
+            "class": "",
+            "specific": "$mer",
+            "name": "",
+            "extra": {
+              "skills": {
+                "streak_": 1
+              },
+              "statMod": 0.5
+            }
+          }
+        ],
+        "Defeat the OG Heroes",
+        null,
+        {
+          "raiseLvl": 3
+        }
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "extra:raiseLvl"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 54
+      }
+    },
+    {
+      "id": "mission_56",
+      "index": 55,
+      "number": 56,
+      "source_num": 44,
+      "name": "Mission 45",
+      "challenge": "",
+      "kind": "mission",
+      "map": "construction",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 55
+      }
+    },
+    {
+      "id": "mission_57",
+      "index": 56,
+      "number": 57,
+      "source_num": 45,
+      "name": "Mission 46",
+      "challenge": "",
+      "kind": "mission",
+      "map": "canyon",
+      "mode": "tgg",
+      "mode_name": "Team Gun Game",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        -1,
+        -1,
+        -1
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          -1,
+          -1,
+          -1
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 56
+      }
+    },
+    {
+      "id": "mission_58",
+      "index": 57,
+      "number": 58,
+      "source_num": 46,
+      "name": "Mission 47",
+      "challenge": "",
+      "kind": "mission",
+      "map": "cavesb",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        0,
+        0,
+        0
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          0,
+          0,
+          0
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 57
+      }
+    },
+    {
+      "id": "mission_59",
+      "index": 58,
+      "number": 59,
+      "source_num": 47,
+      "name": "Mission 48",
+      "challenge": "",
+      "kind": "mission",
+      "map": "gorge",
+      "mode": "dom",
+      "mode_name": "Domination",
+      "score": 50,
+      "team1": 5,
+      "team2": 5,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": null,
+      "description": "",
+      "extra": {},
+      "squad_extra": {},
+      "source_arguments": [
+        "",
+        "",
+        0,
+        "",
+        5,
+        5,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        null,
+        "",
+        null,
+        null
+      ],
+      "unsupported_scripted_features": [],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 58
+      }
+    },
+    {
+      "id": "mission_60",
+      "index": 59,
+      "number": 60,
+      "source_num": 11,
+      "name": "Devs de la muerte",
+      "challenge": "Devs de la muerte",
+      "kind": "challenge",
+      "map": "street",
+      "mode": "tdm",
+      "mode_name": "Team Deathmatch",
+      "score": 25,
+      "team1": 2,
+      "team2": 2,
+      "rewards_source": [
+        "random2",
+        "random2",
+        "random2"
+      ],
+      "units": [
+        {
+          "class": "",
+          "specific": "justin",
+          "name": "",
+          "extra": {
+            "statMod": 1,
+            "skills": {
+              "streak_": 1,
+              "turret1": 1,
+              "turret2": 1,
+              "coating": 1,
+              "energy": 1,
+              "proof": 1,
+              "boots": 1,
+              "gunplay": 1,
+              "inspire": 1,
+              "magnet": 1,
+              "assist": 1,
+              "deflect": 1,
+              "bomb": 1,
+              "aura": 1,
+              "love": 1,
+              "dodge": 1
+            }
+          }
+        },
+        {
+          "class": "",
+          "specific": "mike",
+          "name": "",
+          "extra": {
+            "statMod": 1,
+            "skills": {
+              "streak_": 1,
+              "turret1": 1,
+              "turret2": 1,
+              "coating": 1,
+              "energy": 1,
+              "proof": 1,
+              "boots": 1,
+              "gunplay": 1,
+              "inspire": 1,
+              "magnet": 1,
+              "assist": 1,
+              "deflect": 1,
+              "bomb": 1,
+              "aura": 1,
+              "love": 1,
+              "dodge": 1
+            }
+          }
+        }
+      ],
+      "description": "Defeat the Developers",
+      "extra": {
+        "raiseLvl": 5,
+        "developers": {},
+        "song": {
+          "source_identifier": "M_SFH"
+        }
+      },
+      "squad_extra": {},
+      "source_arguments": [
+        "Devs de la muerte",
+        "tdm",
+        25,
+        "street",
+        2,
+        2,
+        [
+          "random2",
+          "random2",
+          "random2"
+        ],
+        [
+          {
+            "class": "",
+            "specific": "justin",
+            "name": "",
+            "extra": {
+              "statMod": 1,
+              "skills": {
+                "streak_": 1,
+                "turret1": 1,
+                "turret2": 1,
+                "coating": 1,
+                "energy": 1,
+                "proof": 1,
+                "boots": 1,
+                "gunplay": 1,
+                "inspire": 1,
+                "magnet": 1,
+                "assist": 1,
+                "deflect": 1,
+                "bomb": 1,
+                "aura": 1,
+                "love": 1,
+                "dodge": 1
+              }
+            }
+          },
+          {
+            "class": "",
+            "specific": "mike",
+            "name": "",
+            "extra": {
+              "statMod": 1,
+              "skills": {
+                "streak_": 1,
+                "turret1": 1,
+                "turret2": 1,
+                "coating": 1,
+                "energy": 1,
+                "proof": 1,
+                "boots": 1,
+                "gunplay": 1,
+                "inspire": 1,
+                "magnet": 1,
+                "assist": 1,
+                "deflect": 1,
+                "bomb": 1,
+                "aura": 1,
+                "love": 1,
+                "dodge": 1
+              }
+            }
+          }
+        ],
+        "Defeat the Developers",
+        null,
+        {
+          "raiseLvl": 5,
+          "developers": {},
+          "song": {
+            "source_identifier": "M_SFH"
+          }
+        }
+      ],
+      "unsupported_scripted_features": [
+        "enemy_presets_and_traits",
+        "extra:raiseLvl",
+        "extra:developers",
+        "extra:song"
+      ],
+      "source": {
+        "file": "scripts/Stats_Missions.as",
+        "add_item_index": 59
+      }
+    }
+  ],
+  "mission_count": 48,
+  "challenge_count": 12,
+  "unused_source_map_presets": [
+    {
+      "mode": "tgg",
+      "map": "frigate"
+    },
+    {
+      "mode": "tgg",
+      "map": "cqc"
+    },
+    {
+      "mode": "dm",
+      "map": "canyon"
+    },
+    {
+      "mode": "dom",
+      "map": "construction"
+    }
+  ],
+  "limitations": [
+    "Challenge names, map, mode, score, team sizes, descriptions and declarative enemy/trait records come from original source.",
+    "Ordinary missions are unnamed in source; Mission N is their source ordinal presentation.",
+    "Rewards retain source declarations; random rewards and level-dependent cash are not pre-rolled.",
+    "Scripted tutorial flags, enemy presets, traits and special challenges require runtime support; unsupported_scripted_features enumerates each dependency.",
+    "Date-dependent daily mission is not frozen into this catalog."
+  ]
+}

@@ -1,0 +1,7 @@
+/target/
+/.cache/
+/.tools/
+/.venv/
+**/__pycache__/
+*.pyc
+/artifacts/

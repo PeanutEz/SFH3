@@ -1,0 +1,11 @@
+[package]
+name = "sfh_app"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+sfh_core = { path = "../sfh_core" }
+bevy = { version = "=0.20.1", default-features = false, features = ["std", "async_executor", "bevy_asset", "bevy_log", "bevy_winit", "multi_threaded", "bevy_state", "bevy_color", "bevy_camera", "bevy_core_pipeline", "bevy_render", "bevy_shader", "bevy_image", "bevy_mesh", "bevy_sprite", "bevy_sprite_render", "bevy_text", "bevy_audio", "png", "mp3", "default_font", "reflect_auto_register"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
