@@ -17,6 +17,7 @@ use sfh_core::{
     Vec2 as Point, Waypoint, WaypointAction, WeaponId, World,
 };
 use std::{collections::HashMap, path::PathBuf};
+mod asset_reader;
 mod camera_motion;
 mod cinematics;
 mod clipboard;
@@ -610,6 +611,7 @@ fn main() {
         render_settings.backends = Some(Backends::VULKAN);
     }
     App::new()
+        .add_plugins(asset_reader::WholeFileAssets(options.asset_root.clone()))
         .insert_resource(SaveGame(store))
         .insert_resource(options)
         .insert_resource(ClearColor(Color::srgb(0.1, 0.1, 0.1)))

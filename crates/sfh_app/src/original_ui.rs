@@ -1,5 +1,6 @@
 //! Original Flash screen plates and node positions, with native interactive state.
 use super::*;
+use crate::asset_reader::display_texture;
 use serde::Deserialize;
 #[path = "flow_ui.rs"]
 mod flow_ui;
@@ -645,20 +646,20 @@ impl OriginalUi {
         let catalog: UiCatalog = read_json(root.join("derived/scripts/ui.json"));
         let feedback: HudFeedbackCatalog =
             read_json(root.join("derived/scripts/hud_feedback.json"));
-        let hud_start_text = assets.load(feedback.start.text.texture.clone());
-        let hud_start_bar = assets.load(feedback.start.bar.texture.clone());
+        let hud_start_text = display_texture(assets, feedback.start.text.texture.clone());
+        let hud_start_bar = display_texture(assets, feedback.start.bar.texture.clone());
         let hud_start_variants = feedback
             .start
             .frames
             .iter()
             .filter_map(|frame| frame.text.as_ref()?.texture.as_ref())
-            .map(|path| (path.clone(), assets.load(path.clone())))
+            .map(|path| (path.clone(), display_texture(assets, path.clone())))
             .collect();
         let score_fills = feedback
             .score_fills
             .into_iter()
             .map(|fill| {
-                let image = assets.load(fill.atlas.clone());
+                let image = display_texture(assets, fill.atlas.clone());
                 (fill.id.clone(), (fill, image))
             })
             .collect();
@@ -666,53 +667,62 @@ impl OriginalUi {
         let mut images = HashMap::new();
         let mut item_backgrounds = HashMap::new();
         for screen in catalog.screens {
-            images.insert(screen.id.clone(), assets.load(screen.image.clone()));
+            images.insert(
+                screen.id.clone(),
+                display_texture(assets, screen.image.clone()),
+            );
             screens.insert(screen.id.clone(), screen);
         }
         // Workshop upgradedisplay (symbol2762) success 2-42 / fail 44-87.
         for frame in (2..=42).chain(44..=87) {
             let path = format!("derived/images/ui_upgrade_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("upgrade_{frame}"), assets.load(path));
+                images.insert(format!("upgrade_{frame}"), display_texture(assets, path));
             }
         }
         // PostGame.levelup (symbol2102): 30 stage-sized frames.
         for frame in 1..=30 {
             let path = format!("derived/images/ui_levelup_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("levelup_{frame}"), assets.load(path));
+                images.insert(format!("levelup_{frame}"), display_texture(assets, path));
             }
         }
         // NewSkill (symbol2071) arrow for heroes with an unchosen perk.
         if root.join("derived/images/ui_newskill.png").exists() {
             images.insert(
                 "newskill".into(),
-                assets.load("derived/images/ui_newskill.png"),
+                display_texture(assets, "derived/images/ui_newskill.png"),
             );
         }
         // Medal card frames and Stats_Achievements icon frames (symbol2849).
         for frame in [1, 2] {
             let path = format!("derived/images/ui_medal_card_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("medal_card_{frame}"), assets.load(path));
+                images.insert(format!("medal_card_{frame}"), display_texture(assets, path));
             }
         }
         for medal in profile::achievement_catalog() {
             let path = format!("derived/images/ui_medal_icon_{}.png", medal.id);
             if root.join(&path).exists() {
-                images.insert(format!("medal_icon_{}", medal.id), assets.load(path));
+                images.insert(
+                    format!("medal_icon_{}", medal.id),
+                    display_texture(assets, path),
+                );
             }
         }
         // Hud.bloodyscreen (symbol3574): frame 1 blood, frame 2 vignette.
         for frame in [1, 2] {
             let path = format!("derived/images/ui_hud_bloodyscreen_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("hud_bloodyscreen_{frame}"), assets.load(path));
+                images.insert(
+                    format!("hud_bloodyscreen_{frame}"),
+                    display_texture(assets, path),
+                );
             }
         }
         for button in &catalog.hover_buttons {
             for image in [&button.over, &button.down] {
-                images.insert(image.clone(), assets.load(image.clone()));
+                images.insert(image.clone(), display_texture(assets, image.clone()));
             }
         }
         #[derive(Deserialize)]
@@ -720,7 +730,10 @@ impl OriginalUi {
             screens: Vec<UiScreen>,
         }
         for screen in read_json::<SlotCatalog>(root.join("derived/scripts/slots.json")).screens {
-            images.insert(screen.id.clone(), assets.load(screen.image.clone()));
+            images.insert(
+                screen.id.clone(),
+                display_texture(assets, screen.image.clone()),
+            );
             screens.insert(screen.id.clone(), screen);
         }
         // tools/prepare_ui_panels.py: Heroes box_left/box_right, ItemBox
@@ -728,7 +741,10 @@ impl OriginalUi {
         let panels = root.join("derived/scripts/ui_panels.json");
         if panels.exists() {
             for screen in read_json::<SlotCatalog>(panels).screens {
-                images.insert(screen.id.clone(), assets.load(screen.image.clone()));
+                images.insert(
+                    screen.id.clone(),
+                    display_texture(assets, screen.image.clone()),
+                );
                 screens.insert(screen.id.clone(), screen);
             }
         }
@@ -749,20 +765,20 @@ impl OriginalUi {
         let badges = catalog
             .icons
             .into_iter()
-            .map(|i| (i.id, assets.load(i.image)))
+            .map(|i| (i.id, display_texture(assets, i.image)))
             .collect();
         let bars = catalog
             .bars
             .into_iter()
             .map(|b| {
-                let image = assets.load(b.image.clone());
+                let image = display_texture(assets, b.image.clone());
                 (b.id.clone(), (b, image))
             })
             .collect();
         let map_previews = catalog
             .map_previews
             .into_iter()
-            .map(|m| (m.id, assets.load(m.image)))
+            .map(|m| (m.id, display_texture(assets, m.image)))
             .collect();
         let mut icons: HashMap<String, Handle<Image>> =
             read_json::<IconCatalog>(root.join("derived/scripts/guns.json"))

@@ -348,7 +348,7 @@ struct CinematicArt(usize);
 struct CinematicMusic;
 const LAYERS: usize = 40;
 fn setup(mut commands: Commands, assets: Res<AssetServer>, player: Res<CinematicPlayer>) {
-    let load = |art: &Art| assets.load(art.image.clone());
+    let load = |art: &Art| crate::asset_reader::display_texture(&assets, art.image.clone());
     commands.insert_resource(CinematicAssets {
         scenes: player.catalog.scenes.iter().map(|s| load(&s.art)).collect(),
         words: player
