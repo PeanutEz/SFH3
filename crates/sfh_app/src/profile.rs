@@ -967,9 +967,21 @@ pub struct MatchAchievementStats {
     pub secrets: Vec<String>,
 }
 
+/// Why the save on disk is not the profile in use.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SaveProblem {
+    /// The save was unreadable or gone, and the backup was loaded.
+    Restored { missing: bool },
+    /// Neither the save nor its backup could be read.
+    Damaged,
+    /// A newer build wrote it, so this build must not touch it.
+    NewerVersion,
+}
+
 #[derive(Debug)]
 pub struct ProfileStore {
     pub profile: Profile,
+    pub problem: Option<SaveProblem>,
     /// Recovery/read failures are surfaced to the app instead of crashing startup.
     pub warning: Option<String>,
     path: PathBuf,
@@ -1556,6 +1568,7 @@ impl ProfileStore {
         match read_profile(&path) {
             Ok(profile) => Self {
                 profile,
+                problem: None,
                 warning: None,
                 path,
                 read_only: false,
@@ -1569,6 +1582,7 @@ impl ProfileStore {
                 if future_version {
                     return Self {
                         profile: Profile::default(),
+                        problem: Some(SaveProblem::NewerVersion),
                         warning: Some(format!("{}: {error}", path.display())),
                         path,
                         read_only: true,
@@ -1584,6 +1598,7 @@ impl ProfileStore {
                 {
                     return Self {
                         profile: Profile::default(),
+                        problem: Some(SaveProblem::NewerVersion),
                         warning: Some(format!(
                             "{} contains a profile from a newer build; recovery is read-only",
                             backup.display()
@@ -1595,6 +1610,11 @@ impl ProfileStore {
                     };
                 }
                 let recovered = backup_result.ok();
+                let problem = if recovered.is_some() {
+                    Some(SaveProblem::Restored { missing })
+                } else {
+                    (!missing).then_some(SaveProblem::Damaged)
+                };
                 let warning = if recovered.is_some() {
                     Some(format!(
                         "Recovered profile from {} after {error}",
@@ -1610,6 +1630,7 @@ impl ProfileStore {
                 };
                 Self {
                     profile: recovered.unwrap_or_default(),
+                    problem,
                     warning,
                     path,
                     read_only: false,
@@ -1621,6 +1642,30 @@ impl ProfileStore {
     }
     pub fn path(&self) -> &Path {
         &self.path
+    }
+    /// Title and text telling the player what happened to the save file.
+    pub fn problem_message(&self) -> Option<(String, String)> {
+        let folder = self.path.parent().unwrap_or(&self.path).display();
+        let kept = format!("A copy of the damaged file will be kept in this folder:\n{folder}");
+        let (title, body) = match self.problem? {
+            SaveProblem::Restored { missing: true } => (
+                "Backup save loaded",
+                "Your save file was missing, so the last backup was loaded. Your most recent progress may be lost.".into(),
+            ),
+            SaveProblem::Restored { missing: false } => (
+                "Backup save loaded",
+                format!("Your save file could not be read, so the last backup was loaded. Your most recent progress may be lost.\n \n{kept}"),
+            ),
+            SaveProblem::Damaged => (
+                "Save file damaged",
+                format!("Your save file could not be read and there is no usable backup, so the game started a new profile.\n \n{kept}"),
+            ),
+            SaveProblem::NewerVersion => (
+                "Save file is from a newer version",
+                format!("Update the game to use this save. Until then you cannot start a match or save progress, and the file stays unchanged.\n \nFolder:\n{folder}"),
+            ),
+        };
+        Some((title.into(), body))
     }
     pub fn save(&mut self) -> io::Result<()> {
         let mut candidate = self.profile.clone();
@@ -2475,6 +2520,31 @@ mod tests {
                 .to_string_lossy()
                 .contains("tmp-")
         }));
+    }
+    #[test]
+    fn every_unusable_save_is_explained_to_the_player() {
+        let dir = TestDir::new("problem");
+        let load = || ProfileStore::load_at(dir.file());
+        assert_eq!(load().problem, None);
+        assert!(load().problem_message().is_none());
+        fs::write(dir.file(), "{ broken").unwrap();
+        assert_eq!(load().problem, Some(SaveProblem::Damaged));
+        let good = serde_json::to_vec(&Profile::default()).unwrap();
+        let backup = dir.file().with_extension("json.bak");
+        fs::write(&backup, &good).unwrap();
+        assert_eq!(
+            load().problem,
+            Some(SaveProblem::Restored { missing: false })
+        );
+        fs::remove_file(dir.file()).unwrap();
+        assert_eq!(
+            load().problem,
+            Some(SaveProblem::Restored { missing: true })
+        );
+        fs::write(dir.file(), br#"{"version":999}"#).unwrap();
+        assert_eq!(load().problem, Some(SaveProblem::NewerVersion));
+        let (_, body) = load().problem_message().unwrap();
+        assert!(body.contains(&dir.file().parent().unwrap().display().to_string()));
     }
     #[test]
     fn missing_primary_does_not_overwrite_a_future_version_backup() {

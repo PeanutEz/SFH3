@@ -2960,27 +2960,6 @@ pub fn render(
         );
     }
     // DAY / FUNDS are drawn by the shared status bar in `flow_ui::chrome`.
-    if !menu.notice.is_empty() {
-        let rect = [160., 546., 480., 22.];
-        ui_theme::rect_sprite(&mut commands, rect, flow_ui::SOLID, 113.);
-        ui_theme::outline(&mut commands, rect, ui_theme::palette::BORDER, 1., 113.01);
-        ui_theme::rect_sprite(
-            &mut commands,
-            [rect[0], rect[1], 3., rect[3]],
-            ui_theme::palette::ACCENT,
-            113.02,
-        );
-        ui_theme::label(
-            &mut commands,
-            &ui.font_medium,
-            menu.notice.chars().take(75).collect::<String>(),
-            rect,
-            ui_theme::size::BODY,
-            ui_theme::palette::TEXT,
-            ui_theme::Align::Center,
-            113.03,
-        );
-    }
     match page.as_str() {
         "heroes" | "deploy" => hero_ui::draw(
             &mut ui,
@@ -3021,6 +3000,7 @@ pub fn render(
         );
     }
     flow_ui::overlays(&mut ui, &mut commands, &save.0.profile, &menu);
+    flow_ui::notice(&ui, &mut commands, &menu.notice);
     dialog::draw(&mut ui, &mut commands);
 }
 
