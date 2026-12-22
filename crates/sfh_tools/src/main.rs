@@ -1,6 +1,8 @@
 //! Offline rasterizer for derived assets. Never writes into SFH3_datas.
 use std::{error::Error, path::PathBuf};
+mod arena;
 mod audit;
+mod matches;
 mod simulation;
 
 fn rasterize(args: &[String]) -> Result<(), Box<dyn Error>> {
@@ -50,9 +52,11 @@ fn main() {
     let result = match args.first().map(String::as_str) {
         Some("rasterize") => rasterize(&args[1..]),
         Some("simulate") => simulation::run(&args[1..]),
+        Some("matches") => matches::run(&args[1..]),
+        Some("replay") => matches::replay(&args[1..]),
         Some("audit") => audit::run(&args[1..]),
         Some("audit-source") => audit::run_source(&args[1..]),
-        _ => Err("usage: sfh_tools rasterize input.svg output.png [width height]\n       sfh_tools simulate assets-directory [ticks] [report.json]\n       sfh_tools audit assets-directory [ticks] [report.json] [mode-id] [map-id]\n       sfh_tools audit-source assets-directory [ticks] [report.json] [mode-id] [map-id]".into()),
+        _ => Err(format!("usage: sfh_tools rasterize input.svg output.png [width height]\n       sfh_tools simulate assets-directory [ticks] [report.json]\n       sfh_tools audit assets-directory [ticks] [report.json] [mode-id] [map-id]\n       sfh_tools audit-source assets-directory [ticks] [report.json] [mode-id] [map-id]\n       {}", matches::USAGE).into()),
     };
     if let Err(error) = result {
         eprintln!("sfh_tools: {error}");

@@ -1,17 +1,8 @@
 //! Bots-only integration audit over original map masks and objective nodes.
-use serde_json::{Value, json};
-use sfh_core::{
-    ClassId, CollisionMask, Event, GameMode, HeroConfig, MatchConfig, Pickup, PickupKind, Vec2,
-    Waypoint, WaypointAction, WeaponId, WeaponTiming, World,
-};
+use crate::arena;
+use serde_json::json;
+use sfh_core::{ClassId, Event, GameMode, HeroConfig, MatchConfig};
 use std::{error::Error, path::PathBuf};
-
-fn point(node: &Value) -> Result<Vec2, Box<dyn Error>> {
-    Ok(Vec2::new(
-        node["x"].as_f64().ok_or("missing x")?,
-        node["y"].as_f64().ok_or("missing y")?,
-    ))
-}
 
 pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     run_internal(args, false)
@@ -47,120 +38,17 @@ fn run_internal(args: &[String], use_source_roster: bool) -> Result<(), Box<dyn 
     if filter.is_some_and(|id| GameMode::from_id(id).is_none()) {
         return Err("unknown mode id".into());
     }
-    let catalog: Value =
-        serde_json::from_slice(&std::fs::read(root.join("derived/scripts/maps.json"))?)?;
+    let catalog = arena::read_json(&root.join("derived/scripts/maps.json"))?;
     let source_timings = if use_source_roster {
-        let weapons: Value =
-            serde_json::from_slice(&std::fs::read(root.join("derived/scripts/weapons.json"))?)?;
-        weapons["weapons"]
-            .as_array()
-            .ok_or("missing weapons catalog")?
-            .iter()
-            .map(|gun| {
-                let source_id = gun["source_id"].as_str().ok_or("missing source gun id")?;
-                Ok(WeaponTiming {
-                    weapon: WeaponId::from_name(source_id).ok_or("unknown source gun id")?,
-                    fire_ticks: gun["animations"]["fire"]["frames"]
-                        .as_array()
-                        .map_or(0, |frames| frames.len() as u32),
-                    reload_ticks: gun["animations"]["reload"]["frames"]
-                        .as_array()
-                        .map_or(0, |frames| frames.len() as u32),
-                })
-            })
-            .collect::<Result<Vec<_>, Box<dyn Error>>>()?
+        arena::weapon_timings(&root)?
     } else {
         Vec::new()
     };
-    if map_filter.is_some_and(|id| {
-        !catalog["maps"]
-            .as_array()
-            .is_some_and(|maps| maps.iter().any(|entry| entry["id"].as_str() == Some(id)))
-    }) {
-        return Err("unknown map id".into());
-    }
     let mut results = Vec::new();
-    for entry in catalog["maps"].as_array().ok_or("missing catalog maps")? {
-        if map_filter.is_some_and(|id| entry["id"].as_str() != Some(id)) {
-            continue;
-        }
-        let map: Value = serde_json::from_slice(&std::fs::read(
-            root.join(entry["manifest"].as_str().ok_or("missing manifest")?),
-        )?)?;
-        let mut waypoints = Vec::new();
-        for node in map["waypoints"].as_array().ok_or("missing waypoints")? {
-            let id = node["id"].as_str().ok_or("missing waypoint id")?.to_owned();
-            let mut actions = Vec::new();
-            for action in map["actions"]
-                .as_array()
-                .ok_or("missing actions")?
-                .iter()
-                .filter(|a| {
-                    a["connectors"]
-                        .as_array()
-                        .is_some_and(|cs| cs.iter().any(|c| c.as_str() == Some(&id)))
-                })
-            {
-                actions.push(WaypointAction {
-                    pos: point(action)?,
-                    size: Vec2::new(
-                        action["width"].as_f64().unwrap_or(0.),
-                        action["height"].as_f64().unwrap_or(0.),
-                    ),
-                    action: action["action"].as_str().unwrap_or_default().to_owned(),
-                });
-            }
-            waypoints.push(Waypoint {
-                id,
-                pos: point(node)?,
-                connections: node["connectors"]
-                    .as_array()
-                    .ok_or("missing connectors")?
-                    .iter()
-                    .map(|c| c.as_str().unwrap_or_default().to_owned())
-                    .collect(),
-                actions,
-            });
-        }
-        let spawns = map["spawns"]
-            .as_array()
-            .ok_or("missing spawns")?
-            .iter()
-            .map(point)
-            .collect::<Result<Vec<_>, _>>()?;
-        let mut team_spawns: [Vec<Vec2>; 2] = [Vec::new(), Vec::new()];
-        for node in map["spawns"].as_array().unwrap() {
-            if let Some(team @ 1..=2) = node["team"].as_u64() {
-                team_spawns[team as usize - 1].push(point(node)?);
-            }
-        }
-        let mut flags = [Vec2::default(); 2];
-        for node in map["ctf_flags"].as_array().ok_or("missing flags")? {
-            let team = node["team"].as_u64().ok_or("missing flag team")?;
-            if (1..=2).contains(&team) {
-                flags[team as usize - 1] = point(node)?;
-            }
-        }
-        let holdpoints = map["holdpoints"]
-            .as_array()
-            .ok_or("missing holdpoints")?
-            .iter()
-            .map(point)
-            .collect::<Result<Vec<_>, _>>()?;
-        let mut pickups = Vec::new();
-        for node in map["pickups"].as_array().ok_or("missing pickups")? {
-            let kind = PickupKind::from_id(node["kind"].as_str().ok_or("missing pickup kind")?)
-                .ok_or("unknown source pickup")?;
-            let respawn_ticks = node["respawn_seconds"]
-                .as_u64()
-                .ok_or("missing pickup respawn")? as u32
-                * 30;
-            pickups.push(Pickup::new(point(node)?, kind, respawn_ticks));
-        }
-        let image =
-            image::open(root.join(map["mask"].as_str().ok_or("missing mask")?))?.into_rgba8();
-        let mask = CollisionMask::new(image.width(), image.height(), image.into_raw());
-        let embedded_spawns = spawns
+    for arena in arena::load(&root, map_filter)? {
+        let (map, entry, mask) = (&arena.manifest, &arena.entry, &arena.mask);
+        let embedded_spawns = arena
+            .spawns
             .iter()
             .enumerate()
             .filter(|(_, p)| mask.solid(p.x, p.y - 30.))
@@ -170,26 +58,7 @@ fn run_internal(args: &[String], use_source_roster: bool) -> Result<(), Box<dyn 
             .into_iter()
             .filter(|mode| filter.is_none_or(|id| id == mode.id()))
         {
-            let mut world = World::new(mask.clone(), spawns.clone(), waypoints.clone());
-            world.set_spawn_waypoints(
-                map["spawns"]
-                    .as_array()
-                    .unwrap()
-                    .iter()
-                    .map(|node| {
-                        Ok((
-                            point(node)?,
-                            node["id"]
-                                .as_str()
-                                .ok_or("missing spawn waypoint id")?
-                                .to_owned(),
-                        ))
-                    })
-                    .collect::<Result<Vec<_>, Box<dyn Error>>>()?,
-            );
-            world.set_objectives(flags, holdpoints.clone());
-            world.set_team_spawns(team_spawns.clone());
-            world.set_pickups(pickups.clone());
+            let mut world = arena.world();
             world.configure(MatchConfig {
                 mode,
                 score_limit: mode.default_score(),
@@ -271,7 +140,7 @@ fn run_internal(args: &[String], use_source_roster: bool) -> Result<(), Box<dyn 
                 captures,
                 world.scores
             );
-            results.push(json!({"map":map["id"],"mode":mode.id(),"source_frame":map["source"]["frame"],"manifest_sha256":entry["manifest_sha256"],"mask_sha256":entry["mask_sha256"],"status":status,"ticks":world.tick,"finite_positions":finite,"finished":world.finished,"outcome":format!("{:?}",world.outcome),"scores":world.scores,"shots":shots,"hits":hits,"deaths":death_events,"respawns":respawns,"captures":captures,"flag_carried_ticks":carried_ticks,"pickup_nodes":pickups.len(),"pickups_taken":pickups_taken,"embedded_source_spawn_indices":embedded_spawns,"units":units}));
+            results.push(json!({"map":map["id"],"mode":mode.id(),"source_frame":map["source"]["frame"],"manifest_sha256":entry["manifest_sha256"],"mask_sha256":entry["mask_sha256"],"status":status,"ticks":world.tick,"finite_positions":finite,"finished":world.finished,"outcome":format!("{:?}",world.outcome),"scores":world.scores,"shots":shots,"hits":hits,"deaths":death_events,"respawns":respawns,"captures":captures,"flag_carried_ticks":carried_ticks,"pickup_nodes":arena.pickups.len(),"pickups_taken":pickups_taken,"embedded_source_spawn_indices":embedded_spawns,"units":units}));
         }
     }
     let reviews = results.iter().filter(|row| row["status"] != "pass").count();
