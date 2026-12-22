@@ -613,12 +613,13 @@ fn custom_modifier_settings_reach_the_real_world_without_changing_campaign() {
         unit.ammo = 0;
         unit.spare_ammo = 0;
     }
-    // A random melee bot could still kill the captain inside the reload window.
-    world.units[0].hp = 1e6;
     let spare = world.units[0].spare_ammo;
     world.units[0].ammo = 0;
     let mut reloaded = false;
     for _ in 0..120 {
+        // A random bot could still kill the captain inside the reload window.
+        // Pickups cap health at its maximum, so top it up on every tick.
+        world.units[0].hp = 1e6;
         world.step(Input {
             reload: true,
             ..default()
@@ -728,6 +729,99 @@ fn win(app: &mut App) {
     let mut game = app.world_mut().resource_mut::<Match>();
     let team = game.world.units[game.world.controlled_unit].team;
     game.world.outcome = sfh_core::MatchOutcome::Winner { team, unit: None };
+}
+
+/// PostGame.as:345-360 moves SD.curStage to the stage a first win unlocks and
+/// SD.as:355 selects the newest stage when the save is loaded. Without it the
+/// Deploy page of the one-hero first mission has no Start button.
+#[test]
+fn a_first_win_selects_the_unlocked_mission_and_so_does_a_restart() {
+    let (mut app, path) = fixture(Screen::Results);
+    {
+        let mut save = app.world_mut().resource_mut::<SaveGame>();
+        save.0.recruit_hero("eng", "Second").unwrap();
+        let id = save.0.allocate_match_id().unwrap();
+        let result = profile::MatchResult {
+            won: true,
+            mission: Some(0),
+            difficulty: 1,
+            ..default()
+        };
+        let reward = save.0.record_match(&id, result).unwrap();
+        app.world_mut().resource_mut::<Match>().reward = reward;
+    }
+    app.world_mut().resource_mut::<Frontend>().campaign = true;
+    assert_eq!(app.world().resource::<Frontend>().mission, 0);
+    win(&mut app);
+    app.world_mut().resource_mut::<Match>().end_ticks = END_SCREEN_TICKS;
+    press(&mut app, KeyCode::Enter);
+    assert_eq!(app.world().resource::<Frontend>().mission, 1);
+
+    // A save that still names the first mission, as older builds left it.
+    let mut store = profile::ProfileStore::load_at(&path);
+    store.set_mission(0).unwrap();
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../assets");
+    let menu = Frontend::load(&root, &store.profile, &Options::default());
+    assert_eq!(menu.mission, 1);
+    drop(app);
+    cleanup(&path);
+}
+
+/// The second mission starts once the empty slot next to the captain is filled.
+#[test]
+fn the_second_mission_starts_after_adding_the_new_hero() {
+    let (mut app, path) = fixture(Screen::Menu);
+    let second = {
+        let mut save = app.world_mut().resource_mut::<SaveGame>();
+        save.0.profile.campaign[0].best_difficulty = 1;
+        save.0.recruit_hero("eng", "Second").unwrap()
+    };
+    {
+        let mut menu = app.world_mut().resource_mut::<Frontend>();
+        menu.campaign = true;
+        menu.mission = 1;
+    }
+    press(&mut app, KeyCode::Enter);
+    press(&mut app, KeyCode::Enter);
+    assert_eq!(
+        app.world().resource::<original_ui::OriginalUi>().page,
+        "deploy"
+    );
+    click_menu(&mut app, Vec2::new(245., 450.));
+    click_menu(&mut app, Vec2::new(82., 539.));
+    assert_eq!(
+        app.world().resource::<SaveGame>().0.profile.squad,
+        vec![1, second]
+    );
+    click_menu(&mut app, Vec2::new(400., 550.));
+    let game = app.world().resource::<Match>();
+    assert!(game.screen == Screen::Game);
+    assert_eq!(game.world.config.team_size, 2);
+    drop(app);
+    cleanup(&path);
+}
+
+#[test]
+fn replaying_an_old_mission_keeps_it_selected() {
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target");
+    let path = dir.join(format!("sfh-replay-mission-{}.json", std::process::id()));
+    let mut store = profile::ProfileStore::load_at(&path);
+    let mut win = |mission| {
+        store.set_mission(mission).unwrap();
+        let id = store.allocate_match_id().unwrap();
+        let result = profile::MatchResult {
+            won: true,
+            mission: Some(mission),
+            difficulty: 1,
+            ..default()
+        };
+        store.record_match(&id, result).unwrap();
+        store.profile.settings.selected_mission
+    };
+    assert_eq!([win(0), win(1), win(0)], [1, 2, 0]);
+    // Mission 4 unlocks challenge 5 and mission 6; the source selects the last.
+    assert_eq!([win(2), win(3), win(4)], [3, 5, 4]);
+    cleanup(&path);
 }
 
 #[test]

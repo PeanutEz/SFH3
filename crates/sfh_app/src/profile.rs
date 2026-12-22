@@ -544,6 +544,12 @@ impl Profile {
                     .is_some_and(|m| m.best_difficulty > 0)
             })
     }
+    /// The source's `SD.stages.length - 1`: the newest stage on the map.
+    pub fn latest_mission(&self) -> usize {
+        (0..MISSION_COUNT)
+            .rfind(|mission| self.mission_unlocked(*mission))
+            .unwrap_or(0)
+    }
     fn validate(&mut self) {
         self.version = SAVE_VERSION;
         self.owned_weapons
@@ -1950,6 +1956,7 @@ impl ProfileStore {
             .saturating_add(u64::from(result.deaths));
         let mission_completed = result.won && result.mission.is_some();
         if let Some(index) = result.mission.filter(|_| result.won) {
+            let newest = index == candidate.latest_mission();
             let previous = candidate.campaign[index].best_difficulty;
             award_mission_items(
                 &mut candidate,
@@ -1961,6 +1968,10 @@ impl ProfileStore {
             mission.best_difficulty = mission.best_difficulty.max(result.difficulty.clamp(1, 3));
             mission.completions = mission.completions.saturating_add(1);
             mission.best_kills = mission.best_kills.max(result.kills);
+            // PostGame.as:345-360: winning the newest stage selects the next.
+            if newest {
+                candidate.settings.selected_mission = candidate.latest_mission();
+            }
         }
         if let Some(daily) = daily.filter(|_| result.won) {
             let offset = (metagame::random(&mut candidate.rng_state) * 6.0) as i32 - 3;

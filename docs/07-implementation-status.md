@@ -574,3 +574,7 @@ Giới hạn: clip dung nham lớn ở Volcano giữ một nửa số khung (15 
 - `sfh_tools matches` và `sfh_tools replay` chạy trận toàn bot theo seed; app có `--match-seed`.
 
 Giới hạn: trên map `street`, bot không lên được từ tầng dưới nên `ctf` luôn 0–0. Dữ liệu gốc cho kết quả này, nhưng chưa rõ Flash có như vậy không.
+
+## Tự chuyển sang nhiệm vụ mới — 2026-12-22
+
+Thắng nhiệm vụ mới nhất thì nhiệm vụ vừa mở được chọn (`PostGame.as:345-360`); mở lại game cũng chọn nhiệm vụ mới nhất (`SD.as:355`). Trước đây bản Rust giữ nhiệm vụ cũ, nên sau nhiệm vụ 1 trang Deploy chỉ có một ô và không có nút START. Nếu người chơi tự chọn lại nhiệm vụ 1 trước khi thắng nhiệm vụ 2 thì START vẫn ẩn, đúng như `Menu.as:1639`.

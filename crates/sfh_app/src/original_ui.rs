@@ -1645,6 +1645,10 @@ pub fn input(
             {
                 ui.cinematic_request = Some(cinematics::CinematicCompletion::Ending);
             }
+            // PostGame.as:354 has moved on to the stage this win unlocked.
+            if menu.campaign && game.reward.is_some() {
+                menu.mission = store.profile.settings.selected_mission;
+            }
             Ok(())
         }
         Action::RenameHero => {
