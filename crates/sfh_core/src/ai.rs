@@ -8,7 +8,7 @@ pub(super) struct BotState {
     target_event: u32,
     pub(super) wait: u32,
     nowait: u32,
-    crouch: u32,
+    pub(super) crouch: u32,
     nocrouch: u32,
     /// AI.curWp; AI.nextWp is Unit::nav.
     pub(super) current: Option<usize>,
