@@ -487,6 +487,49 @@ pub(super) fn overlays(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profi
     }
 }
 
+/// Transient message just above the footer. It covers the first-mission hint
+/// (`menu_tutorial_1`, y 535-552) and stays below GetItem popups (z 119.5).
+pub(super) fn notice(ui: &OriginalUi, c: &mut Commands, text: &str) {
+    if text.is_empty() {
+        return;
+    }
+    let lines = notice_lines(text);
+    let rect = [100., 532., 600., 36.];
+    ui_theme::rect_sprite(c, rect, ui_theme::palette::SURFACE, 118.);
+    ui_theme::outline(c, rect, ui_theme::palette::BORDER, 1., 118.01);
+    ui_theme::rect_sprite(
+        c,
+        [rect[0], rect[1], 3., rect[3]],
+        ui_theme::palette::ACCENT,
+        118.02,
+    );
+    let height = 15.;
+    let top = rect[1] + (rect[3] - height * lines.len() as f32) * 0.5;
+    for (index, line) in lines.into_iter().enumerate() {
+        ui_theme::label(
+            c,
+            &ui.font_medium,
+            line,
+            [rect[0], top + index as f32 * height, rect[2], height],
+            ui_theme::size::BODY,
+            ui_theme::palette::TEXT,
+            ui_theme::Align::Center,
+            118.03,
+        );
+    }
+}
+/// At most two lines; a cut message ends in "...".
+fn notice_lines(text: &str) -> Vec<String> {
+    let wrapped = ui_theme::wrap(text, 72);
+    let mut lines: Vec<String> = wrapped.lines().take(2).map(String::from).collect();
+    if wrapped.lines().count() > 2
+        && let Some(last) = lines.last_mut()
+    {
+        last.push_str("...");
+    }
+    lines
+}
+
 /// GetItem buy/sell from a box: the question as a banner, the item's card in
 /// the middle and the two choices under it. False when there is no item card.
 fn item_prompt(
@@ -793,4 +836,18 @@ fn wrap(text: &str, max: usize) -> String {
         count += word.len();
     }
     result
+}
+
+#[cfg(test)]
+mod notice_tests {
+    use super::notice_lines;
+
+    #[test]
+    fn long_notices_use_two_lines_and_show_when_they_are_cut() {
+        assert_eq!(notice_lines("Squad code copied"), ["Squad code copied"]);
+        let long = notice_lines(&"word ".repeat(60));
+        assert_eq!(long.len(), 2);
+        assert!(long[1].ends_with("..."));
+        assert!(long.iter().all(|line| line.chars().count() <= 75));
+    }
 }

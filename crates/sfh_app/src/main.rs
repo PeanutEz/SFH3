@@ -1083,7 +1083,9 @@ fn setup(
     mut save: ResMut<SaveGame>,
 ) {
     let mut menu = Frontend::load(&options.asset_root, &save.0.profile, &options);
-    menu.notice = save.0.warning.clone().unwrap_or_default();
+    if let Some(warning) = &save.0.warning {
+        warn!("{warning}");
+    }
     let map: MapDef = read_json(options.asset_root.join(&menu.selected_map().manifest));
     let character: CharacterDef =
         read_json(options.asset_root.join("derived/scripts/character.json"));
@@ -1398,6 +1400,9 @@ fn setup(
     if let Some(item) = options.preview_item {
         original.preview_item(item, &save.0.profile);
     }
+    original.dialog = save.0.problem_message().map(|(title, body)| {
+        original_ui::dialog::Open::new(original_ui::dialog::Dialog::Notice { title, body })
+    });
     // Queue the first page's art now so the loading screen waits for it.
     let first_page = original.page.clone();
     original.stream_art(&assets, Screen::Menu, &first_page);
