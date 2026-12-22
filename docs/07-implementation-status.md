@@ -546,3 +546,11 @@ Bản trước sập khi mở trên máy Windows 11, 16 GB RAM, RTX 3060 với `
 - Thiếu tài nguyên: cửa sổ báo lỗi riêng (`startup_error.rs`); chạy với `--capture`, `--frames` hoặc `--smoke-test` thì chỉ in lỗi và thoát mã 1.
 
 Đã thử bằng phím trên Windows. Chưa thử chuột thật, macOS, Linux. File tài nguyên có nhưng hỏng vẫn làm game dừng đột ngột.
+
+## Sửa lỗi giao diện — 2026-12-22
+
+- Danh sách lỗi, ảnh trước/sau và phần chưa sửa: `UI_ISSUES.md`.
+- Chữ được dựng theo đúng cỡ cửa sổ; chữ dài tự thu hẹp trong ô (`ui_theme::FitWidth`). Cửa sổ tối thiểu 640×480 và tự thu cho vừa màn hình lúc mở.
+- Esc ở trang con lùi một cấp; ở trang chính về Title.
+- `prepare_ui.hover_art` giữ màu riêng của nút ở trạng thái rê chuột. Nhãn DISMISS đổi sang trắng, cố ý khác bản gốc để đọc được.
+- Chưa thử trên màn hình thật ở tỷ lệ 150%, macOS, Linux.
