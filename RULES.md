@@ -166,13 +166,15 @@ Mục tiêu đề nghị cho bước 3, đấu `tdm` 5v5 cùng đội hình, đ�
 | X-13 | T-02 | Port xử lý trạng thái sau khi mọi lính đi xong, turret sau đạn bay, vật phẩm và mục tiêu ở cuối tick | Đọc code | Nhỏ, có thể đổi người thắng khi sát nút |
 | X-15 | R-05, `aura` | Trong One Man Army, perk `aura` và `love` không chạy; bản gốc chạy vì mọi người đều có phe (`Status.as:1092`, `AI.as:264`). Port chỉ xét chế độ phe (`abilities.rs`, `update_abilities`) | Đọc code | Nhỏ |
 | X-14 | A-09 | Cách bot tìm đường tới cờ là bản viết riêng của port | Đọc code, `docs/12`, và số liệu 8.3 | **Lớn** |
+| X-16 | C-01 | Bot chết khi streak còn đang chạy: bản gốc không xóa bộ đếm (chỉ người chơi gọi `endKillstreak`, `Unit.as:467-469`), nên chưa có streak mới tới khi đếm hết; port xóa khi hồi sinh. Phát hiện ở bước 4, sửa theo Q1–Q3 | Đọc code, test fail trước | Nhỏ |
+| X-17 | C-01 | Hết đạn súng streak: bản gốc luôn về súng chính (súng phụ nếu đang giữ cờ, `Guns.as` `checkReload` đặt `curGun = null`), port về súng cầm trước đó. Phát hiện ở bước 4, sửa theo Q1–Q3 | Đọc code, test fail trước | Nhỏ |
 
 ### 8.2 Có trong port, không có trong bản gốc
 
 | Mã | Nội dung |
 |---|---|
 | E-01 | Giới hạn thời gian và kết quả hòa. Chỉ bật bằng tham số `--seconds` và công cụ kiểm tra, người chơi bình thường không gặp |
-| E-02 | `bot_difficulty`: code ghi là hệ số bắn của bot nhưng **không được dùng**. Đã chạy: 0,25 và 3 cho kết quả giống hệt sau 3.000 tick |
+| E-02 | `bot_difficulty`: code ghi là hệ số bắn của bot nhưng **không được dùng**. Đã chạy: 0,25 và 3 cho kết quả giống hệt sau 3.000 tick. **Quyết định (2026-12-22): giữ lại, chưa nối vào AI** |
 | E-03 | Khi Jug tự sát mà không còn ai hợp lệ, port bỏ qua; bản gốc lặp vô hạn (treo game) |
 | E-04 | Tùy chọn tắt sát thương đồng đội (`friendly_fire`), mặc định bật như bản gốc |
 
@@ -213,6 +215,6 @@ Hai điều cần nhớ khi mô phỏng:
 | Q2 | Lỗi của bản gốc giữ hay sửa? Ví dụ R-05 (`love` làm chậm hồi sinh) và perk `bzap` thêm độc thay vì điện (`Guns.as:104-107`) | Giữ như gốc, trừ lỗi treo game E-03 |
 | Q3 | X-01 đến X-13 và X-15: sửa cho khớp bản gốc? X-07 làm đội hình địch có thể trùng lớp | Sửa hết, mỗi lỗi một test fail trước |
 | Q4 | X-14 `ctf`: viết lại tìm đường theo bản gốc? Có thể đổi rõ cách bot chơi | Có, rồi đo lại; giữ bản cũ nếu số trận xong giảm và báo bạn |
-| Q5 | E-01 giữ cho công cụ test, E-02 bỏ? | Giữ E-01, bỏ E-02 |
+| Q5 | E-01 giữ cho công cụ test, E-02 bỏ? | Giữ E-01; đề xuất bỏ E-02 nhưng người dùng chọn **giữ `bot_difficulty`** |
 | Q6 | Ngưỡng L-01 đến L-03 có đúng ý bạn không? | Dùng như trên |
 | Q7 | Tải thư viện `proptest` và các thư viện nó cần từ crates.io, chỉ dùng khi test | Cho phép |

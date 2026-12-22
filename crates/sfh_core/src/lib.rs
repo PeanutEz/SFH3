@@ -8,6 +8,8 @@ mod combat_feedback_tests;
 mod heroes;
 mod ladders;
 mod rays;
+#[cfg(test)]
+mod rules_tests;
 pub use heroes::{streak_cost, ClassId, HeroConfig, HeroStats};
 pub use rays::{RayEffect, RayPath};
 mod abilities;
@@ -269,6 +271,9 @@ pub struct MatchConfig {
     pub enemy_team_size: usize,
     /// Multiplier for bot firing opportunity, clamped to 0.25..=3.
     pub bot_difficulty: f64,
+    /// Run every unit as a bot: nobody gets the source's human damage rules
+    /// (Status.as:292-310). Simulations need it to compare the two sides.
+    pub bots_only: bool,
     /// Allow indirect friendly damage (e.g. explosions), as in Bullet.checkSplash.
     /// Direct bullets and melee always pass through teammates in the source.
     pub friendly_fire: bool,
@@ -297,6 +302,7 @@ impl Default for MatchConfig {
             team_size: 2,
             enemy_team_size: 2,
             bot_difficulty: 1.,
+            bots_only: false,
             friendly_fire: true,
             starting_weapon: WeaponId::Xm8a1,
             heroes: vec![],
@@ -982,7 +988,7 @@ pub struct Unit {
     /// Status.fc advances only while AI.EnterFrame runs the status handler.
     pub status_frame: u64,
     skill_latch: bool,
-    saved_loadout: Option<([WeaponId; 2], [[u32; 2]; 2], usize)>,
+    saved_loadout: Option<([WeaponId; 2], [[u32; 2]; 2])>,
     /// GunInfo upgrades rolled for the temporary Betsy/Shuriken weapon.
     temp_upgrades: u32,
     cooldown: u32,
@@ -1006,6 +1012,10 @@ pub struct Unit {
     nav: Option<usize>,
     nav_ticks: u32,
     ai: ai::BotState,
+    /// AI.setDiffStats: the starting weapon had more than 0.5 vision.
+    ai_long_view: bool,
+    /// Torso of this unit's newest ragdoll; bots keep aiming at it (AI.as:547).
+    pub corpse: Option<Vec2>,
 }
 impl Unit {
     pub fn new(pos: Vec2, team: usize) -> Self {
@@ -1062,6 +1072,8 @@ impl Unit {
             status_visual: None,
             status_frame: 0,
             skill_latch: false,
+            ai_long_view: false,
+            corpse: None,
             saved_loadout: None,
             temp_upgrades: 0,
             cooldown: 0,
@@ -1085,6 +1097,20 @@ impl Unit {
             nav_ticks: 0,
             ai: ai::BotState::default(),
         }
+    }
+    /// Guns.swapGuns when a flag is taken (sidearm) or given back (primary).
+    /// It returns early while a killstreak weapon is out (curGun.ksWeap).
+    fn flag_swap(&mut self, slot: usize) {
+        if self.saved_loadout.is_some() {
+            return;
+        }
+        self.inventory[self.weapon_slot] = [self.ammo, self.spare_ammo];
+        self.weapon_slot = slot;
+        self.dual_fire = false;
+        [self.ammo, self.spare_ammo] = self.inventory[slot];
+        self.weapon_name = self.loadout[slot].name();
+        self.reload_ticks = 0;
+        self.burst_remaining = 0;
     }
     pub fn gun_stats(&self) -> WeaponStats {
         let (level, rarity, upgrades) = if self.saved_loadout.is_some() {
@@ -1580,7 +1606,25 @@ impl Unit {
     }
 }
 
+fn next_random(rng: &mut u64) -> f64 {
+    *rng ^= *rng << 13;
+    *rng ^= *rng >> 7;
+    *rng ^= *rng << 17;
+    (*rng >> 11) as f64 / ((1u64 << 53) as f64)
+}
+/// GunInfo constructor: each of the 5 upgrade bits has a 10% chance.
+fn roll_upgrades(rng: &mut u64) -> u32 {
+    (0..5).fold(0, |bits, i| {
+        if next_random(rng) < 0.1 {
+            bits | 1 << i
+        } else {
+            bits
+        }
+    })
+}
+
 /// All steps are one 1/30 second simulation tick; render time never enters World.
+#[derive(Clone)]
 pub struct World {
     pub mask: CollisionMask,
     pub units: Vec<Unit>,
@@ -1607,6 +1651,7 @@ pub struct World {
     pub beam_delay: u32,
     /// PhysWorld.actors rdBody positions, refreshed by the ragdoll layer.
     pub corpses: Vec<Vec2>,
+    /// Index of the human unit; usize::MAX in a bots-only match.
     pub controlled_unit: usize,
     pub pickups: Vec<Pickup>,
     pub projectiles: Vec<Projectile>,
@@ -1677,7 +1722,7 @@ impl World {
         self.winning_unit = None;
         self.outcome = MatchOutcome::InProgress;
         self.end_scoreboard = None;
-        self.controlled_unit = 0;
+        self.controlled_unit = if self.config.bots_only { usize::MAX } else { 0 };
         self.juggernaut = None;
         for pickup in &mut self.pickups {
             pickup.taken_ticks = 0;
@@ -1767,6 +1812,9 @@ impl World {
             self.set_juggernaut(selected.min(self.units.len() - 1));
         }
         self.update_gun_game();
+        for unit in &mut self.units {
+            unit.ai_long_view = unit.gun_stats().vision > 0.5;
+        }
     }
     /// Apply quick-match settings and begin a fresh match.
     pub fn configure(&mut self, mut config: MatchConfig) {
@@ -1820,51 +1868,66 @@ impl World {
         self.pickups = pickups;
         self.reset();
     }
+    #[cfg(test)]
     fn update_pickups(&mut self) {
+        for index in 0..self.units.len() {
+            self.collect_pickups(index);
+        }
+        self.tick_pickups();
+    }
+    /// Unit.UnitEnterFrame's pickup loop. AI.as:294-297 skips frozen units.
+    fn collect_pickups(&mut self, index: usize) {
         if self.finished && !self.post_match {
             return;
         }
+        let unit = &mut self.units[index];
+        if unit.dead || unit.status.frozen > 0 {
+            return;
+        }
         for (pickup_index, pickup) in self.pickups.iter_mut().enumerate() {
-            if pickup.taken_ticks == 0 {
-                if let Some((index, unit)) = self.units.iter_mut().enumerate().find(|(_, unit)| {
-                    !unit.dead
-                        && !(matches!(pickup.kind, PickupKind::Ammo | PickupKind::AmmoBig)
-                            && unit.hero.has("energy"))
-                        // Unit.as:739: UT.inBox(x, y, px - 40, py - 80, 80, 150)
-                        // excludes the rectangle edges.
-                        && (unit.pos.x - pickup.pos.x).abs() < 40.
-                        && unit.pos.y > pickup.pos.y - 80.
-                        && unit.pos.y < pickup.pos.y + 70.
-                }) {
-                    let fraction = pickup.kind.fraction()
-                        * if unit.hero.has("pickup1") {
-                            1.4
-                        } else if unit.hero.has("pickup0") {
-                            0.7
-                        } else {
-                            1.
-                        };
-                    match pickup.kind {
-                        PickupKind::Health | PickupKind::HealthBig => {
-                            unit.hp = (unit.hp + unit.hp_max * fraction).min(unit.hp_max)
-                        }
-                        PickupKind::Armor | PickupKind::ArmorBig => {
-                            unit.armor =
-                                (unit.armor + unit.armor_max * fraction).min(unit.armor_max)
-                        }
-                        PickupKind::Ammo | PickupKind::AmmoBig => {
-                            unit.add_ammo(fraction);
-                        }
+            if pickup.taken_ticks == 0
+                    && !(matches!(pickup.kind, PickupKind::Ammo | PickupKind::AmmoBig)
+                    && unit.hero.has("energy"))
+                    // Unit.as:739: UT.inBox(x, y, px - 40, py - 80, 80, 150)
+                    // excludes the rectangle edges.
+                    && (unit.pos.x - pickup.pos.x).abs() < 40.
+                    && unit.pos.y > pickup.pos.y - 80.
+                    && unit.pos.y < pickup.pos.y + 70.
+            {
+                let fraction = pickup.kind.fraction()
+                    * if unit.hero.has("pickup1") {
+                        1.4
+                    } else if unit.hero.has("pickup0") {
+                        0.7
+                    } else {
+                        1.
+                    };
+                match pickup.kind {
+                    PickupKind::Health | PickupKind::HealthBig => {
+                        unit.hp = (unit.hp + unit.hp_max * fraction).min(unit.hp_max)
                     }
-                    pickup.taken_ticks = pickup.respawn_ticks;
-                    self.events.push(Event::Pickup {
-                        unit: index,
-                        pickup: pickup_index,
-                        kind: pickup.kind,
-                    });
+                    PickupKind::Armor | PickupKind::ArmorBig => {
+                        unit.armor = (unit.armor + unit.armor_max * fraction).min(unit.armor_max)
+                    }
+                    PickupKind::Ammo | PickupKind::AmmoBig => {
+                        unit.add_ammo(fraction);
+                    }
                 }
+                pickup.taken_ticks = pickup.respawn_ticks;
+                self.events.push(Event::Pickup {
+                    unit: index,
+                    pickup: pickup_index,
+                    kind: pickup.kind,
+                });
             }
-            // NodePickup.EnterFrame follows unit collection in the source.
+        }
+    }
+    /// NodePickup.EnterFrame follows unit collection in the source.
+    fn tick_pickups(&mut self) {
+        if self.finished && !self.post_match {
+            return;
+        }
+        for pickup in &mut self.pickups {
             if pickup.taken_ticks == 0 {
                 pickup.y_rot = (pickup.y_rot + 5) % 360;
             }
@@ -1892,15 +1955,8 @@ impl World {
             _ => false,
         }
     }
-    /// GunInfo constructor: each of the 5 upgrade bits has a 10% chance.
     pub(crate) fn roll_gun_upgrades(&mut self) -> u32 {
-        (0..5).fold(0, |bits, i| {
-            if self.random() < 0.1 {
-                bits | 1 << i
-            } else {
-                bits
-            }
-        })
+        roll_upgrades(&mut self.rng)
     }
     /// Game.gameStarted
     pub fn started(&self) -> bool {
@@ -2096,8 +2152,9 @@ impl World {
                 Self::equip(unit, next);
                 unit.hero.primary_rarity = rarity;
                 if source_ladder.is_some() {
+                    // Unit.setGuns: a new GunInfo at the unit's level.
                     unit.hero.primary_level = unit.hero.level;
-                    unit.hero.primary_upgrades = 0;
+                    unit.hero.primary_upgrades = roll_upgrades(&mut self.rng);
                 }
                 let gun = unit.gun_stats();
                 unit.ammo = gun.capacity;
@@ -2127,97 +2184,95 @@ impl World {
             _ => None,
         }
     }
+    #[cfg(test)]
     fn update_objectives(&mut self) {
-        if self.finished && !self.post_match {
+        for index in 0..self.units.len() {
+            self.touch_objectives(index);
+        }
+        self.score_holdpoints();
+    }
+    /// Unit.UnitEnterFrame's holdpoint and flag loops. AI.as:294-297 skips
+    /// frozen units; Unit.as:747-764 requires gameStarted, not !sSpawn.
+    fn touch_objectives(&mut self, index: usize) {
+        if (self.finished && !self.post_match)
+            || self.units[index].dead
+            || self.units[index].status.frozen > 0
+            || !self.started()
+        {
             return;
         }
         if self.config.mode == GameMode::CaptureTheFlag {
-            for index in 0..self.units.len() {
-                // Unit.as:747-764 only requires gameStarted, not !sSpawn.
-                if self.units[index].dead || !self.started() {
-                    continue;
-                }
-                let (pos, team) = (self.units[index].pos, self.units[index].team);
-                let carrying = self.flags.iter().position(|f| f.carrier == Some(index));
-                if let Some(flag) = carrying {
-                    // Unit.as:760: strict UT.inBox(x, y, fx - 40, fy - 70, 80, 95).
-                    if self.flags.iter().any(|f| {
-                        f.team == team
-                            && (pos.x - f.home.x).abs() < 40.
-                            && pos.y > f.home.y - 70.
-                            && pos.y < f.home.y + 25.
-                    }) {
-                        self.flags[flag].carrier = None;
-                        let unit = &mut self.units[index];
-                        unit.inventory[unit.weapon_slot] = [unit.ammo, unit.spare_ammo];
-                        unit.weapon_slot = 0;
-                        unit.dual_fire = false;
-                        [unit.ammo, unit.spare_ammo] = unit.inventory[0];
-                        unit.weapon_name = unit.loadout[0].name();
-                        unit.reload_ticks = 0;
-                        // NodeCtfFlag.reset -> Guns.swapGuns clears the burst.
-                        unit.burst_remaining = 0;
-                        self.units[index].score += 1;
-                        self.units[index].captures += 1;
-                        self.events.push(Event::FlagCaptured { unit: index, team });
-                        self.check_match_end();
-                        if self.finished && !self.post_match {
-                            return;
-                        }
-                    }
-                } else if let Some(flag) = self.flags.iter().position(|f| {
-                    f.team != team
-                        && f.carrier.is_none()
+            let (pos, team) = (self.units[index].pos, self.units[index].team);
+            let carrying = self.flags.iter().position(|f| f.carrier == Some(index));
+            if let Some(flag) = carrying {
+                // Unit.as:760: strict UT.inBox(x, y, fx - 40, fy - 70, 80, 95).
+                if self.flags.iter().any(|f| {
+                    f.team == team
                         && (pos.x - f.home.x).abs() < 40.
                         && pos.y > f.home.y - 70.
                         && pos.y < f.home.y + 25.
                 }) {
-                    self.flags[flag].carrier = Some(index);
-                    let unit = &mut self.units[index];
-                    // NodeCtfFlag.as:49: taking the flag ends invisibility.
-                    unit.status.invisibility = 0.;
-                    unit.inventory[unit.weapon_slot] = [unit.ammo, unit.spare_ammo];
-                    unit.weapon_slot = 1;
-                    unit.dual_fire = false;
-                    [unit.ammo, unit.spare_ammo] = unit.inventory[unit.weapon_slot];
-                    unit.weapon_name = unit.loadout[unit.weapon_slot].name();
-                    unit.reload_ticks = 0;
-                    // NodeCtfFlag.capture -> Guns.swapGuns clears the burst.
-                    unit.burst_remaining = 0;
-                    self.events.push(Event::FlagTaken {
-                        unit: index,
-                        team: self.flags[flag].team,
-                    });
+                    self.flags[flag].carrier = None;
+                    // NodeCtfFlag.reset -> Guns.swapGuns.
+                    self.units[index].flag_swap(0);
+                    self.units[index].score += 1;
+                    self.units[index].captures += 1;
+                    self.events.push(Event::FlagCaptured { unit: index, team });
+                    self.check_match_end();
                 }
+            } else if let Some(flag) = self.flags.iter().position(|f| {
+                f.team != team
+                    && f.carrier.is_none()
+                    && (pos.x - f.home.x).abs() < 40.
+                    && pos.y > f.home.y - 70.
+                    && pos.y < f.home.y + 25.
+            }) {
+                self.flags[flag].carrier = Some(index);
+                let unit = &mut self.units[index];
+                // NodeCtfFlag.as:49: taking the flag ends invisibility.
+                unit.status.invisibility = 0.;
+                // NodeCtfFlag.capture -> Guns.swapGuns.
+                unit.flag_swap(1);
+                self.events.push(Event::FlagTaken {
+                    unit: index,
+                    team: self.flags[flag].team,
+                });
             }
         } else if self.config.mode == GameMode::Domination {
             // Match the source's ordered per-unit capture calls, including contested zones.
+            let unit = &mut self.units[index];
             for (point_index, point) in self.holdpoints.iter_mut().enumerate() {
-                for (unit_index, unit) in self.units.iter_mut().enumerate() {
-                    // Unit.as:750: strict UT.inBox(x, y, hx - 120, hy - 100, 240, 200).
-                    if unit.dead
-                        || self.tick < self.config.start_delay_ticks
-                        || (unit.pos.x - point.pos.x).abs() >= 120.
-                        || (unit.pos.y - point.pos.y).abs() >= 100.
-                    {
-                        continue;
-                    }
-                    if point.owner == Some(unit.team) {
-                        point.flag_position = (point.flag_position - 1.).max(-65.);
-                    } else {
-                        point.flag_position += 1.;
-                        if point.flag_position >= -10. {
-                            point.owner = Some(unit.team);
-                            point.captured_by = Some(unit_index);
-                            point.flag_position = -15.;
-                            unit.captures += 1;
-                            self.events.push(Event::PointCaptured {
-                                point: point_index,
-                                team: unit.team,
-                            });
-                        }
+                // Unit.as:750: strict UT.inBox(x, y, hx - 120, hy - 100, 240, 200).
+                if (unit.pos.x - point.pos.x).abs() >= 120.
+                    || (unit.pos.y - point.pos.y).abs() >= 100.
+                {
+                    continue;
+                }
+                if point.owner == Some(unit.team) {
+                    point.flag_position = (point.flag_position - 1.).max(-65.);
+                } else {
+                    point.flag_position += 1.;
+                    if point.flag_position >= -10. {
+                        point.owner = Some(unit.team);
+                        point.captured_by = Some(index);
+                        point.flag_position = -15.;
+                        unit.captures += 1;
+                        self.events.push(Event::PointCaptured {
+                            point: point_index,
+                            team: unit.team,
+                        });
                     }
                 }
+            }
+        }
+    }
+    /// Game.EnterFrame scores the holdpoints after every unit has moved.
+    fn score_holdpoints(&mut self) {
+        if self.finished && !self.post_match {
+            return;
+        }
+        if self.config.mode == GameMode::Domination {
+            for point in &self.holdpoints {
                 if self.tick.is_multiple_of(90) {
                     if let Some(capturer) = point.captured_by {
                         self.units[capturer].score += 1;
@@ -2231,10 +2286,7 @@ impl World {
         self.rng = seed.max(1);
     }
     fn random(&mut self) -> f64 {
-        self.rng ^= self.rng << 13;
-        self.rng ^= self.rng >> 7;
-        self.rng ^= self.rng << 17;
-        (self.rng >> 11) as f64 / ((1u64 << 53) as f64)
+        next_random(&mut self.rng)
     }
     pub fn line_clear(&self, from: Vec2, to: Vec2) -> bool {
         self.wall_endpoint(from, to).distance(to) < 0.01
@@ -2363,10 +2415,13 @@ impl World {
             tracer.life = tracer.life.saturating_sub(1)
         }
         self.tracers.retain(|t| t.life > 0);
+        self.update_turrets();
         for index in 0..self.units.len() {
             if self.units[index].dead {
-                self.units[index].respawn_ticks = self.units[index].respawn_ticks.saturating_sub(1);
-                if self.units[index].respawn_ticks == 0 {
+                // AI.as:242-276: the frame after the timer reached 0 spawns.
+                if self.units[index].respawn_ticks > 0 {
+                    self.units[index].respawn_ticks -= 1;
+                } else {
                     self.respawn(index)
                 }
                 continue;
@@ -2399,6 +2454,7 @@ impl World {
                 {
                     self.kill(index, index);
                 }
+                self.update_status(index);
                 continue;
             }
             let is_human = self.is_human(index);
@@ -2644,27 +2700,29 @@ impl World {
             } else if fire {
                 self.fire_from(index, shot_position, shot_rotation)
             }
-            if self.finished && !self.post_match {
-                break;
-            }
-        }
-        let frozen_before: Vec<bool> = self.units.iter().map(|u| u.status.frozen > 0).collect();
-        self.update_abilities();
-        // Status.as:845-850: S_Ice when a unit becomes frozen.
-        for (i, was) in frozen_before.into_iter().enumerate() {
-            if !was && self.units[i].status.frozen > 0 && !self.units[i].dead {
-                let pos = self.units[i].pos;
+            // Unit.UnitEnterFrame: status, then pickups, points and flags.
+            // A unit frozen by this very status tick still finishes its frame.
+            self.update_status(index);
+            let frozen = std::mem::take(&mut self.units[index].status.frozen);
+            self.collect_pickups(index);
+            self.touch_objectives(index);
+            self.units[index].status.frozen = frozen;
+            // Status.as:845-850: S_Ice when a unit becomes frozen.
+            if frozen > 0 && !self.units[index].dead {
+                let pos = self.units[index].pos;
                 self.events.push(Event::Sound {
                     id: "S_Ice",
                     pos: Some(pos),
                 });
             }
+            if self.finished && !self.post_match {
+                break;
+            }
         }
+        self.tick_pickups();
         self.update_ray_effects();
         self.update_projectiles();
-        self.update_turrets();
-        self.update_pickups();
-        self.update_objectives();
+        self.score_holdpoints();
         self.bot_controlled_tick = false;
     }
     pub fn weapon_timing(&self, id: WeaponId) -> WeaponTiming {
@@ -3048,6 +3106,9 @@ impl World {
         if self.units[victim].hero.has("magnet") && self.random() < 0.1 {
             headshot = true;
         }
+        // _extra.headMult: the head perks and the headshot count read this flag
+        // even when noHead or a self hit denies the headshot multiplier.
+        let head_mult = headshot;
         headshot &= !no_head && victim != index;
         // Unit.diff is a uint: level / 30 truncates to 0 below level 30.
         let difficulty = (self.units[index].hero.level / 30) as f64;
@@ -3072,9 +3133,10 @@ impl World {
         } else if victim == self.controlled_unit {
             damage *= 0.6 + difficulty * 0.4;
         } else if index != self.controlled_unit {
-            let player_team = self.config.mode.is_team()
-                && self.units[victim].team == self.units[self.controlled_unit].team;
-            damage *= if self.config.campaign && player_team {
+            // Status.as:296-305 tests source team 1, which is team 0 here.
+            let team_one = (self.config.mode.is_team() || self.config.mode == GameMode::OneManArmy)
+                && self.units[victim].team == 0;
+            damage *= if self.config.campaign && team_one {
                 0.6 + difficulty * 0.4
             } else {
                 0.7 + difficulty * 0.3
@@ -3132,7 +3194,7 @@ impl World {
             });
         }
         // Original head resistance checks the shooter skills in Status.damage.
-        if headshot {
+        if head_mult {
             if self.units[index].hero.has("head0") {
                 damage *= 1.15;
             }
@@ -3149,7 +3211,12 @@ impl World {
             }
         }
         let previous = self.hit_context.replace(gun);
+        // Unit.as:411 counts _extra.headMult kills, also with noHead weapons.
+        let counts = head_mult && !headshot && !self.finished && self.enemies(index, victim);
         let accepted = self.damage_result(victim, index, damage, headshot);
+        if counts && accepted && self.units[victim].dead {
+            self.units[index].headshots += 1;
+        }
         self.hit_context = previous;
         if accepted && victim != index {
             self.apply_weapon_status(victim, index, gun);
@@ -3396,7 +3463,9 @@ impl World {
     }
     fn respawn(&mut self, index: usize) {
         let n = self.spawns.len();
-        let selected = (self.random() * n as f64) as usize;
+        // Unit.getSpawnNode: UT.randEl over the list this unit may use.
+        let roll = self.random();
+        let pick = |len: usize| ((roll * len as f64) as usize).min(len - 1);
         // Unit.unitSpawn (Unit.as:308): x = curSpawn.x + UT.rand(-5, 5) on every spawn.
         let jitter = self.random() * 10. - 5.;
         let old = &self.units[index];
@@ -3412,7 +3481,7 @@ impl World {
         );
         let team_spawn = {
             let pool = self.spawn_pool(team);
-            (!pool.is_empty()).then(|| pool[selected % pool.len()])
+            (!pool.is_empty()).then(|| pool[pick(pool.len())])
         };
         let spawn = team_spawn.unwrap_or_else(|| {
             if matches!(self.config.mode, GameMode::CaptureTheFlag) {
@@ -3420,9 +3489,9 @@ impl World {
                     .iter()
                     .find(|f| f.team == team)
                     .map(|f| f.home)
-                    .unwrap_or(self.spawns[selected.min(n - 1)])
+                    .unwrap_or(self.spawns[pick(n)])
             } else {
-                self.spawns[selected.min(n - 1)]
+                self.spawns[pick(n)]
             }
         });
         let mut unit = Unit::new(Vec2::new(spawn.x + jitter, spawn.y), team);
@@ -3433,9 +3502,12 @@ impl World {
         if self.config.heroes.get(index).is_some() || old.hero != HeroConfig::default() {
             unit.configure_hero(old.hero.clone());
         }
-        if old.hero.has("streak2") {
-            unit.streak_charge = old.streak_charge;
-        }
+        // Unit.unitSpawn resets neither Score.streak, streakInProgress nor the
+        // Juggernaut scale; die() already cleared what a death clears.
+        unit.streak_charge = old.streak_charge;
+        unit.streak_ticks = old.streak_ticks;
+        unit.jug_scale = old.jug_scale;
+        unit.ai_long_view = old.ai_long_view;
         unit.kills = kills;
         unit.deaths = deaths;
         unit.score = score;
@@ -3891,14 +3963,15 @@ mod tests {
         }
     }
     #[test]
-    fn death_respawns_at_150_ticks_with_protection_and_preserves_score() {
+    fn death_respawns_after_a_150_tick_timer_with_protection_and_preserves_score() {
         let mut world = duel(floor());
         world.damage(1, 0, 999., false);
         assert!(world.units[1].dead);
         assert_eq!(world.units[1].respawn_ticks, 150);
         assert_eq!(world.scores, [1, 0]);
         // Disable player shooting; enemy is dead until the exact respawn tick.
-        for _ in 0..149 {
+        // AI.as:242-276 counts 150 frames down to 0 and spawns on the next one.
+        for _ in 0..150 {
             world.step(Input::default())
         }
         assert!(world.units[1].dead);

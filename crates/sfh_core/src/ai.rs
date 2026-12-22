@@ -17,6 +17,15 @@ pub(super) struct BotState {
     pub(super) flag_run: bool,
 }
 
+#[cfg(test)]
+impl BotState {
+    /// Keep the current target: the next scan is several ticks away.
+    pub(super) fn skip_scan(&mut self) {
+        self.target_event = 12;
+        self.target_timer = 0;
+    }
+}
+
 // UT.inBox normalizes negative dimensions and excludes the rectangle edges.
 fn source_box(pos: Vec2, origin: Vec2, size: Vec2) -> bool {
     pos.x > origin.x.min(origin.x + size.x)
@@ -134,6 +143,17 @@ impl World {
         min + (self.random() * (max - min + 1) as f64) as u32
     }
 
+    /// AI.setDiffStats aimRange.
+    pub(super) fn bot_aim_range(&self, index: usize) -> f64 {
+        let unit = &self.units[index];
+        let range = 400. + (unit.hero.stats().aim - 1.) / 8. * 250.;
+        if unit.ai_long_view {
+            range * 1.3
+        } else {
+            range
+        }
+    }
+
     fn update_bot_target(&mut self, index: usize) {
         if self.units[index].ai.turret_target.is_some() && self.bot_turret_target(index).is_none() {
             self.units[index].ai.turret_target = None;
@@ -151,10 +171,7 @@ impl World {
         }
         let unit = &self.units[index];
         let gun = unit.gun_stats();
-        let mut aim_range = 400. + (unit.hero.stats().aim - 1.) / 8. * 250.;
-        if gun.vision > 0.5 {
-            aim_range *= 1.3;
-        }
+        let aim_range = self.bot_aim_range(index);
         // AI.as filters visibility before sorting, so a closer enemy behind a
         // wall cannot hide a farther enemy in plain sight from the controller.
         let target = self
@@ -606,6 +623,10 @@ impl World {
         let target_pos = target
             .map(|target| {
                 let other = &self.units[target];
+                // AI.as:547-548 follows the ragdoll until the next scan.
+                if let Some(torso) = other.corpse.filter(|_| other.dead) {
+                    return Vec2::new(torso.x, torso.y + 10.);
+                }
                 Vec2::new(
                     other.pos.x,
                     other.pos.y - if other.crouching { 20. } else { 40. },
