@@ -1,14 +1,8 @@
 //! Run real extracted Factory data through the headless gameplay core.
-use serde_json::{Value, json};
-use sfh_core::{CollisionMask, Event, Input, Vec2, Waypoint, WaypointAction, World};
+use crate::arena;
+use serde_json::json;
+use sfh_core::{Event, Input, Vec2};
 use std::{error::Error, path::PathBuf};
-
-fn point(v: &Value) -> Result<Vec2, Box<dyn Error>> {
-    Ok(Vec2::new(
-        v["x"].as_f64().ok_or("missing node x")?,
-        v["y"].as_f64().ok_or("missing node y")?,
-    ))
-}
 
 pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     let root = PathBuf::from(args.first().map(String::as_str).unwrap_or("assets"));
@@ -17,66 +11,8 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
         .map(|s| s.parse())
         .transpose()?
         .unwrap_or(18_000);
-    let map: Value =
-        serde_json::from_slice(&std::fs::read(root.join("derived/scripts/factory.json"))?)?;
-    let image = image::open(root.join(map["mask"].as_str().ok_or("missing mask")?))?.into_rgba8();
-    let mask = CollisionMask::new(image.width(), image.height(), image.into_raw());
-    let nodes = map["waypoints"].as_array().ok_or("missing waypoints")?;
-    let actions = map["actions"].as_array().ok_or("missing actions")?;
-    let mut waypoints = Vec::new();
-    for node in nodes {
-        let id = node["id"].as_str().ok_or("missing waypoint id")?.to_owned();
-        let connections = node["connectors"]
-            .as_array()
-            .ok_or("missing connectors")?
-            .iter()
-            .map(|c| c.as_str().unwrap_or_default().to_owned())
-            .collect();
-        let mut assigned_actions = Vec::new();
-        for action in actions.iter().filter(|a| {
-            a["connectors"]
-                .as_array()
-                .is_some_and(|cs| cs.iter().any(|c| c.as_str() == Some(&id)))
-        }) {
-            assigned_actions.push(WaypointAction {
-                pos: point(action)?,
-                size: Vec2::new(
-                    action["width"].as_f64().unwrap_or(0.),
-                    action["height"].as_f64().unwrap_or(0.),
-                ),
-                action: action["action"].as_str().unwrap_or_default().to_owned(),
-            });
-        }
-        waypoints.push(Waypoint {
-            id,
-            pos: point(node)?,
-            connections,
-            actions: assigned_actions,
-        });
-    }
-    let spawns = map["spawns"]
-        .as_array()
-        .ok_or("missing spawns")?
-        .iter()
-        .map(point)
-        .collect::<Result<Vec<_>, _>>()?;
-    let mut world = World::new(mask, spawns, waypoints);
-    world.set_spawn_waypoints(
-        map["spawns"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|node| {
-                Ok((
-                    point(node)?,
-                    node["id"]
-                        .as_str()
-                        .ok_or("missing spawn waypoint id")?
-                        .to_owned(),
-                ))
-            })
-            .collect::<Result<Vec<_>, Box<dyn Error>>>()?,
-    );
+    let factory = arena::load(&root, Some("factory"))?.remove(0);
+    let mut world = factory.world();
     let count = world.units.len();
     let mut min_x = vec![f64::MAX; count];
     let mut max_x = vec![f64::MIN; count];

@@ -9,7 +9,7 @@ use bevy::{
     },
     prelude::*,
     render::view::screenshot::{Screenshot, save_to_disk},
-    window::PrimaryWindow,
+    window::{Monitor, PrimaryMonitor, PrimaryWindow},
 };
 use serde::Deserialize;
 use sfh_core::{
@@ -27,6 +27,7 @@ mod gameplay_actor;
 mod hud_portraits;
 #[cfg(test)]
 mod input_tests;
+mod map_decor;
 mod mission_runtime;
 mod music;
 mod objectives;
@@ -52,6 +53,8 @@ struct Options {
     score: Option<u32>,
     profile_path: Option<PathBuf>,
     seconds: Option<u64>,
+    /// Repeat the enemy team and match randomness of an earlier match.
+    match_seed: Option<u64>,
     menu_page: Option<String>,
     preview_item: Option<u64>,
     preview_pointer: Option<Vec2>,
@@ -70,6 +73,9 @@ struct SpawnDef {
 }
 #[derive(Deserialize)]
 struct ObjectiveDef {
+    /// The waypoint bots route to (NodeCtfFlag.id).
+    #[serde(default)]
+    id: String,
     x: f64,
     y: f64,
     #[serde(default)]
@@ -182,6 +188,8 @@ struct BackgroundDef {
 }
 #[derive(Deserialize)]
 struct MapDef {
+    #[serde(default)]
+    id: String,
     width: u32,
     height: u32,
     visual: String,
@@ -554,13 +562,17 @@ fn main() {
                 i += 1;
                 options.seconds = args.get(i).and_then(|s| s.parse().ok());
             }
+            "--match-seed" => {
+                i += 1;
+                options.match_seed = args.get(i).and_then(|s| s.parse().ok());
+            }
             "--profile" => {
                 i += 1;
                 options.profile_path = args.get(i).map(PathBuf::from);
             }
             "--help" | "-h" => {
                 println!(
-                    "SFH3 Rust\n--demo --smoke-test --frames N --capture PATH --asset-root PATH\n--start --map ID --mode ID --score N --seconds N --profile PATH\nA/D move, W/Space jump, S crouch, mouse aim/fire, R reload, Q switch, Esc/P pause, M mute, Tab scoreboard.\nMenu: click tabs/items, H heroes, I inventory, S store, W workshop, C custom, arrows map/mode, F difficulty, Enter select/deploy. E killstreak, 1-5 squad, [/] music. Pause/results: H menu."
+                    "SFH3 Rust\n--demo --smoke-test --frames N --capture PATH --asset-root PATH\n--start --map ID --mode ID --score N --seconds N --match-seed N --profile PATH\nA/D move, W/Space jump, S crouch, mouse aim/fire, R reload, Q switch, Esc/P pause, M mute, Tab scoreboard.\nMenu: click tabs/items, H heroes, I inventory, S store, W workshop, C custom, arrows map/mode, F difficulty, Enter select/deploy. E killstreak, 1-5 squad, [/] music. Pause/results: H menu."
                 );
                 return;
             }
@@ -637,6 +649,12 @@ fn main() {
                         title: "Strike Force Heroes 3 — Rust".into(),
                         resolution: (1000, 750).into(),
                         resizable: true,
+                        // Below this the stage text cannot be read.
+                        resize_constraints: WindowResizeConstraints {
+                            min_width: 640.,
+                            min_height: 480.,
+                            ..default()
+                        },
                         ..default()
                     }),
                     ..default()
@@ -647,6 +665,7 @@ fn main() {
         .add_plugins(original_ui::title_ui::TitlePlugin)
         .add_systems(Startup, (setup, radar::setup))
         .add_systems(Startup, start_cinematics.after(setup))
+        .add_systems(Update, fit_monitor)
         .add_systems(PreUpdate, (viewport, collect_input).chain())
         .init_resource::<camera_motion::CameraMotion>()
         // Menu transitions: undo last frame's motion first, re-apply after Update.
@@ -658,7 +677,12 @@ fn main() {
         )
         .add_systems(
             PostUpdate,
-            original_ui::ui_motion::apply.before(bevy::transform::TransformSystems::Propagate),
+            (
+                original_ui::ui_motion::apply,
+                original_ui::ui_theme::fit_text.after(bevy::sprite::update_text2d_layout),
+            )
+                .chain()
+                .before(bevy::transform::TransformSystems::Propagate),
         )
         .init_resource::<original_ui::gameplay_ui::killfeed::Feed>()
         .add_systems(
@@ -678,7 +702,7 @@ fn main() {
             (
                 ensure_character_art,
                 ensure_class_arms,
-                present,
+                (present, map_decor::present).chain(),
                 squad_preview_background,
                 gameplay_actor::present,
                 show_menu,
@@ -934,6 +958,12 @@ fn configure_world(
                 .map_or(menu.custom.enemies, |s| s.len())
         })
         .clamp(1, if mode.is_team() { 5 } else { 10 - allies });
+    let seed = options
+        .match_seed
+        .unwrap_or_else(mission_runtime::next_match_seed);
+    if !options.demo && !options.smoke {
+        info!("Match seed {seed}; --match-seed {seed} repeats its enemy team and randomness");
+    }
     let heroes = if options.demo || options.smoke {
         // Captures with --demo/--smoke-test keep a stable roster seed.
         mission_runtime::roster_with_seed(
@@ -946,7 +976,7 @@ fn configure_world(
     } else {
         // MatchSettings.setupMatch rebuilds the enemy team on every deploy
         // (UT.rand/UT.randEl = Math.random), so each match gets a new seed.
-        mission_runtime::roster(menu, &save.0.profile, allies, enemies)
+        mission_runtime::roster_with_seed(menu, &save.0.profile, allies, enemies, seed)
     };
     let mut config = MatchConfig {
         mode,
@@ -993,12 +1023,7 @@ fn configure_world(
         start_delay_ticks: START_DELAY_TICKS,
         campaign: menu.campaign && menu.daily.is_none(),
         // Flash Math.random differs every match; demo/smoke stay reproducible.
-        seed: (!options.demo && !options.smoke).then(|| {
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .map(|d| d.as_nanos() as u64)
-                .unwrap_or(1)
-        }),
+        seed: (!options.demo && !options.smoke).then(|| mission_runtime::match_seed(seed, 1)),
         ..Default::default()
     };
     custom_runtime::apply_match_config(menu, &save.0.profile, &mut config);
@@ -1016,6 +1041,9 @@ fn configure_world(
             .find(|f| f.team == 2)
             .unwrap_or(&map.ctf_flags[1]);
         flags = [Point::new(a.x, a.y), Point::new(b.x, b.y)];
+        if !a.id.is_empty() && !b.id.is_empty() {
+            world.set_flag_waypoints([a.id.clone(), b.id.clone()]);
+        }
     }
     world.set_objectives(
         flags,
@@ -1371,6 +1399,7 @@ fn setup(
             String::new()
         })
     };
+    commands.insert_resource(map_decor::Scenery::load(&options.asset_root));
     commands.insert_resource(objectives::Objectives::load(
         &options.asset_root,
         &assets,
@@ -1484,12 +1513,60 @@ fn setup(
     });
 }
 
+/// Largest share of the monitor the first window may take; the rest is for the
+/// title bar and the taskbar.
+const MONITOR_SHARE: Vec2 = Vec2::new(0.95, 0.83);
+
+/// How much a new window must shrink to fit its monitor, if at all.
+fn shrink_to_monitor(window: Vec2, monitor: Vec2) -> Option<f32> {
+    let room = monitor * MONITOR_SHARE / window.max(Vec2::ONE);
+    let scale = room.min_element();
+    (scale > 0. && scale < 1.).then_some(scale)
+}
+
+/// The window opens at 1000x750 units, which at 150% scaling is taller than a
+/// 1080p monitor.
+fn fit_monitor(
+    monitor: Query<&Monitor, Added<PrimaryMonitor>>,
+    mut window: Single<&mut Window, With<PrimaryWindow>>,
+) {
+    let Ok(monitor) = monitor.single() else {
+        return;
+    };
+    let size = window.resolution.physical_size().as_vec2();
+    let room = Vec2::new(
+        monitor.physical_width as f32,
+        monitor.physical_height as f32,
+    );
+    if let Some(scale) = shrink_to_monitor(size, room) {
+        let size = (size * scale).as_uvec2();
+        window.resolution.set_physical_resolution(size.x, size.y);
+        window.position = WindowPosition::Centered(MonitorSelection::Primary);
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn a_window_taller_than_the_monitor_shrinks_and_others_stay() {
+    let screen = Vec2::new(1920., 1080.);
+    assert_eq!(shrink_to_monitor(Vec2::new(1000., 750.), screen), None);
+    let scale = shrink_to_monitor(Vec2::new(1500., 1125.), screen).unwrap();
+    assert!((1125. * scale - 1080. * MONITOR_SHARE.y).abs() < 0.1);
+    assert_eq!(shrink_to_monitor(Vec2::new(1000., 750.), Vec2::ZERO), None);
+}
+
 fn viewport(
-    window: Single<&Window, With<PrimaryWindow>>,
+    mut window: Single<&mut Window, With<PrimaryWindow>>,
     mut camera: Single<&mut Camera, With<MainCamera>>,
 ) {
     let size = window.resolution.physical_size();
     let scale = (size.x as f32 / 800.).min(size.y as f32 / 600.);
+    // One window unit is one stage pixel, so text is rasterised at the size it
+    // is shown at instead of being stretched.
+    let scale = scale.max(0.1);
+    if window.resolution.scale_factor() != scale {
+        window.resolution.set_scale_factor_override(Some(scale));
+    }
     let area =
         UVec2::new((800. * scale).round() as u32, (600. * scale).round() as u32).max(UVec2::ONE);
     camera.viewport = Some(Viewport {
@@ -3707,7 +3784,8 @@ fn present(
                     let mut t = xy(
                         ((to.x + from.x) * 0.5 - camera.x) as f32,
                         ((to.y + from.y) * 0.5 - camera.y) as f32,
-                        20.,
+                        // Arena.midCont: under the front scenery (map_decor).
+                        19.5,
                     );
                     t.rotation = Quat::from_rotation_z(-dy.atan2(dx));
                     commands.spawn((

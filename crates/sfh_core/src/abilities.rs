@@ -1954,23 +1954,6 @@ mod tests {
         assert_eq!(w.units[0].inventory[1], [15, 5]);
     }
     #[test]
-    fn source_closest_waypoint_prefers_actor_floor_to_nearby_overhead_node() {
-        let mut w = arena();
-        w.waypoints = vec![
-            Waypoint {
-                id: "overhead".into(),
-                pos: Vec2::new(2577., 1115.),
-                ..Waypoint::default()
-            },
-            Waypoint {
-                id: "floor".into(),
-                pos: Vec2::new(2300., 1280.),
-                ..Waypoint::default()
-            },
-        ];
-        assert_eq!(w.nearest_waypoint(Vec2::new(2577., 1280.)), Some(1));
-    }
-    #[test]
     fn blocked_final_graph_node_selects_a_connected_route_instead_of_waiting_forever() {
         let mut w = arena();
         w.config.mode = GameMode::Domination;
@@ -2001,9 +1984,11 @@ mod tests {
             },
         ];
         w.units[0].nav = Some(0);
-        let input = w.bot_input(0);
+        w.units[0].hero.dont_stop = true;
+        // AI.EnterFrame presses no direction key on the arrival tick.
+        w.bot_input(0);
         assert_eq!(w.units[0].nav, Some(1));
-        assert!(input.right);
+        assert!(w.bot_input(0).right);
     }
     #[test]
     fn source_jump_boxes_control_takeoff_instead_of_jumping_early_toward_high_node() {
@@ -2043,14 +2028,15 @@ mod tests {
             .position(|f| f.team != w.units[0].team)
             .unwrap();
         w.flags[enemy].home = Vec2::new(400., 299.);
-        w.units[0].ai.flag_run = true;
+        w.units[0].ai.roam = 0;
         w.units[0].spawn_ticks = 0;
         w.units[0].pos = Vec2::new(100., 299.);
         w.units[0].grounded = false;
         w.waypoints = vec![
             Waypoint {
                 id: "above".into(),
-                pos: Vec2::new(100., 200.),
+                // getClosestWp looks less than 100px up or down.
+                pos: Vec2::new(100., 190.),
                 connections: vec!["end".into()],
                 ..Waypoint::default()
             },
@@ -2284,11 +2270,10 @@ impl World {
                 let u = &mut self.units[index];
                 u.pos = Vec2::new(node.x + jitter, node.y);
                 u.vel = Vec2::default();
-                if nav.is_some() {
-                    u.nav = nav;
-                    u.nav_ticks = 0;
-                }
                 u.status.stealth = duration(60);
+                if nav.is_some() {
+                    self.enter_waypoint(index, nav);
+                }
             }
             "firebeam" | "icebeam" => {
                 self.units[index].streak_ticks = 105;
@@ -2328,7 +2313,7 @@ impl World {
                 let u = &mut self.units[index];
                 u.temp_upgrades = upgrades;
                 u.inventory[u.weapon_slot] = [u.ammo, u.spare_ammo];
-                u.saved_loadout = Some((u.loadout, u.inventory, u.weapon_slot));
+                u.saved_loadout = Some((u.loadout, u.inventory));
                 let temp = if id == "betsy" {
                     WeaponId::Betsy
                 } else {
@@ -2411,269 +2396,279 @@ impl World {
             self.events.push(Event::BigText { pos, id });
         }
     }
+    #[cfg(test)]
     pub(super) fn update_abilities(&mut self) {
         for i in 0..self.units.len() {
-            if self.units[i].dead {
-                self.units[i].status_visual = None;
-                continue;
-            }
-            let nearby = self.tick.is_multiple_of(5)
-                && self.units[i].hero.has("stealth")
-                && (0..self.units.len()).any(|j| {
-                    self.enemies(i, j)
-                        && !self.units[j].dead
-                        && self.units[i].pos.distance(self.units[j].pos) < 325.
-                });
-            let has_flag = self.flags.iter().any(|f| f.carrier == Some(i));
-            let u = &mut self.units[i];
-            u.status_frame += 1;
-            u.status_visual = Some(u.status.clone());
-            let proof = if u.hero.has("proof") { 2 } else { 1 };
-            if nearby {
-                u.status.stealth_delay = 15;
-            }
-            if has_flag {
-                u.status.stealth_delay = 60;
-            }
-            if u.status.stealth > 0 {
-                u.status.invisibility = 1.;
-            } else if u.hero.has("stealth") || u.hero.has("stealth_") {
-                if u.status.stealth_delay > 0 {
-                    u.status.stealth_delay -= 1;
-                    u.status.invisibility = (u.status.invisibility - 0.05).max(0.);
-                } else {
-                    u.status.invisibility = (u.status.invisibility + 0.05).min(1.);
-                }
-            } else {
+            self.update_status(i);
+        }
+    }
+    /// Status.EnterFrame plus the streak timer of Unit.UnitEnterFrame.
+    pub(super) fn update_status(&mut self, i: usize) {
+        if self.units[i].dead {
+            self.units[i].status_visual = None;
+            return;
+        }
+        let nearby = self.tick.is_multiple_of(5)
+            && self.units[i].hero.has("stealth")
+            && (0..self.units.len()).any(|j| {
+                self.enemies(i, j)
+                    && !self.units[j].dead
+                    && self.units[i].pos.distance(self.units[j].pos) < 325.
+            });
+        let has_flag = self.flags.iter().any(|f| f.carrier == Some(i));
+        let u = &mut self.units[i];
+        u.status_frame += 1;
+        u.status_visual = Some(u.status.clone());
+        let proof = if u.hero.has("proof") { 2 } else { 1 };
+        if nearby {
+            u.status.stealth_delay = 15;
+        }
+        if has_flag {
+            u.status.stealth_delay = 60;
+        }
+        if u.status.stealth > 0 {
+            u.status.invisibility = 1.;
+        } else if u.hero.has("stealth") || u.hero.has("stealth_") {
+            if u.status.stealth_delay > 0 {
+                u.status.stealth_delay -= 1;
                 u.status.invisibility = (u.status.invisibility - 0.05).max(0.);
-            }
-            // AI.as:294-297 only calls Status.EnterFrame while frozen;
-            // UnitEnterFrame's streakInProgress counter remains paused.
-            if u.status.frozen == 0 {
-                if u.streak_ticks == 1 {
-                    u.streak_charge = 0.;
-                }
-                u.streak_ticks = u.streak_ticks.saturating_sub(1);
-            }
-            u.status.focus_ticks = u.status.focus_ticks.saturating_add(1);
-            // Status.as:609-615: "focus" once, after one second without firing.
-            let focus_text =
-                u.status.focus_ticks == 30 && u.hero.has("focus") && u.status.invisibility < 0.7;
-            let focus_pos = Vec2::new(u.pos.x, u.pos.y - 52.);
-            u.status.rage_ticks = u.status.rage_ticks.saturating_sub(1);
-            u.status.tag = u.status.tag.saturating_sub(1);
-            let regen_boost = u.status.regen_boost > 0;
-            for ticks in [
-                &mut u.status.regen_boost,
-                &mut u.status.crit_boost,
-                &mut u.status.inspire_boost,
-                &mut u.status.aim_boost,
-                &mut u.status.reflect,
-                &mut u.status.element,
-                &mut u.status.stealth,
-                &mut u.status.aimbot,
-                &mut u.status.wallhack,
-                &mut u.status.akimbo,
-            ] {
-                *ticks = ticks.saturating_sub(1);
-            }
-            if regen_boost && self.tick.is_multiple_of(3) {
-                u.hp = (u.hp + u.hp_max * 0.01).min(u.hp_max);
-            } else if !regen_boost {
-                // Status.as:1038-1057 runs even during AI's frozen early
-                // return. A boost's final tick still excludes natural regen.
-                if u.regen_delay > 0 {
-                    u.regen_delay -= 1;
-                } else if !u.hero.has("regen0")
-                    && self
-                        .tick
-                        .is_multiple_of(if u.hero.has("regen2") { 3 } else { 9 })
-                {
-                    u.hp = (u.hp + u.hp_max * 0.01).min(u.hp_max);
-                }
-            }
-            if u.hero.has("energy") && self.tick.is_multiple_of(90) {
-                u.add_ammo(0.01);
-            }
-            if u.in_water {
-                if u.status.ice > 0 {
-                    u.status.ice += 1;
-                }
-                if u.status.zap > 0 {
-                    u.status.zap += 1;
-                }
-            }
-            if u.status.ice > 0 {
-                u.status.ice -= 1;
-                u.status.ice_buildup += 1;
-                if u.status.ice_buildup >= 60 {
-                    u.status.frozen = 60;
-                    u.status.ice = 60;
-                    u.status.ice_buildup = 0;
-                }
             } else {
+                u.status.invisibility = (u.status.invisibility + 0.05).min(1.);
+            }
+        } else {
+            u.status.invisibility = (u.status.invisibility - 0.05).max(0.);
+        }
+        // AI.as:294-297 only calls Status.EnterFrame while frozen;
+        // UnitEnterFrame's streakInProgress counter remains paused.
+        if u.status.frozen == 0 {
+            if u.streak_ticks == 1 {
+                u.streak_charge = 0.;
+            }
+            u.streak_ticks = u.streak_ticks.saturating_sub(1);
+        }
+        u.status.focus_ticks = u.status.focus_ticks.saturating_add(1);
+        // Status.as:609-615: "focus" once, after one second without firing.
+        let focus_text =
+            u.status.focus_ticks == 30 && u.hero.has("focus") && u.status.invisibility < 0.7;
+        let focus_pos = Vec2::new(u.pos.x, u.pos.y - 52.);
+        u.status.rage_ticks = u.status.rage_ticks.saturating_sub(1);
+        u.status.tag = u.status.tag.saturating_sub(1);
+        let regen_boost = u.status.regen_boost > 0;
+        for ticks in [
+            &mut u.status.regen_boost,
+            &mut u.status.crit_boost,
+            &mut u.status.inspire_boost,
+            &mut u.status.aim_boost,
+            &mut u.status.reflect,
+            &mut u.status.element,
+            &mut u.status.stealth,
+            &mut u.status.aimbot,
+            &mut u.status.wallhack,
+            &mut u.status.akimbo,
+        ] {
+            *ticks = ticks.saturating_sub(1);
+        }
+        if regen_boost && self.tick.is_multiple_of(3) {
+            u.hp = (u.hp + u.hp_max * 0.01).min(u.hp_max);
+        } else if !regen_boost {
+            // Status.as:1038-1057 runs even during AI's frozen early
+            // return. A boost's final tick still excludes natural regen.
+            if u.regen_delay > 0 {
+                u.regen_delay -= 1;
+            } else if !u.hero.has("regen0")
+                && self
+                    .tick
+                    .is_multiple_of(if u.hero.has("regen2") { 3 } else { 9 })
+            {
+                u.hp = (u.hp + u.hp_max * 0.01).min(u.hp_max);
+            }
+        }
+        if u.hero.has("energy") && self.tick.is_multiple_of(90) {
+            u.add_ammo(0.01);
+        }
+        if u.in_water {
+            if u.status.ice > 0 {
+                u.status.ice += 1;
+            }
+            if u.status.zap > 0 {
+                u.status.zap += 1;
+            }
+        }
+        if u.status.ice > 0 {
+            u.status.ice -= 1;
+            u.status.ice_buildup += 1;
+            if u.status.ice_buildup >= 60 {
+                u.status.frozen = 60;
+                u.status.ice = 60;
                 u.status.ice_buildup = 0;
             }
-            let was_frozen = u.status.frozen > 0;
-            u.status.frozen = u.status.frozen.saturating_sub(proof);
-            if was_frozen && u.status.frozen == 0 {
-                u.status.ice = 0;
-                u.status.ice_buildup = 0;
+        } else {
+            u.status.ice_buildup = 0;
+        }
+        let was_frozen = u.status.frozen > 0;
+        u.status.frozen = u.status.frozen.saturating_sub(proof);
+        if was_frozen && u.status.frozen == 0 {
+            u.status.ice = 0;
+            u.status.ice_buildup = 0;
+        }
+        u.status.zap = u.status.zap.saturating_sub(proof);
+        u.status.crap = u.status.crap.saturating_sub(proof);
+        u.status.dodge = u.status.dodge.saturating_sub(1);
+        let fire = u.status.fire > 0;
+        let acid = u.status.acid > 0;
+        let fire_owner = u.status.fire_owner;
+        let acid_owner = u.status.acid_owner;
+        u.status.fire = u.status.fire.saturating_sub(proof);
+        u.status.acid = u.status.acid.saturating_sub(proof);
+        if let Some((loadout, inventory)) = u.saved_loadout {
+            if u.ammo == 0 {
+                // Guns.checkReload: curGun = null, so swapGuns takes the
+                // primary, or the sidearm while a flag is held.
+                let slot = usize::from(has_flag);
+                u.loadout = loadout;
+                u.inventory = inventory;
+                u.weapon_slot = slot;
+                u.dual_fire = false;
+                [u.ammo, u.spare_ammo] = inventory[slot];
+                u.weapon_name = loadout[slot].name();
+                u.streak_ticks = 0;
+                u.streak_charge = 0.;
+                u.saved_loadout = None;
             }
-            u.status.zap = u.status.zap.saturating_sub(proof);
-            u.status.crap = u.status.crap.saturating_sub(proof);
-            u.status.dodge = u.status.dodge.saturating_sub(1);
-            let fire = u.status.fire > 0;
-            let acid = u.status.acid > 0;
-            let fire_owner = u.status.fire_owner;
-            let acid_owner = u.status.acid_owner;
-            u.status.fire = u.status.fire.saturating_sub(proof);
-            u.status.acid = u.status.acid.saturating_sub(proof);
-            if let Some((loadout, inventory, slot)) = u.saved_loadout {
-                if u.ammo == 0 {
-                    u.loadout = loadout;
-                    u.inventory = inventory;
-                    u.weapon_slot = slot;
-                    u.dual_fire = false;
-                    [u.ammo, u.spare_ammo] = inventory[slot];
-                    u.weapon_name = loadout[slot].name();
-                    u.streak_ticks = 0;
-                    u.streak_charge = 0.;
-                    u.saved_loadout = None;
+        }
+        let beam = u.status.beam.take();
+        if focus_text {
+            self.events.push(Event::BigText {
+                pos: focus_pos,
+                id: "focus",
+            });
+        }
+        if let Some((owner, fire, ticks)) = beam.filter(|b| b.2 > 0) {
+            // Status.as:717-776: the countdown keeps running to 0 so the
+            // post-hit flash (widths 15/7/4) is still drawn.
+            self.units[i].status.beam = Some((owner, fire, ticks - 1));
+            if ticks - 1 == 2 {
+                let kind = if fire { "firebeam" } else { "icebeam" };
+                self.events.push(Event::Effect {
+                    pos: Vec2::new(self.units[i].pos.x, self.units[i].pos.y - 50.),
+                    id: if fire {
+                        "explosionTiny"
+                    } else {
+                        "bulletsparkIce"
+                    },
+                    detail: false,
+                });
+                self.status_hit(i, owner, self.level_multiplier(owner), kind);
+                if fire {
+                    self.units[i].status.fire = 60;
+                    self.units[i].status.fire_owner = owner;
+                } else {
+                    self.units[i].status.ice = 60;
+                    self.units[i].status.frozen = 60;
                 }
             }
-            let beam = u.status.beam.take();
-            if focus_text {
-                self.events.push(Event::BigText {
-                    pos: focus_pos,
-                    id: "focus",
-                });
-            }
-            if let Some((owner, fire, ticks)) = beam.filter(|b| b.2 > 0) {
-                // Status.as:717-776: the countdown keeps running to 0 so the
-                // post-hit flash (widths 15/7/4) is still drawn.
-                self.units[i].status.beam = Some((owner, fire, ticks - 1));
-                if ticks - 1 == 2 {
-                    let kind = if fire { "firebeam" } else { "icebeam" };
-                    self.events.push(Event::Effect {
-                        pos: Vec2::new(self.units[i].pos.x, self.units[i].pos.y - 50.),
-                        id: if fire {
-                            "explosionTiny"
+        }
+        // Source getDamageAtLevel("fire"/"acid") returns the level multiplier itself.
+        if self.tick.is_multiple_of(10) {
+            if fire {
+                self.status_hit(
+                    i,
+                    fire_owner,
+                    self.level_multiplier(fire_owner)
+                        * if self.units[i].hero.has("burn1") {
+                            0.75
+                        } else if self.units[i].hero.has("burn0") {
+                            1.25
                         } else {
-                            "bulletsparkIce"
+                            1.
                         },
+                    "fire",
+                );
+            }
+            if acid {
+                self.status_hit(
+                    i,
+                    acid_owner,
+                    self.level_multiplier(acid_owner)
+                        * if self.units[i].hero.has("burn1") {
+                            0.75
+                        } else if self.units[i].hero.has("burn0") {
+                            1.25
+                        } else {
+                            1.
+                        },
+                    "acid",
+                );
+            }
+        }
+        if self.tick.is_multiple_of(90)
+            && self.units[i].hero.has("aura")
+            && (self.config.mode.is_team() || self.config.mode == GameMode::OneManArmy)
+        {
+            for j in 0..self.units.len() {
+                if i != j
+                    && !self.enemies(i, j)
+                    && !self.units[j].dead
+                    && self.units[i].pos.distance(self.units[j].pos) < 200.
+                {
+                    let u = &mut self.units[j];
+                    u.hp = (u.hp + u.hp_max * 0.15).min(u.hp_max);
+                    self.events.push(Event::Effect {
+                        pos: Vec2::new(u.pos.x, u.pos.y - 40.),
+                        id: "healthPickup",
                         detail: false,
                     });
-                    self.status_hit(i, owner, self.level_multiplier(owner), kind);
-                    if fire {
-                        self.units[i].status.fire = 60;
-                        self.units[i].status.fire_owner = owner;
-                    } else {
-                        self.units[i].status.ice = 60;
-                        self.units[i].status.frozen = 60;
-                    }
                 }
             }
-            // Source getDamageAtLevel("fire"/"acid") returns the level multiplier itself.
-            if self.tick.is_multiple_of(10) {
-                if fire {
-                    self.status_hit(
-                        i,
-                        fire_owner,
-                        self.level_multiplier(fire_owner)
-                            * if self.units[i].hero.has("burn1") {
-                                0.75
-                            } else if self.units[i].hero.has("burn0") {
-                                1.25
-                            } else {
-                                1.
-                            },
-                        "fire",
-                    );
-                }
-                if acid {
-                    self.status_hit(
-                        i,
-                        acid_owner,
-                        self.level_multiplier(acid_owner)
-                            * if self.units[i].hero.has("burn1") {
-                                0.75
-                            } else if self.units[i].hero.has("burn0") {
-                                1.25
-                            } else {
-                                1.
-                            },
-                        "acid",
-                    );
+        }
+        // Status.as:1108-1125 grants a timed, non-stacking buff. Moving
+        // away from the Gunslinger does not immediately remove it.
+        if self.tick.is_multiple_of(15)
+            && self.units[i].hero.has("inspire")
+            && (self.config.mode.is_team() || self.config.mode == GameMode::OneManArmy)
+        {
+            for j in 0..self.units.len() {
+                if i != j
+                    && !self.enemies(i, j)
+                    && self.units[i].pos.distance(self.units[j].pos) < 200.
+                {
+                    self.units[j].status.inspire_boost = 15;
                 }
             }
-            if self.tick.is_multiple_of(90)
-                && self.units[i].hero.has("aura")
-                && self.config.mode.is_team()
-            {
-                for j in 0..self.units.len() {
-                    if i != j
-                        && !self.enemies(i, j)
-                        && !self.units[j].dead
-                        && self.units[i].pos.distance(self.units[j].pos) < 200.
-                    {
-                        let u = &mut self.units[j];
-                        u.hp = (u.hp + u.hp_max * 0.15).min(u.hp_max);
-                        self.events.push(Event::Effect {
-                            pos: Vec2::new(u.pos.x, u.pos.y - 40.),
-                            id: "healthPickup",
-                            detail: false,
-                        });
-                    }
+        }
+        if self.units[i].hero.has("love")
+            && (self.config.mode.is_team() || self.config.mode == GameMode::OneManArmy)
+        {
+            for j in 0..self.units.len() {
+                if i != j
+                    && !self.enemies(i, j)
+                    && self.units[j].dead
+                    && self.units[i].pos.distance(self.units[j].pos) < 200.
+                {
+                    // AI.as:256-273 adds 2 after the per-tick decrement, so
+                    // Loving Spirit really slows nearby allied respawns.
+                    self.units[j].respawn_ticks = self.units[j].respawn_ticks.saturating_add(2);
                 }
             }
-            // Status.as:1108-1125 grants a timed, non-stacking buff. Moving
-            // away from the Gunslinger does not immediately remove it.
-            if self.tick.is_multiple_of(15)
-                && self.units[i].hero.has("inspire")
-                && (self.config.mode.is_team() || self.config.mode == GameMode::OneManArmy)
-            {
-                for j in 0..self.units.len() {
-                    if i != j
-                        && !self.enemies(i, j)
-                        && self.units[i].pos.distance(self.units[j].pos) < 200.
-                    {
-                        self.units[j].status.inspire_boost = 15;
-                    }
+        }
+        if self.units[i].status.element > 0 && !self.tick.is_multiple_of(20) {
+            for j in 0..self.units.len() {
+                if self.enemies(i, j)
+                    && !self.units[j].dead
+                    && self.units[j].spawn_ticks == 0
+                    && self.units[i].pos.distance(self.units[j].pos) < 230.
+                {
+                    self.units[j].status.fire = self.units[j].status.fire.max(20);
+                    self.units[j].status.fire_owner = i;
+                    self.units[j].status.acid = self.units[j].status.acid.max(20);
+                    self.units[j].status.acid_owner = i;
                 }
             }
-            if self.units[i].hero.has("love") && self.config.mode.is_team() {
-                for j in 0..self.units.len() {
-                    if i != j
-                        && !self.enemies(i, j)
-                        && self.units[j].dead
-                        && self.units[i].pos.distance(self.units[j].pos) < 200.
-                    {
-                        // AI.as:256-273 adds 2 after the per-tick decrement, so
-                        // Loving Spirit really slows nearby allied respawns.
-                        self.units[j].respawn_ticks = self.units[j].respawn_ticks.saturating_add(2);
-                    }
-                }
-            }
-            if self.units[i].status.element > 0 && !self.tick.is_multiple_of(20) {
-                for j in 0..self.units.len() {
-                    if self.enemies(i, j)
-                        && !self.units[j].dead
-                        && self.units[j].spawn_ticks == 0
-                        && self.units[i].pos.distance(self.units[j].pos) < 230.
-                    {
-                        self.units[j].status.fire = self.units[j].status.fire.max(20);
-                        self.units[j].status.fire_owner = i;
-                        self.units[j].status.acid = self.units[j].status.acid.max(20);
-                        self.units[j].status.acid_owner = i;
-                    }
-                }
-            }
-            // Status.as:1124-1126 runs after this frame's filters were built.
-            // The five-frame refresh also preserves the visual after healing.
-            if self.units[i].hero.has("boots") && self.units[i].hp / self.units[i].hp_max < 0.4 {
-                self.units[i].status.rage_ticks = 5;
-            }
+        }
+        // Status.as:1124-1126 runs after this frame's filters were built.
+        // The five-frame refresh also preserves the visual after healing.
+        if self.units[i].hero.has("boots") && self.units[i].hp / self.units[i].hp_max < 0.4 {
+            self.units[i].status.rage_ticks = 5;
         }
     }
     pub(super) fn level_multiplier(&self, index: usize) -> f64 {

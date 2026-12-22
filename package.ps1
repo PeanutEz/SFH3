@@ -18,7 +18,7 @@ try {
     $binary = if ($BinaryPath) { [IO.Path]::GetFullPath((Join-Path $PSScriptRoot $BinaryPath)) } else { Join-Path $PSScriptRoot "target/$profile/sfh_app.exe" }
     $derived = Join-Path $PSScriptRoot 'assets/derived'
     if (-not (Test-Path -LiteralPath $binary)) { throw "Missing executable: $binary" }
-    $requiredCatalogs = @('maps','map_runtime','map_particles','missions','weapons','guns','pickups','characters','class_weapons','heads','ui','effects','objectives','perks','music','weapon_variants','menu_actors','gameplay_actors','radar','ragdolls','sounds','cinematics','slots','hud_feedback','ui_panels','itembox')
+    $requiredCatalogs = @('maps','map_runtime','map_particles','map_decor','missions','weapons','guns','pickups','characters','class_weapons','heads','ui','effects','objectives','perks','music','weapon_variants','menu_actors','gameplay_actors','radar','ragdolls','sounds','cinematics','slots','hud_feedback','ui_panels','itembox')
     $missingCatalogs = @($requiredCatalogs | Where-Object { -not (Test-Path -LiteralPath (Join-Path $derived "scripts/$_.json")) })
     if ($missingCatalogs.Count -gt 0) {
         throw 'Prepare original game assets before packaging: python tools/prepare_assets.py'

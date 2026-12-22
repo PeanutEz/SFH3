@@ -39,8 +39,7 @@ def node_metadata(arena):
         elif sid == 3025:
             groups["waypoints"].append({**common, "id": pieces[0], "connectors": list(pieces[1])})
         elif sid == 3020:
-            ab = p.transformed_bounds(p.bounds(sid), child["matrix"])
-            groups["actions"].append({**common, "action": pieces[0], "connectors": list(pieces[1]), "width": ab[1] - ab[0], "height": ab[3] - ab[2], "bounds": list(ab)})
+            groups["actions"].append({**common, "action": pieces[0], "connectors": list(pieces[1]), **p.action_size(child["matrix"])})
         elif sid == 3066:
             groups["pickups"].append({**common, "kind": pieces[0], "respawn_seconds": int(pieces[1])})
         elif sid == 3057:
@@ -137,7 +136,7 @@ def prepare_map(map_id, settings):
     manifest["name"] = settings["name"]
     manifest["source_settings"] = settings
     manifest["backgrounds"] = []
-    manifest["runtime_limitations"] = ["Scenery uses its first timeline pose; dynamic scenery and original lighting remain incomplete. Source ambient particles run separately from the static map converter."]
+    manifest["runtime_limitations"] = ["The map picture is static as in Arena.Init; live scenery is in map_decor.json. Original lighting remains incomplete. Source ambient particles run separately from the static map converter."]
     if manifest["physics_props"]:
         manifest["runtime_limitations"].append("Original physics prop nodes are recorded; their dynamic physics is not included in the static collision mask.")
     p.dump(asset_path(f'{map_id}_displaylist.json'), {"arena": arena, "wall": wall_children})

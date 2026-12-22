@@ -109,7 +109,8 @@ impl Frontend {
             missions,
             map,
             mode,
-            mission: profile.settings.selected_mission,
+            // SD.as:355: loading a save selects the newest stage.
+            mission: profile.latest_mission(),
             campaign: false,
             daily: None,
             difficulty: 0,

@@ -1,20 +1,41 @@
-//! Controller branches translated from AI.as: setDiffStats and EnterFrame.
-//! Objective graph routing still uses the native port's local-approach recovery.
+//! Controller branches translated from AI.as: setDiffStats, waypoint routing
+//! and EnterFrame.
 use super::*;
 
 #[derive(Clone, Debug, Default)]
 pub(super) struct BotState {
     target_timer: u32,
     target_event: u32,
-    wait: u32,
+    pub(super) wait: u32,
     nowait: u32,
-    crouch: u32,
+    pub(super) crouch: u32,
     nocrouch: u32,
-    path: Vec<usize>,
-    path_end: Option<usize>,
+    /// AI.curWp; AI.nextWp is Unit::nav.
+    pub(super) current: Option<usize>,
+    /// AI.path is a string: leading '@' signs count random waypoints to visit
+    /// before the next flag run, otherwise it lists the waypoints to follow.
+    pub(super) roam: u8,
+    pub(super) route: Vec<usize>,
     pub(super) turret_target: Option<(usize, Vec2)>,
-    /// AI.shrugUppityHose: a CTF path to the enemy flag picked at a waypoint.
-    pub(super) flag_run: bool,
+}
+
+impl BotState {
+    /// AI's constructor: path = "@@".
+    pub(super) fn new() -> Self {
+        Self {
+            roam: 2,
+            ..Self::default()
+        }
+    }
+}
+
+#[cfg(test)]
+impl BotState {
+    /// Keep the current target: the next scan is several ticks away.
+    pub(super) fn skip_scan(&mut self) {
+        self.target_event = 12;
+        self.target_timer = 0;
+    }
 }
 
 // UT.inBox normalizes negative dimensions and excludes the rectangle edges.
@@ -61,77 +82,217 @@ impl World {
                 && !self.units[owner].dead
         })
     }
-    /// AI.pathFind / NodeWaypointPath rank paths by geometric distance, rather
-    /// than edge count. Enumerating in increasing cost yields the same first
-    /// six simple paths without allocating every path in the whole arena.
-    fn bot_paths(&self, start: usize, end: usize, count: usize) -> Vec<Vec<usize>> {
+    fn connections(&self, node: usize) -> Vec<usize> {
+        self.waypoints[node]
+            .connections
+            .iter()
+            .filter_map(|id| self.waypoints.iter().position(|node| &node.id == id))
+            .collect()
+    }
+
+    /// AI.pathFind: the `count` shortest simple paths, by pixel distance.
+    /// The source lists every simple path and sorts them. Extending only the
+    /// partial path with the lowest possible total finds the same ones.
+    pub(super) fn bot_paths(&self, start: usize, end: usize, count: usize) -> Vec<Vec<usize>> {
         if start == end {
-            return vec![vec![start]];
-        }
-        if self.route_step(start, end) == start {
+            // searchNode never returns to curWp, so the source finds nothing.
             return vec![];
         }
-        let mut frontier = vec![(0.0_f64, vec![start])];
+        let graph: Vec<_> = (0..self.waypoints.len())
+            .map(|node| self.connections(node))
+            .collect();
+        let length = |a: usize, b: usize| self.waypoints[a].pos.distance(self.waypoints[b].pos);
+        // Shortest remaining distance to `end`, ignoring visited nodes.
+        let mut remaining = vec![f64::INFINITY; graph.len()];
+        remaining[end] = 0.;
+        let mut changed = true;
+        while changed {
+            changed = false;
+            for (node, connections) in graph.iter().enumerate() {
+                for &next in connections {
+                    let distance = length(node, next) + remaining[next];
+                    if distance < remaining[node] {
+                        remaining[node] = distance;
+                        changed = true;
+                    }
+                }
+            }
+        }
+        let mut frontier = vec![(remaining[start], 0., vec![start])];
         let mut paths = vec![];
-        while !frontier.is_empty() && paths.len() < count {
-            let next = frontier
-                .iter()
-                .enumerate()
-                .min_by(|(_, a), (_, b)| a.0.total_cmp(&b.0))
-                .map(|(index, _)| index)
-                .unwrap();
-            let (distance, path) = frontier.remove(next);
-            let node = *path.last().unwrap();
+        while paths.len() < count {
+            let Some(best) = (0..frontier.len())
+                .filter(|&i| frontier[i].0.is_finite())
+                .min_by(|&a, &b| frontier[a].0.total_cmp(&frontier[b].0))
+            else {
+                break;
+            };
+            let (_, distance, path) = frontier.swap_remove(best);
+            let node = path[path.len() - 1];
             if node == end {
                 paths.push(path);
                 continue;
             }
-            for connection in &self.waypoints[node].connections {
-                let Some(next) = self
-                    .waypoints
-                    .iter()
-                    .position(|node| &node.id == connection)
-                else {
-                    continue;
-                };
-                if path.contains(&next) {
-                    continue;
+            for &next in &graph[node] {
+                if !path.contains(&next) {
+                    let distance = distance + length(node, next);
+                    let mut path = path.clone();
+                    path.push(next);
+                    frontier.push((distance + remaining[next], distance, path));
                 }
-                let mut extended = path.clone();
-                extended.push(next);
-                frontier.push((
-                    distance + self.waypoints[node].pos.distance(self.waypoints[next].pos),
-                    extended,
-                ));
             }
         }
         paths
     }
 
-    fn bot_route_step(&mut self, index: usize, start: usize, end: usize) -> usize {
-        if start == end {
-            return end;
+    /// AI.getNextWaypoint(_wp, true): spawns and the smoke streak.
+    pub(super) fn enter_waypoint(&mut self, index: usize, node: Option<usize>) {
+        let unit = &mut self.units[index];
+        unit.nav_ticks = 0;
+        unit.ai.current = unit.nav.or(unit.ai.current);
+        unit.nav = node;
+    }
+
+    fn random_connection(&mut self, node: usize) -> Option<usize> {
+        let connections = self.connections(node);
+        if connections.is_empty() {
+            return None;
         }
-        let state = &mut self.units[index].ai;
-        if state.path_end == Some(end) && state.path.first() == Some(&start) {
-            state.path.remove(0);
-            if let Some(&next) = state.path.first() {
-                return next;
+        Some(connections[self.bot_integer(0, connections.len() as u32 - 1) as usize])
+    }
+
+    /// AI.getNextWaypoint(): the bot stands within 30px of nextWp.
+    pub(super) fn next_waypoint(&mut self, index: usize) {
+        self.units[index].nav_ticks = 0;
+        let Some(here) = self.units[index].nav else {
+            return;
+        };
+        let height = (self.units[index].pos.y - self.waypoints[here].pos.y).abs();
+        if !self.units[index].grounded && height > 30. {
+            return;
+        }
+        self.units[index].ai.current = Some(here);
+        let state = &self.units[index].ai;
+        if self.config.mode == GameMode::CaptureTheFlag && state.roam == 0 && state.route.is_empty()
+        {
+            self.plan_flag_run(index, here);
+        }
+        if height > 50. {
+            self.closest_waypoint(index);
+        } else if height < 50. {
+            let state = &mut self.units[index].ai;
+            if state.route.is_empty() {
+                state.roam = state.roam.saturating_sub(1);
+                let next = self.random_connection(here);
+                self.units[index].nav = next.or(Some(here));
+            } else {
+                let next = state.route.remove(0);
+                if state.route.is_empty() {
+                    state.roam = 1;
+                }
+                self.units[index].nav = Some(next);
             }
         }
-        let paths = self.bot_paths(start, end, 6);
-        if paths.is_empty() {
-            return start;
-        }
-        let selected = self.bot_integer(0, paths.len() as u32 - 1) as usize;
-        let path = paths[selected][1..].to_vec();
-        let next = path[0];
-        self.units[index].ai.path = path;
-        self.units[index].ai.path_end = Some(end);
-        next
     }
+
+    /// AI.shrugUppityHose: carriers head home; the others go for an enemy
+    /// flag nobody holds, 30% of the time.
+    fn plan_flag_run(&mut self, index: usize, here: usize) {
+        let team = self.units[index].team;
+        let goal = if self.flags.iter().any(|f| f.carrier == Some(index)) {
+            team
+        } else {
+            let run = self.random() < 0.3;
+            let free = |f: &Flag| f.team != team && f.carrier.is_none();
+            if !run || !self.flags.iter().any(free) {
+                return;
+            }
+            1 - team.min(1)
+        };
+        let Some(end) = self.flag_waypoint(goal) else {
+            return;
+        };
+        let mut paths = self.bot_paths(here, end, 6);
+        if !paths.is_empty() {
+            let pick = self.bot_integer(0, paths.len() as u32 - 1) as usize;
+            self.units[index].ai.route = paths.swap_remove(pick).split_off(1);
+        }
+    }
+
+    /// NodeCtfFlag.id names the waypoint the source routes to.
+    pub(super) fn flag_waypoint(&self, team: usize) -> Option<usize> {
+        if let Some(ids) = &self.flag_waypoints {
+            let id = &ids[if self.ctf_flip { 1 - team } else { team }];
+            return self.waypoints.iter().position(|node| &node.id == id);
+        }
+        let home = self.flags.iter().find(|f| f.team == team)?.home;
+        self.nearest_waypoint(home)
+    }
+
+    /// AI.getClosestWp: the nearest column on this floor, otherwise a random
+    /// connection of curWp.
+    pub(super) fn closest_waypoint(&mut self, index: usize) {
+        let unit = &mut self.units[index];
+        unit.nav_ticks = 0;
+        unit.ai.roam = 1;
+        unit.ai.route.clear();
+        let (pos, current) = (unit.pos, unit.ai.current);
+        let same_floor = self
+            .waypoints
+            .iter()
+            .enumerate()
+            .filter(|(_, node)| (pos.y - node.pos.y).abs() < 100.)
+            .min_by(|(_, a), (_, b)| (pos.x - a.pos.x).abs().total_cmp(&(pos.x - b.pos.x).abs()))
+            .map(|(node, _)| node);
+        self.units[index].nav = same_floor
+            .or_else(|| current.and_then(|node| self.random_connection(node)))
+            // The source always has a curWp here; bare test worlds may not.
+            .or_else(|| self.nearest_waypoint(pos));
+    }
+
+    /// AI.EnterFrame counts the waypoint timer before its frozen check.
+    pub(super) fn bot_waypoint_timer(&mut self, index: usize) {
+        let unit = &mut self.units[index];
+        if unit.grounded && unit.ai.wait == 0 && unit.ai.crouch == 0 {
+            unit.nav_ticks += 1;
+        }
+        if self.units[index].nav_ticks >= 120 || self.units[index].nav.is_none() {
+            self.closest_waypoint(index);
+        }
+    }
+
+    /// Choose the waypoint and the direction keys. bot_posture drops the keys
+    /// again while the bot waits.
+    fn bot_navigate(&mut self, index: usize, input: &mut Input) {
+        self.bot_waypoint_timer(index);
+        let unit = &self.units[index];
+        let offset = match unit.nav {
+            Some(node) => self.waypoints[node].pos.x - unit.pos.x,
+            // No waypoint graph at all: keep walking.
+            None if unit.facing_left => -100.,
+            None => 100.,
+        };
+        if offset.abs() < 30. {
+            self.next_waypoint(index);
+        } else {
+            input.right = offset > 0.;
+            input.left = offset < 0.;
+        }
+    }
+
     fn bot_integer(&mut self, min: u32, max: u32) -> u32 {
         min + (self.random() * (max - min + 1) as f64) as u32
+    }
+
+    /// AI.setDiffStats aimRange.
+    pub(super) fn bot_aim_range(&self, index: usize) -> f64 {
+        let unit = &self.units[index];
+        let range = 400. + (unit.hero.stats().aim - 1.) / 8. * 250.;
+        if unit.ai_long_view {
+            range * 1.3
+        } else {
+            range
+        }
     }
 
     fn update_bot_target(&mut self, index: usize) {
@@ -151,10 +312,7 @@ impl World {
         }
         let unit = &self.units[index];
         let gun = unit.gun_stats();
-        let mut aim_range = 400. + (unit.hero.stats().aim - 1.) / 8. * 250.;
-        if gun.vision > 0.5 {
-            aim_range *= 1.3;
-        }
+        let aim_range = self.bot_aim_range(index);
         // AI.as filters visibility before sorting, so a closer enemy behind a
         // wall cannot hide a farther enemy in plain sight from the controller.
         let target = self
@@ -251,97 +409,6 @@ impl World {
         };
         self.units[index].target = target;
         self.units[index].ai.turret_target = turret_target;
-    }
-
-    fn bot_closest_waypoint(&mut self, pos: Vec2, current: Option<usize>) -> Option<usize> {
-        let closest = self
-            .waypoints
-            .iter()
-            .enumerate()
-            .filter(|(_, node)| (pos.y - node.pos.y).abs() < 100.)
-            .min_by(|(_, a), (_, b)| (pos.x - a.pos.x).abs().total_cmp(&(pos.x - b.pos.x).abs()))
-            .map(|(node, _)| node);
-        if closest.is_some() {
-            return closest;
-        }
-        // AI.getClosestWp falls back to a random connection when the actor
-        // has no node on its floor; retaining nextWp here traps fallen bots.
-        if let Some(current) = current {
-            let connections: Vec<_> = self.waypoints[current]
-                .connections
-                .iter()
-                .filter_map(|id| self.waypoints.iter().position(|node| &node.id == id))
-                .collect();
-            if !connections.is_empty() {
-                return Some(
-                    connections[self.bot_integer(0, connections.len() as u32 - 1) as usize],
-                );
-            }
-        }
-        self.nearest_waypoint(pos)
-    }
-
-    fn bot_roam_destination(&mut self, index: usize) -> Vec2 {
-        let pos = self.units[index].pos;
-        let current = self.units[index].nav.filter(|&n| n < self.waypoints.len());
-        let mut next = current;
-        if current.is_none() || self.units[index].nav_ticks >= 120 {
-            // AI.getClosestWp: nearest horizontal node within a 100px Y band.
-            next = self.bot_closest_waypoint(pos, current);
-            self.units[index].nav_ticks = 0;
-        }
-        if let Some(node) = next {
-            if (pos.x - self.waypoints[node].pos.x).abs() < 30.
-                && (self.units[index].grounded || (pos.y - self.waypoints[node].pos.y).abs() <= 30.)
-            {
-                // AI.getNextWaypoint: with no path, a CTF bot rolls 30% to
-                // path to the enemy flag if nobody carries it.
-                if self.config.mode == GameMode::CaptureTheFlag && !self.units[index].ai.flag_run {
-                    let team = self.units[index].team;
-                    let free = self
-                        .flags
-                        .iter()
-                        .any(|f| f.team != team && f.carrier.is_none());
-                    if free && self.random() < 0.3 {
-                        self.units[index].ai.flag_run = true;
-                    }
-                }
-                if (pos.y - self.waypoints[node].pos.y).abs() > 50. {
-                    next = self.bot_closest_waypoint(pos, next);
-                } else {
-                    let connections: Vec<_> = self.waypoints[node]
-                        .connections
-                        .iter()
-                        .filter_map(|id| {
-                            self.waypoints
-                                .iter()
-                                .position(|candidate| &candidate.id == id)
-                        })
-                        .collect();
-                    if !connections.is_empty() {
-                        next = Some(
-                            connections[self.bot_integer(0, connections.len() as u32 - 1) as usize],
-                        );
-                    }
-                }
-                self.units[index].nav_ticks = 0;
-            }
-        }
-        self.units[index].nav = next;
-        let state = &self.units[index].ai;
-        if self.units[index].grounded && state.wait == 0 && state.crouch == 0 {
-            self.units[index].nav_ticks += 1;
-        }
-        next.map(|node| self.waypoints[node].pos)
-            .unwrap_or(Vec2::new(
-                pos.x
-                    + if self.units[index].facing_left {
-                        -100.
-                    } else {
-                        100.
-                    },
-                pos.y,
-            ))
     }
 
     fn bot_posture(&mut self, index: usize, input: &mut Input) {
@@ -442,18 +509,20 @@ impl World {
     }
 
     fn bot_actions(&mut self, index: usize, input: &mut Input) {
-        let Some(node) = self.units[index].nav else {
-            return;
-        };
-        let pos = self.units[index].pos;
-        for action in self.waypoints[node].actions.clone() {
-            if !source_box(pos, action.pos, action.size) {
+        let mut box_index = 0;
+        // A forced waypoint replaces nextWp while the loop is still running.
+        while let Some((node, action)) = self.units[index].nav.and_then(|node| {
+            let action = self.waypoints[node].actions.get(box_index)?;
+            Some((node, action.clone()))
+        }) {
+            box_index += 1;
+            let unit = &self.units[index];
+            if !source_box(unit.pos, action.pos, action.size) {
                 continue;
             }
             input.crouch = false;
-            match action.action.as_str() {
+            let forced = match action.action.as_str() {
                 "j" => {
-                    let unit = &self.units[index];
                     // Unit.as:753: capturing while inside a point another team owns.
                     let capturing = self.config.mode == GameMode::Domination
                         && self.holdpoints.iter().any(|point| {
@@ -462,29 +531,31 @@ impl World {
                                 && (unit.pos.y - point.pos.y).abs() < 100.
                         });
                     if !capturing {
+                        input.jump = unit.grounded;
                         self.units[index].ai.wait = 0;
                         self.units[index].ai.nowait = 30;
-                        input.jump = self.units[index].grounded;
                     }
+                    continue;
                 }
-                "c" => input.crouch = true,
-                "fc" | "fp" | "fd" => {
-                    self.units[index].nav = self
-                        .waypoints
-                        .iter()
-                        .position(|node| node.id == action.action[1..]);
-                    self.units[index].nav_ticks = 0;
+                "c" => {
+                    input.crouch = true;
+                    continue;
                 }
-                "fx" if self.waypoints[node].id != "m" && self.waypoints[node].id != "l" => {
-                    let id = if self.random() < 0.5 { "m" } else { "l" };
-                    self.units[index].nav = self.waypoints.iter().position(|node| node.id == id);
-                    self.units[index].nav_ticks = 0;
+                id @ ("fc" | "fp" | "fd") => id[1..].to_owned(),
+                "fx" if !matches!(self.waypoints[node].id.as_str(), "m" | "l") => {
+                    if self.random() < 0.5 { "m" } else { "l" }.to_owned()
                 }
-                _ => {}
+                _ => continue,
+            };
+            if let Some(node) = self.waypoints.iter().position(|node| node.id == forced) {
+                self.enter_waypoint(index, Some(node));
             }
         }
     }
+    /// During the countdown and spawn protection the source still runs the
+    /// controller; Movement.EnterFrame only clears its keys.
     pub(super) fn bot_intro_aim(&mut self, index: usize) -> Vec2 {
+        self.bot_navigate(index, &mut Input::default());
         self.update_bot_target(index);
         let unit = &self.units[index];
         if let Some(target) = unit.target.map(|i| &self.units[i]) {
@@ -510,93 +581,7 @@ impl World {
             return input;
         }
         let pos = unit.pos;
-        if unit.ai.flag_run {
-            // The flag path ends at the enemy flag node (or once it is carried).
-            let team = unit.team;
-            let carrying = self.flags.iter().any(|f| f.carrier == Some(index));
-            let arrived = self.flags.iter().any(|f| {
-                f.team != team && (pos.x - f.home.x).abs() < 30. && (pos.y - f.home.y).abs() < 50.
-            });
-            if carrying || arrived {
-                self.units[index].ai.flag_run = false;
-            }
-        }
-        let objective = self.objective_destination(index);
-        let roam = if objective.is_none() {
-            self.bot_roam_destination(index)
-        } else {
-            pos
-        };
-        let goal = objective.unwrap_or(roam);
-        let mut destination = goal;
-        let mut final_approach = false;
-        if let (Some(start), Some(end)) = (
-            objective.and_then(|_| self.nearest_waypoint(pos)),
-            objective.and_then(|_| self.approach_waypoint(destination)),
-        ) {
-            let current = self.units[index]
-                .nav
-                .filter(|&i| i < self.waypoints.len())
-                .unwrap_or(start);
-            // AI.as advances a waypoint on horizontal proximity, regardless
-            // of height. Using a circular radius can strand actors below a
-            // platform forever after they have passed its action box.
-            let missed_destination =
-                current == end && (pos.y - self.waypoints[end].pos.y).abs() > 95.;
-            let blocked_final = current == end
-                && (pos.x - self.waypoints[end].pos.x).abs() < 30.
-                && !self.line_clear(
-                    self.units[index].shoulder(),
-                    Vec2::new(goal.x, goal.y - 40.),
-                );
-            let waypoint = if blocked_final {
-                let connections = &self.waypoints[current].connections;
-                let available = connections
-                    .iter()
-                    .filter_map(|id| self.waypoints.iter().position(|n| &n.id == id))
-                    .collect::<Vec<_>>();
-                if available.is_empty() {
-                    current
-                } else {
-                    available[(self.random() * available.len() as f64) as usize % available.len()]
-                }
-            } else if missed_destination || self.units[index].nav_ticks > 120 {
-                self.bot_route_step(index, start, end)
-            } else if (pos.x - self.waypoints[current].pos.x).abs() < 30.
-                && (self.units[index].grounded
-                    || (pos.y - self.waypoints[current].pos.y).abs() <= 30.)
-            {
-                self.bot_route_step(index, current, end)
-            } else {
-                current
-            };
-            self.units[index].nav = Some(waypoint);
-            if self.units[index].grounded && !self.units[index].crouching {
-                self.units[index].nav_ticks += 1;
-            }
-            if waypoint != current {
-                self.units[index].nav_ticks = 0
-            }
-            destination = self.waypoints[waypoint].pos;
-            final_approach = waypoint == end;
-            // Graph nodes guide travel between platforms, but objective
-            // triggers are not necessarily centered on their closest node.
-            // Complete the final visible approach instead of camping at that
-            // node outside the flag/holdpoint interaction rectangle.
-            if waypoint == end
-                && goal.y > pos.y - 100.
-                && self.line_clear(
-                    self.units[index].shoulder(),
-                    Vec2::new(goal.x, goal.y - 40.),
-                )
-            {
-                destination = goal;
-            }
-        }
-        if (destination.x - pos.x).abs() > 25. {
-            input.left = destination.x < pos.x;
-            input.right = !input.left;
-        }
+        self.bot_navigate(index, &mut input);
         self.bot_posture(index, &mut input);
         self.update_bot_target(index);
         let target = self.units[index].target;
@@ -606,6 +591,10 @@ impl World {
         let target_pos = target
             .map(|target| {
                 let other = &self.units[target];
+                // AI.as:547-548 follows the ragdoll until the next scan.
+                if let Some(torso) = other.corpse.filter(|_| other.dead) {
+                    return Vec2::new(torso.x, torso.y + 10.);
+                }
                 Vec2::new(
                     other.pos.x,
                     other.pos.y - if other.crouching { 20. } else { 40. },
@@ -646,30 +635,6 @@ impl World {
             let use_secondary = target_foot.is_some_and(|target| pos.distance(target) < range);
             input.switch_weapon = self.units[index].weapon_slot != usize::from(use_secondary);
         }
-        let direction = if input.left { -1. } else { 1. };
-        if objective.is_some()
-            && self.units[index].grounded
-            && !input.crouch
-            && ((destination.y < pos.y - 45.)
-                || (self.mask.solid(pos.x + direction * 30., pos.y - 20.)
-                    && !self.mask.solid(pos.x + direction * 30., pos.y - 85.)))
-        {
-            input.jump = true
-        }
-        // For an upward final approach across a platform gap, jumping at the
-        // far side of a wide action box can exhaust the arc before reaching
-        // the destination ledge. Walk to the takeoff edge first. Limit this to
-        // one-jump rises; intermediate graph actions keep their source timing.
-        let rise = pos.y - goal.y;
-        if final_approach
-            && rise > 45.
-            && rise < 110.
-            && (goal.x - pos.x).abs() > 150.
-            && self.mask.solid(pos.x + direction * 40., pos.y + 8.)
-            && !self.mask.solid(pos.x + direction * 30., pos.y - 20.)
-        {
-            input.jump = false;
-        }
         if self.units[index].ammo == 0 {
             input.reload = true;
             // Guns.checkReload swaps an exhausted bot weapon before reload.
@@ -679,12 +644,6 @@ impl World {
             {
                 input.switch_weapon = true;
             }
-        }
-        // Source bot action boxes call doJump whenever not jumping. Human
-        // inputs are edge-triggered; release the synthetic key in the air so
-        // landing inside a jump box can trigger the next source-style jump.
-        if !self.units[index].grounded {
-            input.jump = false;
         }
         self.bot_actions(index, &mut input);
         input
@@ -781,9 +740,10 @@ mod tests {
             node("b", 400., 299., &["a"]),
             node("overhead", 101., 100., &["b"]),
         ];
-        let input = world.bot_input(0);
-        assert!(input.right);
+        // The first tick finds node "a" on this floor and arrives there.
+        world.bot_input(0);
         assert_eq!(world.units[0].nav, Some(1));
+        assert!(world.bot_input(0).right);
         assert_eq!(world.units[0].target, None);
     }
     #[test]

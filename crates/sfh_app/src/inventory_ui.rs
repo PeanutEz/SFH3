@@ -819,6 +819,40 @@ pub(super) fn draw(
         ui.hits.push(Hit { rect, action });
         ui.inventory_motion.hits.push((hit, rect, false));
     }
+    if entries.is_empty()
+        && !store
+        && let Some(kind) = ui.category
+    {
+        let name = STATS_INFO
+            .iter()
+            .find(|row| row.0 == format!("weap{kind}"))
+            .map_or("items", |row| row.4);
+        ui.plate_at(
+            commands,
+            [297., 270., 400., 54.],
+            Color::BLACK.with_alpha(0.6),
+            111.,
+        );
+        for (y, line, size) in [
+            (276., format!("You have no {name} yet"), 14.),
+            (
+                298.,
+                "Win them in missions or buy them in the Store.".into(),
+                12.,
+            ),
+        ] {
+            ui.typed_text(
+                commands,
+                line,
+                [305., y, 384., 20.],
+                &ui.font_medium,
+                size,
+                Color::WHITE,
+                0,
+                112.,
+            );
+        }
+    }
     // Source inventory has 24 slots per category. The pager is only needed
     // for older migrated profiles that exceed that capacity.
     if pages > 1 {

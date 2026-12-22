@@ -286,13 +286,13 @@ pub(super) fn workshop(
         let origin = [687.05, 162.15 + slot as f32 * 75.];
         let id = format!("workshop_bp_{mode}_{index}");
         piece(ui, c, &id, origin, 1., 110., false);
-        let rect = [610., origin[1] - 35., 176., 70.];
+        let rect = [610., origin[1] - 35., 152., 70.];
         if mode == 1 {
             ui.hits.push(Hit {
                 rect,
                 action: Action::Blueprint(catalog[index].id.clone()),
             });
-            if inside && contains(rect, pointer) {
+            if inside && ui.confirm.is_none() && contains(rect, pointer) {
                 let price = p.blueprint_price(&catalog[index].id).unwrap_or(0);
                 ui_theme::tooltip(
                     c,

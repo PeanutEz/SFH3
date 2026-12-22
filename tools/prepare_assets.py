@@ -95,6 +95,32 @@ def bounds(sid, frame=1):
     return min(b[0] for b in boxes), max(b[1] for b in boxes), min(b[2] for b in boxes), max(b[3] for b in boxes)
 
 
+def edit_text_bounds(sid):
+    """DefineEditText: the character id, then a bit-packed RECT in twips."""
+    bits = "".join(f"{byte:08b}" for byte in LIB.definitions[sid][1][2:20])
+    size = int(bits[:5], 2)
+    values = []
+    for i in range(4):
+        field = bits[5 + i * size:5 + (i + 1) * size]
+        values.append((int(field, 2) - (int(field[0]) << size)) / 20)
+    return tuple(values)
+
+
+def action_size(matrix):
+    """MovieClip.width/height of a NodeAiAction, which AI.as passes to inBox.
+
+    bounds() reports text fields as an empty box at their registration point.
+    Here that point lies 64px left of the shape and would double the width.
+    """
+    boxes = [
+        transformed_bounds(edit_text_bounds(c["symbol"]) if LIB.definitions[c["symbol"]][0] == 37 else bounds(c["symbol"]), c["matrix"])
+        for c in frames(3020)[0][0]
+    ]
+    box = min(b[0] for b in boxes), max(b[1] for b in boxes), min(b[2] for b in boxes), max(b[3] for b in boxes)
+    box = transformed_bounds(box, matrix)
+    return {"width": box[1] - box[0], "height": box[3] - box[2], "bounds": list(box)}
+
+
 @lru_cache(None)
 def timeline_bounds(sid):
     """Bounds used by exported sprite PNGs include all nested timeline frames."""
@@ -572,8 +598,7 @@ def prepare_factory():
         elif child["symbol"] == 3025:
             waypoints.append({**common, "id": pieces[0], "connectors": list(pieces[1])})
         elif child["symbol"] == 3020:
-            ab = transformed_bounds(bounds(3020), child["matrix"])
-            actions.append({**common, "action": pieces[0], "connectors": list(pieces[1]), "width": ab[1] - ab[0], "height": ab[3] - ab[2], "bounds": list(ab)})
+            actions.append({**common, "action": pieces[0], "connectors": list(pieces[1]), **action_size(child["matrix"])})
         elif child["symbol"] == 3066:
             pickups.append({**common, "kind": pieces[0], "respawn_seconds": int(pieces[1])})
     ids = {p["id"] for p in waypoints}
@@ -769,7 +794,7 @@ def main():
     dump(asset_path('conversion-report.json'), report)
     # Keep separate content readers usable independently while this command
     # remains the complete reproducible asset preparation entry point.
-    for script in ("prepare_maps.py", "prepare_radar.py", "prepare_missions.py", "prepare_catalog_weapons.py", "prepare_class_weapons.py", "prepare_pickups.py", "prepare_characters.py", "prepare_ui.py", "prepare_ui_panels.py", "prepare_slots.py", "prepare_cinematics.py", "prepare_effects.py", "prepare_music.py", "prepare_objectives.py", "prepare_perks.py", "prepare_map_runtime.py", "prepare_map_particles.py", "prepare_heads.py", "prepare_weapon_variants.py", "prepare_menu_actors.py", "prepare_gameplay_actors.py", "prepare_ragdolls.py", "prepare_reference_poses.py"):
+    for script in ("prepare_maps.py", "prepare_radar.py", "prepare_missions.py", "prepare_catalog_weapons.py", "prepare_class_weapons.py", "prepare_pickups.py", "prepare_characters.py", "prepare_ui.py", "prepare_ui_panels.py", "prepare_slots.py", "prepare_cinematics.py", "prepare_effects.py", "prepare_music.py", "prepare_objectives.py", "prepare_perks.py", "prepare_map_runtime.py", "prepare_map_particles.py", "prepare_map_decor.py", "prepare_heads.py", "prepare_weapon_variants.py", "prepare_menu_actors.py", "prepare_gameplay_actors.py", "prepare_ragdolls.py", "prepare_reference_poses.py"):
         subprocess.run([sys.executable, str(ROOT / "tools" / script)], check=True)
     subprocess.run([sys.executable,str(ROOT/'tools/prepare_commerce.py')],check=True)
     subprocess.run([sys.executable,str(ROOT/'tools/prepare_itembox.py')],check=True)

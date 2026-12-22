@@ -1533,8 +1533,9 @@ pub fn present(
         transform.rotation = Quat::from_rotation_z(-angle - std::f32::consts::FRAC_PI_2);
         commands.spawn((Sprite::from_image(art.head.clone()), transform, FxArt));
     }
-    // Game.lineCont belongs to arena.midCont, below the BitScreen bitmap.
-    let mut ray_layer = 22.;
+    // Game.lineCont belongs to arena.midCont, below the front scenery
+    // (map_decor) and the BitScreen bitmap.
+    let mut ray_layer = 19.6;
     for (a, b, width, rgb, alpha) in line_art(&game.world) {
         let dx = (b.x - a.x) as f32;
         let dy = (b.y - a.y) as f32;

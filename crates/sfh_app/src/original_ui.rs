@@ -157,6 +157,12 @@ struct Perks {
 struct UiScreen {
     #[serde(default)]
     angles: Vec<f32>,
+    /// Matrices of the pointing hands on a Menu.tutorial frame.
+    #[serde(default)]
+    hands: Vec<[f32; 6]>,
+    /// Sideways travel of `tutorial_hand` on each of its timeline frames.
+    #[serde(default)]
+    slide: Vec<f32>,
     #[serde(default)]
     width: f32,
     #[serde(default)]
@@ -476,6 +482,8 @@ pub struct OriginalUi {
     pub dialog: Option<dialog::Open>,
     /// GetItem buy/sell/build prompt: (question, action on Yes).
     confirm: Option<(String, Action)>,
+    /// GetItem popup on screen: its answer button appears after the spinner.
+    prompt: Option<flow_ui::Prompt>,
     /// Menu.tempSt for heroesInv: 0 primary, 1 secondary, 2 weaponMod, 3 armorMod.
     equip_slot: Option<u8>,
     /// PostGame showedChar: the hero that last levelled up.
@@ -854,6 +862,7 @@ impl OriginalUi {
             quit_confirm: false,
             dialog: None,
             confirm: None,
+            prompt: None,
             equip_slot: None,
             sounds: Vec::new(),
             picker_compare: None,
@@ -1029,6 +1038,7 @@ impl OriginalUi {
                 }),
                 anchor,
                 xy(x, rect[1] + rect[3] * 0.5, z),
+                ui_theme::FitWidth(rect[2]),
                 OriginalUiArt,
             ))
             .id()
@@ -1339,6 +1349,29 @@ pub fn rename_input(
     }
     true
 }
+/// Esc goes up one level: a sub-page returns to the page that opened it, and
+/// the main pages return to the title.
+fn back_action(page: &str, picking: bool, menu: &Frontend) -> Action {
+    match page {
+        "heroesInv" => Action::Page("heroes"),
+        "workshopInv" => Action::Page("workshop"),
+        "deploy" if picking => Action::Page("deploy"),
+        "deploy" => leave_deploy(menu),
+        "custom" | "medals" | "tips" | "credits" => Action::Page("missions"),
+        _ => Action::Page("title"),
+    }
+}
+/// Menu.as:2205 returns to the missions page with matchType unchanged, so a
+/// custom game or daily mission stays selected.
+fn leave_deploy(menu: &Frontend) -> Action {
+    if menu.daily.is_some() {
+        Action::Daily
+    } else if menu.campaign {
+        Action::Page("missions")
+    } else {
+        Action::Page("custom")
+    }
+}
 /// `#rrggbb` from a ui.json text node.
 fn source_color(value: &str) -> Option<Color> {
     let hex = value.strip_prefix('#')?;
@@ -1431,7 +1464,7 @@ pub fn input(
         action = Some(if ui.page == "title" {
             Action::Exit
         } else {
-            Action::Page("title")
+            back_action(&ui.page, ui.squad_picker.is_some(), menu)
         });
     }
     if game.screen == Screen::Menu && keys.just_pressed(KeyCode::KeyH) {
@@ -1510,6 +1543,21 @@ pub fn input(
         }
     } else if ui.page == "options" && keys.just_pressed(KeyCode::Escape) {
         action = Some(Action::Back);
+    }
+    // The spinner of a GetItem popup: Enter cannot answer before the button is
+    // there, and an unlock popup has nothing else to press.
+    if ui.prompt_waiting()
+        && matches!(
+            action,
+            Some(
+                Action::Confirmed(_)
+                    | Action::Recruit
+                    | Action::RewardSellConfirm(true)
+                    | Action::DismissUnlock
+            )
+        )
+    {
+        action = None;
     }
     let Some(action) = action else {
         return;
@@ -1596,6 +1644,10 @@ pub fn input(
                 && game.world.player_won()
             {
                 ui.cinematic_request = Some(cinematics::CinematicCompletion::Ending);
+            }
+            // PostGame.as:354 has moved on to the stage this win unlocked.
+            if menu.campaign && game.reward.is_some() {
+                menu.mission = store.profile.settings.selected_mission;
             }
             Ok(())
         }
@@ -2026,11 +2078,6 @@ pub fn input(
                 store.upgrade_item(id).map(|success| {
                     // Menu.as:2444-2450: upgradedisplay "success" / "fail".
                     ui.upgrade_clip = Some((success, 0.));
-                    menu.notice = if success {
-                        "UPGRADE SUCCESSFUL".into()
-                    } else {
-                        "UPGRADE FAILED / ITEM RETAINED".into()
-                    };
                 })
             }),
         Action::Recruit => store.hire_random_hero().map(|_| {
@@ -2420,6 +2467,7 @@ pub fn render(
     motion: Option<Res<ui_motion::UiMotion>>,
 ) {
     ui.animation_tick = (time.elapsed_secs_f64() * 30.) as u32;
+    flow_ui::advance_prompt(&mut ui);
     menu_actor::animate(ui.animation_tick, &mut actors);
     mission_ui::animate(&mut commands, &mut ui, &menu, &game, &time);
     let hero_pointer = motion
@@ -2643,6 +2691,8 @@ pub fn render(
     }
     ui.signature = signature;
     ui.dirty = false;
+    let open_prompt = ui.prompt.take();
+    flow_ui::keep_prompt(&mut ui, open_prompt, &save.0.profile);
     for entity in &entities {
         commands.entity(entity).despawn();
     }
@@ -2989,7 +3039,14 @@ fn info_hover(
     let screen = ui.screens.get(&ui.page)?;
     screen.nodes.iter().find_map(|node| {
         let entry = STATS_INFO.iter().find(|e| e.0 == node.name)?;
-        (pointer.x >= node.x
+        // Menu.as:468-470 hides these tabs until three missions are done.
+        let locked = matches!(entry.0, "inventory" | "store" | "workshop")
+            && !ui
+                .hits
+                .iter()
+                .any(|hit| matches!(hit.action, Action::Page(page) if page == entry.0));
+        (!locked
+            && pointer.x >= node.x
             && pointer.x <= node.x + node.width
             && pointer.y >= node.y
             && pointer.y <= node.y + node.height)
@@ -3255,7 +3312,13 @@ fn draw_medals(ui: &mut OriginalUi, commands: &mut Commands, profile: &profile::
         let left =
             |ui: &OriginalUi, commands: &mut Commands, name: &str, fallback, text: String, size| {
                 let rect = ui.rect(&field(name), fallback);
-                ui.typed_text(commands, text, rect, &ui.font, size, Color::WHITE, -1, 109.);
+                // An earned card is light, so its small text is dark.
+                let tint = if earned && name == "txt_desc" {
+                    Color::srgb(0.1, 0.1, 0.1)
+                } else {
+                    Color::WHITE
+                };
+                ui.typed_text(commands, text, rect, &ui.font, size, tint, -1, 109.);
             };
         left(
             ui,
@@ -4004,6 +4067,21 @@ mod info_tooltip_tests {
         );
         assert_eq!(hovered_info(ui, pointer, true), Some("health"));
         assert_eq!(hovered_info(ui, pointer, false), None);
+        // A tab that is still locked is not drawn, so it has no InfoBox either.
+        let tab = ui.screens["heroes"]
+            .nodes
+            .iter()
+            .find(|node| node.name == "store")
+            .unwrap();
+        let tab = Vec2::new(tab.x + tab.width * 0.5, tab.y + tab.height * 0.5);
+        let mut ui = app.world_mut().resource_mut::<OriginalUi>();
+        ui.hits.clear();
+        assert_eq!(hovered_info(&ui, tab, true), None);
+        ui.hits.push(Hit {
+            rect: [0.; 4],
+            action: Action::Page("store"),
+        });
+        assert_eq!(hovered_info(&ui, tab, true), Some("store"));
     }
 }
 
@@ -4249,6 +4327,8 @@ mod hud_tests {
             game.pointer_inside = true;
         }
         let render = app.world_mut().register_system(super::render);
+        app.world_mut().run_system(render).unwrap();
+        crate::input_tests::finish_prompt(&mut app);
         app.world_mut().run_system(render).unwrap();
         app.world_mut().run_system(render).unwrap();
         let over = {

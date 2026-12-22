@@ -46,51 +46,10 @@ fn roster_glow(commands: &mut Commands, rect: [f32; 4]) {
         theme::outline(commands, ring, Color::BLACK.with_alpha(alpha), 1.5, 104.5);
     }
 }
+/// Characters of the squad code that fit its strip on the Deploy page.
+const SQUAD_CODE_SHOWN: usize = 60;
 fn deploy_info_offset(picking: bool) -> f32 {
     if picking { -20. } else { 0. }
-}
-fn label(
-    ui: &OriginalUi,
-    commands: &mut Commands,
-    value: impl Into<String>,
-    rect: [f32; 4],
-    size: f32,
-    tint: Color,
-    align: i8,
-) {
-    let anchor = if align < 0 {
-        bevy::sprite::Anchor::CENTER_LEFT
-    } else if align > 0 {
-        bevy::sprite::Anchor::CENTER_RIGHT
-    } else {
-        bevy::sprite::Anchor::CENTER
-    };
-    let x = if align < 0 {
-        rect[0]
-    } else if align > 0 {
-        rect[0] + rect[2]
-    } else {
-        rect[0] + rect[2] * 0.5
-    };
-    commands.spawn((
-        Text2d::new(value),
-        TextFont {
-            font: ui.font_book.clone().into(),
-            font_size: FontSize::Px(size),
-            ..default()
-        },
-        TextColor(tint),
-        TextLayout::justify(if align < 0 {
-            Justify::Left
-        } else if align > 0 {
-            Justify::Right
-        } else {
-            Justify::Center
-        }),
-        anchor,
-        xy(x, rect[1] + rect[3] * 0.5, 112.),
-        OriginalUiArt,
-    ));
 }
 fn info_rect(
     ui: &OriginalUi,
@@ -804,9 +763,7 @@ pub(super) fn draw(
     if ui.dismiss_pending == Some(hero.id) {
         ui.hits.clear();
         hit(ui, [0., 0., 800., 600.], Action::CancelDismiss);
-        if let Some(image) = ui.images.get("dismiss_modal") {
-            ui.image(commands, image, [0., 0., 800., 600.], 119.5);
-        }
+        flow_ui::prompt_plate(ui, commands, "dismiss_modal");
         ui.source_field(
             commands,
             "dismiss_modal",
@@ -838,6 +795,9 @@ pub(super) fn draw(
                 Action::CancelDismiss,
             ),
         ] {
+            if name == "bt_fire" && ui.prompt_waiting() {
+                continue;
+            }
             let rect = ui
                 .screens
                 .get("dismiss_modal")
@@ -1175,7 +1135,7 @@ fn deploy(
     } else if start {
         ui.source_hit("bt_start", [272., 535., 256., 33.], Action::Deploy);
     }
-    ui.source_hit("bt_back", [17., 4., 65., 28.], Action::Page("missions"));
+    ui.source_hit("bt_back", [17., 4., 65., 28.], leave_deploy(menu));
     // Menu.as:982-985: mc_squadcode is hidden while stages.length <= 3.
     if let Ok(code) = squad_code::encode(profile)
         .map_err(|_| ())
@@ -1187,14 +1147,18 @@ fn deploy(
             }
         })
     {
-        label(
-            ui,
+        // The strip shows the start of the code; Copy takes all of it.
+        let mut shown: String = code.chars().take(SQUAD_CODE_SHOWN).collect();
+        if shown.len() < code.len() {
+            shown.push_str("...");
+        }
+        ui.source_field(
             commands,
-            code,
-            [142., 81.3, 624.55, 20.85],
-            10.,
-            color(0.6, 0.6, 0.6),
-            -1,
+            "deploy",
+            "mc_squadcode.txt_code",
+            shown,
+            [0., 0.],
+            112.,
         );
         ui.source_hit(
             "mc_squadcode.bt_copy",
