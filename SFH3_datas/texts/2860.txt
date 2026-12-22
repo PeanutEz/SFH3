@@ -1,0 +1,1 @@
+- CHILLED      enemies will become frozen if they stay chilled long enough

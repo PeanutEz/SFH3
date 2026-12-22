@@ -1,0 +1,5 @@
+SFH_ASSETS \\?\D:\Software Projects\SFH3\assets
+SFH_PROFILE D:\Software Projects\SFH3\artifacts\store-check\p2.json
+SFH_FEEDBACK_CAPTURE headshot=false frame=120
+SFH_COMBAT_FX muzzle=0 surface_impacts=0 blood=0 sparks=0
+SFH_SMOKE ticks=0 scores=[0, 0] units=6 screen=menu ragdolls=0 deaths=0 feed_rows=0 spawning=6 tracer_segments=0 projectiles=0 shots_observed=0 max_tracer_segments=0

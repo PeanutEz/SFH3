@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "characters": [
+    {
+      "id": "eng",
+      "class_id": "eng",
+      "manifest": "derived/scripts/character_eng.json",
+      "portrait": "derived/images/portrait_eng.png",
+      "skin_frame": 81,
+      "body_frame": 81,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 107,
+      "portrait_height": 90,
+      "portrait_pivot": [
+        25,
+        85
+      ]
+    },
+    {
+      "id": "eli",
+      "class_id": "eli",
+      "manifest": "derived/scripts/character_eli.json",
+      "portrait": "derived/images/portrait_eli.png",
+      "skin_frame": 21,
+      "body_frame": 21,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 105,
+      "portrait_height": 93,
+      "portrait_pivot": [
+        23,
+        88
+      ]
+    },
+    {
+      "id": "jug",
+      "class_id": "jug",
+      "manifest": "derived/scripts/character_jug.json",
+      "portrait": "derived/images/portrait_jug.png",
+      "skin_frame": 121,
+      "body_frame": 121,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 107,
+      "portrait_height": 90,
+      "portrait_pivot": [
+        25,
+        85
+      ]
+    },
+    {
+      "id": "mer",
+      "class_id": "mer",
+      "manifest": "derived/scripts/character_mer.json",
+      "portrait": "derived/images/portrait_mer.png",
+      "skin_frame": 141,
+      "body_frame": 141,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 105,
+      "portrait_height": 95,
+      "portrait_pivot": [
+        23,
+        90
+      ]
+    },
+    {
+      "id": "sni",
+      "class_id": "sni",
+      "manifest": "derived/scripts/character_sni.json",
+      "portrait": "derived/images/portrait_sni.png",
+      "skin_frame": 101,
+      "body_frame": 101,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 105,
+      "portrait_height": 90,
+      "portrait_pivot": [
+        23,
+        85
+      ]
+    },
+    {
+      "id": "nin",
+      "class_id": "nin",
+      "manifest": "derived/scripts/character_nin.json",
+      "portrait": "derived/images/portrait_nin.png",
+      "skin_frame": 61,
+      "body_frame": 61,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 105,
+      "portrait_height": 93,
+      "portrait_pivot": [
+        23,
+        88
+      ]
+    },
+    {
+      "id": "med",
+      "class_id": "med",
+      "manifest": "derived/scripts/character_med.json",
+      "portrait": "derived/images/portrait_med.png",
+      "skin_frame": 1,
+      "body_frame": 1,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 108,
+      "portrait_height": 91,
+      "portrait_pivot": [
+        26,
+        86
+      ]
+    },
+    {
+      "id": "gun",
+      "class_id": "gun",
+      "manifest": "derived/scripts/character_gun.json",
+      "portrait": "derived/images/portrait_gun.png",
+      "skin_frame": 41,
+      "body_frame": 41,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 108,
+      "portrait_height": 93,
+      "portrait_pivot": [
+        26,
+        88
+      ]
+    },
+    {
+      "id": "eng_91",
+      "class_id": "eng",
+      "manifest": "derived/scripts/character_eng_91.json",
+      "portrait": "derived/images/portrait_eng_91.png",
+      "skin_frame": 91,
+      "body_frame": 91,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 108,
+      "portrait_height": 96,
+      "portrait_pivot": [
+        26,
+        91
+      ]
+    },
+    {
+      "id": "eli_31",
+      "class_id": "eli",
+      "manifest": "derived/scripts/character_eli_31.json",
+      "portrait": "derived/images/portrait_eli_31.png",
+      "skin_frame": 31,
+      "body_frame": 31,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 105,
+      "portrait_height": 93,
+      "portrait_pivot": [
+        23,
+        88
+      ]
+    },
+    {
+      "id": "jug_131",
+      "class_id": "jug",
+      "manifest": "derived/scripts/character_jug_131.json",
+      "portrait": "derived/images/portrait_jug_131.png",
+      "skin_frame": 131,
+      "body_frame": 131,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 108,
+      "portrait_height": 92,
+      "portrait_pivot": [
+        26,
+        87
+      ]
+    },
+    {
+      "id": "mer_151",
+      "class_id": "mer",
+      "manifest": "derived/scripts/character_mer_151.json",
+      "portrait": "derived/images/portrait_mer_151.png",
+      "skin_frame": 151,
+      "body_frame": 151,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 105,
+      "portrait_height": 90,
+      "portrait_pivot": [
+        23,
+        85
+      ]
+    },
+    {
+      "id": "sni_111",
+      "class_id": "sni",
+      "manifest": "derived/scripts/character_sni_111.json",
+      "portrait": "derived/images/portrait_sni_111.png",
+      "skin_frame": 111,
+      "body_frame": 111,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 107,
+      "portrait_height": 95,
+      "portrait_pivot": [
+        25,
+        90
+      ]
+    },
+    {
+      "id": "nin_71",
+      "class_id": "nin",
+      "manifest": "derived/scripts/character_nin_71.json",
+      "portrait": "derived/images/portrait_nin_71.png",
+      "skin_frame": 71,
+      "body_frame": 71,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 105,
+      "portrait_height": 93,
+      "portrait_pivot": [
+        23,
+        88
+      ]
+    },
+    {
+      "id": "med_11",
+      "class_id": "med",
+      "manifest": "derived/scripts/character_med_11.json",
+      "portrait": "derived/images/portrait_med_11.png",
+      "skin_frame": 11,
+      "body_frame": 11,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 105,
+      "portrait_height": 96,
+      "portrait_pivot": [
+        23,
+        91
+      ]
+    },
+    {
+      "id": "gun_51",
+      "class_id": "gun",
+      "manifest": "derived/scripts/character_gun_51.json",
+      "portrait": "derived/images/portrait_gun_51.png",
+      "skin_frame": 51,
+      "body_frame": 51,
+      "color": 1,
+      "face": 1,
+      "skin": 1,
+      "hair": 1,
+      "portrait_width": 108,
+      "portrait_height": 91,
+      "portrait_pivot": [
+        26,
+        86
+      ]
+    },
+    {
+      "id": "eng_color3",
+      "class_id": "eng",
+      "manifest": "derived/scripts/character_eng_color3.json",
+      "portrait": "derived/images/portrait_eng_color3.png",
+      "skin_frame": 83,
+      "body_frame": 83,
+      "color": 3,
+      "face": 3,
+      "skin": 2,
+      "hair": 13,
+      "portrait_width": 107,
+      "portrait_height": 95,
+      "portrait_pivot": [
+        25,
+        90
+      ]
+    },
+    {
+      "id": "eng_83",
+      "class_id": "eng",
+      "manifest": "derived/scripts/character_eng_color3.json",
+      "portrait": "derived/images/portrait_eng_color3.png",
+      "skin_frame": 83,
+      "body_frame": 83,
+      "color": 3,
+      "face": 3,
+      "skin": 2,
+      "hair": 13,
+      "portrait_width": 107,
+      "portrait_height": 95,
+      "portrait_pivot": [
+        25,
+        90
+      ]
+    }
+  ]
+}

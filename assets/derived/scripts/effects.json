@@ -1,0 +1,6198 @@
+{
+  "schema_version": 1,
+  "effects": [
+    {
+      "id": "gas_rocket",
+      "texture": "derived/sprites/effect_2_gas_rocket_first.png",
+      "atlas": "derived/sprites/effect_2_gas_rocket.png",
+      "width": 106,
+      "height": 106,
+      "cell_width": 106,
+      "cell_height": 106,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        52.5,
+        52.5
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3918,
+      "bh_source_frame": 2,
+      "source_matrix": [
+        1.2203369140625,
+        0.0,
+        0.0,
+        1.2203369140625,
+        50.9,
+        51.45
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000005000000050018",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "grenade",
+      "texture": "derived/sprites/effect_3_grenade_first.png",
+      "atlas": "derived/sprites/effect_3_grenade.png",
+      "width": 55,
+      "height": 55,
+      "cell_width": 55,
+      "cell_height": 55,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        27.0,
+        27.0
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3920,
+      "bh_source_frame": 3,
+      "source_matrix": [
+        2.2098846435546875,
+        0.0,
+        0.0,
+        1.6660003662109375,
+        26.75,
+        27.6
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000002000000020010",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "shell",
+      "texture": "derived/sprites/effect_4_shell_first.png",
+      "atlas": "derived/sprites/effect_4_shell.png",
+      "width": 29,
+      "height": 29,
+      "cell_width": 29,
+      "cell_height": 29,
+      "columns": 16,
+      "rows": 4,
+      "pivot": [
+        15.0,
+        13.5
+      ],
+      "canvas_offset": [
+        7,
+        6
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "animations": {
+        "pistol": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "fps": 30
+        },
+        "rocket": {
+          "frames": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "fps": 30
+        },
+        "shotgun": {
+          "frames": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "fps": 30
+        },
+        "sniper": {
+          "frames": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3925,
+      "bh_source_frame": 4,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        7.95,
+        8.1
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "000000ff0000020000000200000323",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "color_rgba": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "strength": 3.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "smoke",
+      "texture": "derived/sprites/effect_5_smoke_first.png",
+      "atlas": "derived/sprites/effect_5_smoke.png",
+      "width": 144,
+      "height": 107,
+      "cell_width": 144,
+      "cell_height": 107,
+      "columns": 14,
+      "rows": 1,
+      "pivot": [
+        79.0,
+        54.0
+      ],
+      "canvas_offset": [
+        27,
+        4
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3930,
+      "bh_source_frame": 5,
+      "source_matrix": [
+        3.3260345458984375,
+        0.0,
+        0.0,
+        2.5074462890625,
+        52.75,
+        50.85
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000005000000050018",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "bigsmoke",
+      "texture": "derived/sprites/effect_6_bigsmoke_first.png",
+      "atlas": "derived/sprites/effect_6_bigsmoke.png",
+      "width": 179,
+      "height": 136,
+      "cell_width": 179,
+      "cell_height": 136,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        96.5,
+        73.0
+      ],
+      "canvas_offset": [
+        40,
+        19
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3934,
+      "bh_source_frame": 6,
+      "source_matrix": [
+        4.03485107421875,
+        0.0,
+        0.0,
+        3.04180908203125,
+        57.0,
+        53.75
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000005000000050018",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "FT",
+      "texture": "derived/sprites/effect_7_FT_first.png",
+      "atlas": "derived/sprites/effect_7_FT.png",
+      "width": 141,
+      "height": 129,
+      "cell_width": 141,
+      "cell_height": 129,
+      "columns": 15,
+      "rows": 1,
+      "pivot": [
+        68.0,
+        63.5
+      ],
+      "canvas_offset": [
+        8,
+        6
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3949,
+      "bh_source_frame": 7,
+      "source_matrix": [
+        0.4805145263671875,
+        0.0,
+        0.0,
+        0.4805145263671875,
+        60.55,
+        60.3
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000005000000050018",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "ff6600ff00000a0000000a00000223",
+          "blur_x": 10.0,
+          "blur_y": 10.0,
+          "color_rgba": [
+            255,
+            102,
+            0,
+            255
+          ],
+          "strength": 2.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "Ice",
+      "texture": "derived/sprites/effect_8_Ice_first.png",
+      "atlas": "derived/sprites/effect_8_Ice.png",
+      "width": 154,
+      "height": 156,
+      "cell_width": 154,
+      "cell_height": 156,
+      "columns": 15,
+      "rows": 1,
+      "pivot": [
+        77.0,
+        78.5
+      ],
+      "canvas_offset": [
+        17,
+        21
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3955,
+      "bh_source_frame": 8,
+      "source_matrix": [
+        0.8115234375,
+        0.0,
+        0.0,
+        0.8115234375,
+        60.55,
+        60.3
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "99ffffff00000a0000000a00000223",
+          "blur_x": 10.0,
+          "blur_y": 10.0,
+          "color_rgba": [
+            153,
+            255,
+            255,
+            255
+          ],
+          "strength": 2.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "shard",
+      "texture": "derived/sprites/effect_9_shard_first.png",
+      "atlas": "derived/sprites/effect_9_shard.png",
+      "width": 137,
+      "height": 134,
+      "cell_width": 137,
+      "cell_height": 134,
+      "columns": 6,
+      "rows": 1,
+      "pivot": [
+        68.0,
+        68.5
+      ],
+      "canvas_offset": [
+        8,
+        11
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3957,
+      "bh_source_frame": 9,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        58.05,
+        54.9
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "00ffffff0000170000001700000223",
+          "blur_x": 23.0,
+          "blur_y": 23.0,
+          "color_rgba": [
+            0,
+            255,
+            255,
+            255
+          ],
+          "strength": 2.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "acid",
+      "texture": "derived/sprites/effect_10_acid_first.png",
+      "atlas": "derived/sprites/effect_10_acid.png",
+      "width": 67,
+      "height": 62,
+      "cell_width": 67,
+      "cell_height": 62,
+      "columns": 15,
+      "rows": 1,
+      "pivot": [
+        32.0,
+        30.5
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3966,
+      "bh_source_frame": 10,
+      "source_matrix": [
+        0.25811767578125,
+        0.0,
+        0.0,
+        0.25811767578125,
+        31.15,
+        30.5
+      ],
+      "source_filters": [
+        {
+          "type": 6,
+          "matrix": [
+            0.7980612516403198,
+            -0.256991982460022,
+            0.4589306712150574,
+            0.0,
+            0.0,
+            0.09603377431631088,
+            1.0321398973464966,
+            -0.12817373871803284,
+            0.0,
+            0.0,
+            -0.35483914613723755,
+            0.43628573417663574,
+            0.918553352355957,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "type": 2,
+          "raw_hex": "66ff00ff0000050000000500000123",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            102,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 1,
+          "raw_hex": "000004000000040008",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "knifeSpin",
+      "texture": "derived/sprites/effect_11_knifeSpin_first.png",
+      "atlas": "derived/sprites/effect_11_knifeSpin.png",
+      "width": 31,
+      "height": 30,
+      "cell_width": 31,
+      "cell_height": 30,
+      "columns": 2,
+      "rows": 1,
+      "pivot": [
+        15.0,
+        15.0
+      ],
+      "canvas_offset": [
+        2,
+        2
+      ],
+      "frames": [
+        0,
+        1
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3969,
+      "bh_source_frame": 11,
+      "source_matrix": [
+        0.8116455078125,
+        0.0,
+        0.0,
+        0.8116455078125,
+        13.25,
+        13.05
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000002000000020008",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "beam",
+      "texture": "derived/sprites/effect_12_beam_first.png",
+      "atlas": "derived/sprites/effect_12_beam.png",
+      "width": 65,
+      "height": 62,
+      "cell_width": 65,
+      "cell_height": 62,
+      "columns": 5,
+      "rows": 1,
+      "pivot": [
+        32.0,
+        30.5
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3975,
+      "bh_source_frame": 12,
+      "source_matrix": [
+        0.25811767578125,
+        0.0,
+        0.0,
+        0.25811767578125,
+        31.15,
+        30.5
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "ffcc00ff0000040000000400000123",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "color_rgba": [
+            255,
+            204,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "bloodmist",
+      "texture": "derived/sprites/effect_13_bloodmist_first.png",
+      "atlas": "derived/sprites/effect_13_bloodmist.png",
+      "width": 244,
+      "height": 243,
+      "cell_width": 244,
+      "cell_height": 243,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        124.5,
+        121.0
+      ],
+      "canvas_offset": [
+        69,
+        68
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3994,
+      "bh_source_frame": 13,
+      "source_matrix": [
+        2.0,
+        0.0,
+        0.0,
+        2.0001068115234375,
+        53.25,
+        55.2
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "990000ff00001700000017005c0122",
+          "blur_x": 23.0,
+          "blur_y": 23.0,
+          "color_rgba": [
+            153,
+            0,
+            0,
+            255
+          ],
+          "strength": 1.359375,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 2
+        },
+        {
+          "type": 1,
+          "raw_hex": "000003000000030018",
+          "blur_x": 3.0,
+          "blur_y": 3.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "bulletspark",
+      "texture": "derived/sprites/effect_14_bulletspark_first.png",
+      "atlas": "derived/sprites/effect_14_bulletspark.png",
+      "width": 87,
+      "height": 97,
+      "cell_width": 87,
+      "cell_height": 97,
+      "columns": 4,
+      "rows": 1,
+      "pivot": [
+        42.0,
+        49.5
+      ],
+      "canvas_offset": [
+        1,
+        10
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3999,
+      "bh_source_frame": 14,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0000457763671875,
+        39.05,
+        35.9
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ff9900ff0000040000000400000123",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "color_rgba": [
+            255,
+            153,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "bulletsparkFire",
+      "texture": "derived/sprites/effect_15_bulletsparkFire_first.png",
+      "atlas": "derived/sprites/effect_15_bulletsparkFire.png",
+      "width": 104,
+      "height": 115,
+      "cell_width": 104,
+      "cell_height": 115,
+      "columns": 4,
+      "rows": 1,
+      "pivot": [
+        50.0,
+        58.5
+      ],
+      "canvas_offset": [
+        9,
+        19
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3999,
+      "bh_source_frame": 15,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0000457763671875,
+        39.05,
+        35.9
+      ],
+      "source_filters": [
+        {
+          "type": 6,
+          "matrix": [
+            0.9798444509506226,
+            0.5394135117530823,
+            -0.5192579627037048,
+            0.0,
+            0.0,
+            -0.04350082576274872,
+            0.8681576251983643,
+            0.17534320056438446,
+            0.0,
+            0.0,
+            0.4899253249168396,
+            -0.28080087900161743,
+            0.7908754944801331,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "type": 2,
+          "raw_hex": "ff9900ff0000080000000800000122",
+          "blur_x": 8.0,
+          "blur_y": 8.0,
+          "color_rgba": [
+            255,
+            153,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 2
+        },
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "bulletsparkZap",
+      "texture": "derived/sprites/effect_16_bulletsparkZap_first.png",
+      "atlas": "derived/sprites/effect_16_bulletsparkZap.png",
+      "width": 96,
+      "height": 107,
+      "cell_width": 96,
+      "cell_height": 107,
+      "columns": 4,
+      "rows": 1,
+      "pivot": [
+        46.0,
+        54.5
+      ],
+      "canvas_offset": [
+        5,
+        15
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3999,
+      "bh_source_frame": 16,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0000457763671875,
+        39.05,
+        35.9
+      ],
+      "source_filters": [
+        {
+          "type": 6,
+          "matrix": [
+            0.1298169493675232,
+            1.6387431621551514,
+            -0.7685600519180298,
+            0.0,
+            0.0,
+            0.15583038330078125,
+            0.48216384649276733,
+            0.36200574040412903,
+            0.0,
+            0.0,
+            1.0240602493286133,
+            0.30372315645217896,
+            -0.32778334617614746,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "type": 2,
+          "raw_hex": "9933ffff0000080000000800000121",
+          "blur_x": 8.0,
+          "blur_y": 8.0,
+          "color_rgba": [
+            153,
+            51,
+            255,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        },
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "bulletsparkAcid",
+      "texture": "derived/sprites/effect_17_bulletsparkAcid_first.png",
+      "atlas": "derived/sprites/effect_17_bulletsparkAcid.png",
+      "width": 128,
+      "height": 127,
+      "cell_width": 128,
+      "cell_height": 127,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        63.5,
+        59.0
+      ],
+      "canvas_offset": [
+        36,
+        33
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3994,
+      "bh_source_frame": 17,
+      "source_matrix": [
+        2.0,
+        0.0,
+        0.0,
+        2.0001068115234375,
+        28.45,
+        31.7
+      ],
+      "source_filters": [
+        {
+          "type": 6,
+          "matrix": [
+            0.7980612516403198,
+            -0.256991982460022,
+            0.4589306712150574,
+            0.0,
+            0.0,
+            0.09603377431631088,
+            1.0321398973464966,
+            -0.12817373871803284,
+            0.0,
+            0.0,
+            -0.35483914613723755,
+            0.43628573417663574,
+            0.918553352355957,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "type": 2,
+          "raw_hex": "66ff00ff0000050000000500000123",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            102,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 1,
+          "raw_hex": "000004000000040008",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "bulletsparkIce",
+      "texture": "derived/sprites/effect_18_bulletsparkIce_first.png",
+      "atlas": "derived/sprites/effect_18_bulletsparkIce.png",
+      "width": 59,
+      "height": 58,
+      "cell_width": 59,
+      "cell_height": 58,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        28.5,
+        27.0
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4016,
+      "bh_source_frame": 18,
+      "source_matrix": [
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        29.4,
+        29.4
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000004000000040018",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 3
+        },
+        {
+          "type": 6,
+          "matrix": [
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explosion",
+      "texture": "derived/sprites/effect_19_explosion_first.png",
+      "atlas": "derived/sprites/effect_19_explosion.png",
+      "width": 256,
+      "height": 245,
+      "cell_width": 256,
+      "cell_height": 245,
+      "columns": 16,
+      "rows": 3,
+      "pivot": [
+        127.5,
+        122.0
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4019,
+      "bh_source_frame": 19,
+      "source_matrix": [
+        1.5,
+        0.0,
+        0.0,
+        1.5,
+        130.95,
+        126.0
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        },
+        {
+          "type": 6,
+          "matrix": [
+            1.1037099361419678,
+            -0.09140998125076294,
+            -0.012299998663365841,
+            0.0,
+            0.0,
+            -0.046289995312690735,
+            1.0585899353027344,
+            -0.012299998663365841,
+            0.0,
+            0.0,
+            -0.046289995312690735,
+            -0.09140998125076294,
+            1.1376999616622925,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explosionSmall",
+      "texture": "derived/sprites/effect_20_explosionSmall_first.png",
+      "atlas": "derived/sprites/effect_20_explosionSmall.png",
+      "width": 146,
+      "height": 150,
+      "cell_width": 146,
+      "cell_height": 150,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        72.5,
+        72.0
+      ],
+      "canvas_offset": [
+        1,
+        4
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4016,
+      "bh_source_frame": 20,
+      "source_matrix": [
+        1.5,
+        0.0,
+        0.0,
+        1.5,
+        74.7,
+        73.15
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        },
+        {
+          "type": 6,
+          "matrix": [
+            1.1037099361419678,
+            -0.09140998125076294,
+            -0.012299998663365841,
+            0.0,
+            0.0,
+            -0.046289995312690735,
+            1.0585899353027344,
+            -0.012299998663365841,
+            0.0,
+            0.0,
+            -0.046289995312690735,
+            -0.09140998125076294,
+            1.1376999616622925,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explosionTiny",
+      "texture": "derived/sprites/effect_21_explosionTiny_first.png",
+      "atlas": "derived/sprites/effect_21_explosionTiny.png",
+      "width": 59,
+      "height": 56,
+      "cell_width": 59,
+      "cell_height": 56,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        28.5,
+        27.0
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4022,
+      "bh_source_frame": 21,
+      "source_matrix": [
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        30.55,
+        29.05
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "flame",
+      "texture": "derived/sprites/effect_22_flame_first.png",
+      "atlas": "derived/sprites/effect_22_flame.png",
+      "width": 44,
+      "height": 59,
+      "cell_width": 44,
+      "cell_height": 59,
+      "columns": 16,
+      "rows": 1,
+      "pivot": [
+        21.5,
+        29.0
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3392,
+      "bh_source_frame": 22,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        22.05,
+        36.5
+      ],
+      "source_filters": []
+    },
+    {
+      "id": "laserhit",
+      "texture": "derived/sprites/effect_23_laserhit_first.png",
+      "atlas": "derived/sprites/effect_23_laserhit.png",
+      "width": 143,
+      "height": 111,
+      "cell_width": 143,
+      "cell_height": 111,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        71.5,
+        54.0
+      ],
+      "canvas_offset": [
+        31,
+        15
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4027,
+      "bh_source_frame": 23,
+      "source_matrix": [
+        3.3260345458984375,
+        0.0,
+        0.0,
+        2.5074462890625,
+        40.05,
+        42.05
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000005000000050018",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "laserdot",
+      "texture": "derived/sprites/effect_27_laserdot_first.png",
+      "atlas": "derived/sprites/effect_27_laserdot.png",
+      "width": 20,
+      "height": 20,
+      "cell_width": 20,
+      "cell_height": 20,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        9.5,
+        9.5
+      ],
+      "canvas_offset": [
+        4,
+        4
+      ],
+      "frames": [
+        0
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4068,
+      "bh_source_frame": 27,
+      "source_matrix": [
+        0.844451904296875,
+        0.0,
+        0.0,
+        0.844451904296875,
+        5.95,
+        5.85
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ff0000ff0000040000000400660123",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "color_rgba": [
+            255,
+            0,
+            0,
+            255
+          ],
+          "strength": 1.3984375,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "healthPickup",
+      "texture": "derived/sprites/effect_29_healthPickup_first.png",
+      "atlas": "derived/sprites/effect_29_healthPickup.png",
+      "width": 157,
+      "height": 149,
+      "cell_width": 157,
+      "cell_height": 149,
+      "columns": 7,
+      "rows": 1,
+      "pivot": [
+        80.5,
+        74.0
+      ],
+      "canvas_offset": [
+        23,
+        18
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4076,
+      "bh_source_frame": 29,
+      "source_matrix": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        55.6,
+        56.1
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000004000000040018",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 3
+        },
+        {
+          "type": 6,
+          "matrix": [
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "type": 2,
+          "raw_hex": "00ff00ff0000140000001400000121",
+          "blur_x": 20.0,
+          "blur_y": 20.0,
+          "color_rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "ammoPickup",
+      "texture": "derived/sprites/effect_30_ammoPickup_first.png",
+      "atlas": "derived/sprites/effect_30_ammoPickup.png",
+      "width": 157,
+      "height": 149,
+      "cell_width": 157,
+      "cell_height": 149,
+      "columns": 7,
+      "rows": 1,
+      "pivot": [
+        80.5,
+        74.0
+      ],
+      "canvas_offset": [
+        23,
+        18
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4076,
+      "bh_source_frame": 30,
+      "source_matrix": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        55.6,
+        56.1
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000004000000040018",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 3
+        },
+        {
+          "type": 6,
+          "matrix": [
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "type": 2,
+          "raw_hex": "f8cc06ff0000140000001400000121",
+          "blur_x": 20.0,
+          "blur_y": 20.0,
+          "color_rgba": [
+            248,
+            204,
+            6,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "armorPickup",
+      "texture": "derived/sprites/effect_31_armorPickup_first.png",
+      "atlas": "derived/sprites/effect_31_armorPickup.png",
+      "width": 118,
+      "height": 115,
+      "cell_width": 118,
+      "cell_height": 115,
+      "columns": 7,
+      "rows": 1,
+      "pivot": [
+        58.5,
+        57.0
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4076,
+      "bh_source_frame": 31,
+      "source_matrix": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        55.6,
+        56.1
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000004000000040018",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 3
+        },
+        {
+          "type": 6,
+          "matrix": [
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healthRegen",
+      "texture": "derived/sprites/effect_32_healthRegen_first.png",
+      "atlas": "derived/sprites/effect_32_healthRegen.png",
+      "width": 22,
+      "height": 38,
+      "cell_width": 22,
+      "cell_height": 38,
+      "columns": 14,
+      "rows": 1,
+      "pivot": [
+        10.5,
+        18.5
+      ],
+      "canvas_offset": [
+        4,
+        3
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4078,
+      "bh_source_frame": 32,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        7.1,
+        24.35
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "66ff00ff0000050000000500000121",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            102,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "critBoost",
+      "texture": "derived/sprites/effect_33_critBoost_first.png",
+      "atlas": "derived/sprites/effect_33_critBoost.png",
+      "width": 20,
+      "height": 41,
+      "cell_width": 20,
+      "cell_height": 41,
+      "columns": 14,
+      "rows": 1,
+      "pivot": [
+        9.5,
+        20.5
+      ],
+      "canvas_offset": [
+        3,
+        5
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4080,
+      "bh_source_frame": 33,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        7.1,
+        24.35
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "66ff00ff0000050000000500000121",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            102,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "aimBoost",
+      "texture": "derived/sprites/effect_34_aimBoost_first.png",
+      "atlas": "derived/sprites/effect_34_aimBoost.png",
+      "width": 23,
+      "height": 36,
+      "cell_width": 23,
+      "cell_height": 36,
+      "columns": 14,
+      "rows": 1,
+      "pivot": [
+        10.5,
+        17.5
+      ],
+      "canvas_offset": [
+        4,
+        2
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4082,
+      "bh_source_frame": 34,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        7.1,
+        24.35
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "66ff00ff0000050000000500000121",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            102,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "bubble",
+      "texture": "derived/sprites/effect_35_bubble_first.png",
+      "atlas": "derived/sprites/effect_35_bubble.png",
+      "width": 34,
+      "height": 44,
+      "cell_width": 34,
+      "cell_height": 44,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        16.5,
+        26.5
+      ],
+      "canvas_offset": [
+        10,
+        11
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4086,
+      "bh_source_frame": 35,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        7.1,
+        24.35
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "66ff00ff0000050000000500000123",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            102,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "texture": "derived/sprites/effect_36_paper_first.png",
+      "atlas": "derived/sprites/effect_36_paper.png",
+      "width": 48,
+      "height": 33,
+      "cell_width": 48,
+      "cell_height": 33,
+      "columns": 16,
+      "rows": 4,
+      "pivot": [
+        22.0,
+        17.0
+      ],
+      "canvas_offset": [
+        5,
+        4
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "animations": {
+        "idle1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "fps": 30
+        },
+        "idle2": {
+          "frames": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4090,
+      "bh_source_frame": 36,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        17.6,
+        4.6
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "000000ff0000030000000300000521",
+          "blur_x": 3.0,
+          "blur_y": 3.0,
+          "color_rgba": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "strength": 5.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "shieldHex",
+      "texture": "derived/sprites/effect_37_shieldHex_first.png",
+      "atlas": "derived/sprites/effect_37_shieldHex.png",
+      "width": 143,
+      "height": 150,
+      "cell_width": 143,
+      "cell_height": 150,
+      "columns": 13,
+      "rows": 1,
+      "pivot": [
+        71.5,
+        74.0
+      ],
+      "canvas_offset": [
+        14,
+        18
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4099,
+      "bh_source_frame": 37,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        55.25,
+        58.35
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ffff99ff0000050000000500000121",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            255,
+            255,
+            153,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "shieldHexBlue",
+      "texture": "derived/sprites/effect_38_shieldHexBlue_first.png",
+      "atlas": "derived/sprites/effect_38_shieldHexBlue.png",
+      "width": 143,
+      "height": 150,
+      "cell_width": 143,
+      "cell_height": 150,
+      "columns": 13,
+      "rows": 1,
+      "pivot": [
+        71.5,
+        74.0
+      ],
+      "canvas_offset": [
+        14,
+        18
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4099,
+      "bh_source_frame": 38,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        55.25,
+        58.35
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "00ccffff0000050000000500000121",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            0,
+            204,
+            255,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "useStreak",
+      "texture": "derived/sprites/effect_39_useStreak_first.png",
+      "atlas": "derived/sprites/effect_39_useStreak.png",
+      "width": 77,
+      "height": 65,
+      "cell_width": 77,
+      "cell_height": 65,
+      "columns": 15,
+      "rows": 1,
+      "pivot": [
+        38.0,
+        32.0
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4111,
+      "bh_source_frame": 39,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        36.15,
+        32.9
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ffffffff0000030000000300000423",
+          "blur_x": 3.0,
+          "blur_y": 3.0,
+          "color_rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "strength": 4.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "oneManArmy",
+      "texture": "derived/sprites/effect_40_oneManArmy_first.png",
+      "atlas": "derived/sprites/effect_40_oneManArmy.png",
+      "width": 202,
+      "height": 265,
+      "cell_width": 202,
+      "cell_height": 265,
+      "columns": 14,
+      "rows": 1,
+      "pivot": [
+        100.5,
+        124.5
+      ],
+      "canvas_offset": [
+        16,
+        8
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4122,
+      "bh_source_frame": 40,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        85.4,
+        146.55
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000005000000050018",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "ff0000ff0000040000000400000323",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "color_rgba": [
+            255,
+            0,
+            0,
+            255
+          ],
+          "strength": 3.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "ninjaFlash",
+      "texture": "derived/sprites/effect_41_ninjaFlash_first.png",
+      "atlas": "derived/sprites/effect_41_ninjaFlash.png",
+      "width": 186,
+      "height": 253,
+      "cell_width": 186,
+      "cell_height": 253,
+      "columns": 14,
+      "rows": 1,
+      "pivot": [
+        92.5,
+        117.5
+      ],
+      "canvas_offset": [
+        8,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4122,
+      "bh_source_frame": 41,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        85.4,
+        149.55
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000005000000050018",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "surge",
+      "texture": "derived/sprites/effect_42_surge_first.png",
+      "atlas": "derived/sprites/effect_42_surge.png",
+      "width": 195,
+      "height": 258,
+      "cell_width": 195,
+      "cell_height": 258,
+      "columns": 14,
+      "rows": 1,
+      "pivot": [
+        97.5,
+        120.5
+      ],
+      "canvas_offset": [
+        13,
+        4
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4122,
+      "bh_source_frame": 42,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        85.4,
+        146.55
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000005000000050018",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "ff0000ff0000040000000400000121",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "color_rgba": [
+            255,
+            0,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "surgeGreen",
+      "texture": "derived/sprites/effect_43_surgeGreen_first.png",
+      "atlas": "derived/sprites/effect_43_surgeGreen.png",
+      "width": 195,
+      "height": 258,
+      "cell_width": 195,
+      "cell_height": 258,
+      "columns": 14,
+      "rows": 1,
+      "pivot": [
+        97.5,
+        120.5
+      ],
+      "canvas_offset": [
+        13,
+        4
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4122,
+      "bh_source_frame": 43,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        85.4,
+        146.55
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000005000000050018",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "66ff00ff0000040000000400000121",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "color_rgba": [
+            102,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "texture": "derived/sprites/effect_44_scan_first.png",
+      "atlas": "derived/sprites/effect_44_scan.png",
+      "width": 86,
+      "height": 98,
+      "cell_width": 86,
+      "cell_height": 98,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        43.5,
+        49.5
+      ],
+      "canvas_offset": [
+        8,
+        8
+      ],
+      "frames": [
+        0
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4126,
+      "bh_source_frame": 44,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.05,
+        0.05
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ff0000ff0000050000000500000121",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            255,
+            0,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "ice",
+      "texture": "derived/sprites/effect_45_ice_first.png",
+      "atlas": "derived/sprites/effect_45_ice.png",
+      "width": 86,
+      "height": 92,
+      "cell_width": 86,
+      "cell_height": 92,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        43.5,
+        45.0
+      ],
+      "canvas_offset": [
+        8,
+        4
+      ],
+      "frames": [
+        0
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4128,
+      "bh_source_frame": 45,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        21.95,
+        30.8
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "00ccffff00000a0000000a00000121",
+          "blur_x": 10.0,
+          "blur_y": 10.0,
+          "color_rgba": [
+            0,
+            204,
+            255,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        },
+        {
+          "type": 1,
+          "raw_hex": "000002000000020008",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "tankFire",
+      "texture": "derived/sprites/effect_46_tankFire_first.png",
+      "atlas": "derived/sprites/effect_46_tankFire.png",
+      "width": 288,
+      "height": 286,
+      "cell_width": 288,
+      "cell_height": 286,
+      "columns": 11,
+      "rows": 1,
+      "pivot": [
+        144.0,
+        142.0
+      ],
+      "canvas_offset": [
+        69,
+        70
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4139,
+      "bh_source_frame": 46,
+      "source_matrix": [
+        1.3258209228515625,
+        0.0,
+        0.0,
+        1.3258209228515625,
+        74.8,
+        73.45
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000008000000080018",
+          "blur_x": 8.0,
+          "blur_y": 8.0,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "ffffffff0000050000000500ab01a3",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "strength": 1.66796875,
+          "inner": true,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "ccccccff0000140000001400000123",
+          "blur_x": 20.0,
+          "blur_y": 20.0,
+          "color_rgba": [
+            204,
+            204,
+            204,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "tankIce",
+      "texture": "derived/sprites/effect_47_tankIce_first.png",
+      "atlas": "derived/sprites/effect_47_tankIce.png",
+      "width": 223,
+      "height": 219,
+      "cell_width": 223,
+      "cell_height": 219,
+      "columns": 13,
+      "rows": 1,
+      "pivot": [
+        106.0,
+        105.0
+      ],
+      "canvas_offset": [
+        31,
+        33
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4147,
+      "bh_source_frame": 47,
+      "source_matrix": [
+        1.20257568359375,
+        0.0,
+        0.0,
+        1.20257568359375,
+        75.6,
+        73.45
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000008000000080010",
+          "blur_x": 8.0,
+          "blur_y": 8.0,
+          "passes": 2
+        },
+        {
+          "type": 2,
+          "raw_hex": "ffff98ff0000050000000500ab01a3",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            255,
+            255,
+            152,
+            255
+          ],
+          "strength": 1.66796875,
+          "inner": true,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "fffc30ff0000140000001400000121",
+          "blur_x": 20.0,
+          "blur_y": 20.0,
+          "color_rgba": [
+            255,
+            252,
+            48,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "lightningRed",
+      "texture": "derived/sprites/effect_48_lightningRed_first.png",
+      "atlas": "derived/sprites/effect_48_lightningRed.png",
+      "width": 128,
+      "height": 128,
+      "cell_width": 128,
+      "cell_height": 128,
+      "columns": 6,
+      "rows": 1,
+      "pivot": [
+        63.5,
+        64.0
+      ],
+      "canvas_offset": [
+        20,
+        20
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3125,
+      "bh_source_frame": 48,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        43.95,
+        42.45
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ff0000ff00000a0000000a00000123",
+          "blur_x": 10.0,
+          "blur_y": 10.0,
+          "color_rgba": [
+            255,
+            0,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "lightningGreen",
+      "texture": "derived/sprites/effect_49_lightningGreen_first.png",
+      "atlas": "derived/sprites/effect_49_lightningGreen.png",
+      "width": 128,
+      "height": 128,
+      "cell_width": 128,
+      "cell_height": 128,
+      "columns": 6,
+      "rows": 1,
+      "pivot": [
+        63.5,
+        64.0
+      ],
+      "canvas_offset": [
+        20,
+        20
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3125,
+      "bh_source_frame": 49,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        43.95,
+        42.45
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "00ff00ff00000a0000000a00000123",
+          "blur_x": 10.0,
+          "blur_y": 10.0,
+          "color_rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "lightningYellow",
+      "texture": "derived/sprites/effect_50_lightningYellow_first.png",
+      "atlas": "derived/sprites/effect_50_lightningYellow.png",
+      "width": 128,
+      "height": 128,
+      "cell_width": 128,
+      "cell_height": 128,
+      "columns": 6,
+      "rows": 1,
+      "pivot": [
+        63.5,
+        64.0
+      ],
+      "canvas_offset": [
+        20,
+        20
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3125,
+      "bh_source_frame": 50,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        43.95,
+        42.45
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ffff00ff00000a0000000a00000123",
+          "blur_x": 10.0,
+          "blur_y": 10.0,
+          "color_rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "lightningPurple",
+      "texture": "derived/sprites/effect_51_lightningPurple_first.png",
+      "atlas": "derived/sprites/effect_51_lightningPurple.png",
+      "width": 128,
+      "height": 128,
+      "cell_width": 128,
+      "cell_height": 128,
+      "columns": 6,
+      "rows": 1,
+      "pivot": [
+        63.5,
+        64.0
+      ],
+      "canvas_offset": [
+        20,
+        20
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3125,
+      "bh_source_frame": 51,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        43.95,
+        42.45
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "9900ffff00000a0000000a00000123",
+          "blur_x": 10.0,
+          "blur_y": 10.0,
+          "color_rgba": [
+            153,
+            0,
+            255,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "texture": "derived/sprites/effect_52_fire_first.png",
+      "atlas": "derived/sprites/effect_52_fire.png",
+      "width": 119,
+      "height": 99,
+      "cell_width": 119,
+      "cell_height": 99,
+      "columns": 16,
+      "rows": 3,
+      "pivot": [
+        54.5,
+        45.5
+      ],
+      "canvas_offset": [
+        10,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4153,
+      "bh_source_frame": 52,
+      "source_matrix": [
+        3.79864501953125,
+        0.0,
+        0.0,
+        2.863739013671875,
+        44.15,
+        45.15
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000004000000040010",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "fireRed",
+      "texture": "derived/sprites/effect_53_fireRed_first.png",
+      "atlas": "derived/sprites/effect_53_fireRed.png",
+      "width": 130,
+      "height": 105,
+      "cell_width": 130,
+      "cell_height": 105,
+      "columns": 16,
+      "rows": 3,
+      "pivot": [
+        59.5,
+        46.5
+      ],
+      "canvas_offset": [
+        15,
+        2
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4153,
+      "bh_source_frame": 53,
+      "source_matrix": [
+        3.79864501953125,
+        0.0,
+        0.0,
+        2.863739013671875,
+        44.15,
+        45.15
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000004000000040018",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 3
+        },
+        {
+          "type": 6,
+          "matrix": [
+            1.3678412437438965,
+            0.6676076054573059,
+            -1.035448670387268,
+            0.0,
+            0.0,
+            -0.2726815640926361,
+            0.9892809391021729,
+            0.2834004759788513,
+            0.0,
+            0.0,
+            0.7401425242424011,
+            -0.88974529504776,
+            1.1496027708053589,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ember",
+      "texture": "derived/sprites/effect_54_ember_first.png",
+      "atlas": "derived/sprites/effect_54_ember.png",
+      "width": 64,
+      "height": 64,
+      "cell_width": 64,
+      "cell_height": 64,
+      "columns": 4,
+      "rows": 1,
+      "pivot": [
+        32.0,
+        32.0
+      ],
+      "canvas_offset": [
+        22,
+        22
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3909,
+      "bh_source_frame": 54,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10.15,
+        9.8
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ff9900ff0000000000000000000323",
+          "blur_x": 0.0,
+          "blur_y": 0.0,
+          "color_rgba": [
+            255,
+            153,
+            0,
+            255
+          ],
+          "strength": 3.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "ffff00ff0000050000000500b30123",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "strength": 1.69921875,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        },
+        {
+          "type": 2,
+          "raw_hex": "ffcc00cc00000c0000000c00990222",
+          "blur_x": 12.0,
+          "blur_y": 12.0,
+          "color_rgba": [
+            255,
+            204,
+            0,
+            204
+          ],
+          "strength": 2.59765625,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "waterdrop",
+      "texture": "derived/sprites/effect_55_waterdrop_first.png",
+      "atlas": "derived/sprites/effect_55_waterdrop.png",
+      "width": 47,
+      "height": 48,
+      "cell_width": 47,
+      "cell_height": 48,
+      "columns": 7,
+      "rows": 1,
+      "pivot": [
+        23.0,
+        25.5
+      ],
+      "canvas_offset": [
+        9,
+        10
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4161,
+      "bh_source_frame": 55,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10.15,
+        13.3
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "00ffffff0000050000000500b30123",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            0,
+            255,
+            255,
+            255
+          ],
+          "strength": 1.69921875,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "snowSplash",
+      "texture": "derived/sprites/effect_56_snowSplash_first.png",
+      "atlas": "derived/sprites/effect_56_snowSplash.png",
+      "width": 47,
+      "height": 48,
+      "cell_width": 47,
+      "cell_height": 48,
+      "columns": 7,
+      "rows": 1,
+      "pivot": [
+        23.0,
+        25.5
+      ],
+      "canvas_offset": [
+        9,
+        10
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4161,
+      "bh_source_frame": 56,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        10.15,
+        13.3
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ffffffff0000050000000500b30123",
+          "blur_x": 5.0,
+          "blur_y": 5.0,
+          "color_rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "strength": 1.69921875,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "texture": "derived/sprites/effect_57_wind_first.png",
+      "atlas": "derived/sprites/effect_57_wind.png",
+      "width": 280,
+      "height": 33,
+      "cell_width": 280,
+      "cell_height": 33,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        138.0,
+        15.5
+      ],
+      "canvas_offset": [
+        4,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4163,
+      "bh_source_frame": 57,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        133.5,
+        16.5
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000002000000020018",
+          "blur_x": 2.0,
+          "blur_y": 2.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "snowFall",
+      "texture": "derived/sprites/effect_58_snowFall_first.png",
+      "atlas": "derived/sprites/effect_58_snowFall.png",
+      "width": 72,
+      "height": 72,
+      "cell_width": 72,
+      "cell_height": 72,
+      "columns": 3,
+      "rows": 1,
+      "pivot": [
+        36.0,
+        35.5
+      ],
+      "canvas_offset": [
+        23,
+        22
+      ],
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4167,
+      "bh_source_frame": 58,
+      "source_matrix": [
+        1.66217041015625,
+        0.0,
+        0.0,
+        1.66217041015625,
+        13.45,
+        13.45
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "ffffffff0000090000000900000123",
+          "blur_x": 9.0,
+          "blur_y": 9.0,
+          "color_rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "strength": 1.0,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "gas_small",
+      "texture": "derived/sprites/effect_59_gas_small_first.png",
+      "atlas": "derived/sprites/effect_59_gas_small.png",
+      "width": 49,
+      "height": 47,
+      "cell_width": 49,
+      "cell_height": 47,
+      "columns": 16,
+      "rows": 3,
+      "pivot": [
+        20.5,
+        20.5
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4171,
+      "bh_source_frame": 59,
+      "source_matrix": [
+        1.665771484375,
+        0.0,
+        0.0,
+        1.25579833984375,
+        19.35,
+        19.8
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000004000000040008",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 1
+        }
+      ]
+    },
+    {
+      "id": "gas_big",
+      "texture": "derived/sprites/effect_60_gas_big_first.png",
+      "atlas": "derived/sprites/effect_60_gas_big.png",
+      "width": 451,
+      "height": 451,
+      "cell_width": 451,
+      "cell_height": 451,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        227.0,
+        225.0
+      ],
+      "canvas_offset": [
+        155,
+        153
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4172,
+      "bh_source_frame": 60,
+      "source_matrix": [
+        3.390380859375,
+        0.0,
+        0.0,
+        3.3905029296875,
+        70.7,
+        74.9
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "999999ff00001700000017005c0122",
+          "blur_x": 23.0,
+          "blur_y": 23.0,
+          "color_rgba": [
+            153,
+            153,
+            153,
+            255
+          ],
+          "strength": 1.359375,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 2
+        },
+        {
+          "type": 1,
+          "raw_hex": "000006000000060018",
+          "blur_x": 6.0,
+          "blur_y": 6.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "gas_tiny",
+      "texture": "derived/sprites/effect_61_gas_tiny_first.png",
+      "atlas": "derived/sprites/effect_61_gas_tiny.png",
+      "width": 105,
+      "height": 81,
+      "cell_width": 105,
+      "cell_height": 81,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        52.0,
+        40.0
+      ],
+      "canvas_offset": [
+        42,
+        30
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 3994,
+      "bh_source_frame": 61,
+      "source_matrix": [
+        0.8499755859375,
+        0.0,
+        0.0,
+        0.649993896484375,
+        10.7,
+        11.2
+      ],
+      "source_filters": [
+        {
+          "type": 2,
+          "raw_hex": "999999ff00001700000017005c0122",
+          "blur_x": 23.0,
+          "blur_y": 23.0,
+          "color_rgba": [
+            153,
+            153,
+            153,
+            255
+          ],
+          "strength": 1.359375,
+          "inner": false,
+          "knockout": false,
+          "composite_source": true,
+          "passes": 2
+        },
+        {
+          "type": 1,
+          "raw_hex": "000003000000030018",
+          "blur_x": 3.0,
+          "blur_y": 3.0,
+          "passes": 3
+        },
+        {
+          "type": 6,
+          "matrix": [
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.3086000084877014,
+            0.6093999743461609,
+            0.0820000022649765,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fairy",
+      "texture": "derived/sprites/effect_62_fairy_first.png",
+      "atlas": "derived/sprites/effect_62_fairy.png",
+      "width": 64,
+      "height": 63,
+      "cell_width": 64,
+      "cell_height": 63,
+      "columns": 8,
+      "rows": 1,
+      "pivot": [
+        32.0,
+        31.5
+      ],
+      "canvas_offset": [
+        24,
+        24
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 30
+        },
+        "fish": {
+          "frames": [
+            6,
+            7
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4177,
+      "bh_source_frame": 62,
+      "source_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        7.9,
+        7.35
+      ],
+      "source_filters": []
+    },
+    {
+      "id": "dust",
+      "texture": "derived/sprites/effect_63_dust_first.png",
+      "atlas": "derived/sprites/effect_63_dust.png",
+      "width": 107,
+      "height": 86,
+      "cell_width": 107,
+      "cell_height": 86,
+      "columns": 16,
+      "rows": 2,
+      "pivot": [
+        64.0,
+        43.5
+      ],
+      "canvas_offset": [
+        23,
+        3
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4187,
+      "bh_source_frame": 63,
+      "source_matrix": [
+        -1.692474365234375,
+        0.0,
+        0.0,
+        1.692474365234375,
+        36.1,
+        39.25
+      ],
+      "source_filters": [
+        {
+          "type": 1,
+          "raw_hex": "000004000000040018",
+          "blur_x": 4.0,
+          "blur_y": 4.0,
+          "passes": 3
+        }
+      ]
+    },
+    {
+      "id": "shine",
+      "texture": "derived/sprites/effect_64_shine_first.png",
+      "atlas": "derived/sprites/effect_64_shine.png",
+      "width": 35,
+      "height": 34,
+      "cell_width": 35,
+      "cell_height": 34,
+      "columns": 16,
+      "rows": 1,
+      "pivot": [
+        17.0,
+        16.5
+      ],
+      "canvas_offset": [
+        1,
+        1
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 30
+        }
+      },
+      "fps": 30,
+      "source_symbol": 4188,
+      "bh_source_frame": 64,
+      "source_matrix": [
+        0.79815673828125,
+        0.0,
+        0.0,
+        0.79815673828125,
+        16.65,
+        16.05
+      ],
+      "source_filters": []
+    }
+  ],
+  "turrets": [
+    {
+      "id": "turret",
+      "base": {
+        "texture": "derived/images/turret_base.png",
+        "width": 68,
+        "height": 95,
+        "pivot": [
+          31.5,
+          89.5
+        ]
+      },
+      "head": {
+        "texture": "derived/images/turret_head.png",
+        "width": 23,
+        "height": 46,
+        "pivot": [
+          11.0,
+          41.85
+        ]
+      },
+      "head_anchor": [
+        -0.55,
+        -46.8
+      ],
+      "source_symbol": 3532,
+      "source_frame": 33,
+      "head_symbol": 3531
+    },
+    {
+      "id": "sentry",
+      "base": {
+        "texture": "derived/images/sentry_base.png",
+        "width": 66,
+        "height": 96,
+        "pivot": [
+          33.85,
+          89.94999999999999
+        ]
+      },
+      "head": {
+        "texture": "derived/images/sentry_head.png",
+        "width": 32,
+        "height": 41,
+        "pivot": [
+          15.75,
+          36.65
+        ]
+      },
+      "head_anchor": [
+        -0.4,
+        -53.3
+      ],
+      "source_symbol": 3564,
+      "source_frame": 33,
+      "head_symbol": 3563
+    }
+  ],
+  "weapon_effects": [
+    {
+      "id": "TAC 45",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Five Seven",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "P99",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Crossbow",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Desert Eagle",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Bizon",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Vector",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "UMP 45",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "MTAR",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "P90",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Knife",
+      "shoot": "",
+      "hit": "bulletspark",
+      "shell": "",
+      "no_blood": false
+    },
+    {
+      "id": "Club",
+      "shoot": "",
+      "hit": "bulletspark",
+      "shell": "",
+      "no_blood": false
+    },
+    {
+      "id": "Axe",
+      "shoot": "",
+      "hit": "bulletspark",
+      "shell": "",
+      "no_blood": false
+    },
+    {
+      "id": "Katana",
+      "shoot": "",
+      "hit": "bulletspark",
+      "shell": "",
+      "no_blood": false
+    },
+    {
+      "id": "Stun Baton",
+      "shoot": "",
+      "hit": "bulletspark",
+      "shell": "",
+      "no_blood": false
+    },
+    {
+      "id": "Honey Badger",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "XM8A1",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "AK12",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "FAL OSW",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "ARX 160",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "BM9",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Judge",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Sawed-Off",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Uzi",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "FMG9",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Intervention",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "sniper",
+      "no_blood": false
+    },
+    {
+      "id": "Lynx",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "sniper",
+      "no_blood": false
+    },
+    {
+      "id": "L115",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "sniper",
+      "no_blood": false
+    },
+    {
+      "id": "MK14",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "sniper",
+      "no_blood": false
+    },
+    {
+      "id": "G36R",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "sniper",
+      "no_blood": false
+    },
+    {
+      "id": "R870",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "shotgun",
+      "no_blood": false
+    },
+    {
+      "id": "TAC 12",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "shotgun",
+      "no_blood": false
+    },
+    {
+      "id": "MTS 255",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "shotgun",
+      "no_blood": false
+    },
+    {
+      "id": "DB12",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "shotgun",
+      "no_blood": false
+    },
+    {
+      "id": "USAS12",
+      "shoot": "bigsmoke",
+      "hit": "bulletspark",
+      "shell": "shotgun",
+      "no_blood": false
+    },
+    {
+      "id": "MK48",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "SAW",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "HMG50",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "XMG",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Vulcan",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "SMAWG",
+      "shoot": "bigsmoke",
+      "hit": "explosionSmall",
+      "shell": "rocket",
+      "no_blood": false
+    },
+    {
+      "id": "MK32",
+      "shoot": "bigsmoke",
+      "hit": "explosionSmall",
+      "shell": "rocket",
+      "no_blood": false
+    },
+    {
+      "id": "Panzer",
+      "shoot": "bigsmoke",
+      "hit": "explosionSmall",
+      "shell": "rocket",
+      "no_blood": false
+    },
+    {
+      "id": "GL06",
+      "shoot": "bigsmoke",
+      "hit": "explosionSmall",
+      "shell": "rocket",
+      "no_blood": false
+    },
+    {
+      "id": "M202",
+      "shoot": "bigsmoke",
+      "hit": "explosionSmall",
+      "shell": "rocket",
+      "no_blood": false
+    },
+    {
+      "id": "Tesla",
+      "shoot": "",
+      "hit": "lightningPurple",
+      "shell": "",
+      "no_blood": true
+    },
+    {
+      "id": "Flame Thrower",
+      "shoot": "",
+      "hit": "flame",
+      "shell": "",
+      "no_blood": true
+    },
+    {
+      "id": "Flak Cannon",
+      "shoot": "",
+      "hit": "explosionTiny",
+      "shell": "",
+      "no_blood": false
+    },
+    {
+      "id": "Freeze Ray",
+      "shoot": "shard",
+      "hit": "bulletsparkIce",
+      "shell": "",
+      "no_blood": true
+    },
+    {
+      "id": "Acid Hound",
+      "shoot": "",
+      "hit": "bulletsparkAcid",
+      "shell": "",
+      "no_blood": true
+    },
+    {
+      "id": "Ion Cannon",
+      "shoot": "beam",
+      "hit": "bulletsparkAcid",
+      "shell": "",
+      "no_blood": true
+    },
+    {
+      "id": "Laser Cutter",
+      "shoot": "beam",
+      "hit": "flame",
+      "shell": "",
+      "no_blood": true
+    },
+    {
+      "id": "Pulse Rifle",
+      "shoot": "beam",
+      "hit": "bulletsparkIce",
+      "shell": "",
+      "no_blood": true
+    },
+    {
+      "id": "DSR1",
+      "shoot": "beam",
+      "hit": "bulletsparkIce",
+      "shell": "",
+      "no_blood": true
+    },
+    {
+      "id": "Rail Gun",
+      "shoot": "beam",
+      "hit": "lightningPurple",
+      "shell": "",
+      "no_blood": true
+    },
+    {
+      "id": "Betsy",
+      "shoot": "smoke",
+      "hit": "explosionSmall",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Shuriken",
+      "shoot": "smoke",
+      "hit": "",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "env",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "Empty",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "fire",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "acid",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "turret",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "shotgun",
+      "no_blood": false
+    },
+    {
+      "id": "sentry",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "rocket",
+      "no_blood": false
+    },
+    {
+      "id": "firebeam",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "icebeam",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    },
+    {
+      "id": "bomb",
+      "shoot": "smoke",
+      "hit": "bulletspark",
+      "shell": "pistol",
+      "no_blood": false
+    }
+  ],
+  "fidelity_notes": [
+    "Original BH MC timeline geometry and canvas transforms; runtime rotation and lifespan remain separate.",
+    "BH MC placement ColorTransform then filter list order are retained, including blur, ColorMatrix and outer/inner glow. Atlas padding includes nested and parent filter extents without moving the source registration.",
+    "Gaussian variance approximates repeated Flash box blur; exact Flash kernel, compositing and pixel parity remain unverified. Turrets use original idle base and separate rotating head.",
+    "Bullet.as references mud_splash/leaf_splash, but neither clip exists in the exported BH timeline. Base weapon impact and available snowSplash remain source-derived."
+  ]
+}

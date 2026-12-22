@@ -1,0 +1,7 @@
+- As heroes fight battles they become TIRED. Tired heroes will perform worse in battle and will 
+--- RECORDSEPARATOR ---
+eventually become INJURED or CRITICAL. 
+--- RECORDSEPARATOR ---
+- Heroes can recover by not battling. Make sure to switch up your squad often!
+--- RECORDSEPARATOR ---
+- Playing a team game without teammates will make your Hero get tired quicker.

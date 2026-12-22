@@ -1,0 +1,23 @@
+- All crouching areas now work
+--- RECORDSEPARATOR ---
+- Low level enemies are slightly harder/smarter
+--- RECORDSEPARATOR ---
+- Game now loads save files properly again (was from debugging)
+--- RECORDSEPARATOR ---
+1- To exit changelog, Change the menu by clicking Missions/Heroes/Etc at the top.
+--- RECORDSEPARATOR ---
+2- Effect added to suicide pit in opening stage
+--- RECORDSEPARATOR ---
+4- Can no longer dismiss heroes during the tutorial missions
+--- RECORDSEPARATOR ---
+5/6- Killstreaks require kills again (was from debugging)
+--- RECORDSEPARATOR ---
+7- Characters no longer have the names of null (was from debugging)
+--- RECORDSEPARATOR ---
+8- Aquired spelling fixed to Acquired
+--- RECORDSEPARATOR ---
+9- Right click no longer brings up flash menu
+--- RECORDSEPARATOR ---
+10- Blueprints/weapons + level up no longer cycle images (lvl up shows no weapon as it should)
+--- RECORDSEPARATOR ---
+12- Fixed game semi-freezing, was caused by dual smg's

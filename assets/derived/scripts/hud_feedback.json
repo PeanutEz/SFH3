@@ -1,0 +1,2056 @@
+{
+  "schema_version": 1,
+  "score_fills": [
+    {
+      "id": "scorebar1_0",
+      "atlas": "derived/images/hud_score_1_0.png",
+      "rect": [
+        51,
+        19,
+        123,
+        19
+      ],
+      "cell_width": 246,
+      "cell_height": 38,
+      "columns": 32,
+      "frames": 521,
+      "source_symbol": 3596,
+      "source_matrix": [
+        0.8646697998046875,
+        0.0,
+        0.0,
+        0.8466796875,
+        44.599999999999994,
+        21.25
+      ],
+      "source_mask": 3588,
+      "maximum_local_width": 130
+    },
+    {
+      "id": "scorebar1_1",
+      "atlas": "derived/images/hud_score_1_1.png",
+      "rect": [
+        51,
+        19,
+        123,
+        19
+      ],
+      "cell_width": 246,
+      "cell_height": 38,
+      "columns": 32,
+      "frames": 521,
+      "source_symbol": 3596,
+      "source_matrix": [
+        0.8646697998046875,
+        0.0,
+        0.0,
+        0.8466796875,
+        44.599999999999994,
+        21.25
+      ],
+      "source_mask": 3588,
+      "maximum_local_width": 130
+    },
+    {
+      "id": "scorebar1_2",
+      "atlas": "derived/images/hud_score_1_2.png",
+      "rect": [
+        51,
+        19,
+        123,
+        19
+      ],
+      "cell_width": 246,
+      "cell_height": 38,
+      "columns": 32,
+      "frames": 521,
+      "source_symbol": 3596,
+      "source_matrix": [
+        0.8646697998046875,
+        0.0,
+        0.0,
+        0.8466796875,
+        44.599999999999994,
+        21.25
+      ],
+      "source_mask": 3588,
+      "maximum_local_width": 130
+    },
+    {
+      "id": "scorebar2_0",
+      "atlas": "derived/images/hud_score_2_0.png",
+      "rect": [
+        52,
+        41,
+        123,
+        20
+      ],
+      "cell_width": 246,
+      "cell_height": 40,
+      "columns": 32,
+      "frames": 521,
+      "source_symbol": 3596,
+      "source_matrix": [
+        0.8646697998046875,
+        0.0,
+        0.0,
+        -0.89434814453125,
+        45.5,
+        59.25
+      ],
+      "source_mask": 3588,
+      "maximum_local_width": 130
+    },
+    {
+      "id": "scorebar2_1",
+      "atlas": "derived/images/hud_score_2_1.png",
+      "rect": [
+        52,
+        41,
+        123,
+        20
+      ],
+      "cell_width": 246,
+      "cell_height": 40,
+      "columns": 32,
+      "frames": 521,
+      "source_symbol": 3596,
+      "source_matrix": [
+        0.8646697998046875,
+        0.0,
+        0.0,
+        -0.89434814453125,
+        45.5,
+        59.25
+      ],
+      "source_mask": 3588,
+      "maximum_local_width": 130
+    },
+    {
+      "id": "scorebar2_2",
+      "atlas": "derived/images/hud_score_2_2.png",
+      "rect": [
+        52,
+        41,
+        123,
+        20
+      ],
+      "cell_width": 246,
+      "cell_height": 40,
+      "columns": 32,
+      "frames": 521,
+      "source_symbol": 3596,
+      "source_matrix": [
+        0.8646697998046875,
+        0.0,
+        0.0,
+        -0.89434814453125,
+        45.5,
+        59.25
+      ],
+      "source_mask": 3588,
+      "maximum_local_width": 130
+    }
+  ],
+  "effects": [
+    {
+      "id": "critical",
+      "atlas": "derived/images/hud_text_critical.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 1,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "headshot",
+      "atlas": "derived/images/hud_headshot.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 2,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "lucky",
+      "atlas": "derived/images/hud_text_lucky.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 3,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "killstreak",
+      "atlas": "derived/images/hud_text_killstreak.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 4,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "ready",
+      "atlas": "derived/images/hud_text_ready.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 5,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "focus",
+      "atlas": "derived/images/hud_text_focus.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 6,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "jam",
+      "atlas": "derived/images/hud_text_jam.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 7,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "adren",
+      "atlas": "derived/images/hud_text_adren.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 8,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "killsteal",
+      "atlas": "derived/images/hud_text_killsteal.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 9,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "overkill",
+      "atlas": "derived/images/hud_text_overkill.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 10,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "dodge",
+      "atlas": "derived/images/hud_text_dodge.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 11,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "ammo",
+      "atlas": "derived/images/hud_text_ammo.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 12,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "gunplay",
+      "atlas": "derived/images/hud_text_gunplay.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 13,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "unstoppable",
+      "atlas": "derived/images/hud_text_unstoppable.png",
+      "cell_width": 154,
+      "cell_height": 25,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        126.5,
+        12.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4054,
+      "source_frame": 14,
+      "source_behavior": "Particle.text: rise one pixel per tick, 21 ticks"
+    },
+    {
+      "id": "exp_1",
+      "atlas": "derived/images/hud_exp_1.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 1,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_2",
+      "atlas": "derived/images/hud_exp_2.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 2,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_3",
+      "atlas": "derived/images/hud_exp_3.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 3,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_4",
+      "atlas": "derived/images/hud_exp_4.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 4,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_5",
+      "atlas": "derived/images/hud_exp_5.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 5,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_6",
+      "atlas": "derived/images/hud_exp_6.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 6,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_7",
+      "atlas": "derived/images/hud_exp_7.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 7,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_8",
+      "atlas": "derived/images/hud_exp_8.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 8,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_9",
+      "atlas": "derived/images/hud_exp_9.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 9,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_10",
+      "atlas": "derived/images/hud_exp_10.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 10,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    },
+    {
+      "id": "exp_11",
+      "atlas": "derived/images/hud_exp_11.png",
+      "cell_width": 81,
+      "cell_height": 17,
+      "columns": 1,
+      "rows": 1,
+      "pivot": [
+        105.5,
+        8.0
+      ],
+      "frames": [
+        0
+      ],
+      "source_symbol": 4066,
+      "source_frame": 11,
+      "source_behavior": "Particle.slowText: rise 0.7 pixel per tick, 35 ticks"
+    }
+  ],
+  "start": {
+    "text": {
+      "texture": "derived/images/hud_start_text.png",
+      "width": 188,
+      "height": 39,
+      "pivot": [
+        93.6,
+        19.35
+      ],
+      "source_symbol": 3707
+    },
+    "bar": {
+      "texture": "derived/images/hud_start_bar.png",
+      "width": 241,
+      "height": 38,
+      "pivot": [
+        120.3,
+        18.55
+      ],
+      "source_symbol": 3706
+    },
+    "frames": [
+      {
+        "source_frame": 69
+      },
+      {
+        "source_frame": 70,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            950.7,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            8.839950561523438,
+            0.0,
+            0.0,
+            8.839950561523438,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1.0,
+            1.0,
+            1.0,
+            0.05859375
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 71,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            918.15,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            8.350448608398438,
+            0.0,
+            0.0,
+            8.350448608398438,
+            401.65,
+            282.05
+          ],
+          "mult": [
+            1.0,
+            1.0,
+            1.0,
+            0.1171875
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 72,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            820.45,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            6.88031005859375,
+            0.0,
+            0.0,
+            6.88031005859375,
+            401.65,
+            282.05
+          ],
+          "mult": [
+            1.0,
+            1.0,
+            1.0,
+            0.29296875
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 73,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            657.6,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            4.4302215576171875,
+            0.0,
+            0.0,
+            4.4302215576171875,
+            401.65,
+            282.05
+          ],
+          "mult": [
+            1.0,
+            1.0,
+            1.0,
+            0.58984375
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 74,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            429.65,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "add": [
+            255,
+            255,
+            255,
+            0
+          ],
+          "texture": "derived/images/hud_start_text_tint_0.png"
+        }
+      },
+      {
+        "source_frame": 75,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            426.05,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            0.5546875,
+            0.5546875,
+            0.5546875,
+            1.0
+          ],
+          "add": [
+            113,
+            113,
+            113,
+            0
+          ],
+          "texture": "derived/images/hud_start_text_tint_1.png"
+        }
+      },
+      {
+        "source_frame": 76,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            422.65,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            0.890625,
+            0.890625,
+            0.890625,
+            1.0
+          ],
+          "add": [
+            28,
+            28,
+            28,
+            0
+          ],
+          "texture": "derived/images/hud_start_text_tint_2.png"
+        }
+      },
+      {
+        "source_frame": 77,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            419.45,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 78,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            416.4,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 79,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            413.5,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 80,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            410.8,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 81,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            408.25,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 82,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            405.9,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 83,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            403.7,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 84,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 85,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            399.9,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 86,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            398.2,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 87,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            396.75,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 88,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            395.45,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 89,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            394.3,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 90,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            393.35,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 91,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            392.55,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 92,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            391.95,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 93,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            391.5,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 94,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            391.25,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 95,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            391.15,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "add": [
+            255,
+            255,
+            255,
+            0
+          ],
+          "texture": "derived/images/hud_start_text_tint_0.png"
+        }
+      },
+      {
+        "source_frame": 96,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            149.95,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            2.9494781494140625,
+            0.0,
+            0.0,
+            0.7238006591796875,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            0.4375,
+            0.4375,
+            0.4375,
+            0.58984375
+          ],
+          "add": [
+            143,
+            143,
+            143,
+            0
+          ],
+          "texture": "derived/images/hud_start_text_tint_3.png"
+        }
+      },
+      {
+        "source_frame": 97,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -22.35,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            4.3419647216796875,
+            0.0,
+            0.0,
+            0.526519775390625,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            0.75,
+            0.75,
+            0.75,
+            0.29296875
+          ],
+          "add": [
+            64,
+            64,
+            64,
+            0
+          ],
+          "texture": "derived/images/hud_start_text_tint_4.png"
+        }
+      },
+      {
+        "source_frame": 98,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -125.7,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            5.1774444580078125,
+            0.0,
+            0.0,
+            0.4081573486328125,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            0.9375,
+            0.9375,
+            0.9375,
+            0.1171875
+          ],
+          "add": [
+            16,
+            16,
+            16,
+            0
+          ],
+          "texture": "derived/images/hud_start_text_tint_5.png"
+        }
+      },
+      {
+        "source_frame": 99,
+        "bar": {
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -160.15,
+            283.6
+          ],
+          "mult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "text": {
+          "matrix": [
+            5.4559478759765625,
+            0.0,
+            0.0,
+            0.3686981201171875,
+            401.7,
+            282.0
+          ],
+          "mult": [
+            1.0,
+            1.0,
+            1.0,
+            0.05859375
+          ],
+          "add": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "source_frame": 100
+      }
+    ],
+    "starts_at_frame": 70,
+    "source": "Hud.as frame70 startGame; symbol3715 frames 69-100"
+  }
+}

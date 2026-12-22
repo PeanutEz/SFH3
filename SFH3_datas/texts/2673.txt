@@ -1,0 +1,1 @@
+ERROR: This squad code is invalid.Make sure it was copied correctly and not modified.

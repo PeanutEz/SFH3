@@ -1,0 +1,1 @@
+- ELECTRIFIED      enemies take 10% more damage from all sources

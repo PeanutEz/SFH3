@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "source_swf_sha256": "f00128c98622155ea319e69cd12c5067af68e86d30feac2998b3ad6004b3e47e",
+  "factory_dimensions": [
+    2872,
+    1148
+  ],
+  "character_frames": 325,
+  "supported_background_effects": [
+    "SWF ColorMatrix (type6), sRGB, all20 coefficients and offsets",
+    "nested ColorTransform",
+    "cacheAsBitmap retained as metadata; no appearance change"
+  ],
+  "background_renderer": "resvg (sfh_tools)",
+  "character_mask_renderer": "CairoSVG",
+  "unsupported_placement_effects": [],
+  "status": "Original source-derived static content; dynamic physics, scripted challenges and Flash runtime parity remain unverified.",
+  "maps": [
+    {
+      "id": "factory",
+      "manifest": "derived/scripts/factory.json"
+    },
+    {
+      "id": "street",
+      "manifest": "derived/scripts/street.json"
+    },
+    {
+      "id": "canyon",
+      "manifest": "derived/scripts/canyon.json"
+    },
+    {
+      "id": "caves",
+      "manifest": "derived/scripts/caves.json"
+    },
+    {
+      "id": "forest",
+      "manifest": "derived/scripts/forest.json"
+    },
+    {
+      "id": "cavesb",
+      "manifest": "derived/scripts/cavesb.json"
+    },
+    {
+      "id": "cqc",
+      "manifest": "derived/scripts/cqc.json"
+    },
+    {
+      "id": "frigate",
+      "manifest": "derived/scripts/frigate.json"
+    },
+    {
+      "id": "construction",
+      "manifest": "derived/scripts/construction.json"
+    },
+    {
+      "id": "junkyard",
+      "manifest": "derived/scripts/junkyard.json"
+    },
+    {
+      "id": "temple",
+      "manifest": "derived/scripts/temple.json"
+    },
+    {
+      "id": "volcano",
+      "manifest": "derived/scripts/volcano.json"
+    },
+    {
+      "id": "gorge",
+      "manifest": "derived/scripts/gorge.json"
+    }
+  ],
+  "map_placement_effects": {},
+  "mission_records": 60,
+  "weapon_variants": 57,
+  "character_classes": 8,
+  "character_costumes": 16,
+  "ui_screens": 273,
+  "campaign_nodes": 60,
+  "menu_actor_source_symbol": 2090,
+  "menu_actor_body_parts": 6144,
+  "menu_actor_poses": 10,
+  "rarity_presentations": 342,
+  "pickup_variants": 6
+}

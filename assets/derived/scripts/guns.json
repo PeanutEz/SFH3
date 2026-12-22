@@ -1,0 +1,1940 @@
+{
+  "schema_version": 1,
+  "guns": [
+    {
+      "id": "TAC 45",
+      "weapon_id": "Tac45",
+      "texture": "derived/images/tac45_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        53.394789579158314,
+        36.9939879759519
+      ],
+      "icon_scale": 2.244488977955912,
+      "source_symbol": 844,
+      "source_frame": 237,
+      "family": "pistol",
+      "type": 0,
+      "stats": {
+        "damage": 12,
+        "clip_size": 12,
+        "range": 66,
+        "aim": 70,
+        "fire_type": 0,
+        "rps": 5,
+        "cost_mod": 0.8
+      },
+      "extra": {
+        "bp": true
+      },
+      "sounds": {
+        "shot": "derived/sounds/tac45_shot.mp3",
+        "reload": "derived/sounds/reload_pistol.mp3"
+      }
+    },
+    {
+      "id": "Five Seven",
+      "weapon_id": "Five Seven",
+      "texture": "derived/images/fiveseven_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        54.441767068273094,
+        37.06024096385542
+      ],
+      "icon_scale": 2.248995983935743,
+      "source_symbol": 844,
+      "source_frame": 242,
+      "family": "pistol",
+      "type": 0,
+      "stats": {
+        "damage": 7,
+        "clip_size": 12,
+        "range": 56,
+        "aim": 60,
+        "fire_type": 2,
+        "rps": 8,
+        "cost_mod": 0.8
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/fiveseven_shot.mp3",
+        "reload": "derived/sounds/reload_pistol.mp3"
+      }
+    },
+    {
+      "id": "P99",
+      "weapon_id": "P99",
+      "texture": "derived/images/p99_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        37.55854126679462,
+        35.60076775431862
+      ],
+      "icon_scale": 2.1497120921305184,
+      "source_symbol": 844,
+      "source_frame": 252,
+      "family": "pistol",
+      "type": 0,
+      "stats": {
+        "damage": 15,
+        "clip_size": 10,
+        "range": 66,
+        "aim": 75,
+        "fire_type": 0,
+        "rps": 4,
+        "cost_mod": 0.8
+      },
+      "extra": {
+        "loud": -40
+      },
+      "sounds": {
+        "shot": "derived/sounds/p99_shot.mp3",
+        "reload": "derived/sounds/reload_pistol.mp3"
+      }
+    },
+    {
+      "id": "Crossbow",
+      "weapon_id": "Crossbow",
+      "texture": "derived/images/crossbow_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        53.322493224932245,
+        36.823848238482384
+      ],
+      "icon_scale": 2.168021680216802,
+      "source_symbol": 844,
+      "source_frame": 257,
+      "family": "pistol",
+      "type": 0,
+      "stats": {
+        "damage": 55,
+        "clip_size": 1,
+        "range": 76,
+        "aim": 80,
+        "fire_type": 0,
+        "rps": 1,
+        "cost_mod": 1.3
+      },
+      "extra": {
+        "frameIdle": "pistol",
+        "frameFire": "pistol",
+        "frameReload": "magnum"
+      },
+      "sounds": {
+        "shot": "derived/sounds/crossbow_shot.mp3",
+        "reload": "derived/sounds/reload_magnum.mp3"
+      }
+    },
+    {
+      "id": "Desert Eagle",
+      "weapon_id": "Desert Eagle",
+      "texture": "derived/images/deserteagle_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        49.94422310756973,
+        37.0199203187251
+      ],
+      "icon_scale": 2.231075697211155,
+      "source_symbol": 844,
+      "source_frame": 247,
+      "family": "pistol",
+      "type": 0,
+      "stats": {
+        "damage": 25,
+        "clip_size": 7,
+        "range": 60,
+        "aim": 60,
+        "fire_type": 0,
+        "rps": 2,
+        "cost_mod": 1
+      },
+      "extra": {
+        "frameIdle": "magnum",
+        "frameFire": "magnum",
+        "frameReload": "pistol"
+      },
+      "sounds": {
+        "shot": "derived/sounds/deserteagle_shot.mp3",
+        "reload": "derived/sounds/reload_pistol.mp3"
+      }
+    },
+    {
+      "id": "Bizon",
+      "weapon_id": "Bizon",
+      "texture": "derived/images/bizon_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        58.310344827586206,
+        40.53448275862069
+      ],
+      "icon_scale": 1.7241379310344829,
+      "source_symbol": 844,
+      "source_frame": 212,
+      "family": "smg",
+      "type": 1,
+      "stats": {
+        "damage": 6,
+        "clip_size": 64,
+        "range": 66,
+        "aim": 50,
+        "fire_type": 1,
+        "rps": 8,
+        "cost_mod": 0.8
+      },
+      "extra": {
+        "bp": true
+      },
+      "sounds": {
+        "shot": "derived/sounds/bizon_shot.mp3",
+        "reload": "derived/sounds/reload_smg.mp3"
+      }
+    },
+    {
+      "id": "Vector",
+      "weapon_id": "Vector",
+      "texture": "derived/images/vector_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        63.95725190839695,
+        37.685496183206105
+      ],
+      "icon_scale": 1.7099236641221374,
+      "source_symbol": 844,
+      "source_frame": 217,
+      "family": "smg",
+      "type": 1,
+      "stats": {
+        "damage": 2,
+        "clip_size": 25,
+        "range": 50,
+        "aim": 60,
+        "fire_type": 1,
+        "rps": 9.5,
+        "cost_mod": 1.3
+      },
+      "extra": {
+        "unequip": "legup1"
+      },
+      "sounds": {
+        "shot": "derived/sounds/vector_shot.mp3",
+        "reload": "derived/sounds/reload_smg.mp3"
+      }
+    },
+    {
+      "id": "UMP 45",
+      "weapon_id": "UMP 45",
+      "texture": "derived/images/ump45_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        58.53555219364599,
+        42.208774583963695
+      ],
+      "icon_scale": 1.6944024205748867,
+      "source_symbol": 844,
+      "source_frame": 222,
+      "family": "smg",
+      "type": 1,
+      "stats": {
+        "damage": 7,
+        "clip_size": 30,
+        "range": 76,
+        "aim": 70,
+        "fire_type": 1,
+        "rps": 7,
+        "cost_mod": 0.8
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/ump45_shot.mp3",
+        "reload": "derived/sounds/reload_smg.mp3"
+      }
+    },
+    {
+      "id": "MTAR",
+      "weapon_id": "MTAR",
+      "texture": "derived/images/mtar_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        54.41018387553041,
+        37.21923620933522
+      ],
+      "icon_scale": 1.6973125884016973,
+      "source_symbol": 844,
+      "source_frame": 227,
+      "family": "smg",
+      "type": 1,
+      "stats": {
+        "damage": 8,
+        "clip_size": 35,
+        "range": 60,
+        "aim": 60,
+        "fire_type": 2,
+        "rps": 7,
+        "cost_mod": 1
+      },
+      "extra": {
+        "frameIdle": "top",
+        "frameFire": "top",
+        "frameReload": "bullpup"
+      },
+      "sounds": {
+        "shot": "derived/sounds/mtar_shot.mp3",
+        "reload": "derived/sounds/reload_bullpup.mp3"
+      }
+    },
+    {
+      "id": "P90",
+      "weapon_id": "P90",
+      "texture": "derived/images/p90_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        66.63174114021572,
+        43.34668721109399
+      ],
+      "icon_scale": 1.7257318952234204,
+      "source_symbol": 844,
+      "source_frame": 232,
+      "family": "smg",
+      "type": 1,
+      "stats": {
+        "damage": 5,
+        "clip_size": 60,
+        "range": 56,
+        "aim": 50,
+        "fire_type": 1,
+        "rps": 9,
+        "cost_mod": 1
+      },
+      "extra": {
+        "frameIdle": "top",
+        "frameFire": "top",
+        "frameReload": "top"
+      },
+      "sounds": {
+        "shot": "derived/sounds/p90_shot.mp3",
+        "reload": "derived/sounds/reload_top.mp3"
+      }
+    },
+    {
+      "id": "Knife",
+      "weapon_id": "Knife",
+      "texture": "derived/images/knife_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        29.57377049180328,
+        35.75
+      ],
+      "icon_scale": 2.459016393442623,
+      "source_symbol": 844,
+      "source_frame": 267,
+      "family": "knife",
+      "type": 2,
+      "stats": {
+        "damage": 35,
+        "clip_size": 0,
+        "range": 5,
+        "aim": 100,
+        "fire_type": 0,
+        "rps": 7,
+        "cost_mod": 0.8
+      },
+      "extra": {
+        "bp": true,
+        "isDual": true,
+        "noAmmo": true,
+        "isMelee": true,
+        "noHead": true
+      },
+      "sounds": {
+        "shot": "derived/sounds/knife_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Club",
+      "weapon_id": "Club",
+      "texture": "derived/images/club_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        41.2972972972973,
+        26.222972972972972
+      ],
+      "icon_scale": 2.027027027027027,
+      "source_symbol": 844,
+      "source_frame": 282,
+      "family": "knife",
+      "type": 2,
+      "stats": {
+        "damage": 65,
+        "clip_size": 0,
+        "range": 11,
+        "aim": 100,
+        "fire_type": 0,
+        "rps": 3,
+        "cost_mod": 1.1
+      },
+      "extra": {
+        "isDual": true,
+        "noAmmo": true,
+        "isMelee": true,
+        "noHead": true,
+        "unequip": "body",
+        "bodBreak": 0,
+        "splash": 60,
+        "splashMult": 1,
+        "force": 15
+      },
+      "sounds": {
+        "shot": "derived/sounds/club_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Axe",
+      "weapon_id": "Axe",
+      "texture": "derived/images/axe_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        44.606557377049185,
+        28.098360655737704
+      ],
+      "icon_scale": 1.530054644808743,
+      "source_symbol": 844,
+      "source_frame": 272,
+      "family": "knife",
+      "type": 2,
+      "stats": {
+        "damage": 45,
+        "clip_size": 0,
+        "range": 7,
+        "aim": 100,
+        "fire_type": 0,
+        "rps": 6,
+        "cost_mod": 1
+      },
+      "extra": {
+        "isDual": true,
+        "noAmmo": true,
+        "isMelee": true,
+        "noHead": true,
+        "unequip": "body"
+      },
+      "sounds": {
+        "shot": "derived/sounds/axe_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Katana",
+      "weapon_id": "Katana",
+      "texture": "derived/images/katana_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        28.78474114441417,
+        32.71934604904632
+      ],
+      "icon_scale": 1.3079019073569482,
+      "source_symbol": 844,
+      "source_frame": 262,
+      "family": "knife",
+      "type": 2,
+      "stats": {
+        "damage": 70,
+        "clip_size": 0,
+        "range": 10,
+        "aim": 100,
+        "fire_type": 0,
+        "rps": 2,
+        "cost_mod": 1.4
+      },
+      "extra": {
+        "isDual": true,
+        "noAmmo": true,
+        "isMelee": true,
+        "noHead": true,
+        "unequip": "body",
+        "splash": 60,
+        "splashMult": 1,
+        "reflectFrames": 4
+      },
+      "sounds": {
+        "shot": "derived/sounds/katana_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Stun Baton",
+      "weapon_id": "Stun Baton",
+      "texture": "derived/images/stunbaton_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        27.31578947368422,
+        31.157894736842106
+      ],
+      "icon_scale": 1.0526315789473684,
+      "source_symbol": 844,
+      "source_frame": 277,
+      "family": "knife",
+      "type": 2,
+      "stats": {
+        "damage": 65,
+        "clip_size": 0,
+        "range": 5,
+        "aim": 100,
+        "fire_type": 0,
+        "rps": 3,
+        "cost_mod": 1.4
+      },
+      "extra": {
+        "isDual": true,
+        "noAmmo": true,
+        "isMelee": true,
+        "noHead": true,
+        "unequip": "body",
+        "splash": 60,
+        "splashMult": 1,
+        "zap": 1,
+        "bodBreak": 0
+      },
+      "sounds": {
+        "shot": "derived/sounds/stunbaton_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Honey Badger",
+      "weapon_id": "HoneyBadger",
+      "texture": "derived/images/honeybadger_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        46.639175257731964,
+        39.422680412371136
+      ],
+      "icon_scale": 1.6494845360824741,
+      "source_symbol": 844,
+      "source_frame": 2,
+      "family": "rifle",
+      "type": 3,
+      "stats": {
+        "damage": 10,
+        "clip_size": 30,
+        "range": 66,
+        "aim": 70,
+        "fire_type": 1,
+        "rps": 8,
+        "cost_mod": 1
+      },
+      "extra": {
+        "bp": true,
+        "loud": -40
+      },
+      "sounds": {
+        "shot": "derived/sounds/honeybadger_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "XM8A1",
+      "weapon_id": "Xm8a1",
+      "texture": "derived/images/xm8a1_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        46.193283070596294,
+        39.69019876627827
+      ],
+      "icon_scale": 1.6449623029472245,
+      "source_symbol": 844,
+      "source_frame": 12,
+      "family": "rifle",
+      "type": 3,
+      "stats": {
+        "damage": 11,
+        "clip_size": 30,
+        "range": 66,
+        "aim": 70,
+        "fire_type": 1,
+        "rps": 7,
+        "cost_mod": 1
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/xm8a1_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "AK12",
+      "weapon_id": "Ak12",
+      "texture": "derived/images/ak12_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        46.295081967213115,
+        39.540983606557376
+      ],
+      "icon_scale": 1.639344262295082,
+      "source_symbol": 844,
+      "source_frame": 7,
+      "family": "rifle",
+      "type": 3,
+      "stats": {
+        "damage": 12,
+        "clip_size": 32,
+        "range": 60,
+        "aim": 60,
+        "fire_type": 1,
+        "rps": 9,
+        "cost_mod": 1.2
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/ak12_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "FAL OSW",
+      "weapon_id": "FalOsw",
+      "texture": "derived/images/falosw_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        46.79322033898305,
+        39.24067796610169
+      ],
+      "icon_scale": 1.6271186440677967,
+      "source_symbol": 844,
+      "source_frame": 17,
+      "family": "rifle",
+      "type": 3,
+      "stats": {
+        "damage": 20,
+        "clip_size": 18,
+        "range": 80,
+        "aim": 80,
+        "fire_type": 0,
+        "rps": 5,
+        "cost_mod": 1
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/falosw_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "ARX 160",
+      "weapon_id": "ARX 160",
+      "texture": "derived/images/arx160_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        46.46779661016949,
+        40.054237288135596
+      ],
+      "icon_scale": 1.6271186440677967,
+      "source_symbol": 844,
+      "source_frame": 22,
+      "family": "rifle",
+      "type": 3,
+      "stats": {
+        "damage": 9,
+        "clip_size": 40,
+        "range": 66,
+        "aim": 75,
+        "fire_type": 2,
+        "rps": 8,
+        "cost_mod": 1.2
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/arx160_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "BM9",
+      "weapon_id": "Bm9",
+      "texture": "derived/images/bm9_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        53.344129554655865,
+        37.32793522267207
+      ],
+      "icon_scale": 2.2672064777327936,
+      "source_symbol": 844,
+      "source_frame": 187,
+      "family": "pistol2",
+      "type": 4,
+      "stats": {
+        "damage": 10,
+        "clip_size": 24,
+        "range": 66,
+        "aim": 70,
+        "fire_type": 0,
+        "rps": 8,
+        "cost_mod": 0.8
+      },
+      "extra": {
+        "bp": true,
+        "isDual": true
+      },
+      "sounds": {
+        "shot": "derived/sounds/bm9_shot.mp3",
+        "reload": "derived/sounds/reload_pistol2.mp3"
+      }
+    },
+    {
+      "id": "Judge",
+      "weapon_id": "Judge",
+      "texture": "derived/images/judge_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        50.74851485148515,
+        37.932673267326734
+      ],
+      "icon_scale": 2.217821782178218,
+      "source_symbol": 844,
+      "source_frame": 192,
+      "family": "pistol2",
+      "type": 4,
+      "stats": {
+        "damage": 30,
+        "clip_size": 12,
+        "range": 50,
+        "aim": 80,
+        "fire_type": 0,
+        "rps": 5,
+        "cost_mod": 0.9
+      },
+      "extra": {
+        "isDual": true,
+        "frameIdle": "magnum2",
+        "frameFire": "magnum2",
+        "frameReload": "magnum2"
+      },
+      "sounds": {
+        "shot": "derived/sounds/judge_shot.mp3",
+        "reload": "derived/sounds/reload_magnum2.mp3"
+      }
+    },
+    {
+      "id": "Sawed-Off",
+      "weapon_id": "Sawed-Off",
+      "texture": "derived/images/sawedoff_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        35.894538606403,
+        38.16949152542373
+      ],
+      "icon_scale": 2.1092278719397366,
+      "source_symbol": 844,
+      "source_frame": 207,
+      "family": "pistol2",
+      "type": 4,
+      "stats": {
+        "damage": 35,
+        "clip_size": 4,
+        "range": 40,
+        "aim": 40,
+        "fire_type": 0,
+        "rps": 4,
+        "cost_mod": 1.3
+      },
+      "extra": {
+        "isDual": true,
+        "multiShots": 5,
+        "frameIdle": "magnum2",
+        "frameFire": "magnum2",
+        "frameReload": "magnum2"
+      },
+      "sounds": {
+        "shot": "derived/sounds/sawedoff_shot.mp3",
+        "reload": "derived/sounds/reload_magnum2.mp3"
+      }
+    },
+    {
+      "id": "Uzi",
+      "weapon_id": "Uzi",
+      "texture": "derived/images/uzi_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        61.61311475409836,
+        38.059016393442626
+      ],
+      "icon_scale": 1.8360655737704918,
+      "source_symbol": 844,
+      "source_frame": 197,
+      "family": "pistol2",
+      "type": 4,
+      "stats": {
+        "damage": 10,
+        "clip_size": 64,
+        "range": 50,
+        "aim": 50,
+        "fire_type": 1,
+        "rps": 9,
+        "cost_mod": 1
+      },
+      "extra": {
+        "isDual": true
+      },
+      "sounds": {
+        "shot": "derived/sounds/uzi_shot.mp3",
+        "reload": "derived/sounds/reload_pistol2.mp3"
+      }
+    },
+    {
+      "id": "FMG9",
+      "weapon_id": "FMG9",
+      "texture": "derived/images/fmg9_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        62.501408450704226,
+        41.6225352112676
+      ],
+      "icon_scale": 1.5774647887323943,
+      "source_symbol": 844,
+      "source_frame": 202,
+      "family": "pistol2",
+      "type": 4,
+      "stats": {
+        "damage": 12,
+        "clip_size": 60,
+        "range": 70,
+        "aim": 60,
+        "fire_type": 1,
+        "rps": 8,
+        "cost_mod": 1
+      },
+      "extra": {
+        "isDual": true
+      },
+      "sounds": {
+        "shot": "derived/sounds/fmg9_shot.mp3",
+        "reload": "derived/sounds/reload_pistol2.mp3"
+      }
+    },
+    {
+      "id": "Intervention",
+      "weapon_id": "Intervention",
+      "texture": "derived/images/intervention_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        40.054421768707485,
+        43.19047619047619
+      ],
+      "icon_scale": 1.3605442176870748,
+      "source_symbol": 844,
+      "source_frame": 62,
+      "family": "sniper",
+      "type": 5,
+      "stats": {
+        "damage": 60,
+        "clip_size": 5,
+        "range": 80,
+        "aim": 90,
+        "fire_type": 0,
+        "rps": 2,
+        "cost_mod": 1.4
+      },
+      "extra": {
+        "bp": true,
+        "loud": -40
+      },
+      "sounds": {
+        "shot": "derived/sounds/intervention_shot.mp3",
+        "reload": "derived/sounds/reload_sniper.mp3"
+      }
+    },
+    {
+      "id": "Lynx",
+      "weapon_id": "Lynx",
+      "texture": "derived/images/lynx_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        39.34521158129176,
+        42.52338530066815
+      ],
+      "icon_scale": 1.3363028953229399,
+      "source_symbol": 844,
+      "source_frame": 57,
+      "family": "sniper",
+      "type": 5,
+      "stats": {
+        "damage": 40,
+        "clip_size": 6,
+        "range": 100,
+        "aim": 75,
+        "fire_type": 0,
+        "rps": 4,
+        "cost_mod": 1.3
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/lynx_shot.mp3",
+        "reload": "derived/sounds/reload_sniper.mp3"
+      }
+    },
+    {
+      "id": "L115",
+      "weapon_id": "L115",
+      "texture": "derived/images/l115_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        40.486023958927554,
+        42.096976611523104
+      ],
+      "icon_scale": 1.3690815744438105,
+      "source_symbol": 844,
+      "source_frame": 52,
+      "family": "sniper",
+      "type": 5,
+      "stats": {
+        "damage": 70,
+        "clip_size": 3,
+        "range": 80,
+        "aim": 90,
+        "fire_type": 0,
+        "rps": 1,
+        "cost_mod": 1.4
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/l115_shot.mp3",
+        "reload": "derived/sounds/reload_sniper.mp3"
+      }
+    },
+    {
+      "id": "MK14",
+      "weapon_id": "MK14",
+      "texture": "derived/images/mk14_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        40.96489241223102,
+        37.67383918459796
+      ],
+      "icon_scale": 1.3590033975084939,
+      "source_symbol": 844,
+      "source_frame": 67,
+      "family": "sniper",
+      "type": 5,
+      "stats": {
+        "damage": 20,
+        "clip_size": 12,
+        "range": 70,
+        "aim": 90,
+        "fire_type": 0,
+        "rps": 5,
+        "cost_mod": 1
+      },
+      "extra": {
+        "frameIdle": "rifle",
+        "frameFire": "rifle",
+        "frameReload": "sniper"
+      },
+      "sounds": {
+        "shot": "derived/sounds/mk14_shot.mp3",
+        "reload": "derived/sounds/reload_sniper.mp3"
+      }
+    },
+    {
+      "id": "G36R",
+      "weapon_id": "G36R",
+      "texture": "derived/images/g36r_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        40.486023958927554,
+        43.39760410724472
+      ],
+      "icon_scale": 1.3690815744438105,
+      "source_symbol": 844,
+      "source_frame": 72,
+      "family": "sniper",
+      "type": 5,
+      "stats": {
+        "damage": 17,
+        "clip_size": 24,
+        "range": 90,
+        "aim": 70,
+        "fire_type": 1,
+        "rps": 6,
+        "cost_mod": 1.1
+      },
+      "extra": {
+        "frameIdle": "rifle",
+        "frameFire": "rifle",
+        "frameReload": "sniper"
+      },
+      "sounds": {
+        "shot": "derived/sounds/g36r_shot.mp3",
+        "reload": "derived/sounds/reload_sniper.mp3"
+      }
+    },
+    {
+      "id": "R870",
+      "weapon_id": "R870",
+      "texture": "derived/images/r870_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        40.91089108910891,
+        38.97029702970297
+      ],
+      "icon_scale": 1.5841584158415842,
+      "source_symbol": 844,
+      "source_frame": 27,
+      "family": "shotgun",
+      "type": 6,
+      "stats": {
+        "damage": 55,
+        "clip_size": 8,
+        "range": 37,
+        "aim": 50,
+        "fire_type": 0,
+        "rps": 3,
+        "cost_mod": 0.8
+      },
+      "extra": {
+        "bp": true
+      },
+      "sounds": {
+        "shot": "derived/sounds/r870_shot.mp3",
+        "reload": "derived/sounds/reload_shotgun.mp3"
+      }
+    },
+    {
+      "id": "TAC 12",
+      "weapon_id": "TAC 12",
+      "texture": "derived/images/tac12_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        40.60749506903353,
+        43.36094674556213
+      ],
+      "icon_scale": 1.5779092702169626,
+      "source_symbol": 844,
+      "source_frame": 32,
+      "family": "shotgun",
+      "type": 6,
+      "stats": {
+        "damage": 45,
+        "clip_size": 12,
+        "range": 25,
+        "aim": 20,
+        "fire_type": 0,
+        "rps": 3,
+        "cost_mod": 1
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/tac12_shot.mp3",
+        "reload": "derived/sounds/reload_shotgun.mp3"
+      }
+    },
+    {
+      "id": "MTS 255",
+      "weapon_id": "MTS 255",
+      "texture": "derived/images/mts255_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        41.12230215827338,
+        39.92674950948332
+      ],
+      "icon_scale": 1.5696533682145195,
+      "source_symbol": 844,
+      "source_frame": 42,
+      "family": "shotgun",
+      "type": 6,
+      "stats": {
+        "damage": 60,
+        "clip_size": 3,
+        "range": 15,
+        "aim": 35,
+        "fire_type": 0,
+        "rps": 3,
+        "cost_mod": 1.1
+      },
+      "extra": {},
+      "sounds": {
+        "shot": "derived/sounds/mts255_shot.mp3",
+        "reload": "derived/sounds/reload_shotgun.mp3"
+      }
+    },
+    {
+      "id": "DB12",
+      "weapon_id": "DB12",
+      "texture": "derived/images/db12_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        42.121330724070454,
+        40.336594911937375
+      ],
+      "icon_scale": 1.5655577299412915,
+      "source_symbol": 844,
+      "source_frame": 37,
+      "family": "shotgun",
+      "type": 6,
+      "stats": {
+        "damage": 50,
+        "clip_size": 4,
+        "range": 25,
+        "aim": 55,
+        "fire_type": 2,
+        "rps": 9.5,
+        "cost_mod": 1.3
+      },
+      "extra": {
+        "burst": 2
+      },
+      "sounds": {
+        "shot": "derived/sounds/db12_shot.mp3",
+        "reload": "derived/sounds/reload_shotgun.mp3"
+      }
+    },
+    {
+      "id": "USAS12",
+      "weapon_id": "USAS12",
+      "texture": "derived/images/usas12_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        42.527131782945744,
+        42.968992248062015
+      ],
+      "icon_scale": 1.5503875968992247,
+      "source_symbol": 844,
+      "source_frame": 47,
+      "family": "shotgun",
+      "type": 6,
+      "stats": {
+        "damage": 25,
+        "clip_size": 12,
+        "range": 20,
+        "aim": 40,
+        "fire_type": 1,
+        "rps": 7,
+        "cost_mod": 1.4
+      },
+      "extra": {
+        "frameIdle": "shotgun",
+        "frameFire": "shotgun",
+        "frameReload": "rifle"
+      },
+      "sounds": {
+        "shot": "derived/sounds/usas12_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "MK48",
+      "weapon_id": "Mk48",
+      "texture": "derived/images/mk48_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        40.19694397283531,
+        45.17487266553481
+      ],
+      "icon_scale": 1.3582342954159594,
+      "source_symbol": 844,
+      "source_frame": 82,
+      "family": "heavy",
+      "type": 7,
+      "stats": {
+        "damage": 8,
+        "clip_size": 70,
+        "range": 30,
+        "aim": 50,
+        "fire_type": 1,
+        "rps": 8,
+        "cost_mod": 0.8
+      },
+      "extra": {
+        "bp": true,
+        "frameMenu": "idle"
+      },
+      "sounds": {
+        "shot": "derived/sounds/mk48_shot.mp3",
+        "reload": "derived/sounds/reload_heavy.mp3"
+      }
+    },
+    {
+      "id": "SAW",
+      "weapon_id": "SAW",
+      "texture": "derived/images/saw_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        20.205128205128204,
+        10.250377073906485
+      ],
+      "icon_scale": 1.689291101055807,
+      "source_symbol": 844,
+      "source_frame": 97,
+      "family": "heavy",
+      "type": 7,
+      "stats": {
+        "damage": 7,
+        "clip_size": 80,
+        "range": 30,
+        "aim": 35,
+        "fire_type": 1,
+        "rps": 9.5,
+        "cost_mod": 1.3
+      },
+      "extra": {
+        "frameIdle": "cannon",
+        "frameFire": "cannon",
+        "frameReload": "heavy"
+      },
+      "sounds": {
+        "shot": "derived/sounds/saw_shot.mp3",
+        "reload": "derived/sounds/reload_heavy.mp3"
+      }
+    },
+    {
+      "id": "HMG50",
+      "weapon_id": "HMG50",
+      "texture": "derived/images/hmg50_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        39.14672686230248,
+        39.957110609480814
+      ],
+      "icon_scale": 1.3544018058690745,
+      "source_symbol": 844,
+      "source_frame": 87,
+      "family": "heavy",
+      "type": 7,
+      "stats": {
+        "damage": 9,
+        "clip_size": 60,
+        "range": 30,
+        "aim": 60,
+        "fire_type": 1,
+        "rps": 7,
+        "cost_mod": 1
+      },
+      "extra": {
+        "frameMenu": "idle"
+      },
+      "sounds": {
+        "shot": "derived/sounds/hmg50_shot.mp3",
+        "reload": "derived/sounds/reload_heavy.mp3"
+      }
+    },
+    {
+      "id": "XMG",
+      "weapon_id": "XMG",
+      "texture": "derived/images/xmg_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        38.83640690065437,
+        15.045806067816773
+      ],
+      "icon_scale": 1.4277215942891137,
+      "source_symbol": 844,
+      "source_frame": 92,
+      "family": "heavy",
+      "type": 7,
+      "stats": {
+        "damage": 7,
+        "clip_size": 70,
+        "range": 40,
+        "aim": 40,
+        "fire_type": 1,
+        "rps": 9,
+        "cost_mod": 1.1
+      },
+      "extra": {
+        "noClip": true,
+        "frameIdle": "cannon",
+        "frameFire": "cannon"
+      },
+      "sounds": {
+        "shot": "derived/sounds/xmg_shot.mp3",
+        "reload": "derived/sounds/reload_heavy.mp3"
+      }
+    },
+    {
+      "id": "Vulcan",
+      "weapon_id": "Vulcan",
+      "texture": "derived/images/vulcan_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        22.069498069498074,
+        13.853281853281853
+      ],
+      "icon_scale": 1.5444015444015444,
+      "source_symbol": 844,
+      "source_frame": 102,
+      "family": "heavy",
+      "type": 7,
+      "stats": {
+        "damage": 6,
+        "clip_size": 100,
+        "range": 40,
+        "aim": 40,
+        "fire_type": 1,
+        "rps": 9,
+        "cost_mod": 1.4
+      },
+      "extra": {
+        "noClip": true,
+        "frameIdle": "cannon",
+        "frameFire": "cannon"
+      },
+      "sounds": {
+        "shot": "derived/sounds/vulcan_shot.mp3",
+        "reload": "derived/sounds/reload_heavy.mp3"
+      }
+    },
+    {
+      "id": "SMAWG",
+      "weapon_id": "Smawg",
+      "texture": "derived/images/smawg_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        85.0885929357267,
+        41.797336421540244
+      ],
+      "icon_scale": 1.3896931094383325,
+      "source_symbol": 844,
+      "source_frame": 112,
+      "family": "rocket",
+      "type": 8,
+      "stats": {
+        "damage": 120,
+        "clip_size": 1,
+        "range": 60,
+        "aim": 70,
+        "fire_type": 0,
+        "rps": 1,
+        "cost_mod": 1
+      },
+      "extra": {
+        "bp": true,
+        "isExplosive": true,
+        "clipSpare": 10
+      },
+      "sounds": {
+        "shot": "derived/sounds/smawg_shot.mp3",
+        "reload": "derived/sounds/reload_rocket.mp3"
+      }
+    },
+    {
+      "id": "MK32",
+      "weapon_id": "Mk32",
+      "texture": "derived/images/mk32_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        44.48502139800284,
+        34.18259629101284
+      ],
+      "icon_scale": 1.711840228245364,
+      "source_symbol": 844,
+      "source_frame": 127,
+      "family": "rocket",
+      "type": 8,
+      "stats": {
+        "damage": 38,
+        "clip_size": 12,
+        "range": 66,
+        "aim": 60,
+        "fire_type": 1,
+        "rps": 5,
+        "cost_mod": 0.9
+      },
+      "extra": {
+        "frameMenu": "idle_undermount",
+        "isExplosive": true,
+        "effHit": "explosionSmall",
+        "frameIdle": "rifle",
+        "frameFire": "rifle",
+        "frameReload": "shotgun"
+      },
+      "sounds": {
+        "shot": "derived/sounds/mk32_shot.mp3",
+        "reload": "derived/sounds/reload_shotgun.mp3"
+      }
+    },
+    {
+      "id": "Panzer",
+      "weapon_id": "Panzer",
+      "texture": "derived/images/panzer_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        83.86776859504133,
+        42.34710743801653
+      ],
+      "icon_scale": 1.322314049586777,
+      "source_symbol": 844,
+      "source_frame": 117,
+      "family": "rocket",
+      "type": 8,
+      "stats": {
+        "damage": 110,
+        "clip_size": 1,
+        "range": 70,
+        "aim": 80,
+        "fire_type": 0,
+        "rps": 1,
+        "cost_mod": 1.2
+      },
+      "extra": {
+        "isExplosive": true,
+        "clipSpare": 10
+      },
+      "sounds": {
+        "shot": "derived/sounds/panzer_shot.mp3",
+        "reload": "derived/sounds/reload_rocket.mp3"
+      }
+    },
+    {
+      "id": "GL06",
+      "weapon_id": "GL06",
+      "texture": "derived/images/gl06_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        45.225944404846764,
+        39.697790449037775
+      ],
+      "icon_scale": 1.7106200997861722,
+      "source_symbol": 844,
+      "source_frame": 132,
+      "family": "rocket",
+      "type": 8,
+      "stats": {
+        "damage": 70,
+        "clip_size": 2,
+        "range": 66,
+        "aim": 90,
+        "fire_type": 0,
+        "rps": 1,
+        "cost_mod": 1.1
+      },
+      "extra": {
+        "frameMenu": "idle_undermount",
+        "isExplosive": true,
+        "clipSpare": 10,
+        "effHit": "explosionSmall",
+        "frameIdle": "rifle",
+        "frameFire": "rifle",
+        "frameReload": "sniper"
+      },
+      "sounds": {
+        "shot": "derived/sounds/gl06_shot.mp3",
+        "reload": "derived/sounds/reload_sniper.mp3"
+      }
+    },
+    {
+      "id": "M202",
+      "weapon_id": "M202",
+      "texture": "derived/images/m202_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        80.29460580912863,
+        39.78423236514523
+      ],
+      "icon_scale": 1.1618257261410787,
+      "source_symbol": 844,
+      "source_frame": 122,
+      "family": "rocket",
+      "type": 8,
+      "stats": {
+        "damage": 40,
+        "clip_size": 4,
+        "range": 80,
+        "aim": 80,
+        "fire_type": 1,
+        "rps": 7,
+        "cost_mod": 1.1
+      },
+      "extra": {
+        "isExplosive": true,
+        "clipSpare": 4
+      },
+      "sounds": {
+        "shot": "derived/sounds/m202_shot.mp3",
+        "reload": "derived/sounds/reload_rocket.mp3"
+      }
+    },
+    {
+      "id": "Tesla",
+      "weapon_id": "Tesla",
+      "texture": "derived/images/tesla_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        38.16842105263157,
+        17.063157894736843
+      ],
+      "icon_scale": 1.263157894736842,
+      "source_symbol": 844,
+      "source_frame": 137,
+      "family": "thrower",
+      "type": 9,
+      "stats": {
+        "damage": 3,
+        "clip_size": 300,
+        "range": 20,
+        "aim": 80,
+        "fire_type": 1,
+        "rps": 10,
+        "cost_mod": 1
+      },
+      "extra": {
+        "bp": true,
+        "noHead": true,
+        "noCrit": true,
+        "noBlood": true,
+        "zap": 1,
+        "consume": 0.7,
+        "effHit": "lightningPurple",
+        "soundFrames": 9
+      },
+      "sounds": {
+        "shot": "derived/sounds/tesla_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Flame Thrower",
+      "weapon_id": "FlameThrower",
+      "texture": "derived/images/flamethrower_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        29.344502617801055,
+        8.456544502617799
+      ],
+      "icon_scale": 1.1727748691099475,
+      "source_symbol": 844,
+      "source_frame": 142,
+      "family": "thrower",
+      "type": 9,
+      "stats": {
+        "damage": 2,
+        "clip_size": 300,
+        "range": 20,
+        "aim": 80,
+        "fire_type": 1,
+        "rps": 10,
+        "cost_mod": 1.2
+      },
+      "extra": {
+        "noHead": true,
+        "noCrit": true,
+        "noBlood": true,
+        "fire": 1,
+        "consume": 0.7,
+        "effHit": "flame",
+        "soundFrames": 9
+      },
+      "sounds": {
+        "shot": "derived/sounds/flamethrower_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Flak Cannon",
+      "weapon_id": "Flak Cannon",
+      "texture": "derived/images/flakcannon_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        39.92638036809816,
+        11.128834355828221
+      ],
+      "icon_scale": 1.4723926380368098,
+      "source_symbol": 844,
+      "source_frame": 157,
+      "family": "thrower",
+      "type": 9,
+      "stats": {
+        "damage": 6,
+        "clip_size": 300,
+        "range": 20,
+        "aim": 90,
+        "fire_type": 1,
+        "rps": 10,
+        "cost_mod": 1
+      },
+      "extra": {
+        "consume": 0.5,
+        "effHit": "explosionTiny",
+        "soundFrames": 9
+      },
+      "sounds": {
+        "shot": "derived/sounds/flakcannon_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Freeze Ray",
+      "weapon_id": "Freeze Ray",
+      "texture": "derived/images/freezeray_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        29.535055350553506,
+        11.261992619926197
+      ],
+      "icon_scale": 1.4760147601476015,
+      "source_symbol": 844,
+      "source_frame": 147,
+      "family": "thrower",
+      "type": 9,
+      "stats": {
+        "damage": 4,
+        "clip_size": 300,
+        "range": 20,
+        "aim": 80,
+        "fire_type": 1,
+        "rps": 10,
+        "cost_mod": 0.9
+      },
+      "extra": {
+        "noHead": true,
+        "noCrit": true,
+        "noBlood": true,
+        "ice": 1,
+        "effShoot": "shard",
+        "consume": 0.7,
+        "effHit": "bulletsparkIce",
+        "soundFrames": 9
+      },
+      "sounds": {
+        "shot": "derived/sounds/freezeray_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Acid Hound",
+      "weapon_id": "Acid Hound",
+      "texture": "derived/images/acidhound_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        39.56685307574987,
+        16.351804778851044
+      ],
+      "icon_scale": 1.2201321809862735,
+      "source_symbol": 844,
+      "source_frame": 152,
+      "family": "thrower",
+      "type": 9,
+      "stats": {
+        "damage": 3,
+        "clip_size": 300,
+        "range": 20,
+        "aim": 80,
+        "fire_type": 1,
+        "rps": 10,
+        "cost_mod": 0.8
+      },
+      "extra": {
+        "noHead": true,
+        "noCrit": true,
+        "noBlood": true,
+        "acid": 1,
+        "consume": 0.7,
+        "effHit": "bulletsparkAcid",
+        "soundFrames": 9
+      },
+      "sounds": {
+        "shot": "derived/sounds/acidhound_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Ion Cannon",
+      "weapon_id": "IonCannon",
+      "texture": "derived/images/ioncannon_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        43.358717434869746,
+        42.42084168336673
+      ],
+      "icon_scale": 1.6032064128256514,
+      "source_symbol": 844,
+      "source_frame": 162,
+      "family": "rifle",
+      "type": 10,
+      "stats": {
+        "damage": 60,
+        "clip_size": 80,
+        "range": 20,
+        "aim": 60,
+        "fire_type": 1,
+        "rps": 7,
+        "cost_mod": 0.9
+      },
+      "extra": {
+        "bp": true,
+        "noBlood": true,
+        "acid": 0.07,
+        "multiShots": 3,
+        "effHit": "bulletsparkAcid"
+      },
+      "sounds": {
+        "shot": "derived/sounds/ioncannon_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "Laser Cutter",
+      "weapon_id": "Laser Cutter",
+      "texture": "derived/images/lasercutter_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        44.10526315789473,
+        41.078947368421055
+      ],
+      "icon_scale": 1.5789473684210527,
+      "source_symbol": 844,
+      "source_frame": 167,
+      "family": "rifle",
+      "type": 10,
+      "stats": {
+        "damage": 15,
+        "clip_size": 100,
+        "range": 30,
+        "aim": 50,
+        "fire_type": 1,
+        "rps": 8,
+        "cost_mod": 1
+      },
+      "extra": {
+        "noBlood": true,
+        "fire": 0.15,
+        "multiShots": 2,
+        "effHit": "flame"
+      },
+      "sounds": {
+        "shot": "derived/sounds/lasercutter_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "Pulse Rifle",
+      "weapon_id": "Pulse Rifle",
+      "texture": "derived/images/pulserifle_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        36.44299674267101,
+        39.66123778501629
+      ],
+      "icon_scale": 1.5635179153094463,
+      "source_symbol": 844,
+      "source_frame": 177,
+      "family": "rifle",
+      "type": 10,
+      "stats": {
+        "damage": 22,
+        "clip_size": 70,
+        "range": 46,
+        "aim": 80,
+        "fire_type": 1,
+        "rps": 5,
+        "cost_mod": 1.1
+      },
+      "extra": {
+        "splash": 50,
+        "splashMult": 0.7,
+        "noBlood": true,
+        "ice": 0.2,
+        "effHit": "bulletsparkIce"
+      },
+      "sounds": {
+        "shot": "derived/sounds/pulserifle_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "DSR1",
+      "weapon_id": "DSR1",
+      "texture": "derived/images/dsr1_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        42.983666061705996,
+        43.578947368421055
+      ],
+      "icon_scale": 1.451905626134301,
+      "source_symbol": 844,
+      "source_frame": 182,
+      "family": "rifle",
+      "type": 10,
+      "stats": {
+        "damage": 30,
+        "clip_size": 60,
+        "range": 60,
+        "aim": 80,
+        "fire_type": 1,
+        "rps": 6,
+        "cost_mod": 0.8
+      },
+      "extra": {
+        "noBlood": true,
+        "effHit": "bulletsparkIce"
+      },
+      "sounds": {
+        "shot": "derived/sounds/dsr1_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "Rail Gun",
+      "weapon_id": "Rail Gun",
+      "texture": "derived/images/railgun_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        44.0,
+        40.34782608695652
+      ],
+      "icon_scale": 1.391304347826087,
+      "source_symbol": 844,
+      "source_frame": 172,
+      "family": "rifle",
+      "type": 10,
+      "stats": {
+        "damage": 50,
+        "clip_size": 24,
+        "range": 66,
+        "aim": 80,
+        "fire_type": 0,
+        "rps": 3,
+        "cost_mod": 1.2
+      },
+      "extra": {
+        "noBlood": true,
+        "zap": 0.4,
+        "effHit": "lightningPurple"
+      },
+      "sounds": {
+        "shot": "derived/sounds/railgun_shot.mp3",
+        "reload": "derived/sounds/reload_rifle.mp3"
+      }
+    },
+    {
+      "id": "Betsy",
+      "weapon_id": "Betsy",
+      "texture": "derived/images/betsy_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        20.53000000000001,
+        15.48
+      ],
+      "icon_scale": 1.4,
+      "source_symbol": 844,
+      "source_frame": 107,
+      "family": "cannon",
+      "type": 11,
+      "stats": {
+        "damage": 20,
+        "clip_size": 20,
+        "range": 40,
+        "aim": 30,
+        "fire_type": 1,
+        "rps": 7,
+        "cost_mod": 0
+      },
+      "extra": {
+        "noClip": true,
+        "frameIdle": "cannon",
+        "frameFire": "cannon",
+        "splash": 50,
+        "splashMult": 0.6,
+        "effHit": "explosionSmall",
+        "ksWeap": true
+      },
+      "sounds": {
+        "shot": "derived/sounds/betsy_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    },
+    {
+      "id": "Shuriken",
+      "weapon_id": "Shuriken",
+      "texture": "derived/images/shuriken_gun.png",
+      "width": 128,
+      "height": 64,
+      "pivot": [
+        40.614699331848556,
+        32.31180400890869
+      ],
+      "icon_scale": 2.494432071269488,
+      "source_symbol": 844,
+      "source_frame": 287,
+      "family": "knife",
+      "type": 11,
+      "stats": {
+        "damage": 55,
+        "clip_size": 3,
+        "range": 50,
+        "aim": 80,
+        "fire_type": 0,
+        "rps": 8,
+        "cost_mod": 0
+      },
+      "extra": {
+        "noHead": true,
+        "noClip": true,
+        "frameIdle": "knife",
+        "frameFire": "knife",
+        "effHit": "",
+        "ksWeap": true,
+        "acid": 1
+      },
+      "sounds": {
+        "shot": "derived/sounds/shuriken_shot.mp3",
+        "reload": "derived/sounds/reload.mp3"
+      }
+    }
+  ]
+}

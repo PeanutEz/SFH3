@@ -1,0 +1,9 @@
+- Hero faces don't change, they never have before, not possible since they're dynamically generated.
+--- RECORDSEPARATOR ---
+3- Weapon spread is the same when jumping/running because both are done equally often. 
+--- RECORDSEPARATOR ---
+(Compared to Call of Duty where you rarely jump, but stay on the ground usually)
+--- RECORDSEPARATOR ---
+11- Default weapons show nothing on purpose, so it's easy to tell nothing is equipped.
+--- RECORDSEPARATOR ---
+15- Game saves online when on Armorgames+Logged in, Game saves offline when not on armorgames

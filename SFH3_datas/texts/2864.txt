@@ -1,0 +1,7 @@
+- You can RECRUIT        a new hero once per day (in-game time). You can have a maximum of 15 heroes.
+--- RECORDSEPARATOR ---
+- Each recruited hero will have their own flaw, trait, killstreak, and set of perks.
+--- RECORDSEPARATOR ---
+- Heroes can be DISMISSED      to free up space and gain additional funds.
+--- RECORDSEPARATOR ---
+- Leveling up your heroes allows you to set which perks they can take into battle.

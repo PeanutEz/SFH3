@@ -1,0 +1,21 @@
+package MBFZ3_Mar23MERGED__fla
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol3212")]
+   public dynamic class imageMC_219 extends MovieClip
+   {
+      
+      public function imageMC_219()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         stop();
+      }
+   }
+}
+

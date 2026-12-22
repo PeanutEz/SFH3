@@ -1,0 +1,1 @@
+- POISONED      enemies slowly take damage over a very long time

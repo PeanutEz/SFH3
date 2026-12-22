@@ -1,0 +1,7 @@
+- No audio yet
+--- RECORDSEPARATOR ---
+- 3 secret achievements not yet set (although all others should work)
+--- RECORDSEPARATOR ---
+13- Ship map (+possibly others) contain no pickups
+--- RECORDSEPARATOR ---
+14- I can't seem to trigger the game not loading.. Will keep trying.

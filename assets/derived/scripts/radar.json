@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "source": "scripts/Radar.as; BH radar0",
+  "source_hashes": {
+    "scripts/Radar.as": "e7fd411d48a73e92f26577c8e0e5626f81b6317fd96bcf6e17600a0ee89a176a",
+    "scripts/BH.as": "83d04795f8246546fe236ec374867189a46f32fa3674f60b41e8f3876d7d51e2",
+    "scripts/_assets/assets.swf": "f00128c98622155ea319e69cd12c5067af68e86d30feac2998b3ad6004b3e47e"
+  },
+  "screen_origin": [
+    640,
+    0
+  ],
+  "dot_size": [
+    160,
+    120
+  ],
+  "world_scale": 0.1,
+  "terrain_offset": [
+    1.75,
+    -0.05
+  ],
+  "canvas_origin": [
+    0,
+    -1
+  ],
+  "canvas_size": [
+    160,
+    125
+  ],
+  "backing": "derived/images/radar_backing.png",
+  "clip": "derived/images/radar_clip.png",
+  "glyphs": [
+    {
+      "id": "player",
+      "texture": "derived/images/radar_glyph_player.png",
+      "width": 38,
+      "height": 22,
+      "source_frame": 1
+    },
+    {
+      "id": "ally",
+      "texture": "derived/images/radar_glyph_ally.png",
+      "width": 38,
+      "height": 22,
+      "source_frame": 2
+    },
+    {
+      "id": "allyskull",
+      "texture": "derived/images/radar_glyph_allyskull.png",
+      "width": 38,
+      "height": 22,
+      "source_frame": 3
+    },
+    {
+      "id": "flag0",
+      "texture": "derived/images/radar_glyph_flag0.png",
+      "width": 38,
+      "height": 22,
+      "source_frame": 7
+    },
+    {
+      "id": "flag1",
+      "texture": "derived/images/radar_glyph_flag1.png",
+      "width": 38,
+      "height": 22,
+      "source_frame": 8
+    },
+    {
+      "id": "flag2",
+      "texture": "derived/images/radar_glyph_flag2.png",
+      "width": 38,
+      "height": 22,
+      "source_frame": 9
+    }
+  ],
+  "maps": [
+    {
+      "id": "factory",
+      "visual": "derived/images/factory_visual.png",
+      "texture": "derived/images/radar_factory.png",
+      "width": 316,
+      "height": 137,
+      "wall_symbol": 3128,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -67.45,
+        3093.068096923828,
+        -158.15,
+        1212.7
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "street",
+      "visual": "derived/images/street_visual.png",
+      "texture": "derived/images/radar_street.png",
+      "width": 179,
+      "height": 107,
+      "wall_symbol": 3013,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -34.150000000000006,
+        1763.8,
+        0.0,
+        1076.0
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "canyon",
+      "visual": "derived/images/canyon_visual.png",
+      "texture": "derived/images/radar_canyon.png",
+      "width": 419,
+      "height": 209,
+      "wall_symbol": 3226,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -307.1336441040039,
+        3888.2694091796875,
+        0.0,
+        2099.54150390625
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "caves",
+      "visual": "derived/images/caves_visual.png",
+      "texture": "derived/images/radar_caves.png",
+      "width": 341,
+      "height": 163,
+      "wall_symbol": 3148,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -332.41865692138674,
+        3085.807392883301,
+        -236.54999999999998,
+        1394.45
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "forest",
+      "visual": "derived/images/forest_visual.png",
+      "texture": "derived/images/radar_forest.png",
+      "width": 386,
+      "height": 163,
+      "wall_symbol": 3232,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -65.9,
+        3794.744354248047,
+        -44.1,
+        1593.4915130615236
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cavesb",
+      "visual": "derived/images/cavesb_visual.png",
+      "texture": "derived/images/radar_cavesb.png",
+      "width": 470,
+      "height": 109,
+      "wall_symbol": 3254,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -165.188330078125,
+        4535.413493825123,
+        -7.350000000000001,
+        1089.2705355679618
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cqc",
+      "visual": "derived/images/cqc_visual.png",
+      "texture": "derived/images/radar_cqc.png",
+      "width": 249,
+      "height": 86,
+      "wall_symbol": 3266,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -450.0,
+        2040.700601196289,
+        -0.2,
+        861.9349319458008
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "frigate",
+      "visual": "derived/images/frigate_visual.png",
+      "texture": "derived/images/radar_frigate.png",
+      "width": 360,
+      "height": 118,
+      "wall_symbol": 3305,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -0.05000000000006821,
+        3600.95,
+        -5.25,
+        1178.35
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "construction",
+      "visual": "derived/images/construction_visual.png",
+      "texture": "derived/images/radar_construction.png",
+      "width": 328,
+      "height": 151,
+      "wall_symbol": 3336,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        0.0,
+        3286.95,
+        -29.55000000000001,
+        1489.05
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "junkyard",
+      "visual": "derived/images/junkyard_visual.png",
+      "texture": "derived/images/radar_junkyard.png",
+      "width": 319,
+      "height": 149,
+      "wall_symbol": 3356,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -164.45,
+        3026.0,
+        -41.8,
+        1455.65
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "temple",
+      "visual": "derived/images/temple_visual.png",
+      "texture": "derived/images/radar_temple.png",
+      "width": 300,
+      "height": 141,
+      "wall_symbol": 3394,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -68.42045974731445,
+        2935.437774658203,
+        0.0,
+        1412.6032836914062
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "volcano",
+      "visual": "derived/images/volcano_visual.png",
+      "texture": "derived/images/radar_volcano.png",
+      "width": 310,
+      "height": 161,
+      "wall_symbol": 3439,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        -193.9,
+        2911.75,
+        -0.6441604614258267,
+        1618.4938049316406
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gorge",
+      "visual": "derived/images/gorge_visual.png",
+      "texture": "derived/images/radar_gorge.png",
+      "width": 340,
+      "height": 124,
+      "wall_symbol": 3453,
+      "requested_frame": 50,
+      "resolved_frame": 1,
+      "wall_bounds": [
+        0.0,
+        3408.2,
+        0.0,
+        1240.382568359375
+      ],
+      "draw_origin": [
+        0,
+        0
+      ]
+    }
+  ],
+  "fidelity_notes": [
+    "Source wall gotoAndStop(50) clamps to last frame; raster registration remains wall-local, including negative-bound clipping.",
+    "Terrain uses original radarcont white transform and alpha; source mask and backing extend beyond the 160x120 dot bitmap.",
+    "Original BH bitmap canvas and MC placement retained. Flash glow-filter pixel parity remains unverified."
+  ]
+}

@@ -1,0 +1,7 @@
+- Blueprints are earned by completing MISSIONS but must be built at the WORKSHOP. Building 
+--- RECORDSEPARATOR ---
+blueprints make the weapons available in the SHOP, SLOT MACHINE, or after MISSIONS.
+--- RECORDSEPARATOR ---
+- Weapons in your inventory can be upgraded at the WORKSHOP.
+--- RECORDSEPARATOR ---
+- Upgrading can lower a weapon's LEVEL, so a lvl 31 weapon can be used by lvl 30 Heroes.

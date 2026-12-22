@@ -1,0 +1,16 @@
+{
+  "image": "derived/images/weapon.png",
+  "width": 128,
+  "height": 64,
+  "pivot": [
+    32,
+    32
+  ],
+  "muzzle": [
+    76,
+    28
+  ],
+  "source_symbol": 844,
+  "source_frame": 12,
+  "embedded_in_front_arm": true
+}

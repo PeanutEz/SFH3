@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:ffdec="https://www.free-decompiler.com/flash" xmlns:xlink="http://www.w3.org/1999/xlink" ffdec:objectType="morphshape" height="309.95px" width="114.25px" xmlns="http://www.w3.org/2000/svg">
+  <g transform="matrix(1.0, 0.0, 0.0, 1.0, -176.75, 280.15)">
+    <path d="M176.75 -96.5 L176.75 29.8 180.75 29.8 180.75 -96.5 176.75 -96.5" fill="url(#gradient0)" fill-rule="evenodd" stroke="none">
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M176.75 -96.5 L176.75 29.8 180.75 29.8 180.75 -96.5 176.75 -96.5;M176.75 -278.7 L176.75 29.8 180.75 29.8 180.75 -278.7 176.75 -278.7"/>
+    </path>
+    <path d="M188.9 -97.05 L188.9 29.25 200.8 29.25 200.8 -97.05 188.9 -97.05" fill="url(#gradient1)" fill-rule="evenodd" stroke="none">
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M188.9 -97.05 L188.9 29.25 200.8 29.25 200.8 -97.05 188.9 -97.05;M188.9 -280.15 L188.9 28.4 200.8 28.4 200.8 -280.15 188.9 -280.15"/>
+    </path>
+    <path d="M211.25 -97.05 L211.25 29.25 219.05 29.25 219.05 -97.05 211.25 -97.05" fill="url(#gradient2)" fill-rule="evenodd" stroke="none">
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M211.25 -97.05 L211.25 29.25 219.05 29.25 219.05 -97.05 211.25 -97.05;M211.25 -280.15 L211.25 28.4 219.05 28.4 219.05 -280.15 211.25 -280.15"/>
+    </path>
+    <path d="M228.45 -97.05 L228.45 29.25 240.35 29.25 240.35 -97.05 228.45 -97.05" fill="url(#gradient3)" fill-rule="evenodd" stroke="none">
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M228.45 -97.05 L228.45 29.25 240.35 29.25 240.35 -97.05 228.45 -97.05;M228.45 -280.15 L228.45 28.4 240.35 28.4 240.35 -280.15 228.45 -280.15"/>
+    </path>
+    <path d="M245.6 -97.05 L245.6 29.25 253.4 29.25 253.4 -97.05 245.6 -97.05" fill="url(#gradient4)" fill-rule="evenodd" stroke="none">
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M245.6 -97.05 L245.6 29.25 253.4 29.25 253.4 -97.05 245.6 -97.05;M245.6 -280.15 L245.6 28.4 253.4 28.4 253.4 -280.15 245.6 -280.15"/>
+    </path>
+    <path d="M262.25 -97.05 L262.25 29.25 274.15 29.25 274.15 -97.05 262.25 -97.05" fill="url(#gradient5)" fill-rule="evenodd" stroke="none">
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M262.25 -97.05 L262.25 29.25 274.15 29.25 274.15 -97.05 262.25 -97.05;M262.25 -280.15 L262.25 28.4 274.15 28.4 274.15 -280.15 262.25 -280.15"/>
+    </path>
+    <path d="M279.2 -96.5 L279.2 29.8 283.2 29.8 283.2 -96.5 279.2 -96.5" fill="url(#gradient6)" fill-rule="evenodd" stroke="none">
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M279.2 -96.5 L279.2 29.8 283.2 29.8 283.2 -96.5 279.2 -96.5;M279.2 -278.7 L279.2 29.8 283.2 29.8 283.2 -278.7 279.2 -278.7"/>
+    </path>
+    <path d="M287.0 -96.5 L287.0 29.8 291.0 29.8 291.0 -96.5 287.0 -96.5" fill="url(#gradient7)" fill-rule="evenodd" stroke="none">
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M287.0 -96.5 L287.0 29.8 291.0 29.8 291.0 -96.5 287.0 -96.5;M287.0 -278.7 L287.0 29.8 291.0 29.8 291.0 -278.7 287.0 -278.7"/>
+    </path>
+    <path d="M176.75 -96.5 L180.75 -96.5 180.75 29.8 176.75 29.8 176.75 -96.5" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.0" stroke-width="0.0">
+      <animate attributeName="stroke" dur="2.0s" repeatCount="indefinite" values="#000000;#000001"/>
+      <animate attributeName="stroke-width" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="fill-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M176.75 -96.5 L180.75 -96.5 180.75 29.8 176.75 29.8 176.75 -96.5;M176.75 -278.7 L180.75 -278.7 180.75 29.8 176.75 29.8 176.75 -278.7"/>
+    </path>
+    <path d="M188.9 -97.05 L200.8 -97.05 200.8 29.25 188.9 29.25 188.9 -97.05" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.0" stroke-width="0.0">
+      <animate attributeName="stroke" dur="2.0s" repeatCount="indefinite" values="#000000;#000001"/>
+      <animate attributeName="stroke-width" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="fill-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M188.9 -97.05 L200.8 -97.05 200.8 29.25 188.9 29.25 188.9 -97.05;M188.9 -280.15 L200.8 -280.15 200.8 28.4 188.9 28.4 188.9 -280.15"/>
+    </path>
+    <path d="M211.25 -97.05 L219.05 -97.05 219.05 29.25 211.25 29.25 211.25 -97.05" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.0" stroke-width="0.0">
+      <animate attributeName="stroke" dur="2.0s" repeatCount="indefinite" values="#000000;#000001"/>
+      <animate attributeName="stroke-width" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="fill-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M211.25 -97.05 L219.05 -97.05 219.05 29.25 211.25 29.25 211.25 -97.05;M211.25 -280.15 L219.05 -280.15 219.05 28.4 211.25 28.4 211.25 -280.15"/>
+    </path>
+    <path d="M228.45 -97.05 L240.35 -97.05 240.35 29.25 228.45 29.25 228.45 -97.05" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.0" stroke-width="0.0">
+      <animate attributeName="stroke" dur="2.0s" repeatCount="indefinite" values="#000000;#000001"/>
+      <animate attributeName="stroke-width" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="fill-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M228.45 -97.05 L240.35 -97.05 240.35 29.25 228.45 29.25 228.45 -97.05;M228.45 -280.15 L240.35 -280.15 240.35 28.4 228.45 28.4 228.45 -280.15"/>
+    </path>
+    <path d="M245.6 -97.05 L253.4 -97.05 253.4 29.25 245.6 29.25 245.6 -97.05" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.0" stroke-width="0.0">
+      <animate attributeName="stroke" dur="2.0s" repeatCount="indefinite" values="#000000;#000001"/>
+      <animate attributeName="stroke-width" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="fill-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M245.6 -97.05 L253.4 -97.05 253.4 29.25 245.6 29.25 245.6 -97.05;M245.6 -280.15 L253.4 -280.15 253.4 28.4 245.6 28.4 245.6 -280.15"/>
+    </path>
+    <path d="M262.25 -97.05 L274.15 -97.05 274.15 29.25 262.25 29.25 262.25 -97.05" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.0" stroke-width="0.0">
+      <animate attributeName="stroke" dur="2.0s" repeatCount="indefinite" values="#000000;#000001"/>
+      <animate attributeName="stroke-width" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="fill-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M262.25 -97.05 L274.15 -97.05 274.15 29.25 262.25 29.25 262.25 -97.05;M262.25 -280.15 L274.15 -280.15 274.15 28.4 262.25 28.4 262.25 -280.15"/>
+    </path>
+    <path d="M279.2 -96.5 L283.2 -96.5 283.2 29.8 279.2 29.8 279.2 -96.5" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.0" stroke-width="0.0">
+      <animate attributeName="stroke" dur="2.0s" repeatCount="indefinite" values="#000000;#000001"/>
+      <animate attributeName="stroke-width" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="fill-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M279.2 -96.5 L283.2 -96.5 283.2 29.8 279.2 29.8 279.2 -96.5;M279.2 -278.7 L283.2 -278.7 283.2 29.8 279.2 29.8 279.2 -278.7"/>
+    </path>
+    <path d="M287.0 -96.5 L291.0 -96.5 291.0 29.8 287.0 29.8 287.0 -96.5 Z" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.0" stroke-width="0.0">
+      <animate attributeName="stroke" dur="2.0s" repeatCount="indefinite" values="#000000;#000001"/>
+      <animate attributeName="stroke-width" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="fill-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      <animate attributeName="d" dur="2.0s" repeatCount="indefinite" values="M287.0 -96.5 L291.0 -96.5 291.0 29.8 287.0 29.8 287.0 -96.5 Z;M287.0 -278.7 L291.0 -278.7 291.0 29.8 287.0 29.8 287.0 -278.7 Z"/>
+    </path>
+  </g>
+  <defs>
+    <linearGradient gradientTransform="matrix(0.0, -0.078, 0.0024, 0.0, 178.75, -38.2)" gradientUnits="userSpaceOnUse" id="gradient0" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <animateTransform additive="replace" attributeName="gradientTransform" dur="2s" from="1" repeatCount="indefinite" to="1" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="178.75 -38.2" repeatCount="indefinite" to="178.75 -136.3" type="translate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="-90.0" repeatCount="indefinite" to="-90.0" type="rotate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.078 0.0024" repeatCount="indefinite" to="0.1905 0.0024" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0" repeatCount="indefinite" to="0.0" type="skewX"/>
+      <stop offset="0.0" stop-color="#ffcc01" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="0.48627450980392156" stop-color="#ffcc01" stop-opacity="0.5019608">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.48627450980392156;0.48627450980392156"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.5019608;0.5019608"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ffcc01" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0, -0.0722, 0.0073, 0.0, 194.85, -35.15)" gradientUnits="userSpaceOnUse" id="gradient1" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <animateTransform additive="replace" attributeName="gradientTransform" dur="2s" from="1" repeatCount="indefinite" to="1" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="194.85 -35.15" repeatCount="indefinite" to="194.85 -128.85" type="translate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="-90.0" repeatCount="indefinite" to="-90.0" type="rotate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0722 0.0073" repeatCount="indefinite" to="0.1763 0.0073" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0" repeatCount="indefinite" to="0.0" type="skewX"/>
+      <stop offset="0.0" stop-color="#ffff00" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="0.48627450980392156" stop-color="#ffff00" stop-opacity="0.5019608">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.48627450980392156;0.48627450980392156"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.5019608;0.5019608"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ffff00" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0, -0.0771, 0.0048, 0.0, 215.15, -33.9)" gradientUnits="userSpaceOnUse" id="gradient2" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <animateTransform additive="replace" attributeName="gradientTransform" dur="2s" from="1" repeatCount="indefinite" to="1" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="215.15 -33.9" repeatCount="indefinite" to="215.15 -125.9" type="translate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="-90.0" repeatCount="indefinite" to="-90.0" type="rotate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0771 0.0048" repeatCount="indefinite" to="0.1883 0.0048" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0" repeatCount="indefinite" to="0.0" type="skewX"/>
+      <stop offset="0.0" stop-color="#ffcc01" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="0.48627450980392156" stop-color="#ffcc01" stop-opacity="0.5019608">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.48627450980392156;0.48627450980392156"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.5019608;0.5019608"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ffcc01" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0, -0.0757, 0.0073, 0.0, 234.4, -35.4)" gradientUnits="userSpaceOnUse" id="gradient3" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <animateTransform additive="replace" attributeName="gradientTransform" dur="2s" from="1" repeatCount="indefinite" to="1" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="234.4 -35.4" repeatCount="indefinite" to="234.4 -129.55" type="translate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="-90.0" repeatCount="indefinite" to="-90.0" type="rotate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0757 0.0073" repeatCount="indefinite" to="0.1849 0.0073" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0" repeatCount="indefinite" to="0.0" type="skewX"/>
+      <stop offset="0.0" stop-color="#ff9900" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ff9900;#ff9901"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="0.48627450980392156" stop-color="#ff9933" stop-opacity="0.5019608">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.48627450980392156;0.48627450980392156"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ff9933;#ff9934"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.5019608;0.5019608"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ff9900" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ff9900;#ff9901"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ffff00" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ffff00" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0, -0.0771, 0.0048, 0.0, 249.5, -33.9)" gradientUnits="userSpaceOnUse" id="gradient4" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <animateTransform additive="replace" attributeName="gradientTransform" dur="2s" from="1" repeatCount="indefinite" to="1" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="249.5 -33.9" repeatCount="indefinite" to="249.5 -125.9" type="translate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="-90.0" repeatCount="indefinite" to="-90.0" type="rotate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0771 0.0048" repeatCount="indefinite" to="0.1883 0.0048" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0" repeatCount="indefinite" to="0.0" type="skewX"/>
+      <stop offset="0.0" stop-color="#ffff00" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="0.48627450980392156" stop-color="#ffff00" stop-opacity="0.5019608">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.48627450980392156;0.48627450980392156"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.5019608;0.5019608"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ffff00" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0, -0.0771, 0.0073, 0.0, 268.2, -33.9)" gradientUnits="userSpaceOnUse" id="gradient5" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <animateTransform additive="replace" attributeName="gradientTransform" dur="2s" from="1" repeatCount="indefinite" to="1" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="268.2 -33.9" repeatCount="indefinite" to="268.2 -125.9" type="translate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="-90.0" repeatCount="indefinite" to="-90.0" type="rotate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0771 0.0073" repeatCount="indefinite" to="0.1883 0.0073" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0" repeatCount="indefinite" to="0.0" type="skewX"/>
+      <stop offset="0.0" stop-color="#ffcc01" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="0.48627450980392156" stop-color="#ffcc01" stop-opacity="0.5019608">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.48627450980392156;0.48627450980392156"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.5019608;0.5019608"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ffcc01" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0, -0.0771, 0.0024, 0.0, 281.2, -33.35)" gradientUnits="userSpaceOnUse" id="gradient6" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <animateTransform additive="replace" attributeName="gradientTransform" dur="2s" from="1" repeatCount="indefinite" to="1" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="281.2 -33.35" repeatCount="indefinite" to="281.2 -124.45" type="translate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="-90.0" repeatCount="indefinite" to="-90.0" type="rotate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0771 0.0024" repeatCount="indefinite" to="0.1883 0.0024" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0" repeatCount="indefinite" to="0.0" type="skewX"/>
+      <stop offset="0.0" stop-color="#ffcc01" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="0.48627450980392156" stop-color="#ffcc01" stop-opacity="0.5019608">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.48627450980392156;0.48627450980392156"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.5019608;0.5019608"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ffcc01" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffcc01;#ffcc02"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+    </linearGradient>
+    <linearGradient gradientTransform="matrix(0.0, -0.0771, 0.0024, 0.0, 289.0, -33.35)" gradientUnits="userSpaceOnUse" id="gradient7" spreadMethod="pad" x1="-819.2" x2="819.2">
+      <animateTransform additive="replace" attributeName="gradientTransform" dur="2s" from="1" repeatCount="indefinite" to="1" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="289.0 -33.35" repeatCount="indefinite" to="289.0 -124.45" type="translate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="-90.0" repeatCount="indefinite" to="-90.0" type="rotate"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0771 0.0024" repeatCount="indefinite" to="0.1883 0.0024" type="scale"/>
+      <animateTransform additive="sum" attributeName="gradientTransform" dur="2s" from="0.0" repeatCount="indefinite" to="0.0" type="skewX"/>
+      <stop offset="0.0" stop-color="#ffff00" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+      <stop offset="0.48627450980392156" stop-color="#ffff00" stop-opacity="0.5019608">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="0.48627450980392156;0.48627450980392156"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.5019608;0.5019608"/>
+      </stop>
+      <stop offset="1.0" stop-color="#ffff00" stop-opacity="0.0">
+        <animate attributeName="offset" dur="2.0s" repeatCount="indefinite" values="1.0;1.0"/>
+        <animate attributeName="stop-color" dur="2.0s" repeatCount="indefinite" values="#ffff00;#ffff01"/>
+        <animate attributeName="stop-opacity" dur="2.0s" repeatCount="indefinite" values="0.0;0.0"/>
+      </stop>
+    </linearGradient>
+  </defs>
+</svg>
