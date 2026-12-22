@@ -9,9 +9,6 @@ mod source;
 
 const GOLD: u32 = 0xffcc00;
 const GRID_COLUMNS: usize = 4;
-/// Opaque slate used under panels that must hide the baked plate art.
-const COVER: Color = Color::srgb(0.16, 0.16, 0.16);
-const CARD: Color = Color::srgb(0.22, 0.22, 0.22);
 
 #[derive(Clone, Default)]
 pub(super) struct Motion {
@@ -27,9 +24,6 @@ impl Motion {
     pub(super) fn now(&self) -> f64 {
         self.clock
     }
-    pub(super) fn slide_offset(&self) -> f32 {
-        self.slide()
-    }
     pub(super) fn clear_hits(&mut self) {
         self.hits.clear();
     }
@@ -42,6 +36,7 @@ impl Motion {
             self.hits.clear();
         }
     }
+    #[cfg(test)]
     fn open(&mut self, id: u64, slot: [f32; 4], panel: [f32; 4]) {
         if !self.card.is_some_and(|card| card.0 == id) {
             self.card = Some((id, self.clock, slot, panel));
@@ -94,27 +89,26 @@ impl ItemVisual {
         if self.base.translation.z >= 500. {
             return transform;
         }
-        if self.bob {
-            if let Some((_, began, ..)) = motion.card {
-                transform.translation.y -= gun_bob((motion.clock - began) as f32);
-            }
+        if self.bob
+            && let Some((_, began, ..)) = motion.card
+        {
+            transform.translation.y -= gun_bob((motion.clock - began) as f32);
         }
-        if self.detail {
-            if let Some((_, began, slot, panel)) = motion.card {
-                // ItemBox.EnterFrame eases position and scale by .5 at 30 Hz.
-                let closed = 0.5_f32.powf(((motion.clock - began).max(0.) * 30.) as f32);
-                let center =
-                    xy(panel[0] + panel[2] * 0.5, panel[1] + panel[3] * 0.5, 0.).translation;
-                let origin = xy(slot[0] + slot[2] * 0.5, slot[1] + slot[3] * 0.5, 0.).translation;
-                let scale = Vec3::new(
-                    1. - closed * (1. - slot[2] / panel[2]),
-                    1. - closed * (1. - slot[3] / panel[3]),
-                    1.,
-                );
-                let offset = transform.translation - center;
-                transform.translation = center + offset * scale + (origin - center) * closed;
-                transform.scale *= scale;
-            }
+        if self.detail
+            && let Some((_, began, slot, panel)) = motion.card
+        {
+            // ItemBox.EnterFrame eases position and scale by .5 at 30 Hz.
+            let closed = 0.5_f32.powf(((motion.clock - began).max(0.) * 30.) as f32);
+            let center = xy(panel[0] + panel[2] * 0.5, panel[1] + panel[3] * 0.5, 0.).translation;
+            let origin = xy(slot[0] + slot[2] * 0.5, slot[1] + slot[3] * 0.5, 0.).translation;
+            let scale = Vec3::new(
+                1. - closed * (1. - slot[2] / panel[2]),
+                1. - closed * (1. - slot[3] / panel[3]),
+                1.,
+            );
+            let offset = transform.translation - center;
+            transform.translation = center + offset * scale + (origin - center) * closed;
+            transform.scale *= scale;
         }
         // Menu's cont owns both the compact cell and its expanded ItemBox.
         let grid_left = if motion.page == "store" { 503. } else { 207. };
@@ -186,6 +180,7 @@ fn panel_rect(slot: [f32; 4], store: bool) -> [f32; 4] {
 /// Store/Inventory hover card: beside the grid so no offer is hidden under
 /// it (left of the store grid over the slot machine, over the category list
 /// in the inventory), vertically level with the hovered cell.
+#[cfg(test)]
 fn hover_panel_rect(slot: [f32; 4], store: bool) -> [f32; 4] {
     // Inventory: the category column (x 0..205) holds a narrower card.
     let (width, height) = (if store { 238. } else { 202. }, 218.);
@@ -244,6 +239,7 @@ fn sidebar_hover(page: &str, pointer: Vec2, inside: bool) -> Option<usize> {
         .or_else(|| (page != "heroesInv" && contains(ALL_RECT, pointer)).then_some(13))
         .or_else(|| (page == "heroesInv" && contains(UNEQUIP_RECT, pointer)).then_some(14))
 }
+#[cfg(test)]
 fn class_name(id: &str) -> &'static str {
     match id {
         "eng" => "Engineer",
@@ -258,6 +254,7 @@ fn class_name(id: &str) -> &'static str {
     }
 }
 /// Tooltip text for a category, derived from `class_weapon_types`.
+#[cfg(test)]
 fn category_help(kind: u8, count: usize) -> String {
     let usage = if kind >= 11 {
         if kind == 11 {
@@ -420,20 +417,6 @@ fn put(
         z,
     );
 }
-fn fit(value: &str, max: usize) -> String {
-    if value.chars().count() <= max {
-        value.to_string()
-    } else {
-        format!(
-            "{}..",
-            value
-                .chars()
-                .take(max.saturating_sub(2))
-                .collect::<String>()
-                .trim_end()
-        )
-    }
-}
 fn stars(ui: &OriginalUi, commands: &mut Commands, count: u32, rect: [f32; 4], z: f32) {
     if count == 0 {
         return;
@@ -459,26 +442,7 @@ fn stars(ui: &OriginalUi, commands: &mut Commands, count: u32, rect: [f32; 4], z
     }
 }
 
-/// One star of the source strip: stars_1 (54 x 13 source units) holds its
-/// star at the right end (x 42.7..52.7, y 2..11.3), so place the strip so
-/// that star covers `rect`.
-fn single_star(ui: &OriginalUi, commands: &mut Commands, rect: [f32; 4], z: f32) {
-    let k = rect[3] / 9.3;
-    stars(
-        ui,
-        commands,
-        1,
-        [rect[0] - 42.7 * k, rect[1] - 2. * k, 54. * k, 13. * k],
-        z,
-    );
-}
-#[derive(Clone, Copy, PartialEq)]
-enum Look {
-    Primary,
-    Secondary,
-    Danger,
-}
-/// Card/menu button. `look` sets the visual weight; `hit` controls whether
+/// Card/menu button. `hit` controls whether
 /// the click target is registered (kept separate so a greyed button can
 /// still reach the store's own "not enough funds" notice).
 fn button(
@@ -487,7 +451,6 @@ fn button(
     rect: [f32; 4],
     value: impl Into<String>,
     action: Action,
-    look: Look,
     active: bool,
     hit: bool,
     z: f32,
@@ -499,23 +462,11 @@ fn button(
             palette::DISABLED,
         )
     } else {
-        match look {
-            Look::Primary => (
-                Color::srgba(0.3, 0.25, 0.06, 0.97),
-                palette::ACCENT,
-                palette::TEXT,
-            ),
-            Look::Secondary => (
-                Color::srgba(0.22, 0.22, 0.22, 0.97),
-                palette::BORDER,
-                palette::TEXT,
-            ),
-            Look::Danger => (
-                Color::srgba(0.17, 0.05, 0.06, 0.98),
-                palette::DANGER.with_alpha(0.8),
-                palette::DANGER,
-            ),
-        }
+        (
+            Color::srgba(0.22, 0.22, 0.22, 0.97),
+            palette::BORDER,
+            palette::TEXT,
+        )
     };
     let value: String = value.into();
     // Shrink long labels to fit, never below the shared minimum size.
@@ -553,17 +504,7 @@ fn control(
     enabled: bool,
     z: f32,
 ) {
-    button(
-        ui,
-        commands,
-        rect,
-        value,
-        action,
-        Look::Secondary,
-        enabled,
-        enabled,
-        z,
-    );
+    button(ui, commands, rect, value, action, enabled, enabled, z);
 }
 #[derive(Clone, Copy)]
 enum Listing<'a> {
@@ -650,18 +591,15 @@ fn category_count(profile: &profile::Profile, kind: u8) -> usize {
 /// A source category glyph (`gun0`..`gun13`) letterboxed into `rect` from
 /// `badge_geometry` and tinted like the row's text.
 // ui.json icons gun0..gun13 (symbol 2034); Menu.as:1157/1168 pick the frame.
+#[cfg(test)]
 const ITEM_BG_DENSITY: f32 = 3.;
-/// ItemBox (symbol2380) shows `bg` at alpha 0.2 on idle frames and 0.9 once
-/// opened (open ramp 0.45-0.87, close 0.31-0.23). Flash blends in sRGB and
-/// Bevy in linear light, so these are the linear alphas that give the same
-/// look over the dark menu (fitted across every bg colour).
-const IDLE_BG_ALPHA: f32 = 0.07;
-pub(super) const OPEN_BG_ALPHA: f32 = 0.84;
 /// ItemBox.bg frame for a weapon: InitGun `bg.gotoAndStop(rarity + 1)`.
+#[cfg(test)]
 pub(super) fn gun_background(rarity: u8) -> String {
     format!("item_bg_{}", rarity.min(5))
 }
 /// ItemBox.bg frame for a perk: InitPerk `type + 10`, armor boxes frame 20.
+#[cfg(test)]
 pub(super) fn mod_background(item: &profile::AttachmentItem) -> String {
     match item.definition() {
         Some(def) if def.armor => "item_bg_f20".into(),
@@ -671,47 +609,13 @@ pub(super) fn mod_background(item: &profile::AttachmentItem) -> String {
 }
 /// ItemBox.InitItem txt_level: #ff6600 ("Can't Equip") when the picking
 /// hero's level is below the gun's, otherwise #ffcc00.
+#[cfg(test)]
 pub(super) fn level_tint(hero_level: Option<u32>, required: u32) -> Color {
     if hero_level.is_some_and(|level| level < required) {
         rgb(0xff6600)
     } else {
         rgb(0xffcc00)
     }
-}
-/// Source cell art scaled to cover `rect`, cropped about its centre.
-pub(super) fn item_background(
-    ui: &OriginalUi,
-    commands: &mut Commands,
-    key: &str,
-    rect: [f32; 4],
-    alpha: f32,
-    z: f32,
-) -> bool {
-    let (Some(image), Some(&[cx, cy, cw, ch])) = (ui.images.get(key), ui.item_backgrounds.get(key))
-    else {
-        return false;
-    };
-    let aspect = rect[2] / rect[3];
-    let (w, h) = if cw / ch > aspect {
-        (ch * aspect, ch)
-    } else {
-        (cw, cw / aspect)
-    };
-    let (x, y) = (cx + (cw - w) * 0.5, cy + (ch - h) * 0.5);
-    let d = ITEM_BG_DENSITY;
-    commands.spawn((
-        Sprite {
-            image: image.clone(),
-            color: Color::WHITE.with_alpha(alpha),
-            rect: Some(Rect::new(x * d, y * d, (x + w) * d, (y + h) * d)),
-            custom_size: Some(Vec2::new(rect[2], rect[3])),
-            ..default()
-        },
-        xy(rect[0] + rect[2] * 0.5, rect[1] + rect[3] * 0.5, z),
-        ItemVisual::new(rect[0] + rect[2] * 0.5, rect[1] + rect[3] * 0.5, z),
-        OriginalUiArt,
-    ));
-    true
 }
 /// Text with a one-pixel black outline (like the source's black GlowFilter on
 /// item labels), readable on every ItemBox.bg colour from white to maroon.
@@ -731,7 +635,7 @@ pub(super) fn reward_card(
         "reward",
         itembox_ui::Item::Gun(item.clone()),
         1,
-        [1.1999969, 0., 0., 1.1999969, 395.5, 338.6],
+        [1.199_997, 0., 0., 1.199_997, 395.5, 338.6],
         [0., 0.],
         None,
         true,
@@ -791,7 +695,7 @@ pub(super) fn prompt_card(
             "prompt",
             item,
             kind,
-            [1.1999969, 0., 0., 1.1999969, 395.5, 338.6],
+            [1.199_997, 0., 0., 1.199_997, 395.5, 338.6],
             [0., 0.],
             None,
             true,
@@ -1207,7 +1111,7 @@ fn slot_controls(ui: &mut OriginalUi, commands: &mut Commands, profile: &profile
                 "slot",
                 itembox_ui::Item::Gun(item.clone()),
                 1,
-                [1.1999969, 0., 0., 1.1999969, 395.5, 338.6],
+                [1.199_997, 0., 0., 1.199_997, 395.5, 338.6],
                 [0., 0.],
                 None,
                 true,
@@ -1227,7 +1131,7 @@ fn slot_controls(ui: &mut OriginalUi, commands: &mut Commands, profile: &profile
                     price: Some(item.sell_price()),
                 },
                 3,
-                [1.1999969, 0., 0., 1.1999969, 395.5, 338.6],
+                [1.199_997, 0., 0., 1.199_997, 395.5, 338.6],
                 [0., 0.],
                 None,
                 true,

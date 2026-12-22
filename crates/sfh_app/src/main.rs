@@ -17,6 +17,7 @@ use sfh_core::{
     Vec2 as Point, Waypoint, WaypointAction, WeaponId, World,
 };
 use std::{collections::HashMap, path::PathBuf};
+mod asset_reader;
 mod camera_motion;
 mod cinematics;
 mod clipboard;
@@ -34,6 +35,7 @@ mod profile;
 mod radar;
 mod ragdoll;
 mod squad_code;
+mod startup_error;
 mod weapon_presentation;
 use frontend::*;
 
@@ -294,8 +296,9 @@ struct Content {
     character: CharacterDef,
     map_image: Handle<Image>,
     body: Handle<Image>,
+    /// Held so the layout stays loaded.
+    #[allow(dead_code)]
     atlas: Handle<TextureAtlasLayout>,
-
     weapons: HashMap<String, WeaponArt>,
     pickups: HashMap<String, PickupVisual>,
     characters: HashMap<String, CharacterArt>,
@@ -469,6 +472,20 @@ enum LabelKind {
     Killfeed,
 }
 
+fn render_plugin() -> bevy::render::RenderPlugin {
+    use bevy::render::settings::{Backends, WgpuSettings};
+    let mut render_settings = WgpuSettings::default();
+    if cfg!(target_os = "windows") && Backends::from_env().is_none() {
+        // On the tested Radeon 780M driver, DX12 draws menu sprites using
+        // incorrect transforms. Vulkan renders the same assets correctly.
+        render_settings.backends = Some(Backends::VULKAN);
+    }
+    bevy::render::RenderPlugin {
+        render_creation: render_settings.into(),
+        ..default()
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let mut options = Options::default();
@@ -551,33 +568,36 @@ fn main() {
         }
         i += 1;
     }
+    if let [_, option, message] = args.as_slice()
+        && option == startup_error::SHOW_ERROR
+    {
+        startup_error::show(message.clone(), render_plugin());
+        return;
+    }
     if options.asset_root.as_os_str().is_empty() {
-        let local = PathBuf::from("assets");
-        let beside = std::env::current_exe()
-            .ok()
-            .and_then(|p| p.parent().map(|x| x.join("assets")));
         // A portable build must use the assets shipped with that executable,
         // even when a shortcut starts it from an older SFH3 installation.
-        options.asset_root = beside.filter(|path| path.is_dir()).unwrap_or(local);
+        // A macOS app keeps them in Contents/Resources.
+        let exe = std::env::current_exe().unwrap_or_default();
+        options.asset_root = ["assets", "../Resources/assets"]
+            .into_iter()
+            .filter_map(|place| Some(exe.parent()?.join(place)))
+            .find(|path| path.is_dir())
+            .unwrap_or_else(|| "assets".into());
     }
     options.asset_root = std::fs::canonicalize(&options.asset_root).unwrap_or(options.asset_root);
-    for relative in [
-        "derived/scripts/factory.json",
-        "derived/scripts/ui.json",
-        "derived/fonts/QTypeSquare-Bold.ttf",
-        "derived/fonts/QTypeSquare-Book.ttf",
-        "derived/fonts/QTypeSquare-Light.ttf",
-        "derived/fonts/QTypeSquare-BlackMajuscles.ttf",
-        "derived/fonts/QTypeSquare-Medium.ttf",
-        "derived/fonts/Xoireqe.ttf",
-    ] {
-        if !options.asset_root.join(relative).is_file() {
-            eprintln!(
-                "Missing game asset {relative} in {}. Extract the full package and keep assets beside SFH3-Rust.exe.",
-                options.asset_root.display()
-            );
-            std::process::exit(1);
+    let missing = startup_error::missing_assets(&options.asset_root);
+    if !missing.is_empty() {
+        let message = startup_error::missing_assets_message(&options.asset_root, &missing);
+        eprintln!("{message}");
+        // Scripted runs must fail at once instead of waiting for a person.
+        if !options.smoke && options.capture.is_none() && options.frames.is_none() {
+            startup_error::show(message, render_plugin());
         }
+        std::process::exit(1);
+    }
+    if !options.smoke && options.capture.is_none() && options.frames.is_none() {
+        startup_error::show_window_on_failure();
     }
     if options.smoke && options.frames.is_none() {
         options.frames = Some(240);
@@ -599,27 +619,15 @@ fn main() {
         .map(|p| profile::ProfileStore::load_at(p.clone()))
         .unwrap_or_else(profile::ProfileStore::load);
     println!("SFH_PROFILE {}", store.path().display());
-    use bevy::render::{
-        RenderPlugin,
-        settings::{Backends, WgpuSettings},
-    };
-    let mut render_settings = WgpuSettings::default();
-    if cfg!(target_os = "windows") && Backends::from_env().is_none() {
-        // On the tested Radeon 780M driver, DX12 draws menu sprites using
-        // incorrect transforms. Vulkan renders the same assets correctly.
-        render_settings.backends = Some(Backends::VULKAN);
-    }
     App::new()
+        .add_plugins(asset_reader::WholeFileAssets(options.asset_root.clone()))
         .insert_resource(SaveGame(store))
         .insert_resource(options)
         .insert_resource(ClearColor(Color::srgb(0.1, 0.1, 0.1)))
         .insert_resource(Time::<Fixed>::from_hz(30.0))
         .add_plugins(
             DefaultPlugins
-                .set(RenderPlugin {
-                    render_creation: render_settings.into(),
-                    ..default()
-                })
+                .set(render_plugin())
                 .set(AssetPlugin {
                     file_path: asset_path,
                     ..default()
@@ -674,6 +682,7 @@ fn main() {
                 squad_preview_background,
                 gameplay_actor::present,
                 show_menu,
+                original_ui::on_demand::stream,
                 original_ui::animate_progress,
                 original_ui::advance_slots,
                 original_ui::render,
@@ -746,13 +755,11 @@ fn start_cinematics(
     }
 }
 fn read_json<T: for<'a> Deserialize<'a>>(path: PathBuf) -> T {
-    let bytes = std::fs::read(&path).unwrap_or_else(|e| {
-        panic!(
-            "Cannot read {}: {e}. Run asset preparation first.",
-            path.display()
-        )
-    });
-    serde_json::from_slice(&bytes).unwrap_or_else(|e| panic!("Invalid {}: {e}", path.display()))
+    try_read_json(&path).unwrap_or_else(|problem| startup_error::fail(problem))
+}
+fn try_read_json<T: for<'a> Deserialize<'a>>(path: &std::path::Path) -> Result<T, String> {
+    let bytes = std::fs::read(path).map_err(|e| format!("Cannot read {}: {e}", path.display()))?;
+    serde_json::from_slice(&bytes).map_err(|e| format!("Invalid {}: {e}", path.display()))
 }
 fn xy(x: f32, y: f32, z: f32) -> Transform {
     Transform::from_xyz(x - 400., 300. - y, z)
@@ -827,15 +834,25 @@ fn label(
     ));
 }
 
+/// Reads a map and builds its arena. Takes 5-26 ms for the 13 maps (measured on
+/// one PC), so it runs inside the frame that starts the match.
+fn load_map(root: &std::path::Path, manifest: &str) -> Result<(MapDef, World), String> {
+    let map: MapDef = try_read_json(&root.join(manifest))?;
+    let world = try_load_world(root, &map)?;
+    Ok((map, world))
+}
+#[cfg(test)]
 fn load_world(root: &std::path::Path, map: &MapDef) -> World {
-    let img = image::open(root.join(&map.mask))
-        .expect("Cannot open source collision mask")
+    try_load_world(root, map).unwrap()
+}
+fn try_load_world(root: &std::path::Path, map: &MapDef) -> Result<World, String> {
+    let path = root.join(&map.mask);
+    let img = image::open(&path)
+        .map_err(|e| format!("Cannot read {}: {e}", path.display()))?
         .into_rgba8();
-    assert_eq!(
-        img.dimensions(),
-        (map.width, map.height),
-        "Map mask dimensions differ from manifest"
-    );
+    if img.dimensions() != (map.width, map.height) {
+        return Err(format!("Invalid {}: wrong picture size", path.display()));
+    }
     let mask = CollisionMask::new(map.width, map.height, img.into_raw());
     // Arena.spawns holds team-0 nodes; spawnsT1/T2 are CTF-only (Unit.getSpawnNode).
     let shared: Vec<_> = map.spawns.iter().filter(|s| s.team == 0).collect();
@@ -876,7 +893,7 @@ fn load_world(root: &std::path::Path, map: &MapDef) -> World {
             .map(|spawn| (Point::new(spawn.x, spawn.y), spawn.id.clone()))
             .collect(),
     );
-    world
+    Ok(world)
 }
 fn weapon_id(id: &str) -> WeaponId {
     WeaponId::from_name(profile::source_weapon_id(id))
@@ -1080,11 +1097,13 @@ fn setup(
     mut save: ResMut<SaveGame>,
 ) {
     let mut menu = Frontend::load(&options.asset_root, &save.0.profile, &options);
-    menu.notice = save.0.warning.clone().unwrap_or_default();
-    let map: MapDef = read_json(options.asset_root.join(&menu.selected_map().manifest));
+    if let Some(warning) = &save.0.warning {
+        warn!("{warning}");
+    }
+    let (map, mut world) = load_map(&options.asset_root, &menu.selected_map().manifest)
+        .unwrap_or_else(|problem| startup_error::fail(problem));
     let character: CharacterDef =
         read_json(options.asset_root.join("derived/scripts/character.json"));
-    let mut world = load_world(&options.asset_root, &map);
     configure_world(&mut world, &map, &menu, &save, &options);
     let map_image: Handle<Image> = assets.load(map.visual.clone());
     let body: Handle<Image> = assets.load(character.atlas.clone());
@@ -1395,6 +1414,12 @@ fn setup(
     if let Some(item) = options.preview_item {
         original.preview_item(item, &save.0.profile);
     }
+    original.dialog = save.0.problem_message().map(|(title, body)| {
+        original_ui::dialog::Open::new(original_ui::dialog::Dialog::Notice { title, body })
+    });
+    // Queue the first page's art now so the loading screen waits for it.
+    let first_page = original.page.clone();
+    original.stream_art(&assets, Screen::Menu, &first_page);
     commands.insert_resource(original);
     commands.insert_resource(content);
     let camera = world
@@ -1674,6 +1699,14 @@ fn collect_input(
         }
     }
     if game.screen == Screen::Menu
+        && loading
+            .as_ref()
+            .is_none_or(|l| l.state == original_ui::title_ui::LoadState::Done)
+        && original_ui::dialog::input(&mut original, &game, &keys, &mouse, &mut commands)
+    {
+        return;
+    }
+    if game.screen == Screen::Menu
         && original_ui::rename_input(
             &mut original,
             &mut menu,
@@ -1749,7 +1782,6 @@ fn collect_input(
                 &mut game,
                 &keys,
                 &mouse,
-                &mut commands,
             );
             if let Some(request) = original.cinematic_request.take() {
                 if let Some(player) = cinematic.as_mut() {
@@ -1774,15 +1806,14 @@ fn collect_input(
                 &mut game,
                 &keys,
                 &mouse,
-                &mut commands,
             );
-            if let Some(request) = original.cinematic_request.take() {
-                if let Some(player) = cinematic.as_mut() {
-                    if request == cinematics::CinematicCompletion::Ending {
-                        player.play_ending();
-                    } else {
-                        player.play_credits();
-                    }
+            if let Some(request) = original.cinematic_request.take()
+                && let Some(player) = cinematic.as_mut()
+            {
+                if request == cinematics::CinematicCompletion::Ending {
+                    player.play_ending();
+                } else {
+                    player.play_credits();
                 }
             }
             return;
@@ -1797,7 +1828,15 @@ fn collect_input(
                 menu.notice = "Map assets unavailable for this mission".into();
                 return;
             };
-            let map: MapDef = read_json(options.asset_root.join(&entry.manifest));
+            let (map, mut world) = match load_map(&options.asset_root, &entry.manifest) {
+                Ok(loaded) => loaded,
+                Err(problem) => {
+                    warn!("{problem}");
+                    menu.notice =
+                        "This map's files are damaged. Extract the whole package again.".into();
+                    return;
+                }
+            };
             let match_id = if options.demo {
                 String::new()
             } else {
@@ -1809,7 +1848,6 @@ fn collect_input(
                     }
                 }
             };
-            let mut world = load_world(&options.asset_root, &map);
             configure_world(&mut world, &map, &menu, &save, &options);
             content.map_image = assets.load(map.visual.clone());
             for entity in &terrain {
@@ -1869,10 +1907,10 @@ fn collect_input(
                 if let Err(e) = save.0.set_selection(&map, &mode) {
                     menu.notice = format!("Save failed: {e}");
                 }
-                if menu.campaign {
-                    if let Err(e) = save.0.set_mission(menu.mission) {
-                        menu.notice = format!("Save failed: {e}");
-                    }
+                if menu.campaign
+                    && let Err(e) = save.0.set_mission(menu.mission)
+                {
+                    menu.notice = format!("Save failed: {e}");
                 }
             }
             for entity in &corpses {
@@ -1889,7 +1927,6 @@ fn collect_input(
             &mut game,
             &keys,
             &mouse,
-            &mut commands,
         );
         game.input = Input::default();
         game.queued_fire = false;
@@ -2244,121 +2281,6 @@ fn apply_status_preview(game: &mut Match, fields: &[&str]) {
     }
 }
 
-#[cfg(test)]
-mod match_preview_tests {
-    use super::*;
-
-    #[test]
-    fn squad_preview_selects_source_readiness_and_global_respawn_without_advancing() {
-        let (mut app, path) = crate::input_tests::fixture(Screen::Game);
-        for state in ["alive", "dead", "spectate"] {
-            let mut game = app.world_mut().resource_mut::<Match>();
-            let value = format!("squad:{state}:red");
-            apply_match_preview(&mut game, &value);
-            assert_eq!(
-                game.world
-                    .units
-                    .iter()
-                    .map(|u| u.hero.status)
-                    .collect::<Vec<_>>(),
-                [100, 200, 300, 400]
-            );
-            assert_eq!(game.hero_ids.len(), 4);
-            assert_eq!(game.world.units[0].dead, state != "alive");
-            assert_eq!(game.spectate, (state == "spectate").then_some(2));
-            let tick = game.world.tick;
-            apply_match_preview(&mut game, &value);
-            assert_eq!(game.world.tick, tick);
-            assert_eq!(
-                game.world.units[0].respawn_ticks,
-                if state == "alive" { 0 } else { 75 }
-            );
-        }
-        drop(app);
-        crate::input_tests::cleanup(&path);
-    }
-
-    #[test]
-    fn status_preview_applies_real_team_boosts_and_stays_repeatable() {
-        let (mut app, path) = crate::input_tests::fixture(Screen::Game);
-        let before_profile =
-            serde_json::to_string(&app.world().resource::<SaveGame>().0.profile).unwrap();
-        {
-            let mut game = app.world_mut().resource_mut::<Match>();
-            for value in [
-                "status:critboost",
-                "status:rofboost",
-                "status:heal",
-                "status:armor",
-                "status:fire",
-                "status:acid",
-                "status:ice",
-                "status:zap",
-                "status:crap",
-                "status:rage",
-                "status:jug",
-                "status:inspire",
-                "status:mixed",
-                "mixed:zap",
-            ] {
-                apply_match_preview(&mut game, value);
-                assert_eq!(game.world.units.len(), 3);
-                assert!(!game.world.finished);
-                assert!(matches!(
-                    game.world.outcome,
-                    sfh_core::MatchOutcome::InProgress
-                ));
-                assert!(
-                    game.world
-                        .units
-                        .iter()
-                        .all(|u| !u.dead && u.spawn_ticks == 0 && u.status_visual.is_none())
-                );
-                let tick = game.world.tick;
-                let positions: Vec<_> = game.world.units.iter().map(|u| u.pos).collect();
-                let states: Vec<_> = game.world.units.iter().map(|u| u.status.clone()).collect();
-                apply_match_preview(&mut game, value);
-                assert_eq!(game.world.tick, tick);
-                assert_eq!(
-                    game.world.units.iter().map(|u| u.pos).collect::<Vec<_>>(),
-                    positions
-                );
-                assert_eq!(
-                    game.world
-                        .units
-                        .iter()
-                        .map(|u| u.status.clone())
-                        .collect::<Vec<_>>(),
-                    states
-                );
-                assert!(
-                    game.world
-                        .units
-                        .windows(2)
-                        .all(|u| u[0].team == u[1].team && u[0].animation == u[1].animation)
-                );
-            }
-            apply_match_preview(&mut game, "status:critboost");
-            assert!(game.world.units.iter().all(|u| u.status.crit_boost == 240));
-            apply_match_preview(&mut game, "status:rofboost");
-            assert!(game.world.units.iter().all(|u| u.status.aim_boost == 240));
-            apply_match_preview(&mut game, "status:mixed");
-            assert!(
-                game.world
-                    .units
-                    .iter()
-                    .all(|u| u.status.fire == 180 && u.status.regen_boost == 240 && u.armor > 0.)
-            );
-        }
-        assert_eq!(
-            serde_json::to_string(&app.world().resource::<SaveGame>().0.profile).unwrap(),
-            before_profile
-        );
-        drop(app);
-        crate::input_tests::cleanup(&path);
-    }
-}
-
 fn simulate(
     mut game: ResMut<Match>,
     options: Res<Options>,
@@ -2402,10 +2324,10 @@ fn simulate(
         game.world.step(input);
     }
     let script = &mut *game;
-    if let Some(stage) = script.developers_stage.as_mut() {
-        if let Some(speech) = mission_runtime::developers_step(&mut script.world, stage) {
-            script.speech = Some(speech);
-        }
+    if let Some(stage) = script.developers_stage.as_mut()
+        && let Some(speech) = mission_runtime::developers_step(&mut script.world, stage)
+    {
+        script.speech = Some(speech);
     }
     if let Some((kind, mut stage, _)) = game.tutorial {
         let frame = mission_runtime::tutorial_step(
@@ -2452,14 +2374,12 @@ fn simulate(
         }
         if let Event::Hit { unit, damage, .. } = event
             && game.screen == Screen::Game
+            && *unit == game.world.controlled_unit
+            && game.world.units[*unit].hero.class == ClassId::Juggernaut
         {
-            if *unit == game.world.controlled_unit
-                && game.world.units[*unit].hero.class == ClassId::Juggernaut
-            {
-                // Status.damage counts the original incoming amount before
-                // armor absorbs it, truncating each uint achievement argument.
-                *counters.entry("jug".into()).or_default() += *damage as u64;
-            }
+            // Status.damage counts the original incoming amount before
+            // armor absorbs it, truncating each uint achievement argument.
+            *counters.entry("jug".into()).or_default() += *damage as u64;
         }
         if let Event::Death {
             unit,
@@ -2537,30 +2457,27 @@ fn simulate(
             }
         }
         // NodeCtfFlag/NodeHoldpoint: only the human earns capture EXP.
-        if let Event::FlagCaptured { unit, .. } = event {
-            if game.screen == Screen::Game
-                && *unit < earned.len()
-                && *unit == game.world.controlled_unit
-            {
-                earned[*unit] += capture_exp(&game.world, *unit, 0.7);
-            }
+        if let Event::FlagCaptured { unit, .. } = event
+            && game.screen == Screen::Game
+            && *unit < earned.len()
+            && *unit == game.world.controlled_unit
+        {
+            earned[*unit] += capture_exp(&game.world, *unit, 0.7);
         }
-        if let Event::PointCaptured { point, .. } = event {
-            if let Some(unit) = game.world.holdpoints[*point].captured_by {
-                if game.screen == Screen::Game
-                    && unit < earned.len()
-                    && unit == game.world.controlled_unit
-                {
-                    earned[unit] += capture_exp(&game.world, unit, 0.4);
-                }
-            }
+        if let Event::PointCaptured { point, .. } = event
+            && let Some(unit) = game.world.holdpoints[*point].captured_by
+            && game.screen == Screen::Game
+            && unit < earned.len()
+            && unit == game.world.controlled_unit
+        {
+            earned[unit] += capture_exp(&game.world, unit, 0.4);
         }
-        if let Event::Skill { unit, .. } = event {
-            if *unit == game.world.controlled_unit {
-                let class = game.world.units[*unit].hero.class;
-                if matches!(class, ClassId::Gunslinger | ClassId::Medic) {
-                    *counters.entry(class.id().into()).or_default() += 1;
-                }
+        if let Event::Skill { unit, .. } = event
+            && *unit == game.world.controlled_unit
+        {
+            let class = game.world.units[*unit].hero.class;
+            if matches!(class, ClassId::Gunslinger | ClassId::Medic) {
+                *counters.entry(class.id().into()).or_default() += 1;
             }
         }
     }
@@ -2634,7 +2551,6 @@ fn simulate(
                 deaths: p.deaths,
                 mission: menu.campaign.then_some(menu.mission),
                 difficulty: (menu.difficulty + 1) as u8,
-                ..Default::default()
             };
             let heroes = game
                 .hero_ids
@@ -3901,5 +3817,120 @@ fn smoke_capture(
     }
     if game.frame >= capture_frame.unwrap_or(limit).saturating_add(45) {
         commands.write_message(AppExit::Success);
+    }
+}
+
+#[cfg(test)]
+mod match_preview_tests {
+    use super::*;
+
+    #[test]
+    fn squad_preview_selects_source_readiness_and_global_respawn_without_advancing() {
+        let (mut app, path) = crate::input_tests::fixture(Screen::Game);
+        for state in ["alive", "dead", "spectate"] {
+            let mut game = app.world_mut().resource_mut::<Match>();
+            let value = format!("squad:{state}:red");
+            apply_match_preview(&mut game, &value);
+            assert_eq!(
+                game.world
+                    .units
+                    .iter()
+                    .map(|u| u.hero.status)
+                    .collect::<Vec<_>>(),
+                [100, 200, 300, 400]
+            );
+            assert_eq!(game.hero_ids.len(), 4);
+            assert_eq!(game.world.units[0].dead, state != "alive");
+            assert_eq!(game.spectate, (state == "spectate").then_some(2));
+            let tick = game.world.tick;
+            apply_match_preview(&mut game, &value);
+            assert_eq!(game.world.tick, tick);
+            assert_eq!(
+                game.world.units[0].respawn_ticks,
+                if state == "alive" { 0 } else { 75 }
+            );
+        }
+        drop(app);
+        crate::input_tests::cleanup(&path);
+    }
+
+    #[test]
+    fn status_preview_applies_real_team_boosts_and_stays_repeatable() {
+        let (mut app, path) = crate::input_tests::fixture(Screen::Game);
+        let before_profile =
+            serde_json::to_string(&app.world().resource::<SaveGame>().0.profile).unwrap();
+        {
+            let mut game = app.world_mut().resource_mut::<Match>();
+            for value in [
+                "status:critboost",
+                "status:rofboost",
+                "status:heal",
+                "status:armor",
+                "status:fire",
+                "status:acid",
+                "status:ice",
+                "status:zap",
+                "status:crap",
+                "status:rage",
+                "status:jug",
+                "status:inspire",
+                "status:mixed",
+                "mixed:zap",
+            ] {
+                apply_match_preview(&mut game, value);
+                assert_eq!(game.world.units.len(), 3);
+                assert!(!game.world.finished);
+                assert!(matches!(
+                    game.world.outcome,
+                    sfh_core::MatchOutcome::InProgress
+                ));
+                assert!(
+                    game.world
+                        .units
+                        .iter()
+                        .all(|u| !u.dead && u.spawn_ticks == 0 && u.status_visual.is_none())
+                );
+                let tick = game.world.tick;
+                let positions: Vec<_> = game.world.units.iter().map(|u| u.pos).collect();
+                let states: Vec<_> = game.world.units.iter().map(|u| u.status.clone()).collect();
+                apply_match_preview(&mut game, value);
+                assert_eq!(game.world.tick, tick);
+                assert_eq!(
+                    game.world.units.iter().map(|u| u.pos).collect::<Vec<_>>(),
+                    positions
+                );
+                assert_eq!(
+                    game.world
+                        .units
+                        .iter()
+                        .map(|u| u.status.clone())
+                        .collect::<Vec<_>>(),
+                    states
+                );
+                assert!(
+                    game.world
+                        .units
+                        .windows(2)
+                        .all(|u| u[0].team == u[1].team && u[0].animation == u[1].animation)
+                );
+            }
+            apply_match_preview(&mut game, "status:critboost");
+            assert!(game.world.units.iter().all(|u| u.status.crit_boost == 240));
+            apply_match_preview(&mut game, "status:rofboost");
+            assert!(game.world.units.iter().all(|u| u.status.aim_boost == 240));
+            apply_match_preview(&mut game, "status:mixed");
+            assert!(
+                game.world
+                    .units
+                    .iter()
+                    .all(|u| u.status.fire == 180 && u.status.regen_boost == 240 && u.armor > 0.)
+            );
+        }
+        assert_eq!(
+            serde_json::to_string(&app.world().resource::<SaveGame>().0.profile).unwrap(),
+            before_profile
+        );
+        drop(app);
+        crate::input_tests::cleanup(&path);
     }
 }

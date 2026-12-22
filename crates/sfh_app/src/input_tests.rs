@@ -178,7 +178,10 @@ pub(crate) fn fixture(screen: Screen) -> (App, PathBuf) {
     app.init_asset::<Image>()
         .init_asset::<Font>()
         .init_asset::<AudioSource>();
-    let ui = original_ui::OriginalUi::load(&root, app.world().resource::<AssetServer>());
+    let assets = app.world().resource::<AssetServer>();
+    let mut ui = original_ui::OriginalUi::load(&root, assets);
+    let page = ui.page.clone();
+    ui.stream_art(assets, screen, &page);
     let map: MapDef = read_json(root.join("derived/scripts/factory.json"));
     let character: CharacterDef = read_json(root.join("derived/scripts/character.json"));
     app.insert_resource(Content {
@@ -1349,6 +1352,39 @@ fn resume_click_is_silent_and_held_button_never_fires() {
     app.world_mut().run_system_once(collect_input).unwrap();
     let game = app.world().resource::<Match>();
     assert!(!game.input.fire && !game.queued_fire);
+    drop(app);
+    cleanup(&path);
+}
+
+#[test]
+fn escape_on_the_title_asks_before_quitting_and_starts_on_cancel() {
+    let exits = |app: &App| app.world().resource::<Messages<AppExit>>().len();
+    let open = |app: &App| {
+        app.world()
+            .resource::<original_ui::OriginalUi>()
+            .dialog
+            .is_some()
+    };
+    let (mut app, path) = fixture(Screen::Menu);
+    app.init_resource::<Messages<AppExit>>();
+    press(&mut app, KeyCode::Escape);
+    assert!(open(&app), "Escape on the title opens the question");
+    press(&mut app, KeyCode::Escape);
+    assert!(!open(&app), "a second Escape only closes it");
+    press(&mut app, KeyCode::Escape);
+    press(&mut app, KeyCode::Enter);
+    assert!(!open(&app), "Enter starts on Cancel");
+    assert_eq!(exits(&app), 0);
+    // Menu shortcuts stay blocked while the question is open.
+    press(&mut app, KeyCode::Escape);
+    press(&mut app, KeyCode::KeyH);
+    assert_eq!(
+        app.world().resource::<original_ui::OriginalUi>().page,
+        "title"
+    );
+    press(&mut app, KeyCode::ArrowRight);
+    press(&mut app, KeyCode::Enter);
+    assert_eq!(exits(&app), 1);
     drop(app);
     cleanup(&path);
 }

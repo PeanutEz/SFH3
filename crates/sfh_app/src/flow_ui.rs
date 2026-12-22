@@ -1,112 +1,11 @@
 //! Source-shaped settings, onboarding and confirmation flows, plus the shared
 //! menu chrome (title bar, tab row, status bar) and themed buttons.
-use super::ui_theme::{self as theme, Align, palette, size};
+use super::ui_theme::{self as theme};
 use super::*;
 use crate::weapon_presentation;
 
 /// Opaque panel fill used where a baked plate graphic must be fully hidden.
 pub(super) const SOLID: Color = Color::srgb(0.17, 0.17, 0.17);
-/// Dark text on yellow primary buttons.
-pub(super) const INK: Color = Color::srgb(0.05, 0.04, 0.0);
-const CHROME_Z: f32 = 110.6;
-
-#[derive(Clone, Copy, PartialEq)]
-pub(super) enum Kind {
-    Normal,
-    Selected,
-    Primary,
-    Danger,
-    /// Outlined destructive action (secondary emphasis).
-    DangerGhost,
-    /// Locked control: drawn but not clickable.
-    Disabled,
-}
-
-/// Themed button visual for an existing hit (or none). Fill lightens on hover
-/// through `NativeButtonVisual`.
-pub(super) fn button_visual(
-    ui: &OriginalUi,
-    c: &mut Commands,
-    rect: [f32; 4],
-    title: &str,
-    kind: Kind,
-    text_size: f32,
-    z: f32,
-    hit: Option<usize>,
-) {
-    let (fill, border, text, font) = match kind {
-        Kind::Normal => (
-            palette::BG_ROW,
-            palette::BORDER,
-            palette::TEXT,
-            &ui.font_medium,
-        ),
-        Kind::Selected => (
-            palette::BG_ROW_HOVER,
-            palette::ACCENT_DIM,
-            palette::TEXT,
-            &ui.font_medium,
-        ),
-        Kind::Primary => (palette::ACCENT, palette::ACCENT, INK, &ui.font_black),
-        Kind::Danger => (
-            Color::srgb(0.55, 0.13, 0.14),
-            palette::DANGER,
-            palette::TEXT,
-            &ui.font_black,
-        ),
-        Kind::DangerGhost => (SOLID, palette::DANGER, palette::DANGER, &ui.font_medium),
-        Kind::Disabled => (SOLID, palette::BORDER, palette::DISABLED, &ui.font_medium),
-    };
-    let base = xy(rect[0] + rect[2] * 0.5, rect[1] + rect[3] * 0.5, z);
-    let mut fill_entity = c.spawn((
-        Sprite::from_color(fill, Vec2::new(rect[2], rect[3])),
-        base,
-        OriginalUiArt,
-    ));
-    if let Some(hit) = hit {
-        fill_entity.insert(NativeButtonVisual {
-            hit,
-            base,
-            tint: fill,
-            progress: 0.,
-        });
-    }
-    theme::outline(c, rect, border, 1., z + 0.01);
-    if kind == Kind::Selected {
-        theme::rect_sprite(
-            c,
-            [rect[0], rect[1], 3., rect[3]],
-            palette::ACCENT,
-            z + 0.02,
-        );
-    }
-    theme::label(
-        c,
-        font,
-        title,
-        rect,
-        text_size,
-        text,
-        Align::Center,
-        z + 0.03,
-    );
-}
-
-/// Themed button that also registers its hit.
-pub(super) fn button(
-    ui: &mut OriginalUi,
-    c: &mut Commands,
-    rect: [f32; 4],
-    title: &str,
-    action: Action,
-    kind: Kind,
-    text_size: f32,
-    z: f32,
-) {
-    let hit = ui.hits.len();
-    button_visual(ui, c, rect, title, kind, text_size, z, Some(hit));
-    ui.hits.push(Hit { rect, action });
-}
 
 /// Screens whose baked SimpleButton hover art is hidden under native panels.
 /// The sponsor bar, main tabs and footer icons stay source art everywhere.
@@ -123,7 +22,7 @@ pub(super) fn chrome(
     ui: &mut OriginalUi,
     c: &mut Commands,
     p: &profile::Profile,
-    page: &str,
+    _page: &str,
     _early: bool,
 ) {
     // Menu's footer occludes heroCont while it slides below y=572.
@@ -231,74 +130,6 @@ fn modal_hits(ui: &mut OriginalUi) {
         rect: [0., 0., 800., 600.],
         action: Action::CancelDismiss,
     });
-}
-/// Label, row y (source bt_* node) for each preference, grouped by section.
-pub(super) fn preference_label(name: &str) -> &'static str {
-    match name {
-        "qual" => "Quality",
-        "eff" => "Effects",
-        "glow" => "Lights and Glows",
-        "music" => "Music",
-        "sound" => "Sound Effects",
-        "shake" => "Screen Shake",
-        "bloody" => "Bloody Screen",
-        "gore" => "Gore",
-        "right" => "Right-Click",
-        _ => "",
-    }
-}
-
-/// One settings row: muted label on the left, value on the right, the whole
-/// row is the click target.
-pub(super) fn preference_row(
-    ui: &mut OriginalUi,
-    c: &mut Commands,
-    rect: [f32; 4],
-    name: &str,
-    value: &str,
-    action: Action,
-    value_x: f32,
-    z: f32,
-) {
-    let hit = ui.hits.len();
-    let base = xy(rect[0] + rect[2] * 0.5, rect[1] + rect[3] * 0.5, z);
-    c.spawn((
-        Sprite::from_color(palette::BG_ROW, Vec2::new(rect[2], rect[3])),
-        base,
-        NativeButtonVisual {
-            hit,
-            base,
-            tint: palette::BG_ROW,
-            progress: 0.,
-        },
-        OriginalUiArt,
-    ));
-    let text_size = if rect[3] >= 20. {
-        size::LABEL
-    } else {
-        size::BODY
-    };
-    theme::label(
-        c,
-        &ui.font_medium,
-        name,
-        [rect[0] + 10., rect[1], value_x - rect[0] - 10., rect[3]],
-        text_size,
-        palette::MUTED,
-        Align::Left,
-        z + 0.02,
-    );
-    theme::label(
-        c,
-        &ui.font_black,
-        value.to_uppercase(),
-        [value_x, rect[1], rect[0] + rect[2] - value_x - 10., rect[3]],
-        text_size,
-        palette::TEXT,
-        Align::Right,
-        z + 0.02,
-    );
-    ui.hits.push(Hit { rect, action });
 }
 
 /// Menu.as:1414-1433 `options`: the plate bakes every row label and the
@@ -480,11 +311,54 @@ pub(super) fn overlays(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profi
     recruit(ui, c, p);
     if let Some(notice) = ui.reward_notice(p).cloned() {
         reward_popup(ui, c, p, &notice);
-    } else if let Some((question, action)) = ui.confirm.clone() {
-        if !item_prompt(ui, c, p, &question, &action) {
-            confirm_popup(ui, c, &question, action);
-        }
+    } else if let Some((question, action)) = ui.confirm.clone()
+        && !item_prompt(ui, c, p, &question, &action)
+    {
+        confirm_popup(ui, c, &question, action);
     }
+}
+
+/// Transient message just above the footer. It covers the first-mission hint
+/// (`menu_tutorial_1`, y 535-552) and stays below GetItem popups (z 119.5).
+pub(super) fn notice(ui: &OriginalUi, c: &mut Commands, text: &str) {
+    if text.is_empty() {
+        return;
+    }
+    let lines = notice_lines(text);
+    let rect = [100., 532., 600., 36.];
+    ui_theme::rect_sprite(c, rect, ui_theme::palette::SURFACE, 118.);
+    ui_theme::outline(c, rect, ui_theme::palette::BORDER, 1., 118.01);
+    ui_theme::rect_sprite(
+        c,
+        [rect[0], rect[1], 3., rect[3]],
+        ui_theme::palette::ACCENT,
+        118.02,
+    );
+    let height = 15.;
+    let top = rect[1] + (rect[3] - height * lines.len() as f32) * 0.5;
+    for (index, line) in lines.into_iter().enumerate() {
+        ui_theme::label(
+            c,
+            &ui.font_medium,
+            line,
+            [rect[0], top + index as f32 * height, rect[2], height],
+            ui_theme::size::BODY,
+            ui_theme::palette::TEXT,
+            ui_theme::Align::Center,
+            118.03,
+        );
+    }
+}
+/// At most two lines; a cut message ends in "...".
+fn notice_lines(text: &str) -> Vec<String> {
+    let wrapped = ui_theme::wrap(text, 72);
+    let mut lines: Vec<String> = wrapped.lines().take(2).map(String::from).collect();
+    if wrapped.lines().count() > 2
+        && let Some(last) = lines.last_mut()
+    {
+        last.push_str("...");
+    }
+    lines
 }
 
 /// GetItem buy/sell from a box: the question as a banner, the item's card in
@@ -659,13 +533,13 @@ fn reward_popup(
         heading.clone()
     };
     getitem_frame(ui, c, frame, &title);
-    if frame == "new_class_modal" {
-        if let (Some(image), Some(piece)) = (
+    if frame == "new_class_modal"
+        && let (Some(image), Some(piece)) = (
             ui.images.get("unlock_shine"),
             ui.screens.get("unlock_shine"),
-        ) {
-            menu_actor::draw_unlock_shine(c, image, piece, ui.animation_tick);
-        }
+        )
+    {
+        menu_actor::draw_unlock_shine(c, image, piece, ui.animation_tick);
     }
     // GetItem item2 frames from ItemContainer 2345 (exported as mission_item_*):
     // gold, features, class3 (unique) and blueprint.
@@ -793,4 +667,18 @@ fn wrap(text: &str, max: usize) -> String {
         count += word.len();
     }
     result
+}
+
+#[cfg(test)]
+mod notice_tests {
+    use super::notice_lines;
+
+    #[test]
+    fn long_notices_use_two_lines_and_show_when_they_are_cut() {
+        assert_eq!(notice_lines("Squad code copied"), ["Squad code copied"]);
+        let long = notice_lines(&"word ".repeat(60));
+        assert_eq!(long.len(), 2);
+        assert!(long[1].ends_with("..."));
+        assert!(long.iter().all(|line| line.chars().count() <= 75));
+    }
 }

@@ -17,7 +17,6 @@ struct Part {
 }
 #[derive(Clone, Deserialize)]
 struct Child {
-    symbol: u32,
     depth: u32,
     #[serde(default)]
     name: String,
@@ -425,7 +424,7 @@ impl Motion {
 }
 pub(super) fn grid_delta(index: usize, perk: bool) -> [f32; 2] {
     [
-        if index % 4 == 0 {
+        if index.is_multiple_of(4) {
             20.
         } else if index % 4 == 3 {
             -20.
@@ -982,18 +981,18 @@ impl Art {
                 None,
             );
         }
-        if let Item::Gun(ref item) = info.item {
-            if let Some(def) = profile::weapon_definition(&item.weapon_id) {
-                self.piece(
-                    target,
-                    cache,
-                    &format!("gun{}", def.weapon_type),
-                    compose(m, translate(4.95, 73.6)),
-                    None,
-                    Some(clip),
-                    None,
-                );
-            }
+        if let Item::Gun(ref item) = info.item
+            && let Some(def) = profile::weapon_definition(&item.weapon_id)
+        {
+            self.piece(
+                target,
+                cache,
+                &format!("gun{}", def.weapon_type),
+                compose(m, translate(4.95, 73.6)),
+                None,
+                Some(clip),
+                None,
+            );
         }
     }
     fn raster(
@@ -1151,10 +1150,10 @@ impl Art {
                     }
                 }
                 "stats" => {
-                    if let Some(clip) = clip {
-                        if !matches!(info.item, Item::EmptyGun | Item::EmptyPerk) {
-                            self.stats(&mut target, cache, info, m, clip, compare);
-                        }
+                    if let Some(clip) = clip
+                        && !matches!(info.item, Item::EmptyGun | Item::EmptyPerk)
+                    {
+                        self.stats(&mut target, cache, info, m, clip, compare);
                     }
                 }
                 _ => {}

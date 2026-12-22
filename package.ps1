@@ -38,7 +38,7 @@ try {
         New-Item -ItemType Directory -Path (Join-Path $packageRoot $_.Name) -Force | Out-Null
     }
     Get-ChildItem -LiteralPath $derivedRoot -File -Recurse |
-        Where-Object { $_.Extension -in '.json', '.png', '.mp3', '.ttf', '.svg', '.wav', '.otf', '.csv', '.txt', '.md' } |
+        Where-Object { $_.Extension -in '.json', '.png', '.mp3', '.ttf', '.wav', '.otf', '.csv', '.txt', '.md' } |
         ForEach-Object {
             $sourcePath = [IO.Path]::GetFullPath($_.FullName)
             if (-not $sourcePath.StartsWith($derivedPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -126,33 +126,7 @@ if errorlevel 1 (
 "@
         [IO.File]::WriteAllText((Join-Path $destination "Play-$mode.cmd"), $launcher)
     }
-    $compatible = @'
-@echo off
-setlocal
-cd /d "%~dp0"
-set "RUST_LOG=warn,bevy_render::renderer=info"
-set "WGPU_FORCE_FALLBACK_ADAPTER=0"
-for %%B in (vulkan dx12 software) do (
-    set "WGPU_BACKEND=%%B"
-    if "%%B"=="software" (
-        set "WGPU_BACKEND=dx12"
-        set "WGPU_FORCE_FALLBACK_ADAPTER=1"
-    )
-    echo Trying %%B. Log: "%TEMP%\SFH3-Rust-%%B.log"
-    "%~dp0SFH3-Rust.exe" %* > "%TEMP%\SFH3-Rust-%%B.log" 2>&1
-    if not errorlevel 1 exit /b 0
-    findstr /i /c:"Unable to find a GPU" /c:"RequestDeviceError" /c:"Failed to create wgpu surface" "%TEMP%\SFH3-Rust-%%B.log" >nul
-    if errorlevel 1 (
-        type "%TEMP%\SFH3-Rust-%%B.log"
-        if "%~1"=="" pause
-        exit /b 1
-    )
-)
-echo No renderer could initialize. See the logs listed above.
-if "%~1"=="" pause
-exit /b 1
-'@
-    [IO.File]::WriteAllText((Join-Path $destination 'Play-compatible.cmd'), $compatible)
+    Copy-Item -LiteralPath 'packaging/windows/Play-compatible.cmd' -Destination $destination
     if (Test-Path -LiteralPath 'docs/07-implementation-status.md') {
         Copy-Item -LiteralPath 'docs/07-implementation-status.md' -Destination (Join-Path $destination 'IMPLEMENTATION-STATUS.md')
     }

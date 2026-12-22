@@ -1,4 +1,11 @@
-# Trạng thái triển khai — 2026-11-03
+# Trạng thái triển khai — 2026-12-22
+
+## File hỏng, thư mục lưu, clipboard và đóng gói
+
+Danh mục hỏng mở cửa sổ nêu tên file; map hỏng chỉ hiện thông báo. macOS lưu ở
+`~/Library/Application Support`. Copy/paste mã đội dùng chương trình có sẵn của
+macOS và Linux. Có script và workflow đóng gói ba hệ điều hành; mới chạy thử
+thư mục portable trên Windows. Chi tiết: [25 — Đóng gói](25-packaging.md).
 
 ## Dismiss/Back, Recruit, đoạn kết và giao diện offline
 
@@ -522,3 +529,20 @@ Bản portable tái hiện bảng Missions bị xoay và lệch lớp khi ép DX
 Bộ đóng gói trong `tools/package_single_exe.py` gắn EXE game, assets, launcher chọn backend và Visual C++ runtime vào `artifacts/packages/SFH3-Portable.exe`. Bootstrap Rust trong `tools/portable_launcher.rs` dùng CRT static, tự giải nén theo phiên bản gói vào `%LOCALAPPDATA%/SFH3-Rust/packages`, sau đó mở game. Giải nén dùng thư mục tạm riêng từng process rồi rename để hai lần mở đồng thời không dùng output đang ghi dở. Các lần mở sau tái sử dụng cache. Máy nhận chỉ cần chép file EXE, cần dung lượng cho cả file tải về và khoảng 4 GB cache. Windows 64-bit và driver/backend đồ họa phù hợp vẫn là điều kiện chạy.
 
 Đã kiểm tra lượt đầu tự giải nén và lượt sau dùng cache với ảnh Missions/Pause, profile thử nghiệm riêng. Các kiểm tra này chạy trên máy phát triển và chưa xác nhận mọi GPU hoặc phiên bản Windows.
+
+## Bộ nhớ lúc khởi động — 2026-12-22
+
+Bản trước sập khi mở trên máy Windows 11, 16 GB RAM, RTX 3060 với `memory allocation of 8388608 bytes failed`. `crates/sfh_app/src/asset_reader.rs` thay bộ đọc file mặc định của Bevy: mỗi file được đọc trọn trong một lần, không còn hàng nghìn bộ đệm 8 MiB cùng lúc. Ảnh giao diện và cắt cảnh nạp qua `display_texture`, bỏ bản sao trên RAM sau khi lên GPU. Ảnh bộ phận nhân vật vẫn giữ trên RAM vì `gameplay_status.rs` đọc điểm ảnh để vẽ viền.
+
+Đã chạy 9 lần không sập, gồm menu và một trận trên Frigate. Đỉnh bộ nhớ cam kết còn 6,7–7,5 GB vì app vẫn nạp toàn bộ ảnh lúc mở; chưa thử trên máy 8 GB RAM hay GPU khác. Bản đóng gói ngày 2026-11-03 chưa có sửa đổi này.
+
+`on_demand_art.rs` giữ bốn nhóm hoạt cảnh lớn (nhân vật ở title, kết trận và lên cấp, khung máy quay thưởng, nâng cấp ở Workshop) chỉ khi màn hình cần đến; ảnh cắt cảnh chỉ nạp khi cắt cảnh chạy. Đo 12 giây mỗi lần, cùng máy: title giảm từ 5,3 xuống 4,3 GB khi ổn định (đỉnh 6,4 xuống 5,1 GB), trong trận từ 5,4 xuống 4,3 GB (đỉnh 6,6 xuống 5,6 GB). Các ảnh còn lại vẫn nạp lúc mở.
+
+## Thoát game và báo lỗi — 2026-12-22
+
+- Esc ở Title hỏi "Quit game?", bắt đầu ở Cancel (`dialog_ui.rs`). App gốc không có phần này.
+- File lưu hỏng, bị mất hoặc từ bản mới hơn: hộp thoại phải bấm OK, có đường dẫn thư mục.
+- Thông báo trong menu có nền đục, tối đa hai dòng, nằm trên dòng gợi ý nhiệm vụ đầu.
+- Thiếu tài nguyên: cửa sổ báo lỗi riêng (`startup_error.rs`); chạy với `--capture`, `--frames` hoặc `--smoke-test` thì chỉ in lỗi và thoát mã 1.
+
+Đã thử bằng phím trên Windows. Chưa thử chuột thật, macOS, Linux. File tài nguyên có nhưng hỏng vẫn làm game dừng đột ngột.

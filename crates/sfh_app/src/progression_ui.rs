@@ -198,24 +198,10 @@ impl Presentation {
 
 #[derive(Component)]
 pub(crate) enum AnimatedValue {
-    Day {
-        before: u64,
-    },
-    Xp {
-        hero: u64,
-        rect: [f32; 4],
-    },
-    /// Hero page XP bar in the shared theme accent.
-    XpAccent {
-        hero: u64,
-        rect: [f32; 4],
-    },
+    Day { before: u64 },
+    Xp { hero: u64, rect: [f32; 4] },
     Level(u64),
-    /// "LV n" text inside a themed chip.
-    LevelChip(u64),
-    Funds {
-        remaining: bool,
-    },
+    Funds { remaining: bool },
     MenuFunds,
     StoreKeeper,
 }
@@ -238,105 +224,11 @@ pub(super) fn bar(
         OriginalUiArt,
     ));
 }
-/// Thin themed XP bar (track plus animated teal fill) for the Heroes page.
-pub(super) fn accent_bar(
-    ui: &OriginalUi,
-    commands: &mut Commands,
-    hero: &profile::HeroRecord,
-    rect: [f32; 4],
-    z: f32,
-) {
-    ui_theme::rect_sprite(commands, rect, ui_theme::palette::TRACK, z);
-    let width = rect[2] * ui.progress.hero(hero).1;
-    commands.spawn((
-        Sprite::from_color(ui_theme::palette::ACCENT, Vec2::new(width, rect[3])),
-        xy(rect[0] + width * 0.5, rect[1] + rect[3] * 0.5, z + 0.01),
-        AnimatedValue::XpAccent {
-            hero: hero.id,
-            rect,
-        },
-        OriginalUiArt,
-    ));
-}
-/// Plain "LV n" text (box_left.txt_level has no plate) whose number
-/// follows the reward presentation.
-pub(super) fn level_chip(
-    ui: &OriginalUi,
-    commands: &mut Commands,
-    hero: &profile::HeroRecord,
-    rect: [f32; 4],
-    z: f32,
-) {
-    let entity = ui_theme::label(
-        commands,
-        &ui.font,
-        format!("LV {}", ui.progress.hero(hero).0),
-        rect,
-        ui_theme::size::BODY,
-        ui_theme::palette::ACCENT,
-        ui_theme::Align::Right,
-        z + 0.02,
-    );
-    commands
-        .entity(entity)
-        .insert(AnimatedValue::LevelChip(hero.id));
-}
-pub(super) fn level(
-    ui: &OriginalUi,
-    commands: &mut Commands,
-    hero: &profile::HeroRecord,
-    rect: [f32; 4],
-    size: f32,
-    tint: Color,
-    align: i8,
-) {
-    let entity = ui.typed_text(
-        commands,
-        format!("Lv {}", ui.progress.hero(hero).0),
-        rect,
-        &ui.font_book,
-        size,
-        tint,
-        align,
-        112.,
-    );
-    commands
-        .entity(entity)
-        .insert(AnimatedValue::Level(hero.id));
-}
-pub(super) fn funds(
-    ui: &OriginalUi,
-    commands: &mut Commands,
-    rect: [f32; 4],
-    remaining: bool,
-    black: bool,
-    size: f32,
-    align: i8,
-) {
-    let font = if black {
-        &ui.font_black
-    } else {
-        &ui.font_light
-    };
-    let entity = ui.typed_text(
-        commands,
-        ui.progress.funds_text(remaining),
-        rect,
-        font,
-        size,
-        color(1., 0.8, 0.),
-        align,
-        112.,
-    );
-    commands
-        .entity(entity)
-        .insert(AnimatedValue::Funds { remaining });
-}
 pub(super) fn readable_funds(value: &str) -> String {
     let digits = value.strip_prefix('$').unwrap_or(value);
     let mut result = String::from("$");
     for (index, ch) in digits.chars().enumerate() {
-        if index > 0 && (digits.len() - index) % 3 == 0 {
+        if index > 0 && (digits.len() - index).is_multiple_of(3) {
             result.push(',');
         }
         result.push(ch);
@@ -537,30 +429,6 @@ pub fn animate(
                 }
                 if let Some(mut transform) = transform {
                     transform.translation.x = rect[0] + width * 0.5 - 400.;
-                }
-            }
-            AnimatedValue::XpAccent { hero, rect } => {
-                let (Some(counter), Some(record)) =
-                    (ui.progress.heroes.get(&hero), save.0.profile.hero(hero))
-                else {
-                    continue;
-                };
-                let width = rect[2] * ui.progress.hero(record).1;
-                if let Some(mut sprite) = sprite {
-                    sprite.custom_size = Some(Vec2::new(width, rect[3]));
-                    sprite.color = if counter.running() {
-                        Color::srgb(0.6, 1., 0.95)
-                    } else {
-                        ui_theme::palette::ACCENT
-                    };
-                }
-                if let Some(mut transform) = transform {
-                    transform.translation.x = rect[0] + width * 0.5 - 400.;
-                }
-            }
-            AnimatedValue::LevelChip(hero) => {
-                if let (Some(record), Some(mut text)) = (save.0.profile.hero(hero), text) {
-                    text.0 = format!("LV {}", ui.progress.hero(record).0);
                 }
             }
             AnimatedValue::Level(hero) => {

@@ -25,7 +25,7 @@ fn ordered_rows(teams: bool, scores: [u32; 2], standings: &[(usize, i32)]) -> Ve
                 .enumerate()
                 .filter(|(_, (side, _))| *side == team)
                 .collect();
-            players.sort_by(|a, b| b.1.1.cmp(&a.1.1));
+            players.sort_by_key(|player| std::cmp::Reverse(player.1.1));
             rows.extend(
                 players
                     .into_iter()
@@ -34,7 +34,7 @@ fn ordered_rows(teams: bool, scores: [u32; 2], standings: &[(usize, i32)]) -> Ve
         }
     } else {
         let mut players: Vec<_> = standings.iter().enumerate().collect();
-        players.sort_by(|a, b| b.1.1.cmp(&a.1.1));
+        players.sort_by_key(|player| std::cmp::Reverse(player.1.1));
         rows.extend(
             players
                 .into_iter()
@@ -310,17 +310,17 @@ fn summary(ui: &mut OriginalUi, commands: &mut Commands, game: &Match, profile: 
         .results_showcase
         .filter(|id| game.hero_ids.contains(id))
         .or_else(|| game.hero_ids.first().copied());
-    if let Some(hero) = showcase.and_then(|id| profile.hero(id)) {
-        if let Some(actors) = &ui.menu_actors {
-            actors.draw_unarmed(
-                commands,
-                hero,
-                [ui.showcase_x, 456.45],
-                -3.1345367,
-                ui.animation_tick,
-                ui.levelup_clip.map(|(start, _)| start),
-            );
-        }
+    if let Some(hero) = showcase.and_then(|id| profile.hero(id))
+        && let Some(actors) = &ui.menu_actors
+    {
+        actors.draw_unarmed(
+            commands,
+            hero,
+            [ui.showcase_x, 456.45],
+            -3.1345367,
+            ui.animation_tick,
+            ui.levelup_clip.map(|(start, _)| start),
+        );
     }
     let before = game.reward_before.as_ref().map_or(profile.day, |p| p.day);
     if let Some(entity) = ui.source_field(

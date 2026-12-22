@@ -1,6 +1,9 @@
 //! Original Flash screen plates and node positions, with native interactive state.
 use super::*;
+use crate::asset_reader::display_texture;
 use serde::Deserialize;
+#[path = "dialog_ui.rs"]
+pub mod dialog;
 #[path = "flow_ui.rs"]
 mod flow_ui;
 #[path = "gameplay_ui.rs"]
@@ -15,6 +18,8 @@ mod itembox_ui;
 mod menu_actor;
 #[path = "mission_ui.rs"]
 mod mission_ui;
+#[path = "on_demand_art.rs"]
+pub mod on_demand;
 #[path = "progression_ui.rs"]
 mod progression_ui;
 #[path = "results_ui.rs"]
@@ -142,10 +147,6 @@ struct Perk {
     #[serde(default)]
     icon: Option<String>,
     #[serde(default)]
-    icon_width: f32,
-    #[serde(default)]
-    icon_height: f32,
-    #[serde(default)]
     armor_icon: Option<String>,
 }
 #[derive(Deserialize)]
@@ -199,7 +200,6 @@ struct UiNode {
 }
 #[derive(Clone, Debug)]
 enum Action {
-    HeroRoster,
     /// Logo_Splash bt_play: S_Shot, flash, fade to black, then the menu.
     TitlePlay,
     /// Settings volume step: ("music" | "sound", -1 | 1).
@@ -210,7 +210,6 @@ enum Action {
     /// GetItem "Yes" on a buy/sell/build prompt.
     Confirmed(Box<Action>),
     ConfirmNo,
-    ClaimKnight,
     QuitPrompt(bool),
     Song(i32),
     RenameHero,
@@ -222,7 +221,6 @@ enum Action {
     ResetConfirm,
     ResetCancel,
     Back,
-    CampaignScroll(f32),
     CustomAdjust(&'static str, i32),
     SquadCodeMode(bool),
     PasteSquadCode,
@@ -235,37 +233,24 @@ enum Action {
     Hero(u64),
     Item(u64),
     Mission(usize),
-    SelectClass(usize),
-    ToggleSquad,
     Buy,
-    Equip(bool),
     Sell,
     Upgrade,
-    Build,
     Recruit,
     Perk(usize, usize),
     Daily,
     Category(Option<u8>),
-    InventoryCategory(u8),
     Attachment(u64),
     BuyAttachment,
-    EquipAttachment,
     SellAttachment,
-    Unequip(bool),
     Dismiss,
     ItemPage(i32),
-    MissionPage(i32),
     Blueprint(String),
     BlueprintPage(i32),
     CycleMap(i32),
     CycleMode(i32),
     Difficulty,
-    SquadSize,
-    CustomEnemies,
-    CustomScore,
-    CustomModifier,
     Deploy,
-    Mute,
     Costume,
     Color(u8),
     RecruitPanel,
@@ -275,7 +260,6 @@ enum Action {
     SquadCaptain(u64),
     SquadPick(usize),
     Preference(&'static str),
-    UnequipAttachment(bool),
     Exit,
     Resume,
     ReturnToMenu,
@@ -489,6 +473,7 @@ pub struct OriginalUi {
     reward_open: bool,
     /// Hud.as:464-487 Quit -> Confirm/Cancel.
     quit_confirm: bool,
+    pub dialog: Option<dialog::Open>,
     /// GetItem buy/sell/build prompt: (question, action on Yes).
     confirm: Option<(String, Action)>,
     /// Menu.tempSt for heroesInv: 0 primary, 1 secondary, 2 weaponMod, 3 armorMod.
@@ -518,7 +503,8 @@ pub struct OriginalUi {
     screens: HashMap<String, UiScreen>,
     images: HashMap<String, Handle<Image>>,
     /// ItemBox.bg (symbol2189) painted rect per `item_bg_*` image, source units.
-    item_backgrounds: HashMap<String, [f32; 4]>,
+    /// Large animation groups held in `images` only while they are needed.
+    on_demand: on_demand::OnDemandArt,
     font: Handle<Font>,
     font_book: Handle<Font>,
     font_light: Handle<Font>,
@@ -542,10 +528,8 @@ pub struct OriginalUi {
     pub page: String,
     pub deploy: bool,
     selected_item: Option<u64>,
-    selected_class: usize,
     item_page: usize,
     blueprint_page: usize,
-    mission_page: usize,
     category: Option<u8>,
     selected_attachment: Option<u64>,
     hits: Vec<Hit>,
@@ -645,74 +629,80 @@ impl OriginalUi {
         let catalog: UiCatalog = read_json(root.join("derived/scripts/ui.json"));
         let feedback: HudFeedbackCatalog =
             read_json(root.join("derived/scripts/hud_feedback.json"));
-        let hud_start_text = assets.load(feedback.start.text.texture.clone());
-        let hud_start_bar = assets.load(feedback.start.bar.texture.clone());
+        let hud_start_text = display_texture(assets, feedback.start.text.texture.clone());
+        let hud_start_bar = display_texture(assets, feedback.start.bar.texture.clone());
         let hud_start_variants = feedback
             .start
             .frames
             .iter()
             .filter_map(|frame| frame.text.as_ref()?.texture.as_ref())
-            .map(|path| (path.clone(), assets.load(path.clone())))
+            .map(|path| (path.clone(), display_texture(assets, path.clone())))
             .collect();
         let score_fills = feedback
             .score_fills
             .into_iter()
             .map(|fill| {
-                let image = assets.load(fill.atlas.clone());
+                let image = display_texture(assets, fill.atlas.clone());
                 (fill.id.clone(), (fill, image))
             })
             .collect();
         let mut screens = HashMap::new();
         let mut images = HashMap::new();
-        let mut item_backgrounds = HashMap::new();
+        let mut on_demand = on_demand::OnDemandArt::default();
         for screen in catalog.screens {
-            images.insert(screen.id.clone(), assets.load(screen.image.clone()));
+            on_demand.add(&mut images, assets, &screen.id, &screen.image);
             screens.insert(screen.id.clone(), screen);
         }
         // Workshop upgradedisplay (symbol2762) success 2-42 / fail 44-87.
         for frame in (2..=42).chain(44..=87) {
             let path = format!("derived/images/ui_upgrade_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("upgrade_{frame}"), assets.load(path));
+                on_demand.add(&mut images, assets, &format!("upgrade_{frame}"), &path);
             }
         }
         // PostGame.levelup (symbol2102): 30 stage-sized frames.
         for frame in 1..=30 {
             let path = format!("derived/images/ui_levelup_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("levelup_{frame}"), assets.load(path));
+                on_demand.add(&mut images, assets, &format!("levelup_{frame}"), &path);
             }
         }
         // NewSkill (symbol2071) arrow for heroes with an unchosen perk.
         if root.join("derived/images/ui_newskill.png").exists() {
             images.insert(
                 "newskill".into(),
-                assets.load("derived/images/ui_newskill.png"),
+                display_texture(assets, "derived/images/ui_newskill.png"),
             );
         }
         // Medal card frames and Stats_Achievements icon frames (symbol2849).
         for frame in [1, 2] {
             let path = format!("derived/images/ui_medal_card_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("medal_card_{frame}"), assets.load(path));
+                images.insert(format!("medal_card_{frame}"), display_texture(assets, path));
             }
         }
         for medal in profile::achievement_catalog() {
             let path = format!("derived/images/ui_medal_icon_{}.png", medal.id);
             if root.join(&path).exists() {
-                images.insert(format!("medal_icon_{}", medal.id), assets.load(path));
+                images.insert(
+                    format!("medal_icon_{}", medal.id),
+                    display_texture(assets, path),
+                );
             }
         }
         // Hud.bloodyscreen (symbol3574): frame 1 blood, frame 2 vignette.
         for frame in [1, 2] {
             let path = format!("derived/images/ui_hud_bloodyscreen_{frame}.png");
             if root.join(&path).exists() {
-                images.insert(format!("hud_bloodyscreen_{frame}"), assets.load(path));
+                images.insert(
+                    format!("hud_bloodyscreen_{frame}"),
+                    display_texture(assets, path),
+                );
             }
         }
         for button in &catalog.hover_buttons {
             for image in [&button.over, &button.down] {
-                images.insert(image.clone(), assets.load(image.clone()));
+                images.insert(image.clone(), display_texture(assets, image.clone()));
             }
         }
         #[derive(Deserialize)]
@@ -720,7 +710,7 @@ impl OriginalUi {
             screens: Vec<UiScreen>,
         }
         for screen in read_json::<SlotCatalog>(root.join("derived/scripts/slots.json")).screens {
-            images.insert(screen.id.clone(), assets.load(screen.image.clone()));
+            on_demand.add(&mut images, assets, &screen.id, &screen.image);
             screens.insert(screen.id.clone(), screen);
         }
         // tools/prepare_ui_panels.py: Heroes box_left/box_right, ItemBox
@@ -728,7 +718,7 @@ impl OriginalUi {
         let panels = root.join("derived/scripts/ui_panels.json");
         if panels.exists() {
             for screen in read_json::<SlotCatalog>(panels).screens {
-                images.insert(screen.id.clone(), assets.load(screen.image.clone()));
+                on_demand.add(&mut images, assets, &screen.id, &screen.image);
                 screens.insert(screen.id.clone(), screen);
             }
         }
@@ -749,20 +739,20 @@ impl OriginalUi {
         let badges = catalog
             .icons
             .into_iter()
-            .map(|i| (i.id, assets.load(i.image)))
+            .map(|i| (i.id, display_texture(assets, i.image)))
             .collect();
         let bars = catalog
             .bars
             .into_iter()
             .map(|b| {
-                let image = assets.load(b.image.clone());
+                let image = display_texture(assets, b.image.clone());
                 (b.id.clone(), (b, image))
             })
             .collect();
         let map_previews = catalog
             .map_previews
             .into_iter()
-            .map(|m| (m.id, assets.load(m.image)))
+            .map(|m| (m.id, display_texture(assets, m.image)))
             .collect();
         let mut icons: HashMap<String, Handle<Image>> =
             read_json::<IconCatalog>(root.join("derived/scripts/guns.json"))
@@ -805,12 +795,6 @@ impl OriginalUi {
                             record.get("texture").and_then(|v| v.as_str()),
                         ) {
                             let id = format!("{prefix}{index}");
-                            if let Some(content) = record
-                                .get("content")
-                                .and_then(|v| serde_json::from_value::<[f32; 4]>(v.clone()).ok())
-                            {
-                                item_backgrounds.insert(id.clone(), content);
-                            }
                             images
                                 .entry(id)
                                 .or_insert_with(|| assets.load(path.to_string()));
@@ -868,6 +852,7 @@ impl OriginalUi {
             reward_sell_confirm: false,
             reward_open: false,
             quit_confirm: false,
+            dialog: None,
             confirm: None,
             equip_slot: None,
             sounds: Vec::new(),
@@ -891,7 +876,7 @@ impl OriginalUi {
             hud_start_variants,
             screens,
             images,
-            item_backgrounds,
+            on_demand,
             icons,
             portraits,
             badges,
@@ -909,10 +894,8 @@ impl OriginalUi {
             page: "title".into(),
             deploy: false,
             selected_item: None,
-            selected_class: 0,
             item_page: 0,
             blueprint_page: 0,
-            mission_page: 0,
             category: Some(0),
             selected_attachment: None,
             hits: Vec::new(),
@@ -1167,25 +1150,6 @@ impl OriginalUi {
             OriginalUiArt,
         ));
     }
-    fn button(
-        &mut self,
-        commands: &mut Commands,
-        rect: [f32; 4],
-        title: impl Into<String>,
-        action: Action,
-        selected: bool,
-    ) {
-        let title = title.into();
-        let size = (rect[2] / title.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f32
-            * 1.5)
-            .clamp(ui_theme::size::SMALL, 13.);
-        let kind = if selected {
-            flow_ui::Kind::Selected
-        } else {
-            flow_ui::Kind::Normal
-        };
-        flow_ui::button(self, commands, rect, &title, action, kind, size, 108.);
-    }
     fn field(
         &self,
         commands: &mut Commands,
@@ -1319,95 +1283,6 @@ impl OriginalUi {
             commands.spawn((sprite, transform, OriginalUiArt));
         }
     }
-    fn hud_bar(&self, commands: &mut Commands, images: &Assets<Image>, id: &str, ratio: f32) {
-        if let Some((fill, image)) = self.score_fills.get(id) {
-            let frame = (ratio.clamp(0., 1.) * (fill.frames - 1) as f32).round() as u32;
-            let left = (frame % fill.columns * fill.cell_width) as f32;
-            let top = (frame / fill.columns * fill.cell_height) as f32;
-            let [x, y, width, height] = fill.rect;
-            commands.spawn((
-                Sprite {
-                    image: image.clone(),
-                    rect: Some(Rect::new(
-                        left,
-                        top,
-                        left + fill.cell_width as f32,
-                        top + fill.cell_height as f32,
-                    )),
-                    custom_size: Some(Vec2::new(width, height)),
-                    ..default()
-                },
-                xy(x + width * 0.5, y + height * 0.5, 90.),
-                OriginalHudArt,
-            ));
-            return;
-        }
-        let Some((bar, image)) = self.bars.get(id) else {
-            return;
-        };
-        let Some(texture) = images.get(image) else {
-            return;
-        };
-        let score_field = if id.starts_with("scorebar1_") {
-            Some("scorebar.scoretxt1")
-        } else if id.starts_with("scorebar2_") {
-            Some("scorebar.scoretxt2")
-        } else {
-            None
-        }
-        .and_then(|name| {
-            self.screens
-                .get("hud")?
-                .nodes
-                .iter()
-                .find(|n| n.name == name)
-        });
-        let (start, span) = hud_progress_span(bar, score_field);
-        let ratio = ratio.clamp(0., 1.);
-        if ratio > 0. {
-            let width = texture.width() as f32;
-            let height = texture.height() as f32;
-            let right = bar.fill_direction == "right_to_left";
-            let x = start + if right { span * (1. - ratio) } else { 0. };
-            let min = if right { width * (1. - ratio) } else { 0. };
-            commands.spawn((
-                Sprite {
-                    image: image.clone(),
-                    rect: Some(Rect::new(min, 0., min + width * ratio, height)),
-                    custom_size: Some(Vec2::new(span * ratio, bar.height)),
-                    ..default()
-                },
-                xy(x + span * ratio * 0.5, bar.y + bar.height * 0.5, 90.),
-                OriginalHudArt,
-            ));
-        }
-        if let Some((cap, image)) = self.bars.get(&format!("{id}_cap")) {
-            commands.spawn((
-                Sprite {
-                    image: image.clone(),
-                    custom_size: Some(Vec2::new(cap.width, cap.height)),
-                    ..default()
-                },
-                xy(
-                    cap.x + (start - bar.x) + span * ratio + cap.width * 0.5,
-                    cap.y + cap.height * 0.5,
-                    91.,
-                ),
-                OriginalHudArt,
-            ));
-        }
-    }
-    fn source_button(
-        &mut self,
-        commands: &mut Commands,
-        name: &str,
-        fallback: [f32; 4],
-        title: &str,
-        action: Action,
-    ) {
-        let rect = self.rect(name, fallback);
-        self.button(commands, rect, title, action, false);
-    }
 }
 
 /// Keyboard focus for the hero name field. Returns true while it owns input.
@@ -1486,7 +1361,6 @@ pub fn input(
     game: &mut Match,
     keys: &ButtonInput<KeyCode>,
     mouse: &ButtonInput<MouseButton>,
-    commands: &mut Commands,
 ) {
     if ui.page != "deploy" {
         ui.deploy_slots = None;
@@ -1715,10 +1589,6 @@ pub fn input(
             .map(|()| {
                 menu.notice = "Squad code copied".into();
             }),
-        Action::HeroRoster => {
-            ui.hero_roster_open = !ui.hero_roster_open;
-            Ok(())
-        }
         Action::ResultsSummary => {
             ui.results_summary = true;
             if menu.campaign
@@ -1781,7 +1651,6 @@ pub fn input(
             }
             result
         }
-        Action::ClaimKnight => store.claim_knight(),
         Action::QuitPrompt(open) => {
             ui.quit_confirm = open;
             Ok(())
@@ -1839,10 +1708,6 @@ pub fn input(
             Ok(())
         }
 
-        Action::CampaignScroll(amount) => {
-            ui.campaign_scroll += amount;
-            Ok(())
-        }
         Action::CustomAdjust(control, direction) => {
             match control {
                 "mode" => menu.cycle_mode(direction),
@@ -1873,10 +1738,11 @@ pub fn input(
             Ok(())
         }
         Action::ReturnToMenu => {
-            if game.screen == Screen::Game && !game.match_id.is_empty() {
-                if let Err(e) = store.record_quit_counters(&game.match_id, &game.achievements) {
-                    menu.notice = format!("Save failed: {e}");
-                }
+            if game.screen == Screen::Game
+                && !game.match_id.is_empty()
+                && let Err(e) = store.record_quit_counters(&game.match_id, &game.achievements)
+            {
+                menu.notice = format!("Save failed: {e}");
             }
             ui.quit_confirm = false;
             game.screen = Screen::Menu;
@@ -1925,11 +1791,6 @@ pub fn input(
             menu.score_override = None;
             ui.go("missions");
         }),
-        Action::InventoryCategory(category) => {
-            ui.go("inventory");
-            ui.category = Some(category);
-            Ok(())
-        }
         Action::Category(category) => {
             ui.category = category;
             ui.item_page = 0;
@@ -1962,10 +1823,6 @@ pub fn input(
                     ui.selected_attachment = None;
                 })
             }),
-        Action::EquipAttachment => ui
-            .selected_attachment
-            .ok_or_else(|| std::io::Error::other("Select an attachment first"))
-            .and_then(|id| store.equip_attachment(hero, id)),
         Action::SellAttachment => ui
             .selected_attachment
             .ok_or_else(|| std::io::Error::other("Select an attachment first"))
@@ -1974,7 +1831,6 @@ pub fn input(
                     ui.selected_attachment = None;
                 })
             }),
-        Action::Unequip(secondary) => store.unequip_item(hero, secondary),
         Action::Costume => {
             let record = store.profile.hero(hero).unwrap();
             let available = record
@@ -2035,7 +1891,6 @@ pub fn input(
             }
             store_deploy_slots(ui, store, slots)
         }
-        Action::UnequipAttachment(armor) => store.unequip_attachment(hero, armor),
         Action::Preference(key) => {
             let mut settings = store.profile.settings.clone();
             match key {
@@ -2145,26 +2000,7 @@ pub fn input(
                 as usize;
             Ok(())
         }
-        Action::MissionPage(direction) => {
-            ui.mission_page = (ui.mission_page as i32 + direction)
-                .rem_euclid(menu.missions.len().div_ceil(20) as i32)
-                as usize;
-            Ok(())
-        }
         Action::Blueprint(id) => store.build_blueprint(&id).map(|_| ()),
-        Action::SelectClass(index) => {
-            ui.selected_class = index;
-            Ok(())
-        }
-        Action::ToggleSquad => {
-            let mut squad = store.profile.squad.clone();
-            if squad.contains(&hero) {
-                squad.retain(|id| *id != hero);
-            } else {
-                squad.push(hero);
-            }
-            store.set_squad(squad)
-        }
         Action::Buy => ui
             .selected_item
             .ok_or_else(|| std::io::Error::other("Select an item first"))
@@ -2175,10 +2011,6 @@ pub fn input(
                     ui.selected_attachment = None;
                 })
             }),
-        Action::Equip(secondary) => ui
-            .selected_item
-            .ok_or_else(|| std::io::Error::other("Select an inventory item first"))
-            .and_then(|id| store.equip_item(hero, id, secondary)),
         Action::Sell => ui
             .selected_item
             .ok_or_else(|| std::io::Error::other("Select an inventory item first"))
@@ -2201,12 +2033,6 @@ pub fn input(
                     };
                 })
             }),
-        Action::Build => ui
-            .selected_item
-            .and_then(|id| store.profile.item(id))
-            .map(|item| item.weapon_id.clone())
-            .ok_or_else(|| std::io::Error::other("Select a blueprint weapon first"))
-            .and_then(|id| store.build_blueprint(&id).map(|_| ())),
         Action::Recruit => store.hire_random_hero().map(|_| {
             ui.recruiting = false;
         }),
@@ -2225,22 +2051,6 @@ pub fn input(
             } else {
                 menu.difficulty = (menu.difficulty + 1) % 3;
             }
-            Ok(())
-        }
-        Action::CustomEnemies => {
-            menu.cycle_custom_enemies(1);
-            Ok(())
-        }
-        Action::CustomScore => {
-            menu.cycle_custom_score(1);
-            Ok(())
-        }
-        Action::CustomModifier => {
-            menu.cycle_custom_modifier(1, &store.profile);
-            Ok(())
-        }
-        Action::SquadSize => {
-            menu.team_size = menu.team_size % 5 + 1;
             Ok(())
         }
         Action::Deploy => {
@@ -2287,12 +2097,8 @@ pub fn input(
                 })
             }
         }
-        Action::Mute => {
-            game.muted = !game.muted;
-            store.set_muted(game.muted)
-        }
         Action::Exit => {
-            commands.write_message(AppExit::Success);
+            ui.dialog = Some(dialog::Open::new(dialog::Dialog::Quit));
             Ok(())
         }
     };
@@ -2334,12 +2140,7 @@ fn menu_cue(action: &Action, page: &str, ok: bool) -> Option<&'static str> {
             _ => "S_Click",
         },
         Action::RewardSellConfirm(true) => "S_Buy",
-        Action::DismissUnlock
-        | Action::Equip(_)
-        | Action::EquipAttachment
-        | Action::PickerUnequip
-        | Action::Unequip(_)
-        | Action::UnequipAttachment(_) => "S_Equip",
+        Action::DismissUnlock | Action::PickerUnequip => "S_Equip",
         Action::Item(_) | Action::Attachment(_) if page == "heroesInv" => "S_Equip",
         Action::Upgrade => "S_Skill",
         Action::Recruit => "S_Win3",
@@ -2350,7 +2151,7 @@ fn menu_cue(action: &Action, page: &str, ok: bool) -> Option<&'static str> {
         Action::Deploy if page == "deploy" => "S_Shot",
         Action::Deploy => "S_Ammo",
         Action::TitlePlay => "S_Shot",
-        Action::CampaignScroll(_) | Action::Song(_) | Action::Mute | Action::Exit => return None,
+        Action::Song(_) | Action::Exit => return None,
         // Menu.as:1761-1766 mainButtons, 2114/2246 heroCont tiles and the
         // hire "+", 2207 deploy bt_back: S_Empty.
         Action::Page(_) | Action::Hero(_) | Action::RecruitPanel => "S_Empty",
@@ -2551,10 +2352,10 @@ pub fn advance_slots(
             if cue == "S_SlotSpin" && ui.slot_elapsed_ticks >= 40 {
                 continue;
             }
-            if let Some(entity) = music::spawn_source_sound(&mut commands, &assets, cue) {
-                if cue == "S_SlotSpin" {
-                    commands.entity(entity).insert(SlotSpinningAudio);
-                }
+            if let Some(entity) = music::spawn_source_sound(&mut commands, &assets, cue)
+                && cue == "S_SlotSpin"
+            {
+                commands.entity(entity).insert(SlotSpinningAudio);
             }
         }
     }
@@ -2886,32 +2687,34 @@ pub fn render(
         OriginalUiArt,
     ));
     // The early plate hides every later tab; at stage 3 bt_workshop shows.
-    if save.0.profile.completed_missions() == 2 && ui.images.contains_key(&early_key) {
-        if let Some(full) = ui.images.get(plate_page).cloned() {
-            let r = [626.25, 30., 182.9, 21.9];
-            commands.spawn((
-                Sprite {
-                    image: full,
-                    rect: Some(Rect::new(
-                        r[0] * 2.,
-                        r[1] * 2.,
-                        (r[0] + r[2]).min(800.) * 2.,
-                        (r[1] + r[3]) * 2.,
-                    )),
-                    custom_size: Some(Vec2::new((r[0] + r[2]).min(800.) - r[0], r[3])),
-                    ..default()
-                },
-                xy(
-                    (r[0] + (r[0] + r[2]).min(800.)) * 0.5,
-                    r[1] + r[3] * 0.5,
-                    100.5,
-                ),
-                OriginalUiArt,
-            ));
-        }
+    if save.0.profile.completed_missions() == 2
+        && ui.images.contains_key(&early_key)
+        && let Some(full) = ui.images.get(plate_page).cloned()
+    {
+        let r = [626.25, 30., 182.9, 21.9];
+        commands.spawn((
+            Sprite {
+                image: full,
+                rect: Some(Rect::new(
+                    r[0] * 2.,
+                    r[1] * 2.,
+                    (r[0] + r[2]).min(800.) * 2.,
+                    (r[1] + r[3]) * 2.,
+                )),
+                custom_size: Some(Vec2::new((r[0] + r[2]).min(800.) - r[0], r[3])),
+                ..default()
+            },
+            xy(
+                (r[0] + (r[0] + r[2]).min(800.)) * 0.5,
+                r[1] + r[3] * 0.5,
+                100.5,
+            ),
+            OriginalUiArt,
+        ));
     }
     if page == "title" {
         title_ui::draw(&mut ui, &mut commands);
+        dialog::draw(&mut ui, &mut commands);
         return;
     }
     for (name, destination) in [
@@ -2942,27 +2745,6 @@ pub fn render(
         );
     }
     // DAY / FUNDS are drawn by the shared status bar in `flow_ui::chrome`.
-    if !menu.notice.is_empty() {
-        let rect = [160., 546., 480., 22.];
-        ui_theme::rect_sprite(&mut commands, rect, flow_ui::SOLID, 113.);
-        ui_theme::outline(&mut commands, rect, ui_theme::palette::BORDER, 1., 113.01);
-        ui_theme::rect_sprite(
-            &mut commands,
-            [rect[0], rect[1], 3., rect[3]],
-            ui_theme::palette::ACCENT,
-            113.02,
-        );
-        ui_theme::label(
-            &mut commands,
-            &ui.font_medium,
-            menu.notice.chars().take(75).collect::<String>(),
-            rect,
-            ui_theme::size::BODY,
-            ui_theme::palette::TEXT,
-            ui_theme::Align::Center,
-            113.03,
-        );
-    }
     match page.as_str() {
         "heroes" | "deploy" => hero_ui::draw(
             &mut ui,
@@ -3003,13 +2785,10 @@ pub fn render(
         );
     }
     flow_ui::overlays(&mut ui, &mut commands, &save.0.profile, &menu);
+    flow_ui::notice(&ui, &mut commands, &menu.notice);
+    dialog::draw(&mut ui, &mut commands);
 }
 
-fn attachment_name(item: &profile::AttachmentItem) -> String {
-    item.definition()
-        .map(|d| d.name.clone())
-        .unwrap_or_else(|| item.perk_id.clone())
-}
 /// Stats_Info.Init row: (id, hover frame, x/y anchor fractions, title, desc).
 type StatsInfo = (&'static str, u8, f32, f32, &'static str, &'static str);
 const STATS_INFO: &[StatsInfo] = &[
@@ -3308,24 +3087,24 @@ fn draw_info_box(ui: &OriginalUi, c: &mut Commands) {
         ),
         OriginalUiArt,
     ));
-    if let Some(node) = screen.nodes.iter().find(|n| n.name == "box") {
-        if let Some(image) = ui.images.get("source_info_box") {
-            let height = lines as f32 * 17. + 6.;
-            c.spawn((
-                Sprite {
-                    image: image.clone(),
-                    custom_size: Some(Vec2::new(node.width, height)),
-                    color: Color::WHITE.with_alpha(alpha),
-                    ..default()
-                },
-                xy(
-                    anchor.x + node.x + node.width / 2.,
-                    anchor.y + node.y + height / 2.,
-                    z + 0.01,
-                ),
-                OriginalUiArt,
-            ));
-        }
+    if let Some(node) = screen.nodes.iter().find(|n| n.name == "box")
+        && let Some(image) = ui.images.get("source_info_box")
+    {
+        let height = lines as f32 * 17. + 6.;
+        c.spawn((
+            Sprite {
+                image: image.clone(),
+                custom_size: Some(Vec2::new(node.width, height)),
+                color: Color::WHITE.with_alpha(alpha),
+                ..default()
+            },
+            xy(
+                anchor.x + node.x + node.width / 2.,
+                anchor.y + node.y + height / 2.,
+                z + 0.01,
+            ),
+            OriginalUiArt,
+        ));
     }
     for (name, value) in [("txt_title", title.as_str()), ("txt_desc", body.as_str())] {
         if value.is_empty() {
@@ -3549,7 +3328,7 @@ fn commas(value: u64) -> String {
     let digits = value.to_string();
     let mut out = String::new();
     for (i, c) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i) % 3 == 0 {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
             out.push(',');
         }
         out.push(c);
@@ -4746,13 +4525,13 @@ pub fn medal_popup(
             state.showing = None;
         }
     }
-    if state.showing.is_none() {
-        if let Some(id) = state.queue.pop_front() {
-            if !game.muted && save.0.profile.settings.sound {
-                music::spawn_source_sound(&mut commands, &assets, "S_Medal");
-            }
-            state.showing = Some((id, MEDAL_SECONDS));
+    if state.showing.is_none()
+        && let Some(id) = state.queue.pop_front()
+    {
+        if !game.muted && save.0.profile.settings.sound {
+            music::spawn_source_sound(&mut commands, &assets, "S_Medal");
         }
+        state.showing = Some((id, MEDAL_SECONDS));
     }
     for entity in &art {
         commands.entity(entity).despawn();
@@ -4833,8 +4612,7 @@ mod source_purchase_flow_tests {
                     move |mut ui: ResMut<OriginalUi>,
                           mut game: ResMut<Match>,
                           mut save: ResMut<SaveGame>,
-                          mut menu: ResMut<Frontend>,
-                          mut commands: Commands| {
+                          mut menu: ResMut<Frontend>| {
                         ui.page = "store".into();
                         ui.category = Some(3);
                         if attachment {
@@ -4869,7 +4647,6 @@ mod source_purchase_flow_tests {
                             &mut game,
                             &ButtonInput::<KeyCode>::default(),
                             &mouse,
-                            &mut commands,
                         );
                     },
                 )

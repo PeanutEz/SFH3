@@ -233,11 +233,8 @@ pub fn roster_with_seed(
                 .selected_perks
                 .iter()
                 .enumerate()
-                .filter_map(|(tier, choice)| {
-                    (1..=2)
-                        .contains(choice)
-                        .then(|| source.hero.perk_choices[tier][*choice as usize - 1].clone())
-                })
+                .filter(|&(_tier, choice)| (1..=2).contains(choice))
+                .map(|(tier, choice)| source.hero.perk_choices[tier][*choice as usize - 1].clone())
                 .collect()
         } else {
             source.hero.skills.clone()

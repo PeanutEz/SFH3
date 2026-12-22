@@ -1,0 +1,114 @@
+# Builds the packages for Windows, macOS and Linux.
+# Starts by hand or from a v* tag. It keeps the files as short-lived workflow
+# artifacts and publishes no release: the rights to the game art are unsettled.
+name: Packages
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+env:
+  RUST_VERSION: "1.100.1"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-latest, targets: x86_64-pc-windows-msvc }
+          - { name: macos-universal, os: macos-latest, targets: "aarch64-apple-darwin x86_64-apple-darwin" }
+          # The oldest hosted Ubuntu decides the oldest glibc the game runs on.
+          - { name: linux-x64, os: ubuntu-22.04, targets: x86_64-unknown-linux-gnu }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy,rustfmt
+          rustup default "$RUST_VERSION"
+          rustup target add ${{ matrix.targets }}
+          echo "VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/sfh_app/Cargo.toml | head -1)" >> "$GITHUB_ENV"
+          mkdir -p artifacts dist   # some tests write reports to artifacts/
+
+      - name: Install Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libasound2-dev \
+            libwayland-dev libxkbcommon-dev libxkbcommon-x11-0 xvfb mesa-vulkan-drivers
+
+      - name: Check and test
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo test --locked --workspace
+
+      - name: Build
+        run: |
+          # The Windows game carries its own C runtime, so players install nothing.
+          if [ "$RUNNER_OS" = Windows ]; then export RUSTFLAGS="-C target-feature=+crt-static"; fi
+          for target in ${{ matrix.targets }}; do
+            cargo build --locked --release -p sfh_app --target "$target"
+          done
+
+      - name: Package for Windows
+        if: runner.os == 'Windows'
+        run: |
+          stage="dist/stage/SFH3-Rust"
+          mkdir -p "$stage"
+          cp target/x86_64-pc-windows-msvc/release/sfh_app.exe "$stage/SFH3-Rust.exe"
+          cp packaging/README.txt packaging/windows/Play-compatible.cmd "$stage/"
+          packaging/copy-assets.sh "$stage"
+          "$stage/SFH3-Rust.exe" --help
+          (cd dist/stage && 7z a -tzip -mx=3 "../SFH3-Rust-$VERSION-windows-x64-portable.zip" SFH3-Rust)
+          iscc="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+          [ -x "$iscc" ] || choco install innosetup --no-progress -y
+          # Git Bash would turn /D options into paths.
+          MSYS2_ARG_CONV_EXCL='*' "$iscc" "/DVersion=$VERSION" \
+            "/DSource=$(cygpath -w "$PWD/$stage")" "/DOutput=$(cygpath -w "$PWD/dist")" \
+            'packaging\windows\installer.iss'
+
+      - name: Package for macOS
+        if: runner.os == 'macOS'
+        run: |
+          packaging/macos/build-dmg.sh target/aarch64-apple-darwin/release/sfh_app \
+            target/x86_64-apple-darwin/release/sfh_app "$VERSION" dist
+          target/aarch64-apple-darwin/release/sfh_app --help
+
+      - name: Package for Linux
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL -o appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/1.9.0/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          APPIMAGETOOL="$PWD/appimagetool" packaging/linux/build-appimage.sh \
+            target/x86_64-unknown-linux-gnu/release/sfh_app "$VERSION" dist
+
+      - name: Start the AppImage on a software renderer
+        if: runner.os == 'Linux'
+        run: |
+          APPIMAGE_EXTRACT_AND_RUN=1 timeout 600 xvfb-run -a -s "-screen 0 1280x960x24" \
+            dist/*.AppImage --smoke-test --frames 60 --profile "$RUNNER_TEMP/profile.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            dist/*.zip
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

@@ -307,17 +307,17 @@ pub(super) fn spawn(
     if let Some(body) = bodies.first_mut() {
         body.vel += (Vec2::new(u.vel.x as f32, u.vel.y as f32) + direction * force) * body.inv_mass;
     }
-    if impact.headshot {
-        if let Some(head) = bodies.get_mut(1) {
-            head.vel += Vec2::new(
-                (u.pos.x - killer.pos.x) as f32,
-                (u.pos.y - 10. - killer.pos.y) as f32,
-            )
-            .try_normalize()
-            .unwrap_or(Vec2::X)
-                * 8.
-                * head.inv_mass;
-        }
+    if impact.headshot
+        && let Some(head) = bodies.get_mut(1)
+    {
+        head.vel += Vec2::new(
+            (u.pos.x - killer.pos.x) as f32,
+            (u.pos.y - 10. - killer.pos.y) as f32,
+        )
+        .try_normalize()
+        .unwrap_or(Vec2::X)
+            * 8.
+            * head.inv_mass;
     }
     if let Some(m) = assets.maps.iter().find(|m| m.id == map) {
         for b in &mut bodies {
@@ -716,14 +716,14 @@ pub(super) fn advance(
                 let kick = Vec2::new(random(&mut seed) - 0.5, random(&mut seed) - 0.5);
                 body.vel += kick * body.inv_mass;
             }
-            if force != 0. {
-                if let Some(torso) = corpse.bodies.first_mut() {
-                    let target = Vec2::new(torso.pos.x, torso.pos.y);
-                    let dir = (target - Vec2::new(from.x as f32, from.y as f32))
-                        .try_normalize()
-                        .unwrap_or(Vec2::X);
-                    torso.vel += dir * force as f32 * torso.inv_mass;
-                }
+            if force != 0.
+                && let Some(torso) = corpse.bodies.first_mut()
+            {
+                let target = Vec2::new(torso.pos.x, torso.pos.y);
+                let dir = (target - Vec2::new(from.x as f32, from.y as f32))
+                    .try_normalize()
+                    .unwrap_or(Vec2::X);
+                torso.vel += dir * force as f32 * torso.inv_mass;
             }
         }
     }
@@ -733,13 +733,14 @@ pub(super) fn advance(
         corpse.age += 1;
         let map = assets.maps.iter().find(|m| m.id == corpse.map);
         step(&mut corpse, map);
-        if corpse.unit_index == focus && newest.is_none_or(|(age, _)| corpse.age < age) {
-            if let Some(torso) = corpse.bodies.first() {
-                newest = Some((
-                    corpse.age,
-                    Point::new(torso.pos.x as f64, torso.pos.y as f64),
-                ));
-            }
+        if corpse.unit_index == focus
+            && newest.is_none_or(|(age, _)| corpse.age < age)
+            && let Some(torso) = corpse.bodies.first()
+        {
+            newest = Some((
+                corpse.age,
+                Point::new(torso.pos.x as f64, torso.pos.y as f64),
+            ));
         }
         let controlled_unit = game.world.controlled_unit;
         unlock_gorge_secret(&corpse, controlled_unit, &mut game.achievements.secrets);
@@ -761,15 +762,15 @@ pub(super) fn present(
     mut limbs: Query<(&Limb, &mut Transform)>,
 ) {
     for (limb, mut transform) in &mut limbs {
-        if let Ok(corpse) = corpses.get(limb.root) {
-            if let Some(body) = corpse.bodies.get(limb.index) {
-                *transform = xy(
-                    body.pos.x - game.camera.x as f32,
-                    body.pos.y - game.camera.y as f32,
-                    6.,
-                );
-                transform.rotation = Quat::from_rotation_z(-body.angle);
-            }
+        if let Ok(corpse) = corpses.get(limb.root)
+            && let Some(body) = corpse.bodies.get(limb.index)
+        {
+            *transform = xy(
+                body.pos.x - game.camera.x as f32,
+                body.pos.y - game.camera.y as f32,
+                6.,
+            );
+            transform.rotation = Quat::from_rotation_z(-body.angle);
         }
     }
 }

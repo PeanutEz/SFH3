@@ -734,10 +734,10 @@ impl Profile {
                         .find(|a| a.id == id && a.is_armor() == armor);
                     if attachment.is_none() || !equipped.insert(id) {
                         *slot = None;
-                    } else if let Some(item) = attachment {
-                        if !hero.skills.contains(&item.perk_id) {
-                            hero.skills.push(item.perk_id.clone());
-                        }
+                    } else if let Some(item) = attachment
+                        && !hero.skills.contains(&item.perk_id)
+                    {
+                        hero.skills.push(item.perk_id.clone());
                     }
                 }
             }
@@ -791,10 +791,10 @@ impl Profile {
         let mut order = BTreeSet::new();
         self.store_order
             .retain(|kind| *kind <= 12 && order.insert(*kind));
-        if let Some(date) = &self.last_daily {
-            if let Ok(daily) = daily_descriptor(date) {
-                self.daily_receipts.insert(daily.date);
-            }
+        if let Some(date) = &self.last_daily
+            && let Ok(daily) = daily_descriptor(date)
+        {
+            self.daily_receipts.insert(daily.date);
         }
         // SD.nextStoreRow always refills the store to twelve offers. A save that
         // lost an unreadable offer keeps no dead slot: refill it instead of
@@ -852,10 +852,10 @@ impl Profile {
             {
                 self.achievements.insert(definition.id.clone());
             }
-            if self.achievements.contains(&definition.id) {
-                if let Some(unlock) = &definition.unlock {
-                    self.unlocked_modifiers.insert(unlock.clone());
-                }
+            if self.achievements.contains(&definition.id)
+                && let Some(unlock) = &definition.unlock
+            {
+                self.unlocked_modifiers.insert(unlock.clone());
             }
         }
     }
@@ -956,6 +956,8 @@ pub struct MatchReward {
 pub struct HeroMatchResult {
     pub hero_id: u64,
     pub raw_xp: u64,
+    /// Recorded with the result; no rule reads it yet.
+    #[allow(dead_code)]
     pub deaths: u32,
 }
 
@@ -967,9 +969,21 @@ pub struct MatchAchievementStats {
     pub secrets: Vec<String>,
 }
 
+/// Why the save on disk is not the profile in use.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SaveProblem {
+    /// The save was unreadable or gone, and the backup was loaded.
+    Restored { missing: bool },
+    /// Neither the save nor its backup could be read.
+    Damaged,
+    /// A newer build wrote it, so this build must not touch it.
+    NewerVersion,
+}
+
 #[derive(Debug)]
 pub struct ProfileStore {
     pub profile: Profile,
+    pub problem: Option<SaveProblem>,
     /// Recovery/read failures are surfaced to the app instead of crashing startup.
     pub warning: Option<String>,
     path: PathBuf,
@@ -1136,10 +1150,10 @@ impl ProfileStore {
         let Some(notice) = self.profile.pending_rewards.first().cloned() else {
             return Ok(());
         };
-        if let (true, RewardNotice::Item { item_id }) = (sell, &notice) {
-            if self.profile.item(*item_id).is_some() {
-                self.sell_item(*item_id)?;
-            }
+        if let (true, RewardNotice::Item { item_id }) = (sell, &notice)
+            && self.profile.item(*item_id).is_some()
+        {
+            self.sell_item(*item_id)?;
         }
         let mut candidate = self.profile.clone();
         if let RewardNotice::HeldItem { item } = &notice {
@@ -1161,6 +1175,7 @@ impl ProfileStore {
     }
     /// Menu.as bt_akqhero: SD.gotAkq = true and "$akq" queued as a unique
     /// recruit (GetItem.InitUniqueClass), given by the next hire.
+    #[cfg(test)]
     pub fn claim_knight(&mut self) -> io::Result<()> {
         if self.profile.got_akq {
             return Err(invalid("Knight already claimed"));
@@ -1180,6 +1195,7 @@ impl ProfileStore {
         }
         self.recruit_hero_impl("", "", true)
     }
+    #[cfg(test)]
     pub fn recruit_hero(&mut self, class_id: &str, name: &str) -> io::Result<u64> {
         self.recruit_hero_impl(class_id, name, false)
     }
@@ -1556,6 +1572,7 @@ impl ProfileStore {
         match read_profile(&path) {
             Ok(profile) => Self {
                 profile,
+                problem: None,
                 warning: None,
                 path,
                 read_only: false,
@@ -1569,6 +1586,7 @@ impl ProfileStore {
                 if future_version {
                     return Self {
                         profile: Profile::default(),
+                        problem: Some(SaveProblem::NewerVersion),
                         warning: Some(format!("{}: {error}", path.display())),
                         path,
                         read_only: true,
@@ -1584,6 +1602,7 @@ impl ProfileStore {
                 {
                     return Self {
                         profile: Profile::default(),
+                        problem: Some(SaveProblem::NewerVersion),
                         warning: Some(format!(
                             "{} contains a profile from a newer build; recovery is read-only",
                             backup.display()
@@ -1595,6 +1614,11 @@ impl ProfileStore {
                     };
                 }
                 let recovered = backup_result.ok();
+                let problem = if recovered.is_some() {
+                    Some(SaveProblem::Restored { missing })
+                } else {
+                    (!missing).then_some(SaveProblem::Damaged)
+                };
                 let warning = if recovered.is_some() {
                     Some(format!(
                         "Recovered profile from {} after {error}",
@@ -1610,6 +1634,7 @@ impl ProfileStore {
                 };
                 Self {
                     profile: recovered.unwrap_or_default(),
+                    problem,
                     warning,
                     path,
                     read_only: false,
@@ -1622,6 +1647,31 @@ impl ProfileStore {
     pub fn path(&self) -> &Path {
         &self.path
     }
+    /// Title and text telling the player what happened to the save file.
+    pub fn problem_message(&self) -> Option<(String, String)> {
+        let folder = self.path.parent().unwrap_or(&self.path).display();
+        let kept = format!("A copy of the damaged file will be kept in this folder:\n{folder}");
+        let (title, body) = match self.problem? {
+            SaveProblem::Restored { missing: true } => (
+                "Backup save loaded",
+                "Your save file was missing, so the last backup was loaded. Your most recent progress may be lost.".into(),
+            ),
+            SaveProblem::Restored { missing: false } => (
+                "Backup save loaded",
+                format!("Your save file could not be read, so the last backup was loaded. Your most recent progress may be lost.\n \n{kept}"),
+            ),
+            SaveProblem::Damaged => (
+                "Save file damaged",
+                format!("Your save file could not be read and there is no usable backup, so the game started a new profile.\n \n{kept}"),
+            ),
+            SaveProblem::NewerVersion => (
+                "Save from a newer version",
+                format!("Update the game to use this save. Until then you cannot start a match or save progress, and the file stays unchanged.\n \nFolder:\n{folder}"),
+            ),
+        };
+        Some((title.into(), body))
+    }
+    #[cfg(test)]
     pub fn save(&mut self) -> io::Result<()> {
         let mut candidate = self.profile.clone();
         candidate.validate();
@@ -1634,33 +1684,13 @@ impl ProfileStore {
         candidate.settings.muted = muted;
         self.commit(candidate)
     }
+    #[cfg(test)]
     pub fn set_audio(&mut self, music: bool, sound: bool, voices: bool) -> io::Result<()> {
         let mut candidate = self.profile.clone();
         candidate.settings.music = music;
         candidate.settings.sound = sound;
         candidate.settings.voices = voices;
         self.commit(candidate)
-    }
-    pub fn set_music(&mut self, music: bool) -> io::Result<()> {
-        self.set_audio(
-            music,
-            self.profile.settings.sound,
-            self.profile.settings.voices,
-        )
-    }
-    pub fn set_sound(&mut self, sound: bool) -> io::Result<()> {
-        self.set_audio(
-            self.profile.settings.music,
-            sound,
-            self.profile.settings.voices,
-        )
-    }
-    pub fn set_voices(&mut self, voices: bool) -> io::Result<()> {
-        self.set_audio(
-            self.profile.settings.music,
-            self.profile.settings.sound,
-            voices,
-        )
     }
     pub fn set_settings(&mut self, settings: Settings) -> io::Result<()> {
         let mut candidate = self.profile.clone();
@@ -1669,6 +1699,7 @@ impl ProfileStore {
     }
     /// Requisition one of the supported normal level-1 guns at its source cost.
     /// Ownership is permanent; purchasing an owned gun never charges again.
+    #[cfg(test)]
     pub fn purchase_weapon(&mut self, weapon: &str) -> io::Result<()> {
         if !WEAPON_IDS.contains(&weapon) {
             return Err(invalid("Unsupported weapon"));
@@ -1687,6 +1718,7 @@ impl ProfileStore {
         candidate.inventory.push(item);
         self.commit(candidate)
     }
+    #[cfg(test)]
     pub fn equip_weapon(&mut self, weapon: &str) -> io::Result<()> {
         if !self.profile.owns_weapon(weapon) {
             return Err(invalid("Weapon is not owned or supported"));
@@ -1706,12 +1738,11 @@ impl ProfileStore {
                 .heroes
                 .iter_mut()
                 .find(|hero| hero.id == candidate.squad[0])
-            {
-                if weapon_definition(weapon).is_some_and(|def| {
+                && weapon_definition(weapon).is_some_and(|def| {
                     class_weapon_types(&hero.class_id, false).contains(&def.weapon_type)
-                }) {
-                    hero.primary_item = Some(item_id);
-                }
+                })
+            {
+                hero.primary_item = Some(item_id);
             }
         }
         self.commit(candidate)
@@ -1743,6 +1774,7 @@ impl ProfileStore {
     }
     /// Both the reward and receipt are saved in one transaction. Failed saves do
     /// not mutate memory; retrying a successful ID returns None, including reloads.
+    #[cfg(test)]
     pub fn record_match(
         &mut self,
         match_id: &str,
@@ -1750,6 +1782,7 @@ impl ProfileStore {
     ) -> io::Result<Option<MatchReward>> {
         self.record_match_inner(match_id, result, None, None, None)
     }
+    #[cfg(test)]
     pub fn record_squad_match(
         &mut self,
         match_id: &str,
@@ -1798,6 +1831,7 @@ impl ProfileStore {
     ) -> io::Result<Option<MatchReward>> {
         self.record_match_inner(match_id, result, Some(heroes), Some(stats), None)
     }
+    #[cfg(test)]
     pub fn record_daily_match(
         &mut self,
         match_id: &str,
@@ -1842,8 +1876,8 @@ impl ProfileStore {
                 return Ok(None);
             }
         }
-        if let Some(stats) = stats {
-            if stats.counters.keys().any(|key| {
+        if let Some(stats) = stats
+            && (stats.counters.keys().any(|key| {
                 !matches!(
                     key.as_str(),
                     "enemies" | "eng" | "mer" | "gun" | "sni" | "jug" | "eli" | "med" | "nin"
@@ -1851,10 +1885,9 @@ impl ProfileStore {
             }) || stats
                 .secrets
                 .iter()
-                .any(|id| !matches!(id.as_str(), "secret1" | "secret2" | "secret3"))
-            {
-                return Err(invalid("Unsupported original achievement event"));
-            }
+                .any(|id| !matches!(id.as_str(), "secret1" | "secret2" | "secret3")))
+        {
+            return Err(invalid("Unsupported original achievement event"));
         }
         if let Some(heroes) = heroes {
             let ids: BTreeSet<_> = heroes.iter().map(|h| h.hero_id).collect();
@@ -1868,10 +1901,10 @@ impl ProfileStore {
                 ));
             }
         }
-        if let Some(mission) = result.mission {
-            if !self.profile.mission_unlocked(mission) {
-                return Err(invalid("Mission is locked or out of range"));
-            }
+        if let Some(mission) = result.mission
+            && !self.profile.mission_unlocked(mission)
+        {
+            return Err(invalid("Mission is locked or out of range"));
         }
         let mut candidate = self.profile.clone();
         candidate.validate();
@@ -2173,21 +2206,59 @@ fn award_mission_items(profile: &mut Profile, mission: usize, previous: u8, diff
 }
 
 fn default_path() -> PathBuf {
-    std::env::var_os("LOCALAPPDATA")
-        .filter(|x| !x.is_empty())
-        .map(PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("XDG_DATA_HOME")
-                .filter(|x| !x.is_empty())
-                .map(PathBuf::from)
-        })
-        .or_else(|| {
-            std::env::var_os("USERPROFILE")
-                .or_else(|| std::env::var_os("HOME"))
-                .map(|x| PathBuf::from(x).join(".local/share"))
-        })
+    data_dir(std::env::consts::OS, |name| std::env::var_os(name))
         .unwrap_or_else(|| std::env::current_dir().unwrap_or_else(|_| PathBuf::from(".")))
         .join("SFH3-Rust/profile.json")
+}
+/// The per-user data folder each system expects: `%LOCALAPPDATA%`,
+/// `~/Library/Application Support`, or `$XDG_DATA_HOME` (`~/.local/share`).
+fn data_dir(os: &str, var: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<PathBuf> {
+    let folder = |name| var(name).filter(|x| !x.is_empty()).map(PathBuf::from);
+    match os {
+        "windows" => folder("LOCALAPPDATA")
+            .or_else(|| folder("USERPROFILE").map(|home| home.join(".local/share"))),
+        "macos" => folder("HOME").map(|home| home.join("Library/Application Support")),
+        // The XDG specification says to ignore a relative path.
+        _ => folder("XDG_DATA_HOME")
+            .filter(|path| path.has_root())
+            .or_else(|| folder("HOME").map(|home| home.join(".local/share"))),
+    }
+}
+#[cfg(test)]
+mod data_dir_tests {
+    use super::*;
+
+    #[test]
+    fn each_system_uses_its_own_data_folder() {
+        let at = |os: &str, vars: &[(&str, &str)]| {
+            data_dir(os, |name| {
+                let found = vars.iter().find(|(key, _)| *key == name);
+                found.map(|(_, value)| value.into())
+            })
+        };
+        let windows = [("LOCALAPPDATA", "C:/Local"), ("USERPROFILE", "C:/Me")];
+        assert_eq!(at("windows", &windows), Some("C:/Local".into()));
+        assert_eq!(
+            at("windows", &windows[1..]),
+            Some("C:/Me/.local/share".into())
+        );
+        let home = ("HOME", "/me");
+        assert_eq!(
+            at("macos", &[home, ("XDG_DATA_HOME", "/data")]),
+            Some("/me/Library/Application Support".into())
+        );
+        assert_eq!(
+            at("linux", &[home, ("XDG_DATA_HOME", "/data")]),
+            Some("/data".into())
+        );
+        for unusable in ["", "relative"] {
+            assert_eq!(
+                at("linux", &[home, ("XDG_DATA_HOME", unusable)]),
+                Some("/me/.local/share".into())
+            );
+        }
+        assert_eq!(at("linux", &[]), None);
+    }
 }
 fn valid_id(id: &str) -> bool {
     !id.is_empty()
@@ -2293,9 +2364,15 @@ mod tests {
     #[test]
     fn version_three_profiles_keep_names_levels_and_balance_when_opened() {
         let dir = TestDir::new("version-three-hud");
-        let bytes = include_bytes!("../../../artifacts/reference-fixtures/healthy.json");
-        fs::write(dir.file(), bytes).unwrap();
-        let original: Profile = serde_json::from_slice(bytes).unwrap();
+        let mut original = Profile {
+            credits: 4321,
+            ..Default::default()
+        };
+        original.heroes[0].name = "Renamed".into();
+        original.heroes[0].level = 17;
+        let mut document = serde_json::to_value(&original).unwrap();
+        document["version"] = serde_json::json!(3);
+        fs::write(dir.file(), serde_json::to_vec(&document).unwrap()).unwrap();
         let store = ProfileStore::load_at(dir.file());
         assert!(store.warning.is_none(), "{:?}", store.warning);
         assert_eq!(store.profile.version, SAVE_VERSION);
@@ -2469,6 +2546,31 @@ mod tests {
                 .to_string_lossy()
                 .contains("tmp-")
         }));
+    }
+    #[test]
+    fn every_unusable_save_is_explained_to_the_player() {
+        let dir = TestDir::new("problem");
+        let load = || ProfileStore::load_at(dir.file());
+        assert_eq!(load().problem, None);
+        assert!(load().problem_message().is_none());
+        fs::write(dir.file(), "{ broken").unwrap();
+        assert_eq!(load().problem, Some(SaveProblem::Damaged));
+        let good = serde_json::to_vec(&Profile::default()).unwrap();
+        let backup = dir.file().with_extension("json.bak");
+        fs::write(&backup, &good).unwrap();
+        assert_eq!(
+            load().problem,
+            Some(SaveProblem::Restored { missing: false })
+        );
+        fs::remove_file(dir.file()).unwrap();
+        assert_eq!(
+            load().problem,
+            Some(SaveProblem::Restored { missing: true })
+        );
+        fs::write(dir.file(), br#"{"version":999}"#).unwrap();
+        assert_eq!(load().problem, Some(SaveProblem::NewerVersion));
+        let (_, body) = load().problem_message().unwrap();
+        assert!(body.contains(&dir.file().parent().unwrap().display().to_string()));
     }
     #[test]
     fn missing_primary_does_not_overwrite_a_future_version_backup() {
@@ -3286,8 +3388,10 @@ mod tests {
         // Fixed seeds: Profile::default is time-seeded, and a run of empty
         // draws across a reshuffle used to end the row early only sometimes.
         for seed in 1..=500u64 {
-            let mut profile = Profile::default();
-            profile.rng_state = seed.wrapping_mul(0x9e37_79b9_7f4a_7c15);
+            let mut profile = Profile {
+                rng_state: seed.wrapping_mul(0x9e37_79b9_7f4a_7c15),
+                ..Default::default()
+            };
             profile.shop.clear();
             profile.attachment_shop.clear();
             profile.store_order.clear();

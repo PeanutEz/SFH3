@@ -128,12 +128,12 @@ pub(super) fn animate(
     ui.campaign_scroll = target - base;
     ui.campaign_motion.advance(target, time.elapsed_secs_f64());
     for hit in &mut ui.hits {
-        if let Action::Mission(index) = hit.action {
-            if let Some(node) = ui.campaign_art["nodes"].get(index) {
-                let x = 10.45 + node["x"].as_f64().unwrap_or(0.) as f32 - ui.campaign_motion.scroll;
-                let y = 102. + node["y"].as_f64().unwrap_or(0.) as f32;
-                hit.rect = mission_hit(x, y);
-            }
+        if let Action::Mission(index) = hit.action
+            && let Some(node) = ui.campaign_art["nodes"].get(index)
+        {
+            let x = 10.45 + node["x"].as_f64().unwrap_or(0.) as f32 - ui.campaign_motion.scroll;
+            let y = 102. + node["y"].as_f64().unwrap_or(0.) as f32;
+            hit.rect = mission_hit(x, y);
         }
     }
     let motion = ui.campaign_motion.clone();
@@ -571,24 +571,24 @@ fn route(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, m: &Fronte
         } else {
             3
         };
-        if challenge && unlocked {
-            if let Some(prev) = n["prerequisite"]
+        if challenge
+            && unlocked
+            && let Some(prev) = n["prerequisite"]
                 .as_u64()
                 .and_then(|j| nodes.get(j as usize))
-            {
-                line(
-                    ui,
-                    c,
-                    Vec2::new(x, y),
-                    Vec2::new(
-                        ox + prev["x"].as_f64().unwrap_or(0.) as f32,
-                        oy + prev["y"].as_f64().unwrap_or(0.) as f32,
-                    ),
-                    color(1., 0.6, 0.).with_alpha(0.4),
-                    6.,
-                    102.,
-                );
-            }
+        {
+            line(
+                ui,
+                c,
+                Vec2::new(x, y),
+                Vec2::new(
+                    ox + prev["x"].as_f64().unwrap_or(0.) as f32,
+                    oy + prev["y"].as_f64().unwrap_or(0.) as f32,
+                ),
+                color(1., 0.6, 0.).with_alpha(0.4),
+                6.,
+                102.,
+            );
         }
         art(
             ui,
@@ -603,10 +603,11 @@ fn route(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, m: &Fronte
             103.,
             alpha,
         );
-        if state == 2 && !challenge {
-            if let Some(ring) = art(ui, c, "mission_ring_1", x, y, 1., 102.9, alpha) {
-                c.entity(ring).insert(MissionPulse);
-            }
+        if state == 2
+            && !challenge
+            && let Some(ring) = art(ui, c, "mission_ring_1", x, y, 1., 102.9, alpha)
+        {
+            c.entity(ring).insert(MissionPulse);
         }
         let complete = p.campaign.get(index).map_or(0, |r| r.best_difficulty);
         if complete > 0 {
@@ -715,10 +716,9 @@ pub(super) fn draw(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, 
             value,
             [0., 0.],
             TEXT_Z,
-        ) {
-            if let Some(tint) = tint {
-                c.entity(entity).insert(TextColor(tint));
-            }
+        ) && let Some(tint) = tint
+        {
+            c.entity(entity).insert(TextColor(tint));
         }
     };
     if let Some(im) = ui.map_previews.get(m.map_id()) {

@@ -106,20 +106,18 @@ fn prepare_atlas(
     let was_ready = state.ready;
     let permitted = active(&game, &menu);
     let mut cards = Vec::new();
-    if permitted {
-        if let Some(actors) = &ui.menu_actors {
-            for (index, unit) in game
-                .world
-                .units
-                .iter()
-                .take(game.hero_ids.len().min(5))
-                .enumerate()
-            {
-                let selected = Some(index) == game.spectate
-                    || game.spectate.is_none() && index == game.world.controlled_unit;
-                if let Some(card) = actors.hud_card_pixels(&unit.hero, selected) {
-                    cards.push(card);
-                }
+    if permitted && let Some(actors) = &ui.menu_actors {
+        for (index, unit) in game
+            .world
+            .units
+            .iter()
+            .take(game.hero_ids.len().min(5))
+            .enumerate()
+        {
+            let selected = Some(index) == game.spectate
+                || game.spectate.is_none() && index == game.world.controlled_unit;
+            if let Some(card) = actors.hud_card_pixels(&unit.hero, selected) {
+                cards.push(card);
             }
         }
     }

@@ -124,11 +124,10 @@ pub(super) fn sidebar(
             if full { "Inventory Full" } else { "Unequip" },
             [-0.5, 489.],
             106.1,
-        ) {
-            if full {
-                c.entity(entity)
-                    .insert(TextColor(rgb(0xff9900).with_alpha(0.7)));
-            }
+        ) && full
+        {
+            c.entity(entity)
+                .insert(TextColor(rgb(0xff9900).with_alpha(0.7)));
         }
         if let (Some(image), Some((size, pivot))) =
             (ui.badges.get("gun13"), ui.badge_geometry.get("gun13"))

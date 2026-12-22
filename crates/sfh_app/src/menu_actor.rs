@@ -182,9 +182,11 @@ struct GunVariant {
     menu: Part,
     #[serde(default)]
     holster: Option<Part>,
+    #[cfg(test)]
     #[serde(default)]
     item_layers: Vec<ItemWeaponLayer>,
 }
+#[cfg(test)]
 #[derive(Deserialize)]
 struct ItemWeaponLayer {
     #[serde(default)]
@@ -377,15 +379,15 @@ impl MenuActors {
     }
     fn catalog(root: &std::path::Path) -> Catalog {
         let mut catalog: Catalog = read_json(root.join("derived/scripts/menu_actors.json"));
-        if let Ok(bytes) = std::fs::read(root.join("derived/scripts/gameplay_actors.json")) {
-            if let Ok(extra) = serde_json::from_slice::<Cosmetics>(&bytes) {
-                catalog.body_parts.extend(extra.body_parts);
-                catalog.heads.extend(extra.heads);
-                catalog.faces.extend(extra.faces);
-                catalog.hairs.extend(extra.hairs);
-                catalog.textures.extend(extra.textures);
-                catalog.holsters.extend(extra.holsters);
-            }
+        if let Ok(bytes) = std::fs::read(root.join("derived/scripts/gameplay_actors.json"))
+            && let Ok(extra) = serde_json::from_slice::<Cosmetics>(&bytes)
+        {
+            catalog.body_parts.extend(extra.body_parts);
+            catalog.heads.extend(extra.heads);
+            catalog.faces.extend(extra.faces);
+            catalog.hairs.extend(extra.hairs);
+            catalog.textures.extend(extra.textures);
+            catalog.holsters.extend(extra.holsters);
         }
         catalog
     }
@@ -431,30 +433,7 @@ impl MenuActors {
             transform,
         ))
     }
-    fn part(&self, commands: &mut Commands, part: &Part, m: [f32; 6], z: f32, tint: Option<&Tint>) {
-        if let Some((sprite, transform)) = self.sample(part, m, z, tint) {
-            commands.spawn((sprite, transform, OriginalUiArt));
-        }
-    }
-    /// ItemBox.cont.item's own single/dual-gun display list, including its
-    /// registration and transforms. This avoids shrinking wide guns to fit a
-    /// card or replacing dual weapons with one stretched copy.
-    pub(crate) fn draw_item_weapon(
-        &self,
-        commands: &mut Commands,
-        id: &str,
-        rarity: u8,
-        origin: [f32; 2],
-        z: f32,
-    ) -> bool {
-        let Some(layers) = self.item_weapon_samples(id, rarity, origin, z) else {
-            return false;
-        };
-        for (sprite, transform) in layers {
-            commands.spawn((sprite, transform, OriginalUiArt));
-        }
-        true
-    }
+    #[cfg(test)]
     pub(crate) fn item_weapon_samples(
         &self,
         id: &str,
@@ -1036,29 +1015,29 @@ impl MenuActors {
                 } else {
                     holster_slot
                 };
-                if node.name == holster_slot {
-                    if let (Some(nodes), Some(gun)) = (
+                if node.name == holster_slot
+                    && let (Some(nodes), Some(gun)) = (
                         self.catalog.holsters.get(&format!("{body}:{holster_slot}")),
                         self.guns
                             .get(&(secondary_id.into(), secondary.map_or(0, |item| item.rarity))),
-                    ) {
-                        for sub in nodes {
-                            let part = if sub.symbol == 1362 {
-                                gun.holster.as_ref().unwrap_or(&gun.menu)
+                    )
+                {
+                    for sub in nodes {
+                        let part = if sub.symbol == 1362 {
+                            gun.holster.as_ref().unwrap_or(&gun.menu)
+                        } else {
+                            &gun.menu
+                        };
+                        draw_part(
+                            part,
+                            compose(matrix, sub.matrix),
+                            z + if sub.draw_before_parent {
+                                -0.0001
                             } else {
-                                &gun.menu
-                            };
-                            draw_part(
-                                part,
-                                compose(matrix, sub.matrix),
-                                z + if sub.draw_before_parent {
-                                    -0.0001
-                                } else {
-                                    0.0001
-                                },
-                                node.color_transform.as_ref(),
-                            );
-                        }
+                                0.0001
+                            },
+                            node.color_transform.as_ref(),
+                        );
                     }
                 }
             }
