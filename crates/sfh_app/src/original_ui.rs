@@ -1029,6 +1029,7 @@ impl OriginalUi {
                 }),
                 anchor,
                 xy(x, rect[1] + rect[3] * 0.5, z),
+                ui_theme::FitWidth(rect[2]),
                 OriginalUiArt,
             ))
             .id()

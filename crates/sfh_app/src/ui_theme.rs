@@ -85,6 +85,30 @@ pub fn row(commands: &mut Commands, rect: [f32; 4], hovered: bool, selected: boo
     }
 }
 
+/// Widest a text may be drawn, in stage pixels. Longer text is narrowed.
+#[derive(Component)]
+pub struct FitWidth(pub f32);
+
+/// Horizontal scale that keeps a text of `width` inside `limit`.
+fn fit_scale(width: f32, limit: f32) -> f32 {
+    if limit > 0. && width > limit {
+        limit / width
+    } else {
+        1.
+    }
+}
+
+pub fn fit_text(mut texts: Query<(&FitWidth, &bevy::text::TextLayoutInfo, &mut Transform)>) {
+    for (limit, layout, mut transform) in &mut texts {
+        let scale = fit_scale(layout.size.x / layout.scale_factor.max(0.01), limit.0);
+        // Leaves every other text alone, so menu motion can still scale it.
+        if scale < 1. {
+            transform.scale.x = scale;
+            transform.scale.y = scale.max(0.8);
+        }
+    }
+}
+
 #[derive(Clone, Copy)]
 pub enum Align {
     Left,
@@ -329,7 +353,14 @@ pub fn wrap(text: &str, width: usize) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::wrap;
+    use super::{fit_scale, wrap};
+
+    #[test]
+    fn only_text_wider_than_its_field_is_narrowed() {
+        assert_eq!(fit_scale(80., 100.), 1.);
+        assert_eq!(fit_scale(200., 100.), 0.5);
+        assert_eq!(fit_scale(200., 0.), 1.);
+    }
 
     #[test]
     fn wrap_breaks_on_word_boundaries() {
