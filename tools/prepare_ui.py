@@ -185,7 +185,7 @@ def compose(a,b):
 
 
 SKIP = {'hover','tutorial','getitem','scrollbox','char','char0','char1','char2','char3','char4','mc_status','heroCont'}
-PROMOTIONAL_NAMES = {'_logo1','_logo2','_logo1b','_logo2b','logo1','logo2',
+PROMOTIONAL_NAMES = {'bt_app','_logo1','_logo2','_logo1b','_logo2b','logo1','logo2',
                      'bt_youtube','bt_facebook','bt_twitter','bt_akq','bt_akqhero','adknight'}
 class UIScene(p.Scene):
     def __init__(self, screen):
