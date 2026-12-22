@@ -983,14 +983,70 @@ pub(super) fn draw(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, 
             ui.hits.push(Hit { rect, action });
         }
     }
+    hint_band(ui, c, p, m);
     if !matches!(p.menu_tutorial("missions", m.mission), Some(2 | 4)) {
         ui.source_hit("bt_play", [518.56, 482.76, 262.33, 31.42], Action::Deploy);
     }
 }
 
+/// Strip under the map. It covers the advert for another game that is baked
+/// into the source plates, and gives the hint text a plain background.
+const HINT_BAND: [f32; 4] = [0., 505., 517., 66.];
+
+fn hint_band(ui: &OriginalUi, c: &mut Commands, p: &profile::Profile, m: &Frontend) {
+    theme::rect_sprite(c, HINT_BAND, palette::SURFACE, 109.);
+    let [x, y, w, _] = HINT_BAND;
+    theme::rect_sprite(c, [x, y, w, 1.], palette::BORDER, 109.01);
+    // The first missions show their own hint here.
+    if ui.page == "missions" && flow_ui::tutorial(ui, p, m).is_some() {
+        return;
+    }
+    let text = if ui.page == "custom" {
+        "Set up the match on the right, then select your squad."
+    } else {
+        "Pick a mission on the map, then select your squad."
+    };
+    theme::label(
+        c,
+        &ui.font_medium,
+        text,
+        [x, y + 4., w, 22.],
+        theme::size::BODY,
+        palette::MUTED,
+        Align::Center,
+        TEXT_Z,
+    );
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn menu_texts(page: &str, mission: usize) -> (Vec<String>, Vec<[f32; 4]>) {
+        use bevy::ecs::system::RunSystemOnce;
+        let (mut app, _) = crate::input_tests::fixture(Screen::Menu);
+        app.world_mut().resource_mut::<OriginalUi>().page = page.into();
+        let mut menu = app.world_mut().resource_mut::<Frontend>();
+        menu.campaign = page == "missions";
+        menu.mission = mission;
+        app.world_mut()
+            .run_system_once(super::super::render)
+            .unwrap();
+        let mut text = app.world_mut().query::<&Text2d>();
+        let texts = text.iter(app.world()).map(|t| t.0.clone()).collect();
+        let deploy = app.world().resource::<OriginalUi>().hits.iter();
+        let deploy = deploy.filter(|h| matches!(h.action, Action::Deploy));
+        (texts, deploy.map(|h| h.rect).collect())
+    }
+
+    #[test]
+    fn hint_band_covers_the_baked_advert() {
+        let (texts, _) = menu_texts("custom", 0);
+        assert!(texts.iter().any(|t| t.starts_with("Set up the match")));
+        // Advert pixels in the plates: x 9..250, y 511..563.
+        let [x, y, w, h] = HINT_BAND;
+        assert!(x <= 9. && y <= 511. && x + w >= 250. && y + h >= 563.);
+    }
 
     #[test]
     fn mission_panel_keeps_source_buttons_and_dynamic_field_typography() {
