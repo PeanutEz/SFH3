@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SFH3 Rust
+Exec=sfh3-rust
+Icon=sfh3-rust
+Categories=Game;ActionGame;
+Terminal=false
