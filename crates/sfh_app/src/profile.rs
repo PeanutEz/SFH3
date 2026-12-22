@@ -2206,21 +2206,59 @@ fn award_mission_items(profile: &mut Profile, mission: usize, previous: u8, diff
 }
 
 fn default_path() -> PathBuf {
-    std::env::var_os("LOCALAPPDATA")
-        .filter(|x| !x.is_empty())
-        .map(PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("XDG_DATA_HOME")
-                .filter(|x| !x.is_empty())
-                .map(PathBuf::from)
-        })
-        .or_else(|| {
-            std::env::var_os("USERPROFILE")
-                .or_else(|| std::env::var_os("HOME"))
-                .map(|x| PathBuf::from(x).join(".local/share"))
-        })
+    data_dir(std::env::consts::OS, |name| std::env::var_os(name))
         .unwrap_or_else(|| std::env::current_dir().unwrap_or_else(|_| PathBuf::from(".")))
         .join("SFH3-Rust/profile.json")
+}
+/// The per-user data folder each system expects: `%LOCALAPPDATA%`,
+/// `~/Library/Application Support`, or `$XDG_DATA_HOME` (`~/.local/share`).
+fn data_dir(os: &str, var: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<PathBuf> {
+    let folder = |name| var(name).filter(|x| !x.is_empty()).map(PathBuf::from);
+    match os {
+        "windows" => folder("LOCALAPPDATA")
+            .or_else(|| folder("USERPROFILE").map(|home| home.join(".local/share"))),
+        "macos" => folder("HOME").map(|home| home.join("Library/Application Support")),
+        // The XDG specification says to ignore a relative path.
+        _ => folder("XDG_DATA_HOME")
+            .filter(|path| path.has_root())
+            .or_else(|| folder("HOME").map(|home| home.join(".local/share"))),
+    }
+}
+#[cfg(test)]
+mod data_dir_tests {
+    use super::*;
+
+    #[test]
+    fn each_system_uses_its_own_data_folder() {
+        let at = |os: &str, vars: &[(&str, &str)]| {
+            data_dir(os, |name| {
+                let found = vars.iter().find(|(key, _)| *key == name);
+                found.map(|(_, value)| value.into())
+            })
+        };
+        let windows = [("LOCALAPPDATA", "C:/Local"), ("USERPROFILE", "C:/Me")];
+        assert_eq!(at("windows", &windows), Some("C:/Local".into()));
+        assert_eq!(
+            at("windows", &windows[1..]),
+            Some("C:/Me/.local/share".into())
+        );
+        let home = ("HOME", "/me");
+        assert_eq!(
+            at("macos", &[home, ("XDG_DATA_HOME", "/data")]),
+            Some("/me/Library/Application Support".into())
+        );
+        assert_eq!(
+            at("linux", &[home, ("XDG_DATA_HOME", "/data")]),
+            Some("/data".into())
+        );
+        for unusable in ["", "relative"] {
+            assert_eq!(
+                at("linux", &[home, ("XDG_DATA_HOME", unusable)]),
+                Some("/me/.local/share".into())
+            );
+        }
+        assert_eq!(at("linux", &[]), None);
+    }
 }
 fn valid_id(id: &str) -> bool {
     !id.is_empty()
