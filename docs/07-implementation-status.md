@@ -131,7 +131,7 @@ cinematic “chưa triển khai” ở các phần lịch sử đã được c�
 
 Campaign giữ sprite/đường đi/hitbox khi cuộn, easing theo hệ số 0.3 tại 30 Hz của Menu.as; có kéo bằng chuột, cuộn ngược trái, fog nguồn và shield bob 3 px. Qua các vùng hover không dựng lại toàn menu. Tutorial trong trận giữ entity khi nội dung không đổi. Feed khôi phục tối đa 13 dòng/90 tick, màu riêng người chơi/đồng đội/địch, súng gây chết, suicide, killstreak, CTF/DOM và One Man Army; text dùng font nguồn. Những thay đổi này có regression về hành vi và entity retention, chưa có benchmark FPS hoặc chứng nhận pixel parity với Flash.
 
-Converter đã hỗ trợ 49 morphshape SWF 46/84: path, màu, alpha, gradient transform và placement ratio 0…65535, giữ registration/bounds hai đầu. Đã tái sinh effects, UI và toàn bộ 13 map. Test raster kiểm tra cả 49 shape và 847 animation node; không có nhánh morph nguồn báo unsupported trong bộ này. Asset trên màn chưa được port vẫn chưa tự xuất hiện chỉ vì converter đã đọc được shape. LampSwing/cảnh động còn giữ pose tĩnh; level-up timeline, cutscene/credits, SlotMachine và squad-code đầy đủ vẫn cần runtime riêng.
+Converter đã hỗ trợ 49 morphshape SWF 46/84: path, màu, alpha, gradient transform và placement ratio 0…65535, giữ registration/bounds hai đầu. Đã tái sinh effects, UI và toàn bộ 13 map. Test raster kiểm tra cả 49 shape và 847 animation node; không có nhánh morph nguồn báo unsupported trong bộ này. Asset trên màn chưa được port vẫn chưa tự xuất hiện chỉ vì converter đã đọc được shape. LampSwing/cảnh động đã chạy từ 2026-12-22 (xem mục "Cảnh động" cuối file); level-up timeline, cutscene/credits, SlotMachine và squad-code đầy đủ vẫn cần runtime riêng.
 
 Kiểm tra cuối lượt: 128 app + 92 core = 220 Rust tests, 57 Python tests và 23.990 asset checks đạt; 18.595 file nguồn nguyên vẹn. Logs/ảnh của lượt này có tiền tố `artifacts/source-scan-`. Các số và bằng chứng ở phần lịch sử phía dưới thuộc những build trước.
 
@@ -554,3 +554,14 @@ Bản trước sập khi mở trên máy Windows 11, 16 GB RAM, RTX 3060 với `
 - Esc ở trang con lùi một cấp; ở trang chính về Title.
 - `prepare_ui.hover_art` giữ màu riêng của nút ở trạng thái rê chuột. Nhãn DISMISS đổi sang trắng, cố ý khác bản gốc để đọc được.
 - Chưa thử trên màn hình thật ở tỷ lệ 150%, macOS, Linux.
+
+## Cảnh động trên bản đồ, bàn tay hướng dẫn, vòng xoay — 2026-12-22
+
+`Arena.Init` (`Arena.as:650-656`) chỉ vẽ `imageMC` vào ảnh tĩnh; các con khác của symbol 3454 vẫn là clip sống. Trước đây bản Rust bỏ hết các clip này.
+
+- `tools/prepare_map_decor.py` xuất chúng cho cả 13 map vào `map_decor.json`; `crates/sfh_app/src/map_decor.rs` vẽ và chạy ở 30 fps, kể cả khi tạm dừng. Gồm: tia điện ở Factory và Junkyard, nước, thác, lửa, dung nham, đèn lắc, và đạo cụ đứng trước nhân vật.
+- Bàn tay trong hướng dẫn menu (symbol 2553) chạy đủ 30 khung.
+- Hộp thoại GetItem hiện vòng xoay (symbol 2390) trước khi có nút trả lời: mua 13 khung, chế tạo 14, tuyển 10, sa thải 21, mở khóa 13, bán 1/20/45/85 tùy món. Enter cũng phải chờ.
+- Đã xem bằng mắt cạnh ảnh `DefineSprite_3454_Arena` do FFDec xuất ở 8 map: Street, Factory, Caves, Canyon, Forest, cavesb, cqc, Frigate. Năm map còn lại (Construction, Junkyard, Temple, Volcano, Gorge) không có ảnh gốc để so.
+
+Giới hạn: clip dung nham lớn ở Volcano giữ một nửa số khung (15 hình/giây) để tiết kiệm bộ nhớ đồ họa. Lớp trong mờ phía trước được tính màu theo nền map, nên khi che nhân vật thì chỉ gần đúng. Trong lúc vòng xoay chạy, nút Cancel của bản Rust vẫn bấm được. Dòng `runtime_limitations` trong manifest của từng map vẫn ghi "first timeline pose" cho tới lần tái sinh map kế tiếp.
