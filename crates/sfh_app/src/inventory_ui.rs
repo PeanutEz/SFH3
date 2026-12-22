@@ -1442,12 +1442,13 @@ mod tests {
     #[test]
     fn store_cells_use_the_source_itembox_bg_frame_for_every_offer() {
         // ItemBox.as: InitGun bg rarity+1; InitPerk type+10; armorPerk + armorname frame 20.
-        let source = include_str!("../../../SFH3_datas/scripts/ItemBox.as");
+        let source = crate::original_script("ItemBox");
         for line in [
             "this.bg.gotoAndStop(gunInfo.rarity + 1);",
             "this.bg.gotoAndStop(20);",
             "this.bg.gotoAndStop(this.perkInfo.type + 10);",
         ] {
+            let Some(source) = &source else { break };
             assert!(source.contains(line), "{line}");
         }
         let variants: serde_json::Value = serde_json::from_str(include_str!(

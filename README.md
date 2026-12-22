@@ -66,6 +66,8 @@ python tools/validate_assets.py --report artifacts/asset-validation.json
 cargo run -p sfh_tools -- audit assets 9000 artifacts/map-mode-audit.json
 ```
 
+`SFH3_datas/` (game gốc) chỉ có trên máy phát triển, không có trong git. Dựng và chạy game không cần thư mục này. Thiếu nó thì các phép so với script gốc trong test Rust tự bỏ qua, còn converter, test Python và rasterizer không chạy được. Bảng số liệu nằm trong `crates/sfh_app/src/source_tables/`, tái sinh bằng `python tools/prepare_source_tables.py`.
+
 Mô phỏng bot đấu bot và phát lại một trận theo seed (luật ở [RULES.md](RULES.md), kết quả ở [TEST_REPORT.md](TEST_REPORT.md)):
 
 ```powershell
