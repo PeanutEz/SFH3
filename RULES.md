@@ -168,6 +168,12 @@ Mục tiêu đề nghị cho bước 3, đấu `tdm` 5v5 cùng đội hình, đ�
 | X-14 | A-09 | Cách bot tìm đường tới cờ là bản viết riêng của port | Đọc code, `docs/12`, và số liệu 8.3 | **Lớn** |
 | X-16 | C-01 | Bot chết khi streak còn đang chạy: bản gốc không xóa bộ đếm (chỉ người chơi gọi `endKillstreak`, `Unit.as:467-469`), nên chưa có streak mới tới khi đếm hết; port xóa khi hồi sinh. Phát hiện ở bước 4, sửa theo Q1–Q3 | Đọc code, test fail trước | Nhỏ |
 | X-17 | C-01 | Hết đạn súng streak: bản gốc luôn về súng chính (súng phụ nếu đang giữ cờ, `Guns.as` `checkReload` đặt `curGun = null`), port về súng cầm trước đó. Phát hiện ở bước 4, sửa theo Q1–Q3 | Đọc code, test fail trước | Nhỏ |
+| X-18 | One Man Army | Người giết Jug khi chính mình đã chết (hạ nhau cùng lúc): port vẫn hồi đầy máu cho xác. Bản gốc `heal(999)` bỏ qua lính đã chết (`Status.as:186-191`) | Đã chạy: 47/546 trận gặp trạng thái "chết mà còn máu" | Vừa |
+| X-19 | A-09 | Ô hành động của bot (nhảy, cúi) trong 13 map rộng 164 px; đúng ra 85,5 px. Bộ trích đặt hai khung chữ của symbol 3020 sai chỗ nên nhân đôi bề rộng (`tools/prepare_assets.py`) | Đọc SWF: khung chữ nằm trong x 0–62, hình vuông x −1–68 | **Lớn** |
+
+**Trạng thái (2026-12-22):** đã sửa X-01 đến X-19. X-14 viết lại theo `AI.as:101-325`; số đo trước và sau nằm trong `TEST_REPORT.md`.
+
+Đặc điểm của dữ liệu gốc, giữ nguyên theo Q2: trên map `street`, bốn ô nhảy từ tầng dưới lên (hai ô `e`, hai ô `d`) kết thúc ở y = 902,06–904,06, còn chân bot trên sàn ở khoảng y = 904,5–905. Bot vì vậy không bao giờ ở trong ô và không lên được từ tầng dưới; trận `ctf` ở đây luôn 0–0. Màn `street` của bản gốc chỉ dùng `tdm`, `gg`, `tgg`. **Chưa rõ** Flash thật có đúng như vậy không, vì không có bản Flash để đối chiếu.
 
 ### 8.2 Có trong port, không có trong bản gốc
 

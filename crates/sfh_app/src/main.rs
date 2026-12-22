@@ -73,6 +73,9 @@ struct SpawnDef {
 }
 #[derive(Deserialize)]
 struct ObjectiveDef {
+    /// The waypoint bots route to (NodeCtfFlag.id).
+    #[serde(default)]
+    id: String,
     x: f64,
     y: f64,
     #[serde(default)]
@@ -1038,6 +1041,9 @@ fn configure_world(
             .find(|f| f.team == 2)
             .unwrap_or(&map.ctf_flags[1]);
         flags = [Point::new(a.x, a.y), Point::new(b.x, b.y)];
+        if !a.id.is_empty() && !b.id.is_empty() {
+            world.set_flag_waypoints([a.id.clone(), b.id.clone()]);
+        }
     }
     world.set_objectives(
         flags,
