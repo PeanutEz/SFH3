@@ -1,4 +1,11 @@
-# Trạng thái triển khai — 2026-11-03
+# Trạng thái triển khai — 2026-12-22
+
+## File hỏng, thư mục lưu, clipboard và đóng gói
+
+Danh mục hỏng mở cửa sổ nêu tên file; map hỏng chỉ hiện thông báo. macOS lưu ở
+`~/Library/Application Support`. Copy/paste mã đội dùng chương trình có sẵn của
+macOS và Linux. Có script và workflow đóng gói ba hệ điều hành; mới chạy thử
+thư mục portable trên Windows. Chi tiết: [25 — Đóng gói](25-packaging.md).
 
 ## Dismiss/Back, Recruit, đoạn kết và giao diện offline
 

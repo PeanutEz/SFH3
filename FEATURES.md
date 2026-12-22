@@ -1,10 +1,10 @@
 # FEATURES — đối chiếu app gốc và bản Rust
 
-Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa F-01, giảm bộ nhớ (F-02), hỏi trước khi thoát, báo lỗi file lưu và báo thiếu tài nguyên; các dòng khác chưa sửa. Giao diện giữ như bản gốc theo quyết định của người dùng; không làm các đề xuất chỉnh giao diện trong `docs/24-ui-ux-review.md`.
+Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa F-01, giảm bộ nhớ (F-02), hỏi trước khi thoát, báo lỗi file lưu, báo thiếu hoặc hỏng tài nguyên, đường dẫn lưu, clipboard và script đóng gói; các dòng khác chưa sửa. Giao diện giữ như bản gốc theo quyết định của người dùng; không làm các đề xuất chỉnh giao diện trong `docs/24-ui-ux-review.md`.
 
 ## Cách đọc
 
-- **Đủ**: đã kiểm chứng bằng build và chạy thật. Hiện chưa dòng nào đạt.
+- **Đủ**: đã kiểm chứng bằng build và chạy thật.
 - **Một phần**: có trong bản Rust nhưng còn khoảng thiếu đã xác định.
 - **Thiếu**: app gốc có, bản Rust không có.
 - **Chưa rõ**: có code tương ứng (thường kèm test) nhưng chưa kiểm chứng được, hoặc chưa đủ chứng cứ về app gốc.
@@ -17,14 +17,14 @@ Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa F-01, giảm bộ nh
 |---|---|---|---|---|
 | F-01 Khởi động ổn định | Trước: sập trong khoảng 3 giây, `memory allocation of 8388608 bytes failed`. Sau khi thêm `asset_reader.rs` và bỏ bản sao RAM của ảnh giao diện: 9/9 lần chạy bản cuối không sập (một lần mở như người chơi, 20 giây), 410 test Rust đạt. Mới thử trên một máy (RTX 3060, 16 GB RAM); đỉnh bộ nhớ cam kết 6,7–7,5 GB nên máy ít RAM vẫn có thể sập, xem F-02 | Một phần | P0 | Trung bình |
 | F-02 Giảm bộ nhớ ảnh | Hoạt cảnh lớn và cắt cảnh nay nạp theo màn hình (`on_demand_art.rs`). Đo trên một máy: mức ổn định 5,3 xuống 4,3 GB, đỉnh 6,4–6,6 xuống 5,1–5,6 GB. Phần ảnh còn lại vẫn nạp lúc mở; chưa thử máy 8 GB RAM | Một phần | P0 | Khó |
-| F-03 Build, clippy, test trên máy này | rustc 1.100.1 và VS Build Tools 2022. Build, fmt, `clippy -D warnings` và 419 test Rust đạt. Hai luật `too_many_arguments`, `type_complexity` tắt trong `Cargo.toml` vì không hợp với Bevy. 19/24 file test Python còn lỗi vì thiếu thư viện hệ thống Cairo (`libcairo-2.dll`) | Một phần | P0 | Dễ |
-| F-04 CI và gói cho 3 hệ điều hành | Không có `.github/`; chỉ có `package.ps1` và `tools/portable_launcher.rs` cho Windows | Thiếu | P0 | Khó |
+| F-03 Build, clippy, test trên máy này | rustc 1.100.1 và VS Build Tools 2022. Build, fmt, `clippy -D warnings` và 423 test Rust đạt. Hai luật `too_many_arguments`, `type_complexity` tắt trong `Cargo.toml` vì không hợp với Bevy. 19/24 file test Python còn lỗi vì thiếu thư viện hệ thống Cairo (`libcairo-2.dll`) | Một phần | P0 | Dễ |
+| F-04 CI và gói cho 3 hệ điều hành | `.github/workflows/packages.yml` và `packaging/`. Mới dựng và chạy thử thư mục portable Windows trên máy phát triển; workflow chưa chạy lần nào, xem `docs/25-packaging.md` | Một phần | P0 | Khó |
 | F-05 Quyền phân phối tài nguyên gốc | Gói game chứa hình, âm thanh, font của SFH3; repo không có giấy phép | Chưa rõ | P0 | Chưa rõ |
-| F-06 Dung lượng gói | `assets/derived` 3,6 GB | Một phần | P1 | Trung bình |
-| F-07 Đường dẫn save theo từng OS | `profile.rs:2175`: Windows dùng LOCALAPPDATA, Linux dùng XDG; macOS rơi về `~/.local/share` thay vì `~/Library/Application Support` | Một phần | P1 | Dễ |
-| F-08 Clipboard trên macOS và Linux | `clipboard.rs:88-95` luôn trả lỗi ngoài Windows, nên copy/paste mã đội không dùng được | Thiếu | P1 | Trung bình |
-| F-09 Báo lỗi khi thiếu hoặc hỏng tài nguyên | Thiếu file: mở cửa sổ nêu tên file, thư mục và cách sửa (`startup_error.rs`, đã thử với thư mục rỗng). File có nhưng hỏng: `read_json`, `load_world` vẫn panic | Một phần | P1 | Trung bình |
-| F-10 Không chặn luồng giao diện | `load_world` (`main.rs:830`) đọc và giải nén mask đồng bộ; không thấy tác vụ nền nào trong `sfh_app` | Một phần | P1 | Trung bình |
+| F-06 Dung lượng gói | Game không đọc SVG; bỏ 3,1 GB SVG thì gói Windows giải nén còn 567 MB (`packaging/copy-assets.sh`, `package.ps1`) | Đủ | P1 | Trung bình |
+| F-07 Đường dẫn save theo từng OS | `profile.rs` `data_dir`: Windows `%LOCALAPPDATA%`, macOS `~/Library/Application Support`, Linux `$XDG_DATA_HOME` hoặc `~/.local/share`. Có test; chưa chạy trên macOS và Linux thật | Một phần | P1 | Dễ |
+| F-08 Clipboard trên macOS và Linux | `clipboard.rs` gọi `pbcopy`/`pbpaste`, `wl-clipboard`, `xclip` hoặc `xsel`; thiếu cả ba thì báo cần cài gì. Chưa chạy trên macOS và Linux thật | Một phần | P1 | Trung bình |
+| F-09 Báo lỗi khi thiếu hoặc hỏng tài nguyên | Thiếu file hoặc danh mục JSON hỏng: mở cửa sổ nêu tên file và cách sửa. Map hỏng khi vào trận: hiện thông báo, menu vẫn dùng được. Đã thử cả ba trong game thật trên Windows. Ảnh hoặc âm thanh lẻ bị hỏng chỉ ghi ra console | Một phần | P1 | Trung bình |
+| F-10 Không chặn luồng giao diện | Nạp map vẫn chạy trên luồng chính nhưng chỉ mất 5–26 ms cho 13 map (đo trên một máy, bản dev, file đã nằm trong cache), nên không tách luồng. Ổ đĩa chậm có thể lâu hơn | Một phần | P1 | Trung bình |
 
 ## 2. Mở game
 
