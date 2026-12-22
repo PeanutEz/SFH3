@@ -85,11 +85,108 @@ mod native {
 }
 #[cfg(windows)]
 pub use native::{read, write};
-#[cfg(not(windows))]
-pub fn read() -> io::Result<String> {
-    Err(io::Error::other("Clipboard is available on Windows"))
+/// macOS and Linux: the clipboard programs of the system. macOS always has
+/// them. A Linux desktop may need `wl-clipboard`, `xclip` or `xsel` installed.
+#[cfg(any(not(windows), test))]
+mod programs {
+    use super::*;
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+
+    type Program = &'static [&'static str];
+
+    pub fn readers(os: &str, wayland: bool) -> Vec<Program> {
+        if os == "macos" {
+            return vec![&["pbpaste"]];
+        }
+        let mut list: Vec<Program> = vec![
+            &["xclip", "-selection", "clipboard", "-o"],
+            &["xsel", "--clipboard", "--output"],
+        ];
+        if wayland {
+            list.insert(0, &["wl-paste", "--no-newline"]);
+        }
+        list
+    }
+    pub fn writers(os: &str, wayland: bool) -> Vec<Program> {
+        if os == "macos" {
+            return vec![&["pbcopy"]];
+        }
+        let mut list: Vec<Program> = vec![
+            &["xclip", "-selection", "clipboard"],
+            &["xsel", "--clipboard", "--input"],
+        ];
+        if wayland {
+            list.insert(0, &["wl-copy"]);
+        }
+        list
+    }
+    /// Runs the first installed program, feeding it `input`. Returns its output.
+    pub fn run(list: &[Program], input: Option<&str>) -> io::Result<String> {
+        for program in list {
+            let mut command = Command::new(program[0]);
+            command.args(&program[1..]).stderr(Stdio::null());
+            // The copy programs leave a background process that owns the text.
+            // A captured output would wait for that process to end.
+            if input.is_some() {
+                command.stdin(Stdio::piped()).stdout(Stdio::null());
+            } else {
+                command.stdin(Stdio::null()).stdout(Stdio::piped());
+            }
+            let mut child = match command.spawn() {
+                Ok(child) => child,
+                Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
+                Err(error) => return Err(error),
+            };
+            if let (Some(text), Some(mut stdin)) = (input, child.stdin.take()) {
+                stdin.write_all(text.as_bytes())?;
+            }
+            let output = child.wait_with_output()?;
+            if !output.status.success() {
+                return Err(io::Error::other("Clipboard has no text"));
+            }
+            return String::from_utf8(output.stdout)
+                .map_err(|_| io::Error::other("Clipboard text is invalid"));
+        }
+        Err(io::Error::other(
+            "Install wl-clipboard or xclip to copy and paste",
+        ))
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn wayland_tools_come_first_and_macos_uses_its_own() {
+            assert_eq!(readers("macos", false), [&["pbpaste"][..]]);
+            assert_eq!(writers("macos", false), [&["pbcopy"][..]]);
+            assert_eq!(readers("linux", true)[0][0], "wl-paste");
+            assert_eq!(writers("linux", true)[0][0], "wl-copy");
+            assert_eq!(readers("linux", false)[0][0], "xclip");
+            assert_eq!(writers("linux", false)[0][0], "xclip");
+        }
+
+        #[test]
+        fn missing_programs_say_what_to_install() {
+            let error = run(&[&["sfh3-no-such-program"]], Some("code")).unwrap_err();
+            assert!(error.to_string().contains("Install"));
+        }
+    }
 }
 #[cfg(not(windows))]
-pub fn write(_: &str) -> io::Result<()> {
-    Err(io::Error::other("Clipboard is available on Windows"))
+fn wayland() -> bool {
+    std::env::var_os("WAYLAND_DISPLAY").is_some_and(|name| !name.is_empty())
+}
+#[cfg(not(windows))]
+pub fn read() -> io::Result<String> {
+    programs::run(&programs::readers(std::env::consts::OS, wayland()), None)
+}
+#[cfg(not(windows))]
+pub fn write(text: &str) -> io::Result<()> {
+    programs::run(
+        &programs::writers(std::env::consts::OS, wayland()),
+        Some(text),
+    )
+    .map(drop)
 }
