@@ -331,6 +331,7 @@ impl GameplayActors {
 
     /// UnitMC.EnterFrame copies arm1hold's position into both weapon arms.
     /// Return source units relative to the feet, before camera translation.
+    #[cfg(test)]
     pub(super) fn weapon_shoulder_offset(
         &self,
         u: &sfh_core::Unit,
@@ -462,15 +463,16 @@ impl GameplayActors {
                 .unwrap_or("body")
         };
         for node in nodes {
-            if node.name == "rope" && node.visible != Some(false) {
-                if let Some(part) = c.textures.get(&node.symbol.to_string()) {
-                    result.push(Placement {
-                        part: part.clone(),
-                        matrix: compose(root, node.matrix),
-                        z: actor_depth(unit, 1) + node.depth as f32 * 0.0005,
-                        color: tint(node.color_transform.as_ref(), alpha),
-                    });
-                }
+            if node.name == "rope"
+                && node.visible != Some(false)
+                && let Some(part) = c.textures.get(&node.symbol.to_string())
+            {
+                result.push(Placement {
+                    part: part.clone(),
+                    matrix: compose(root, node.matrix),
+                    z: actor_depth(unit, 1) + node.depth as f32 * 0.0005,
+                    color: tint(node.color_transform.as_ref(), alpha),
+                });
             }
             if node.visible == Some(false)
                 || !matches!(
@@ -501,28 +503,28 @@ impl GameplayActors {
                 "legup2" => "backLeg",
                 name => name,
             };
-            if slot == holster_slot {
-                if let Some(children) = c.holsters.get(&format!("{body}:{slot}")) {
-                    for child in children {
-                        let Some(part) = c
-                            .holster_parts
-                            .get(&format!("{holstered}:{holster_rarity}:{}", child.symbol))
-                        else {
-                            continue;
-                        };
-                        result.push(Placement {
-                            part: part.clone(),
-                            matrix: compose(compose(root, node.matrix), child.matrix),
-                            z: actor_depth(unit, 1)
-                                + node.depth as f32 * 0.0005
-                                + if child.draw_before_parent {
-                                    -0.0001
-                                } else {
-                                    0.0001
-                                },
-                            color: tint(node.color_transform.as_ref(), alpha),
-                        });
-                    }
+            if slot == holster_slot
+                && let Some(children) = c.holsters.get(&format!("{body}:{slot}"))
+            {
+                for child in children {
+                    let Some(part) = c
+                        .holster_parts
+                        .get(&format!("{holstered}:{holster_rarity}:{}", child.symbol))
+                    else {
+                        continue;
+                    };
+                    result.push(Placement {
+                        part: part.clone(),
+                        matrix: compose(compose(root, node.matrix), child.matrix),
+                        z: actor_depth(unit, 1)
+                            + node.depth as f32 * 0.0005
+                            + if child.draw_before_parent {
+                                -0.0001
+                            } else {
+                                0.0001
+                            },
+                        color: tint(node.color_transform.as_ref(), alpha),
+                    });
                 }
             }
         }

@@ -168,7 +168,9 @@ pub fn decode(code: &str) -> io::Result<Vec<HeroConfig>> {
         .map(|g| g.id.clone())
         .collect();
     values[5..]
-        .chunks_exact(23)
+        .as_chunks::<23>()
+        .0
+        .iter()
         .enumerate()
         .map(|(i, v)| {
             let class = usize::try_from(v[0])

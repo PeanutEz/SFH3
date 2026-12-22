@@ -280,11 +280,6 @@ fn deploy_text_entities(
     entities.push(ui.typed_text(commands, value, rect, font, size, tint, align, 112.));
     entities
 }
-fn icon(ui: &OriginalUi, commands: &mut Commands, id: &str, rect: [f32; 4]) {
-    if let Some(image) = ui.perk_icons.get(id) {
-        ui.image(commands, image, rect, 111.);
-    }
-}
 fn hit(ui: &mut OriginalUi, rect: [f32; 4], action: Action) {
     ui.hits.push(Hit { rect, action });
 }
@@ -419,8 +414,6 @@ fn perk_rect(tier: usize, choice: usize) -> [f32; 4] {
         42.56,
     ]
 }
-/// Source ItemBox.idle2 and idle4 keep their background at alpha 51/256.
-const HERO_GUN_BG_ALPHA: f32 = 0.19921875;
 fn source_plate(ui: &OriginalUi, commands: &mut Commands, id: &str, _crop: [f32; 4], z: f32) {
     let (Some(image), Some(screen)) = (ui.images.get(id), ui.screens.get(id)) else {
         return;
@@ -436,28 +429,6 @@ fn source_plate(ui: &OriginalUi, commands: &mut Commands, id: &str, _crop: [f32;
         ],
         z,
     );
-}
-fn local_piece(
-    ui: &OriginalUi,
-    commands: &mut Commands,
-    id: &str,
-    origin: [f32; 2],
-    scale: f32,
-    z: f32,
-) {
-    if let (Some(image), Some(piece)) = (ui.images.get(id), ui.screens.get(id)) {
-        ui.image(
-            commands,
-            image,
-            [
-                origin[0] - piece.pivot[0] * scale,
-                origin[1] - piece.pivot[1] * scale,
-                piece.width * scale,
-                piece.height * scale,
-            ],
-            z,
-        );
-    }
 }
 fn stat_bar(ui: &OriginalUi, commands: &mut Commands, rect: [f32; 4], tint: Color, z: f32) {
     if let Some(image) = ui.images.get("panel_stat_bar") {

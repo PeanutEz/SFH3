@@ -2218,7 +2218,7 @@ impl World {
                         }
                     }
                 }
-                if self.tick % 90 == 0 {
+                if self.tick.is_multiple_of(90) {
                     if let Some(capturer) = point.captured_by {
                         self.units[capturer].score += 1;
                     }
@@ -2876,10 +2876,8 @@ impl World {
         if id.source().extra("isDual", 0.) > 0. {
             u.dual_fire = !u.dual_fire;
         }
-        if is_human && !u.hero.has("aim1") {
-            if u.recoil < gun.recoil * 1.7 {
-                u.recoil += 0.3;
-            }
+        if is_human && !u.hero.has("aim1") && u.recoil < gun.recoil * 1.7 {
+            u.recoil += 0.3;
         }
         self.events.push(Event::Shot {
             unit: index,
@@ -2906,6 +2904,8 @@ impl World {
         };
         self.trace_ray(index, id, gun, origin, angle, range, damage, false);
     }
+    // `id` names the weapon at every call site.
+    #[expect(clippy::only_used_in_recursion)]
     fn trace_ray(
         &mut self,
         index: usize,
@@ -4067,8 +4067,8 @@ mod tests {
                 world.units[0].ammo,
             )
         }
-        let a = run(std::iter::repeat(1. / 30.).take(30));
-        let b = run(std::iter::repeat(1. / 144.).take(144));
+        let a = run(std::iter::repeat_n(1. / 30., 30));
+        let b = run(std::iter::repeat_n(1. / 144., 144));
         assert_eq!(a, b);
         assert_eq!(a.0, 30);
     }

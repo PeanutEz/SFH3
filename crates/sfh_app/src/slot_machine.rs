@@ -127,6 +127,7 @@ impl SlotSpin {
             _ => 100,
         }
     }
+    #[cfg(test)]
     pub fn stopped_reels(&self, tick: u32) -> usize {
         [30, 35, 40]
             .into_iter()

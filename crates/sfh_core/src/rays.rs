@@ -192,7 +192,9 @@ impl World {
             }
             layers = gun
                 .params
-                .chunks_exact(3)
+                .as_chunks::<3>()
+                .0
+                .iter()
                 .map(|p| TracerLayer {
                     width: p[0],
                     color: p[1] as u32,
@@ -298,7 +300,7 @@ impl World {
                     Vec2::new(c1.x + random.x, c1.y + random.y),
                     Vec2::new(c2.x - random.x, c2.y - random.y),
                 ]);
-                for chunk in gun.params.chunks_exact(3) {
+                for chunk in gun.params.as_chunks::<3>().0 {
                     effect.paths.push(RayPath {
                         points: bend_points(effect.bend.unwrap()),
                         width: chunk[0],

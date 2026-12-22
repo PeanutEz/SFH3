@@ -296,8 +296,9 @@ struct Content {
     character: CharacterDef,
     map_image: Handle<Image>,
     body: Handle<Image>,
+    /// Held so the layout stays loaded.
+    #[allow(dead_code)]
     atlas: Handle<TextureAtlasLayout>,
-
     weapons: HashMap<String, WeaponArt>,
     pickups: HashMap<String, PickupVisual>,
     characters: HashMap<String, CharacterArt>,
@@ -1787,13 +1788,13 @@ fn collect_input(
                 &keys,
                 &mouse,
             );
-            if let Some(request) = original.cinematic_request.take() {
-                if let Some(player) = cinematic.as_mut() {
-                    if request == cinematics::CinematicCompletion::Ending {
-                        player.play_ending();
-                    } else {
-                        player.play_credits();
-                    }
+            if let Some(request) = original.cinematic_request.take()
+                && let Some(player) = cinematic.as_mut()
+            {
+                if request == cinematics::CinematicCompletion::Ending {
+                    player.play_ending();
+                } else {
+                    player.play_credits();
                 }
             }
             return;
@@ -1880,10 +1881,10 @@ fn collect_input(
                 if let Err(e) = save.0.set_selection(&map, &mode) {
                     menu.notice = format!("Save failed: {e}");
                 }
-                if menu.campaign {
-                    if let Err(e) = save.0.set_mission(menu.mission) {
-                        menu.notice = format!("Save failed: {e}");
-                    }
+                if menu.campaign
+                    && let Err(e) = save.0.set_mission(menu.mission)
+                {
+                    menu.notice = format!("Save failed: {e}");
                 }
             }
             for entity in &corpses {
@@ -2254,121 +2255,6 @@ fn apply_status_preview(game: &mut Match, fields: &[&str]) {
     }
 }
 
-#[cfg(test)]
-mod match_preview_tests {
-    use super::*;
-
-    #[test]
-    fn squad_preview_selects_source_readiness_and_global_respawn_without_advancing() {
-        let (mut app, path) = crate::input_tests::fixture(Screen::Game);
-        for state in ["alive", "dead", "spectate"] {
-            let mut game = app.world_mut().resource_mut::<Match>();
-            let value = format!("squad:{state}:red");
-            apply_match_preview(&mut game, &value);
-            assert_eq!(
-                game.world
-                    .units
-                    .iter()
-                    .map(|u| u.hero.status)
-                    .collect::<Vec<_>>(),
-                [100, 200, 300, 400]
-            );
-            assert_eq!(game.hero_ids.len(), 4);
-            assert_eq!(game.world.units[0].dead, state != "alive");
-            assert_eq!(game.spectate, (state == "spectate").then_some(2));
-            let tick = game.world.tick;
-            apply_match_preview(&mut game, &value);
-            assert_eq!(game.world.tick, tick);
-            assert_eq!(
-                game.world.units[0].respawn_ticks,
-                if state == "alive" { 0 } else { 75 }
-            );
-        }
-        drop(app);
-        crate::input_tests::cleanup(&path);
-    }
-
-    #[test]
-    fn status_preview_applies_real_team_boosts_and_stays_repeatable() {
-        let (mut app, path) = crate::input_tests::fixture(Screen::Game);
-        let before_profile =
-            serde_json::to_string(&app.world().resource::<SaveGame>().0.profile).unwrap();
-        {
-            let mut game = app.world_mut().resource_mut::<Match>();
-            for value in [
-                "status:critboost",
-                "status:rofboost",
-                "status:heal",
-                "status:armor",
-                "status:fire",
-                "status:acid",
-                "status:ice",
-                "status:zap",
-                "status:crap",
-                "status:rage",
-                "status:jug",
-                "status:inspire",
-                "status:mixed",
-                "mixed:zap",
-            ] {
-                apply_match_preview(&mut game, value);
-                assert_eq!(game.world.units.len(), 3);
-                assert!(!game.world.finished);
-                assert!(matches!(
-                    game.world.outcome,
-                    sfh_core::MatchOutcome::InProgress
-                ));
-                assert!(
-                    game.world
-                        .units
-                        .iter()
-                        .all(|u| !u.dead && u.spawn_ticks == 0 && u.status_visual.is_none())
-                );
-                let tick = game.world.tick;
-                let positions: Vec<_> = game.world.units.iter().map(|u| u.pos).collect();
-                let states: Vec<_> = game.world.units.iter().map(|u| u.status.clone()).collect();
-                apply_match_preview(&mut game, value);
-                assert_eq!(game.world.tick, tick);
-                assert_eq!(
-                    game.world.units.iter().map(|u| u.pos).collect::<Vec<_>>(),
-                    positions
-                );
-                assert_eq!(
-                    game.world
-                        .units
-                        .iter()
-                        .map(|u| u.status.clone())
-                        .collect::<Vec<_>>(),
-                    states
-                );
-                assert!(
-                    game.world
-                        .units
-                        .windows(2)
-                        .all(|u| u[0].team == u[1].team && u[0].animation == u[1].animation)
-                );
-            }
-            apply_match_preview(&mut game, "status:critboost");
-            assert!(game.world.units.iter().all(|u| u.status.crit_boost == 240));
-            apply_match_preview(&mut game, "status:rofboost");
-            assert!(game.world.units.iter().all(|u| u.status.aim_boost == 240));
-            apply_match_preview(&mut game, "status:mixed");
-            assert!(
-                game.world
-                    .units
-                    .iter()
-                    .all(|u| u.status.fire == 180 && u.status.regen_boost == 240 && u.armor > 0.)
-            );
-        }
-        assert_eq!(
-            serde_json::to_string(&app.world().resource::<SaveGame>().0.profile).unwrap(),
-            before_profile
-        );
-        drop(app);
-        crate::input_tests::cleanup(&path);
-    }
-}
-
 fn simulate(
     mut game: ResMut<Match>,
     options: Res<Options>,
@@ -2412,10 +2298,10 @@ fn simulate(
         game.world.step(input);
     }
     let script = &mut *game;
-    if let Some(stage) = script.developers_stage.as_mut() {
-        if let Some(speech) = mission_runtime::developers_step(&mut script.world, stage) {
-            script.speech = Some(speech);
-        }
+    if let Some(stage) = script.developers_stage.as_mut()
+        && let Some(speech) = mission_runtime::developers_step(&mut script.world, stage)
+    {
+        script.speech = Some(speech);
     }
     if let Some((kind, mut stage, _)) = game.tutorial {
         let frame = mission_runtime::tutorial_step(
@@ -2462,14 +2348,12 @@ fn simulate(
         }
         if let Event::Hit { unit, damage, .. } = event
             && game.screen == Screen::Game
+            && *unit == game.world.controlled_unit
+            && game.world.units[*unit].hero.class == ClassId::Juggernaut
         {
-            if *unit == game.world.controlled_unit
-                && game.world.units[*unit].hero.class == ClassId::Juggernaut
-            {
-                // Status.damage counts the original incoming amount before
-                // armor absorbs it, truncating each uint achievement argument.
-                *counters.entry("jug".into()).or_default() += *damage as u64;
-            }
+            // Status.damage counts the original incoming amount before
+            // armor absorbs it, truncating each uint achievement argument.
+            *counters.entry("jug".into()).or_default() += *damage as u64;
         }
         if let Event::Death {
             unit,
@@ -2547,30 +2431,27 @@ fn simulate(
             }
         }
         // NodeCtfFlag/NodeHoldpoint: only the human earns capture EXP.
-        if let Event::FlagCaptured { unit, .. } = event {
-            if game.screen == Screen::Game
-                && *unit < earned.len()
-                && *unit == game.world.controlled_unit
-            {
-                earned[*unit] += capture_exp(&game.world, *unit, 0.7);
-            }
+        if let Event::FlagCaptured { unit, .. } = event
+            && game.screen == Screen::Game
+            && *unit < earned.len()
+            && *unit == game.world.controlled_unit
+        {
+            earned[*unit] += capture_exp(&game.world, *unit, 0.7);
         }
-        if let Event::PointCaptured { point, .. } = event {
-            if let Some(unit) = game.world.holdpoints[*point].captured_by {
-                if game.screen == Screen::Game
-                    && unit < earned.len()
-                    && unit == game.world.controlled_unit
-                {
-                    earned[unit] += capture_exp(&game.world, unit, 0.4);
-                }
-            }
+        if let Event::PointCaptured { point, .. } = event
+            && let Some(unit) = game.world.holdpoints[*point].captured_by
+            && game.screen == Screen::Game
+            && unit < earned.len()
+            && unit == game.world.controlled_unit
+        {
+            earned[unit] += capture_exp(&game.world, unit, 0.4);
         }
-        if let Event::Skill { unit, .. } = event {
-            if *unit == game.world.controlled_unit {
-                let class = game.world.units[*unit].hero.class;
-                if matches!(class, ClassId::Gunslinger | ClassId::Medic) {
-                    *counters.entry(class.id().into()).or_default() += 1;
-                }
+        if let Event::Skill { unit, .. } = event
+            && *unit == game.world.controlled_unit
+        {
+            let class = game.world.units[*unit].hero.class;
+            if matches!(class, ClassId::Gunslinger | ClassId::Medic) {
+                *counters.entry(class.id().into()).or_default() += 1;
             }
         }
     }
@@ -2644,7 +2525,6 @@ fn simulate(
                 deaths: p.deaths,
                 mission: menu.campaign.then_some(menu.mission),
                 difficulty: (menu.difficulty + 1) as u8,
-                ..Default::default()
             };
             let heroes = game
                 .hero_ids
@@ -3911,5 +3791,120 @@ fn smoke_capture(
     }
     if game.frame >= capture_frame.unwrap_or(limit).saturating_add(45) {
         commands.write_message(AppExit::Success);
+    }
+}
+
+#[cfg(test)]
+mod match_preview_tests {
+    use super::*;
+
+    #[test]
+    fn squad_preview_selects_source_readiness_and_global_respawn_without_advancing() {
+        let (mut app, path) = crate::input_tests::fixture(Screen::Game);
+        for state in ["alive", "dead", "spectate"] {
+            let mut game = app.world_mut().resource_mut::<Match>();
+            let value = format!("squad:{state}:red");
+            apply_match_preview(&mut game, &value);
+            assert_eq!(
+                game.world
+                    .units
+                    .iter()
+                    .map(|u| u.hero.status)
+                    .collect::<Vec<_>>(),
+                [100, 200, 300, 400]
+            );
+            assert_eq!(game.hero_ids.len(), 4);
+            assert_eq!(game.world.units[0].dead, state != "alive");
+            assert_eq!(game.spectate, (state == "spectate").then_some(2));
+            let tick = game.world.tick;
+            apply_match_preview(&mut game, &value);
+            assert_eq!(game.world.tick, tick);
+            assert_eq!(
+                game.world.units[0].respawn_ticks,
+                if state == "alive" { 0 } else { 75 }
+            );
+        }
+        drop(app);
+        crate::input_tests::cleanup(&path);
+    }
+
+    #[test]
+    fn status_preview_applies_real_team_boosts_and_stays_repeatable() {
+        let (mut app, path) = crate::input_tests::fixture(Screen::Game);
+        let before_profile =
+            serde_json::to_string(&app.world().resource::<SaveGame>().0.profile).unwrap();
+        {
+            let mut game = app.world_mut().resource_mut::<Match>();
+            for value in [
+                "status:critboost",
+                "status:rofboost",
+                "status:heal",
+                "status:armor",
+                "status:fire",
+                "status:acid",
+                "status:ice",
+                "status:zap",
+                "status:crap",
+                "status:rage",
+                "status:jug",
+                "status:inspire",
+                "status:mixed",
+                "mixed:zap",
+            ] {
+                apply_match_preview(&mut game, value);
+                assert_eq!(game.world.units.len(), 3);
+                assert!(!game.world.finished);
+                assert!(matches!(
+                    game.world.outcome,
+                    sfh_core::MatchOutcome::InProgress
+                ));
+                assert!(
+                    game.world
+                        .units
+                        .iter()
+                        .all(|u| !u.dead && u.spawn_ticks == 0 && u.status_visual.is_none())
+                );
+                let tick = game.world.tick;
+                let positions: Vec<_> = game.world.units.iter().map(|u| u.pos).collect();
+                let states: Vec<_> = game.world.units.iter().map(|u| u.status.clone()).collect();
+                apply_match_preview(&mut game, value);
+                assert_eq!(game.world.tick, tick);
+                assert_eq!(
+                    game.world.units.iter().map(|u| u.pos).collect::<Vec<_>>(),
+                    positions
+                );
+                assert_eq!(
+                    game.world
+                        .units
+                        .iter()
+                        .map(|u| u.status.clone())
+                        .collect::<Vec<_>>(),
+                    states
+                );
+                assert!(
+                    game.world
+                        .units
+                        .windows(2)
+                        .all(|u| u[0].team == u[1].team && u[0].animation == u[1].animation)
+                );
+            }
+            apply_match_preview(&mut game, "status:critboost");
+            assert!(game.world.units.iter().all(|u| u.status.crit_boost == 240));
+            apply_match_preview(&mut game, "status:rofboost");
+            assert!(game.world.units.iter().all(|u| u.status.aim_boost == 240));
+            apply_match_preview(&mut game, "status:mixed");
+            assert!(
+                game.world
+                    .units
+                    .iter()
+                    .all(|u| u.status.fire == 180 && u.status.regen_boost == 240 && u.armor > 0.)
+            );
+        }
+        assert_eq!(
+            serde_json::to_string(&app.world().resource::<SaveGame>().0.profile).unwrap(),
+            before_profile
+        );
+        drop(app);
+        crate::input_tests::cleanup(&path);
     }
 }

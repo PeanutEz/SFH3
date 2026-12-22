@@ -217,7 +217,7 @@ impl World {
             // rather than sorting this fallback by distance like unit targets.
             self.turrets
                 .iter()
-                .filter(|turret| {
+                .rfind(|turret| {
                     if turret.health <= 0.
                         || turret.ticks == 0
                         || !self.enemies(index, turret.owner)
@@ -245,7 +245,6 @@ impl World {
                     }
                     true
                 })
-                .last()
                 .map(|turret| (turret.owner, turret.pos))
         } else {
             None
@@ -473,7 +472,7 @@ impl World {
                     self.units[index].nav = self
                         .waypoints
                         .iter()
-                        .position(|node| node.id == &action.action[1..]);
+                        .position(|node| node.id == action.action[1..]);
                     self.units[index].nav_ticks = 0;
                 }
                 "fx" if self.waypoints[node].id != "m" && self.waypoints[node].id != "l" => {
@@ -648,13 +647,14 @@ impl World {
             input.switch_weapon = self.units[index].weapon_slot != usize::from(use_secondary);
         }
         let direction = if input.left { -1. } else { 1. };
-        if objective.is_some() && self.units[index].grounded && !input.crouch {
-            if (destination.y < pos.y - 45.)
+        if objective.is_some()
+            && self.units[index].grounded
+            && !input.crouch
+            && ((destination.y < pos.y - 45.)
                 || (self.mask.solid(pos.x + direction * 30., pos.y - 20.)
-                    && !self.mask.solid(pos.x + direction * 30., pos.y - 85.))
-            {
-                input.jump = true
-            }
+                    && !self.mask.solid(pos.x + direction * 30., pos.y - 85.)))
+        {
+            input.jump = true
         }
         // For an upward final approach across a platform gap, jumping at the
         // far side of a wide action box can exhaust the arc before reaching

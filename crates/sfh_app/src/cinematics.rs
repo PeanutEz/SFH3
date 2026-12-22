@@ -614,10 +614,11 @@ fn audio(
     save: Res<SaveGame>,
     players: Query<Entity, With<CinematicMusic>>,
 ) {
-    if let Some(sound) = player.sound.take() {
-        if !game.muted && save.0.profile.settings.sound {
-            music::play_source_sound(&mut commands, &assets, sound);
-        }
+    if let Some(sound) = player.sound.take()
+        && !game.muted
+        && save.0.profile.settings.sound
+    {
+        music::play_source_sound(&mut commands, &assets, sound);
     }
     let Some(mut handles) = handles else { return };
     let next = player

@@ -150,9 +150,7 @@ pub fn spawn_source_sound(
     assets: &AssetServer,
     id: &str,
 ) -> Option<Entity> {
-    let Some(path) = source_sounds().get(id) else {
-        return None;
-    };
+    let path = source_sounds().get(id)?;
     Some(
         commands
             .spawn((
@@ -161,69 +159,6 @@ pub fn spawn_source_sound(
             ))
             .id(),
     )
-}
-
-#[cfg(test)]
-mod source_audio_tests {
-    use super::*;
-
-    #[test]
-    fn original_pickup_audio_only_plays_for_controlled_hero() {
-        let (app, _) = crate::input_tests::fixture(Screen::Game);
-        let world = &app.world().resource::<Match>().world;
-        for (kind, sound) in [
-            (PickupKind::Health, "S_Heal"),
-            (PickupKind::HealthBig, "S_Heal"),
-            (PickupKind::Armor, "S_Equip"),
-            (PickupKind::ArmorBig, "S_Equip"),
-            (PickupKind::Ammo, "S_Ammo"),
-            (PickupKind::AmmoBig, "S_Ammo"),
-        ] {
-            assert_eq!(
-                source_cue(
-                    &Event::Pickup {
-                        unit: world.controlled_unit,
-                        pickup: 0,
-                        kind
-                    },
-                    world
-                ),
-                Some((sound, None))
-            );
-            assert_eq!(
-                source_cue(
-                    &Event::Pickup {
-                        unit: world.controlled_unit + 1,
-                        pickup: 0,
-                        kind
-                    },
-                    world
-                ),
-                None
-            );
-            assert!(source_sounds().contains_key(sound));
-        }
-    }
-
-    #[test]
-    fn smoke_sound_uses_departure_and_unknown_skills_stay_silent() {
-        let (app, _) = crate::input_tests::fixture(Screen::Game);
-        let world = &app.world().resource::<Match>().world;
-        let origin = Point::new(123., 234.);
-        let event = |id: &str| Event::Skill {
-            unit: 0,
-            id: id.into(),
-            origin,
-        };
-        assert_eq!(
-            source_cue(&event("smoke"), world),
-            Some(("S_AcidHit", Some(origin)))
-        );
-        assert_eq!(source_cue(&event("unknown"), world), None);
-        for id in ["S_Radar", "S_Skill", "S_Powerup", "S_AcidHit"] {
-            assert!(source_sounds().contains_key(id));
-        }
-    }
 }
 pub fn update(
     mut commands: Commands,
@@ -348,6 +283,69 @@ pub fn fade(
             commands.entity(entity).despawn();
         } else if let Some(mut sink) = sink {
             sink.set_volume(Volume::Linear(level.0 * gain));
+        }
+    }
+}
+
+#[cfg(test)]
+mod source_audio_tests {
+    use super::*;
+
+    #[test]
+    fn original_pickup_audio_only_plays_for_controlled_hero() {
+        let (app, _) = crate::input_tests::fixture(Screen::Game);
+        let world = &app.world().resource::<Match>().world;
+        for (kind, sound) in [
+            (PickupKind::Health, "S_Heal"),
+            (PickupKind::HealthBig, "S_Heal"),
+            (PickupKind::Armor, "S_Equip"),
+            (PickupKind::ArmorBig, "S_Equip"),
+            (PickupKind::Ammo, "S_Ammo"),
+            (PickupKind::AmmoBig, "S_Ammo"),
+        ] {
+            assert_eq!(
+                source_cue(
+                    &Event::Pickup {
+                        unit: world.controlled_unit,
+                        pickup: 0,
+                        kind
+                    },
+                    world
+                ),
+                Some((sound, None))
+            );
+            assert_eq!(
+                source_cue(
+                    &Event::Pickup {
+                        unit: world.controlled_unit + 1,
+                        pickup: 0,
+                        kind
+                    },
+                    world
+                ),
+                None
+            );
+            assert!(source_sounds().contains_key(sound));
+        }
+    }
+
+    #[test]
+    fn smoke_sound_uses_departure_and_unknown_skills_stay_silent() {
+        let (app, _) = crate::input_tests::fixture(Screen::Game);
+        let world = &app.world().resource::<Match>().world;
+        let origin = Point::new(123., 234.);
+        let event = |id: &str| Event::Skill {
+            unit: 0,
+            id: id.into(),
+            origin,
+        };
+        assert_eq!(
+            source_cue(&event("smoke"), world),
+            Some(("S_AcidHit", Some(origin)))
+        );
+        assert_eq!(source_cue(&event("unknown"), world), None);
+        for id in ["S_Radar", "S_Skill", "S_Powerup", "S_AcidHit"] {
+            assert!(source_sounds().contains_key(id));
         }
     }
 }

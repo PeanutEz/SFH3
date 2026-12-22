@@ -7,10 +7,13 @@ use std::sync::OnceLock;
 pub struct AttachmentDefinition {
     pub id: String,
     pub name: String,
+    #[allow(dead_code)] // Source catalog data.
     pub description: String,
     pub armor: bool,
     /// Stats_Perks type 0..9; `Stats_Perks.setType` turns it into the card tag.
+    #[allow(dead_code)]
     pub kind: u8,
+    #[allow(dead_code)] // Source catalog data.
     pub value: f64,
     /// Stats_Perks.lvlCost controls price; attachments have no equip-level gate.
     pub level_cost: f64,
@@ -21,6 +24,7 @@ impl AttachmentDefinition {
     }
     /// Stats_Perks.setType: the tag the source prints on the item card. Without
     /// it every mod read as a generic "MOD"/"GEAR" and looked like a hero skill.
+    #[cfg(test)]
     pub fn type_name(&self) -> &'static str {
         match self.kind {
             0 => "UTILITY",
@@ -36,6 +40,7 @@ impl AttachmentDefinition {
         }
     }
     /// The source text colour for `type_name` (`setType` textColor).
+    #[cfg(test)]
     pub fn type_rgb(&self) -> u32 {
         match self.kind {
             0 => 0xffff00,
@@ -513,10 +518,10 @@ impl HeroRecord {
     }
     pub fn available_costumes(&self) -> Vec<u16> {
         let mut costumes = class_costumes(&self.class_id).to_vec();
-        if let Some(unique) = self.unique_costume {
-            if !costumes.contains(&unique) {
-                costumes.push(unique);
-            }
+        if let Some(unique) = self.unique_costume
+            && !costumes.contains(&unique)
+        {
+            costumes.push(unique);
         }
         costumes
     }
@@ -530,20 +535,6 @@ impl HeroRecord {
     }
     pub fn next_exp(&self) -> u64 {
         super::next_level_exp(self.level)
-    }
-    pub fn stat_multiplier(&self, captain: bool) -> f32 {
-        match self.status {
-            301.. => {
-                if captain {
-                    1.15
-                } else {
-                    1.0
-                }
-            }
-            201..=300 => 0.8,
-            101..=200 => 0.5,
-            _ => 0.01,
-        }
     }
     /// UnitInfo.hasUpgrade >= 0: a perk tier reached at level 5/10/15 is
     /// still unchosen (Menu.as:921,973-974).
@@ -945,12 +936,12 @@ pub fn source_hero_template(
         };
         let (id, rarity) = if let Some(fixed) = explicit {
             fixed
-        } else if !secondary && elemental.is_some() {
+        } else if let Some(elemental) = elemental.filter(|_| !secondary) {
             let pool = weapon_catalog()
                 .iter()
                 .filter(|w| w.weapon_type == 10)
                 .collect::<Vec<_>>();
-            (pool[elemental.unwrap()].id.clone(), 0)
+            (pool[elemental].id.clone(), 0)
         } else if random_equipment || expression.contains("getRandomWeapon") {
             let types = class_weapon_types(&hero.class_id, secondary);
             let kind = types[(random(&mut rng) * types.len() as f64) as usize];
@@ -996,19 +987,17 @@ pub fn source_hero_template(
             mods.push(None);
         }
     }
-    if section.contains("unitInfo.extra.skills =") {
-        if let Some(extra) = section
+    if section.contains("unitInfo.extra.skills =")
+        && let Some(extra) = section
             .split("unitInfo.extra.skills =")
             .nth(1)
             .and_then(|s| s.split(';').next())
             .and_then(|s| serde_json::from_str::<serde_json::Value>(s.trim()).ok())
-        {
-            if let Some(skills) = extra.as_object() {
-                for id in skills.keys() {
-                    if !hero.skills.contains(id) {
-                        hero.skills.push(id.clone());
-                    }
-                }
+        && let Some(skills) = extra.as_object()
+    {
+        for id in skills.keys() {
+            if !hero.skills.contains(id) {
+                hero.skills.push(id.clone());
             }
         }
     }
