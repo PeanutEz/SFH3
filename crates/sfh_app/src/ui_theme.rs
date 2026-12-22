@@ -14,6 +14,11 @@ pub mod palette {
     pub const BG_SOFT: Color = Color::srgba(0.21, 0.21, 0.21, 0.85);
     pub const BG_ROW: Color = Color::srgba(0.26, 0.26, 0.26, 0.92);
     pub const BG_ROW_HOVER: Color = Color::srgba(0.34, 0.33, 0.29, 0.95);
+    /// Dialogs and notices: opaque, so nothing behind mixes with the text.
+    pub const SURFACE: Color = Color::srgb(0.122, 0.137, 0.149);
+    pub const BUTTON: Color = Color::srgb(0.27, 0.29, 0.31);
+    /// Fill of a button that quits, deletes or dismisses; use white text.
+    pub const DANGER_BG: Color = Color::srgb(0.702, 0.149, 0.118);
     pub const BORDER: Color = Color::srgba(0.47, 0.47, 0.47, 1.0);
     pub const ACCENT: Color = Color::srgb(1.0, 0.8, 0.0);
     pub const ACCENT_DIM: Color = Color::srgba(1.0, 0.8, 0.0, 0.22);

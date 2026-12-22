@@ -1355,3 +1355,36 @@ fn resume_click_is_silent_and_held_button_never_fires() {
     drop(app);
     cleanup(&path);
 }
+
+#[test]
+fn escape_on_the_title_asks_before_quitting_and_starts_on_cancel() {
+    let exits = |app: &App| app.world().resource::<Messages<AppExit>>().len();
+    let open = |app: &App| {
+        app.world()
+            .resource::<original_ui::OriginalUi>()
+            .dialog
+            .is_some()
+    };
+    let (mut app, path) = fixture(Screen::Menu);
+    app.init_resource::<Messages<AppExit>>();
+    press(&mut app, KeyCode::Escape);
+    assert!(open(&app), "Escape on the title opens the question");
+    press(&mut app, KeyCode::Escape);
+    assert!(!open(&app), "a second Escape only closes it");
+    press(&mut app, KeyCode::Escape);
+    press(&mut app, KeyCode::Enter);
+    assert!(!open(&app), "Enter starts on Cancel");
+    assert_eq!(exits(&app), 0);
+    // Menu shortcuts stay blocked while the question is open.
+    press(&mut app, KeyCode::Escape);
+    press(&mut app, KeyCode::KeyH);
+    assert_eq!(
+        app.world().resource::<original_ui::OriginalUi>().page,
+        "title"
+    );
+    press(&mut app, KeyCode::ArrowRight);
+    press(&mut app, KeyCode::Enter);
+    assert_eq!(exits(&app), 1);
+    drop(app);
+    cleanup(&path);
+}
