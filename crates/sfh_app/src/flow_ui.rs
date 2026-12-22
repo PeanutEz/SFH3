@@ -89,10 +89,34 @@ pub(super) fn chrome(
     );
     c.entity(entity)
         .insert(progression_ui::AnimatedValue::MenuFunds);
+    // Options (Menu.as:2507 bt_back): the optionsTut plate bakes the back
+    // arrow (symbol 2584); the regular Options plate needs the same piece.
+    if let Some(i) = ui
+        .hits
+        .iter()
+        .position(|h| h.rect[1] > 565. && matches!(h.action, Action::Back))
+    {
+        let rect = ui
+            .screens
+            .get("optionsTut")
+            .and_then(|s| s.nodes.iter().find(|n| n.name == "bt_back"))
+            .map(|n| [n.x, n.y, n.width, n.height])
+            .unwrap_or([59.95, 573.85, 64.75, 28.05]);
+        ui.hits[i].rect = rect;
+        if let (Some(image), Some(piece)) = (
+            ui.images.get("options_back").cloned(),
+            ui.screens.get("options_back"),
+        ) {
+            // Piece origin (-0.45, 0) under bt_back's matrix (60.4, 573.85).
+            ui.image(
+                c,
+                &image,
+                [rect[0], rect[1], piece.width, piece.height],
+                z + 0.05,
+            );
+        }
+    }
 }
-
-/// Where Deploy and the pickers bake their BACK button (Menu.as bt_back).
-const BACK_RECT: [f32; 4] = [17.1, 3.6, 64.8, 28.1];
 
 fn picture(ui: &OriginalUi, c: &mut Commands, id: &str, z: f32) {
     if let Some(im) = ui.images.get(id) {
@@ -155,17 +179,8 @@ pub(super) fn options(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profil
             );
         }
     }
-    // The source puts BACK in the footer, over the medal, tips and credits
-    // icons. Use the top left corner like every other screen with a BACK.
-    if let (Some(image), Some(art)) = (
-        ui.images.get("options_back"),
-        ui.screens.get("options_back"),
-    ) {
-        let [x, y, ..] = BACK_RECT;
-        ui.image(c, image, [x, y, art.width, art.height], z + 0.1);
-    }
     ui.hits.push(Hit {
-        rect: BACK_RECT,
+        rect: [59.95, 573.85, 64.75, 28.05],
         action: Action::Back,
     });
     if ui.reset_pending {
@@ -272,19 +287,15 @@ fn getitem_button(ui: &OriginalUi, id: &str, name: &str, fallback: [f32; 4]) -> 
 }
 const GETITEM_LEFT: [f32; 4] = [285.6, 448.35, 108.2, 37.];
 const GETITEM_RIGHT: [f32; 4] = [396.65, 448.35, 108.2, 37.];
-/// Hint picture for this page. The first one says to click SELECT SQUAD, so it
-/// stays away while a locked mission is selected.
-pub(super) fn tutorial(ui: &OriginalUi, p: &profile::Profile, m: &Frontend) -> Option<u8> {
-    p.menu_tutorial(&ui.page, m.mission).filter(|frame| {
-        *frame != 1 || (m.campaign && m.daily.is_none() && p.mission_unlocked(m.mission))
-    })
-}
 pub(super) fn overlays(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, m: &Frontend) {
     if ui.page == "options" {
         return;
     }
     if !ui.recruiting && ui.reward_notice(p).is_none() {
-        if let Some(frame) = tutorial(ui, p, m) {
+        let tutorial = p
+            .menu_tutorial(&ui.page, m.mission)
+            .filter(|frame| *frame != 1 || (m.campaign && m.daily.is_none()));
+        if let Some(frame) = tutorial {
             if frame == 1 {
                 ui.plate_at(c, [0., 30., 800., 42.], Color::BLACK, 114.);
             }
@@ -669,38 +680,5 @@ mod notice_tests {
         assert_eq!(long.len(), 2);
         assert!(long[1].ends_with("..."));
         assert!(long.iter().all(|line| line.chars().count() <= 75));
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn options_back_button_overlaps_no_other_button() {
-        use bevy::ecs::system::RunSystemOnce;
-        let (mut app, _) = crate::input_tests::fixture(Screen::Menu);
-        app.world_mut().resource_mut::<OriginalUi>().page = "options".into();
-        app.world_mut()
-            .run_system_once(super::super::render)
-            .unwrap();
-        let ui = app.world().resource::<OriginalUi>();
-        let back: Vec<_> = ui
-            .hits
-            .iter()
-            .filter(|h| matches!(h.action, Action::Back))
-            .collect();
-        assert_eq!(back.len(), 1);
-        let [x, y, w, h] = back[0].rect;
-        for hit in &ui.hits {
-            let [a, b, c, d] = hit.rect;
-            assert!(
-                matches!(hit.action, Action::Back)
-                    || x + w <= a
-                    || a + c <= x
-                    || y + h <= b
-                    || b + d <= y
-            );
-        }
     }
 }

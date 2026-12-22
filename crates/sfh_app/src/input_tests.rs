@@ -1258,7 +1258,7 @@ fn source_options_reset_requires_explicit_confirmation_and_back_returns() {
     );
     press(&mut app, KeyCode::Enter);
     click_menu(&mut app, Vec2::new(36., 585.));
-    click_menu(&mut app, Vec2::new(49., 17.));
+    click_menu(&mut app, Vec2::new(85., 585.));
     assert_eq!(
         app.world().resource::<original_ui::OriginalUi>().page,
         "missions"

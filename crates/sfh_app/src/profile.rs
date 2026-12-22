@@ -526,23 +526,22 @@ impl Profile {
             .count()
     }
     pub fn mission_unlocked(&self, mission: usize) -> bool {
-        mission < MISSION_COUNT && self.mission_needed_for(mission).is_none()
-    }
-    /// The mission to complete before `mission` opens, if it is still locked.
-    pub fn mission_needed_for(&self, mission: usize) -> Option<usize> {
+        if mission >= MISSION_COUNT {
+            return false;
+        }
         // Challenges are optional branches; completing the preceding ordinary
         // mission unlocks both its challenge and the next ordinary mission.
-        (0..mission.min(MISSION_COUNT))
+        (0..mission)
             .rev()
             .find(|index| {
                 !metagame::mission_rewards()
                     .get(*index)
                     .is_some_and(|m| m.challenge)
             })
-            .filter(|previous| {
+            .is_none_or(|previous| {
                 self.campaign
-                    .get(*previous)
-                    .is_none_or(|m| m.best_difficulty == 0)
+                    .get(previous)
+                    .is_some_and(|m| m.best_difficulty > 0)
             })
     }
     fn validate(&mut self) {
