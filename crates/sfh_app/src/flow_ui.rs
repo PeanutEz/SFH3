@@ -272,15 +272,19 @@ fn getitem_button(ui: &OriginalUi, id: &str, name: &str, fallback: [f32; 4]) -> 
 }
 const GETITEM_LEFT: [f32; 4] = [285.6, 448.35, 108.2, 37.];
 const GETITEM_RIGHT: [f32; 4] = [396.65, 448.35, 108.2, 37.];
+/// Hint picture for this page. The first one says to click SELECT SQUAD, so it
+/// stays away while a locked mission is selected.
+pub(super) fn tutorial(ui: &OriginalUi, p: &profile::Profile, m: &Frontend) -> Option<u8> {
+    p.menu_tutorial(&ui.page, m.mission).filter(|frame| {
+        *frame != 1 || (m.campaign && m.daily.is_none() && p.mission_unlocked(m.mission))
+    })
+}
 pub(super) fn overlays(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, m: &Frontend) {
     if ui.page == "options" {
         return;
     }
     if !ui.recruiting && ui.reward_notice(p).is_none() {
-        let tutorial = p
-            .menu_tutorial(&ui.page, m.mission)
-            .filter(|frame| *frame != 1 || (m.campaign && m.daily.is_none()));
-        if let Some(frame) = tutorial {
+        if let Some(frame) = tutorial(ui, p, m) {
             if frame == 1 {
                 ui.plate_at(c, [0., 30., 800., 42.], Color::BLACK, 114.);
             }
@@ -665,5 +669,38 @@ mod notice_tests {
         assert_eq!(long.len(), 2);
         assert!(long[1].ends_with("..."));
         assert!(long.iter().all(|line| line.chars().count() <= 75));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn options_back_button_overlaps_no_other_button() {
+        use bevy::ecs::system::RunSystemOnce;
+        let (mut app, _) = crate::input_tests::fixture(Screen::Menu);
+        app.world_mut().resource_mut::<OriginalUi>().page = "options".into();
+        app.world_mut()
+            .run_system_once(super::super::render)
+            .unwrap();
+        let ui = app.world().resource::<OriginalUi>();
+        let back: Vec<_> = ui
+            .hits
+            .iter()
+            .filter(|h| matches!(h.action, Action::Back))
+            .collect();
+        assert_eq!(back.len(), 1);
+        let [x, y, w, h] = back[0].rect;
+        for hit in &ui.hits {
+            let [a, b, c, d] = hit.rect;
+            assert!(
+                matches!(hit.action, Action::Back)
+                    || x + w <= a
+                    || a + c <= x
+                    || y + h <= b
+                    || b + d <= y
+            );
+        }
     }
 }
