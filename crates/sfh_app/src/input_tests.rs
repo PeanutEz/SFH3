@@ -288,6 +288,15 @@ fn click_menu(app: &mut App, position: Vec2) {
     app.world_mut().run_system_once(collect_input).unwrap();
     skip_title_outro(app);
 }
+/// Draw the GetItem popup and let its spinner bring in the answer button.
+pub(crate) fn finish_prompt(app: &mut App) {
+    app.world_mut()
+        .run_system_once(original_ui::render)
+        .unwrap();
+    app.world_mut()
+        .resource_mut::<original_ui::OriginalUi>()
+        .finish_prompt();
+}
 pub(crate) fn cleanup(path: &std::path::Path) {
     for candidate in [
         path.to_path_buf(),
@@ -965,6 +974,7 @@ fn dismiss_keeps_the_roster_until_the_confirmation_action_is_clicked() {
             .is_some()
     );
     click_menu(&mut app, Vec2::new(740., 480.));
+    finish_prompt(&mut app);
     click_menu(&mut app, Vec2::new(335., 466.));
     assert!(
         app.world()
@@ -1034,6 +1044,7 @@ fn dismiss_confirmation_owns_keyboard_focus_and_blocks_background_actions() {
     click_menu(&mut app, Vec2::new(320., 355.));
     assert_eq!(app.world().resource::<SaveGame>().0.profile.heroes.len(), 2);
     click_menu(&mut app, Vec2::new(740., 480.));
+    finish_prompt(&mut app);
     // GetItem fire frame 171 uses the original bt_fire, y448.35..485.35.
     click_menu(&mut app, Vec2::new(335., 466.));
     assert_eq!(app.world().resource::<SaveGame>().0.profile.heroes.len(), 1);
@@ -1137,6 +1148,13 @@ fn source_recruit_modal_cancel_and_once_per_day_hire_persist() {
     app.world_mut()
         .resource_mut::<original_ui::OriginalUi>()
         .preview_flow("recruit");
+    // Nothing answers while the spinner turns (GetItem frames 138-147).
+    app.world_mut()
+        .run_system_once(original_ui::render)
+        .unwrap();
+    press(&mut app, KeyCode::Enter);
+    assert_eq!(app.world().resource::<SaveGame>().0.profile.heroes.len(), 1);
+    finish_prompt(&mut app);
     click_menu(&mut app, Vec2::new(335., 466.));
     assert_eq!(app.world().resource::<SaveGame>().0.profile.heroes.len(), 2);
     assert_eq!(

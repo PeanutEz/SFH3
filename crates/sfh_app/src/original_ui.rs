@@ -157,6 +157,12 @@ struct Perks {
 struct UiScreen {
     #[serde(default)]
     angles: Vec<f32>,
+    /// Matrices of the pointing hands on a Menu.tutorial frame.
+    #[serde(default)]
+    hands: Vec<[f32; 6]>,
+    /// Sideways travel of `tutorial_hand` on each of its timeline frames.
+    #[serde(default)]
+    slide: Vec<f32>,
     #[serde(default)]
     width: f32,
     #[serde(default)]
@@ -476,6 +482,8 @@ pub struct OriginalUi {
     pub dialog: Option<dialog::Open>,
     /// GetItem buy/sell/build prompt: (question, action on Yes).
     confirm: Option<(String, Action)>,
+    /// GetItem popup on screen: its answer button appears after the spinner.
+    prompt: Option<flow_ui::Prompt>,
     /// Menu.tempSt for heroesInv: 0 primary, 1 secondary, 2 weaponMod, 3 armorMod.
     equip_slot: Option<u8>,
     /// PostGame showedChar: the hero that last levelled up.
@@ -854,6 +862,7 @@ impl OriginalUi {
             quit_confirm: false,
             dialog: None,
             confirm: None,
+            prompt: None,
             equip_slot: None,
             sounds: Vec::new(),
             picker_compare: None,
@@ -1534,6 +1543,21 @@ pub fn input(
         }
     } else if ui.page == "options" && keys.just_pressed(KeyCode::Escape) {
         action = Some(Action::Back);
+    }
+    // The spinner of a GetItem popup: Enter cannot answer before the button is
+    // there, and an unlock popup has nothing else to press.
+    if ui.prompt_waiting()
+        && matches!(
+            action,
+            Some(
+                Action::Confirmed(_)
+                    | Action::Recruit
+                    | Action::RewardSellConfirm(true)
+                    | Action::DismissUnlock
+            )
+        )
+    {
+        action = None;
     }
     let Some(action) = action else {
         return;
@@ -2439,6 +2463,7 @@ pub fn render(
     motion: Option<Res<ui_motion::UiMotion>>,
 ) {
     ui.animation_tick = (time.elapsed_secs_f64() * 30.) as u32;
+    flow_ui::advance_prompt(&mut ui);
     menu_actor::animate(ui.animation_tick, &mut actors);
     mission_ui::animate(&mut commands, &mut ui, &menu, &game, &time);
     let hero_pointer = motion
@@ -2662,6 +2687,8 @@ pub fn render(
     }
     ui.signature = signature;
     ui.dirty = false;
+    let open_prompt = ui.prompt.take();
+    flow_ui::keep_prompt(&mut ui, open_prompt, &save.0.profile);
     for entity in &entities {
         commands.entity(entity).despawn();
     }
@@ -4296,6 +4323,8 @@ mod hud_tests {
             game.pointer_inside = true;
         }
         let render = app.world_mut().register_system(super::render);
+        app.world_mut().run_system(render).unwrap();
+        crate::input_tests::finish_prompt(&mut app);
         app.world_mut().run_system(render).unwrap();
         app.world_mut().run_system(render).unwrap();
         let over = {

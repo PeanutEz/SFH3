@@ -234,16 +234,83 @@ impl MenuActorAnimation {
     }
 }
 
+/// Poses of a pointing hand (symbol2553) placed by `matrix`: its clip slides
+/// the hand to and fro, mirrored placements slide the other way.
+fn hand_poses(matrix: [f32; 6], slide: &[f32], size: Vec2, z: f32) -> Vec<Transform> {
+    slide
+        .iter()
+        .map(|travel| {
+            let mut transform = xy(
+                matrix[4] + matrix[0] * (travel + size.x * 0.5),
+                matrix[5] + matrix[3] * size.y * 0.5,
+                z,
+            );
+            transform.scale = Vec3::new(matrix[0], matrix[3], 1.);
+            transform
+        })
+        .collect()
+}
+pub(super) fn draw_tutorial_hands(
+    commands: &mut Commands,
+    ui: &super::OriginalUi,
+    tutorial: &str,
+    z: f32,
+) {
+    let (Some(image), Some(hand), Some(screen)) = (
+        ui.images.get("tutorial_hand"),
+        ui.screens.get("tutorial_hand"),
+        ui.screens.get(tutorial),
+    ) else {
+        return;
+    };
+    let size = Vec2::new(hand.width, hand.height);
+    for matrix in &screen.hands {
+        let sprite = Sprite {
+            image: image.clone(),
+            custom_size: Some(size),
+            ..default()
+        };
+        let frames: Vec<_> = hand_poses(*matrix, &hand.slide, size, z)
+            .into_iter()
+            .map(|transform| Some((sprite.clone(), transform)))
+            .collect();
+        let animation = MenuActorAnimation {
+            frames,
+            intro: 0,
+            start: 0,
+        };
+        let Some(Some((sprite, transform))) = animation
+            .frames
+            .get(animation.index(ui.animation_tick))
+            .cloned()
+        else {
+            continue;
+        };
+        commands.spawn((sprite, transform, animation, OriginalUiArt));
+    }
+}
+
 pub(super) fn draw_unlock_shine(
     commands: &mut Commands,
     image: &Handle<Image>,
     piece: &super::UiScreen,
     tick: u32,
 ) {
+    let center = xy(390.95, 243.4, 120.).translation;
+    draw_spinning(commands, image, piece, center, 0, tick);
+}
+/// A clip that turns `piece` about its pivot, on its first frame at `start`.
+pub(super) fn draw_spinning(
+    commands: &mut Commands,
+    image: &Handle<Image>,
+    piece: &super::UiScreen,
+    center: Vec3,
+    start: u32,
+    tick: u32,
+) {
     if piece.angles.is_empty() {
         return;
     }
-    let center = xy(390.95, 243.4, 120.).translation;
     let size = Vec2::new(piece.width, piece.height);
     let offset = Vec2::new(size.x * 0.5 - piece.pivot[0], piece.pivot[1] - size.y * 0.5);
     let sprite = Sprite {
@@ -251,7 +318,7 @@ pub(super) fn draw_unlock_shine(
         custom_size: Some(size),
         ..default()
     };
-    let frames: Vec<_> = piece
+    let mut frames: Vec<_> = piece
         .angles
         .iter()
         .map(|angle| {
@@ -263,10 +330,10 @@ pub(super) fn draw_unlock_shine(
             ))
         })
         .collect();
-    let (sprite, transform) = frames[tick as usize % frames.len()]
-        .as_ref()
-        .unwrap()
-        .clone();
+    // The animation shows frame `tick % len`.
+    let count = frames.len();
+    frames.rotate_right(start as usize % count);
+    let (sprite, transform) = frames[tick as usize % count].as_ref().unwrap().clone();
     commands.spawn((
         sprite,
         transform,
@@ -1074,6 +1141,34 @@ impl MenuActors {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn tutorial_hand_points_ten_units_to_and_fro_and_mirrors() {
+        let catalog: serde_json::Value =
+            serde_json::from_str(include_str!("../../../assets/derived/scripts/ui.json")).unwrap();
+        let screen = |id: &str| -> super::super::UiScreen {
+            let found = catalog["screens"].as_array().unwrap();
+            let found = found.iter().find(|s| s["id"] == id).unwrap();
+            serde_json::from_value(found.clone()).unwrap()
+        };
+        let hand = screen("tutorial_hand");
+        let size = Vec2::new(hand.width, hand.height);
+        let counts: Vec<_> = (1..=6)
+            .map(|frame| screen(&format!("menu_tutorial_{frame}")).hands.len())
+            .collect();
+        assert_eq!(counts, [1, 1, 1, 1, 1, 2]);
+        // Frame 2 sits right of the HEROES tab and is mirrored.
+        let place = screen("menu_tutorial_2").hands[0];
+        let poses = hand_poses(place, &hand.slide, size, 0.);
+        assert_eq!(poses.len(), 30);
+        assert_eq!(poses[0].scale.x, -1.);
+        let travel = |i: usize| poses[i].translation.x - poses[0].translation.x;
+        assert!((travel(14) - 10.05).abs() < 0.01, "{}", travel(14));
+        assert!(
+            poses
+                .iter()
+                .all(|p| p.translation.y == poses[0].translation.y)
+        );
+    }
     #[test]
     fn hire_intro_plays_once_from_its_start_then_loops_the_idle_pose() {
         let animation = MenuActorAnimation {

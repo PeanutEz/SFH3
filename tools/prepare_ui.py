@@ -479,6 +479,9 @@ def campaign_art():
     return pieces,{'source_symbol':2596,'origin':[10.45,102.0],'size_width':b[1]-b[0],'nodes':nodes,'missions':[{'x':c['matrix'][4],'y':c['matrix'][5]} for c in missions],'images':images,'scroll_rule':'Selected x = clamp(275 - node.x, -size_width + 800, 1). Container y=102. Source mouse drag clamps against contbox.','state_rules':{'available':1,'selected':2,'locked':3,'shield_frame':'completion+1','shield_scale':0.3,'shield_offset':[-0.15,-7],'fog_offset':40,'challenge_line_color':'#ff9900'},'spline_note':'Menu.as supplies these48 mission controls to external SplineMethod.drawSpline at resolution10. Its implementation is not present in the source export.'}
 
 
+TUTORIAL_HAND=2553
+
+
 class OverlayScene(UIScene):
     def children(self,sid,frame):
         children=super().children(sid,frame)
@@ -491,6 +494,10 @@ class OverlayScene(UIScene):
             # those additions only so the active HUD remains live underneath.
             idle_depths={c['depth'] for c in p.frames(sid)[0][0]}
             children=[c for c in children if c['depth'] not in idle_depths]
+        if sid==2561:
+            # The pointing hands play their own timeline; the runtime draws them.
+            for child in children:
+                if child['symbol']==TUTORIAL_HAND:child['_skip']=True
         if sid==3731:
             for child in children:
                 if child.get('name') in ('icon_class','icon_status'):child['_skip']=True
@@ -737,6 +744,41 @@ def unlock_shine_art(placement):
             'angles':angles,'nodes':[]}
 
 
+def overlay_plate(name,sid,frame):
+    scene=OverlayScene(name);filename='ui_'+name+'.png'
+    plate_raster(scene.render(sid,frame),filename)
+    record={'id':name,'image':asset_ref(filename),**PLATE_META,'source_symbol':sid,'source_frame':frame,'nodes':scene.nodes(sid,frame)}
+    if sid==2561:
+        record['hands']=[c['matrix'] for c in p.frames(sid)[0][frame-1] if c['symbol']==TUTORIAL_HAND]
+    return record
+
+
+def getitem_spinner_art():
+    """GetItem's waiting wheel (2390 turning shape 2389) at its placed size."""
+    sid=2390;scale=next(c for c in p.frames(2408)[0][5] if c['symbol']==sid)['matrix'][0];density=3
+    box=[v*scale for v in p.bounds(2389,1)];width=math.ceil(box[1]-box[0]);height=math.ceil(box[3]-box[2]);filename='ui_getitem_spinner.png'
+    root=p.element('svg',width=width*density,height=height*density,viewBox=f'{box[0]} {box[2]} {width} {height}')
+    wrapper=p.element('g',transform=f'scale({scale})');wrapper.append(UIScene('extract').render(sid,1));root.append(wrapper)
+    p.raster(p.ET.tostring(root),asset_path(filename))
+    return {'id':'getitem_spinner','image':asset_ref(filename),'width':width,'height':height,'density':density,
+            'pixel_width':width*density,'pixel_height':height*density,'pivot':[-box[0],-box[2]],
+            'angles':[math.atan2(f[0]['matrix'][1],f[0]['matrix'][0]) for f in p.frames(sid)[0]],
+            'source_symbol':sid,'source_frame':1,'nodes':[]}
+
+
+def tutorial_hand_art():
+    """The hand of Menu.tutorial and how far it slides on each timeline frame."""
+    timeline=p.frames(TUTORIAL_HAND)[0];box=p.bounds(TUTORIAL_HAND,1);density=3
+    width=math.ceil(box[1]-box[0]);height=math.ceil(box[3]-box[2]);filename='ui_tutorial_hand.png'
+    root=p.element('svg',width=width*density,height=height*density,viewBox=f'{box[0]} {box[2]} {width} {height}')
+    root.append(UIScene('extract').render(TUTORIAL_HAND,1));p.raster(p.ET.tostring(root),asset_path(filename))
+    first=timeline[0][0]['matrix'][4]
+    return {'id':'tutorial_hand','image':asset_ref(filename),'width':width,'height':height,'density':density,
+            'pixel_width':width*density,'pixel_height':height*density,'pivot':[-box[0],-box[2]],
+            'slide':[round(frame[0]['matrix'][4]-first,2) for frame in timeline],
+            'source_symbol':TUTORIAL_HAND,'source_frame':1,'nodes':[]}
+
+
 def reference_art():
     """Source overlay states used by the welcome, recruit and tutorial flow."""
     pieces=[]
@@ -756,9 +798,7 @@ def reference_art():
         *[(f'hud_{label}',3715,p.named_frame(3715,label)) for label in ('tutmove','tutswitch','tutstreak','tutmember')],
         ('recruit_modal',2408,148),('recruit_modal_error',2408,149),('dismiss_modal',2408,171),('new_class_modal',2408,137),
     ]:
-        scene=OverlayScene(name);filename='ui_'+name+'.png'
-        plate_raster(scene.render(sid,frame),filename)
-        record={'id':name,'image':asset_ref(filename),**PLATE_META,'source_symbol':sid,'source_frame':frame,'nodes':scene.nodes(sid,frame)}
+        record=overlay_plate(name,sid,frame)
         if name=='new_class_modal':
             shine=next(c for c in p.frames(2408)[0][frame-1] if c.get('name')=='shine')
             pieces.append(unlock_shine_art(shine))
@@ -772,7 +812,8 @@ def reference_art():
                 desc=desc.replace("\\'","'")
                 record['class_text'][cls]={'name':title,'title':f'New Class: {title}!','description':f'{title}s can now be randomly recruited from the Heroes menu! {desc}'}
         pieces.append(record)
-    for name,sid,frame in [('tutorial_hand',2553,1),('options_back',2584,1),('options_confirm',2338,1)]:
+    pieces.extend((tutorial_hand_art(),getitem_spinner_art()))
+    for name,sid,frame in [('options_back',2584,1),('options_confirm',2338,1)]:
         piece=extracted_piece(sid,frame,[1,0,0,1,0,0],'ui_'+name+'.png')
         pieces.append({'id':name,**piece,'pivot':[-piece['x'],-piece['y']],'nodes':[]})
     for label in p.frames(3731)[1]:

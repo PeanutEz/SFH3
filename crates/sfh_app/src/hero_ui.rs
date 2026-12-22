@@ -763,9 +763,7 @@ pub(super) fn draw(
     if ui.dismiss_pending == Some(hero.id) {
         ui.hits.clear();
         hit(ui, [0., 0., 800., 600.], Action::CancelDismiss);
-        if let Some(image) = ui.images.get("dismiss_modal") {
-            ui.image(commands, image, [0., 0., 800., 600.], 119.5);
-        }
+        flow_ui::prompt_plate(ui, commands, "dismiss_modal");
         ui.source_field(
             commands,
             "dismiss_modal",
@@ -797,6 +795,9 @@ pub(super) fn draw(
                 Action::CancelDismiss,
             ),
         ] {
+            if name == "bt_fire" && ui.prompt_waiting() {
+                continue;
+            }
             let rect = ui
                 .screens
                 .get("dismiss_modal")
