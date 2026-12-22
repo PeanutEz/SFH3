@@ -987,6 +987,51 @@ pub(super) fn draw(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, 
     if !matches!(p.menu_tutorial("missions", m.mission), Some(2 | 4)) {
         ui.source_hit("bt_play", [518.56, 482.76, 262.33, 31.42], Action::Deploy);
     }
+    if m.campaign
+        && let Some(needed) = p.mission_needed_for(m.mission)
+    {
+        locked_button(ui, c, m, needed);
+    }
+}
+
+/// Grey cover for the baked SELECT SQUAD button, with the reason below it.
+/// The click still reaches `Action::Deploy`, which explains the lock.
+fn locked_button(ui: &mut OriginalUi, c: &mut Commands, m: &Frontend, needed: usize) {
+    let rect = ui.rect("bt_play", [518.56, 482.76, 262.33, 31.42]);
+    let [x, y, w, h] = rect;
+    theme::rect_sprite(c, rect, palette::BUTTON, 109.1);
+    theme::label(
+        c,
+        &ui.font_black,
+        "LOCKED",
+        rect,
+        20.,
+        palette::MUTED,
+        Align::Center,
+        TEXT_Z,
+    );
+    let reason = [x, y + h, w, 22.];
+    theme::rect_sprite(c, reason, palette::SURFACE, 109.1);
+    let name = m
+        .missions
+        .get(needed)
+        .map_or_else(|| "the previous mission".into(), |v| v.name.clone());
+    theme::label(
+        c,
+        &ui.font_medium,
+        format!("Complete {name} first"),
+        reason,
+        theme::size::BODY,
+        palette::TEXT,
+        Align::Center,
+        TEXT_Z,
+    );
+    // Inset, so the green hover art of the source button does not show.
+    for hit in &mut ui.hits {
+        if matches!(hit.action, Action::Deploy) {
+            hit.rect = [x + 2., y + 2., w - 4., h - 4.];
+        }
+    }
 }
 
 /// Strip under the map. It covers the advert for another game that is baked
@@ -1037,6 +1082,19 @@ mod tests {
         let deploy = app.world().resource::<OriginalUi>().hits.iter();
         let deploy = deploy.filter(|h| matches!(h.action, Action::Deploy));
         (texts, deploy.map(|h| h.rect).collect())
+    }
+
+    #[test]
+    fn locked_mission_names_what_to_complete_and_stays_clickable() {
+        let (texts, deploy) = menu_texts("missions", 1);
+        assert!(texts.iter().any(|t| t == "LOCKED"));
+        assert!(texts.iter().any(|t| t == "Complete Mission 1 first"));
+        assert_eq!(deploy.len(), 1);
+        let (texts, _) = menu_texts("missions", 0);
+        assert!(!texts.iter().any(|t| t == "LOCKED"));
+        // A custom game is never locked by campaign progress.
+        let (texts, _) = menu_texts("custom", 5);
+        assert!(!texts.iter().any(|t| t == "LOCKED"));
     }
 
     #[test]
