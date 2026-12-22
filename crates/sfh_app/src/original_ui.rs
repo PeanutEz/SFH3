@@ -2,6 +2,8 @@
 use super::*;
 use crate::asset_reader::display_texture;
 use serde::Deserialize;
+#[path = "dialog_ui.rs"]
+pub mod dialog;
 #[path = "flow_ui.rs"]
 mod flow_ui;
 #[path = "gameplay_ui.rs"]
@@ -492,6 +494,7 @@ pub struct OriginalUi {
     reward_open: bool,
     /// Hud.as:464-487 Quit -> Confirm/Cancel.
     quit_confirm: bool,
+    pub dialog: Option<dialog::Open>,
     /// GetItem buy/sell/build prompt: (question, action on Yes).
     confirm: Option<(String, Action)>,
     /// Menu.tempSt for heroesInv: 0 primary, 1 secondary, 2 weaponMod, 3 armorMod.
@@ -880,6 +883,7 @@ impl OriginalUi {
             reward_sell_confirm: false,
             reward_open: false,
             quit_confirm: false,
+            dialog: None,
             confirm: None,
             equip_slot: None,
             sounds: Vec::new(),
@@ -2305,7 +2309,7 @@ pub fn input(
             store.set_muted(game.muted)
         }
         Action::Exit => {
-            commands.write_message(AppExit::Success);
+            ui.dialog = Some(dialog::Open::new(dialog::Dialog::Quit));
             Ok(())
         }
     };
@@ -2925,6 +2929,7 @@ pub fn render(
     }
     if page == "title" {
         title_ui::draw(&mut ui, &mut commands);
+        dialog::draw(&mut ui, &mut commands);
         return;
     }
     for (name, destination) in [
@@ -3016,6 +3021,7 @@ pub fn render(
         );
     }
     flow_ui::overlays(&mut ui, &mut commands, &save.0.profile, &menu);
+    dialog::draw(&mut ui, &mut commands);
 }
 
 fn attachment_name(item: &profile::AttachmentItem) -> String {

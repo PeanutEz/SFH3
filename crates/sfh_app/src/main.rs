@@ -1680,6 +1680,14 @@ fn collect_input(
         }
     }
     if game.screen == Screen::Menu
+        && loading
+            .as_ref()
+            .is_none_or(|l| l.state == original_ui::title_ui::LoadState::Done)
+        && original_ui::dialog::input(&mut original, &game, &keys, &mouse, &mut commands)
+    {
+        return;
+    }
+    if game.screen == Screen::Menu
         && original_ui::rename_input(
             &mut original,
             &mut menu,
