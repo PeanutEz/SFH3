@@ -383,17 +383,19 @@ impl RewardArt {
             Self::Features => "mission_item_features".into(),
             Self::NewClass(id) => format!("mission_item_class2_{id}"),
             Self::UniqueHero(id) => format!("mission_item_class3_{id}"),
-            Self::Blueprint(weapon) => format!(
-                "mission_item_blueprint_{}",
-                weapon
-                    .chars()
-                    .filter(char::is_ascii_alphanumeric)
-                    .flat_map(char::to_lowercase)
-                    .collect::<String>()
-            ),
+            Self::Blueprint(weapon) => blueprint_art(weapon),
             Self::Text(_) => return None,
         })
     }
+}
+/// Id of a weapon's blueprint picture, named as tools/prepare_ui.py writes it.
+pub(super) fn blueprint_art(weapon: &str) -> String {
+    let name: String = weapon
+        .chars()
+        .filter(char::is_ascii_alphanumeric)
+        .flat_map(char::to_lowercase)
+        .collect();
+    format!("mission_item_blueprint_{name}")
 }
 /// A source badge (class, mode, ...) scaled to fit and centred in `r`.
 fn badge(ui: &OriginalUi, c: &mut Commands, id: &str, r: [f32; 4], z: f32) {
@@ -760,9 +762,9 @@ pub(super) fn draw(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, 
                 c,
                 "txt_codedesc",
                 if invalid {
-                    "ERROR: This squad code is invalid.\nMake sure it was copied correctly and not modified.".into()
+                    "ERROR: This squad code is invalid.\nMake sure it was copied correctly\nand not modified.".into()
                 } else {
-                    "Copy and paste a friend's squad code below to play against their team. Find your code on the Select Squad screen.".into()
+                    inventory_ui::wrap("Copy and paste a friend's squad code below to play against their team. Find your code on the Select Squad screen.", 38).join("\n")
                 },
                 Some(if invalid {
                     color(1., 0.2, 0.2)
@@ -906,6 +908,9 @@ pub(super) fn draw(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, 
             piece(ui, c, &id, at, 1., TEXT_Z);
         }
         if let Some(daily) = &m.daily {
+            // Menu.as:771: a daily mission hides the difficulty arrows, which
+            // are baked into this plate over a black strip.
+            ui.plate_at(c, [600., 449., 178., 26.], Color::BLACK, 109.);
             let completed = p.daily_completed(&daily.date);
             field(
                 c,

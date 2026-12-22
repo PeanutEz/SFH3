@@ -1357,6 +1357,33 @@ fn resume_click_is_silent_and_held_button_never_fires() {
 }
 
 #[test]
+fn escape_goes_up_one_level_from_a_sub_page() {
+    let (mut app, path) = fixture(Screen::Menu);
+    for (page, campaign, parent) in [
+        ("heroesInv", true, "heroes"),
+        ("workshopInv", true, "workshop"),
+        ("deploy", true, "missions"),
+        ("deploy", false, "custom"),
+        ("custom", false, "missions"),
+        ("medals", true, "missions"),
+        ("heroes", true, "title"),
+    ] {
+        app.world_mut().resource_mut::<Frontend>().campaign = campaign;
+        app.world_mut()
+            .resource_mut::<original_ui::OriginalUi>()
+            .page = page.into();
+        press(&mut app, KeyCode::Escape);
+        assert_eq!(
+            app.world().resource::<original_ui::OriginalUi>().page,
+            parent,
+            "Escape on {page}"
+        );
+    }
+    drop(app);
+    cleanup(&path);
+}
+
+#[test]
 fn escape_on_the_title_asks_before_quitting_and_starts_on_cancel() {
     let exits = |app: &App| app.world().resource::<Messages<AppExit>>().len();
     let open = |app: &App| {
