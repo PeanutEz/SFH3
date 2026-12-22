@@ -195,7 +195,7 @@ Bản source hiện tại chạy offline trên Windows và đã mở rộng đá
 - Corpse chính dùng 14 bộ phận/13 khớp PhysActor, display list/cosmetic/holster, gravity và lifetime150tick nguồn, lực súng và static physics boxes. Solver khớp/va chạm cục bộ chưa phải Box2D; đường rigid pose chỉ còn fallback khi thiếu catalog. Hitbox gameplay không phải pixel/ragdoll hit test của Flash. Moving scenery, blur/glow/blend, lighting và gore chưa đạt parity; ambient emitter có runtime nhưng chưa so sánh frame-by-frame với Flash.
 - Composition face/skin/hair và sleeve dùng cùng dữ liệu với menu; chưa có chứng nhận pixel parity với executable Flash, gồm shear/filter và kerning. Options chất lượng/particle/lighting/blood và voices có phần mới chỉ được lưu/UI, chưa có đầy đủ runtime behavior.
 - Achievement/counter hiện commit khi kết thúc trận, còn source có thao tác lưu ngay lúc nhận achievement. Secret modifier unlock chưa đồng nghĩa mọi custom match modifier đã thực thi.
-- Bot dùng graph routing/LOS và action boxes, chưa chứng nhận parity perception/path/tactic nguồn. Audit cuối gồm 91 tình huống compatibility và 91 tình huống dùng roster có class, súng, stats và fire/reload timing nguồn. Cả hai bộ đều có capture ở toàn bộ 13 map CTF và 13 map DOM; số pass/review cụ thể nằm trong JSON được đóng kèm. Việc giữ điểm hoặc đấu súng trong khoảng hẹp có thể bị heuristic đánh dấu đứng yên, nên không tự đổi tiêu chí để che review.
+- Bot đi theo `AI.as` (cập nhật 2026-12-22, xem cuối file), chưa so với Flash chạy thật. Phần audit sau đây là của bản cũ. Audit cuối gồm 91 tình huống compatibility và 91 tình huống dùng roster có class, súng, stats và fire/reload timing nguồn. Cả hai bộ đều có capture ở toàn bộ 13 map CTF và 13 map DOM; số pass/review cụ thể nằm trong JSON được đóng kèm. Việc giữ điểm hoặc đấu súng trong khoảng hẹp có thể bị heuristic đánh dấu đứng yên, nên không tự đổi tiêu chí để che review.
 - Mask rasterize bằng CairoSVG và background bằng resvg, chưa so sánh BitmapData.draw Flash. Chưa có benchmark chính thức hay xác nhận trên một máy Windows/GPU sạch ngoài máy phát triển.
 
 ## Kiểm tra có thể tái lập
@@ -565,3 +565,12 @@ Bản trước sập khi mở trên máy Windows 11, 16 GB RAM, RTX 3060 với `
 - Đã xem bằng mắt cạnh ảnh `DefineSprite_3454_Arena` do FFDec xuất ở 8 map: Street, Factory, Caves, Canyon, Forest, cavesb, cqc, Frigate. Năm map còn lại (Construction, Junkyard, Temple, Volcano, Gorge) không có ảnh gốc để so.
 
 Giới hạn: clip dung nham lớn ở Volcano giữ một nửa số khung (15 hình/giây) để tiết kiệm bộ nhớ đồ họa. Lớp trong mờ phía trước được tính màu theo nền map, nên khi che nhân vật thì chỉ gần đúng. Trong lúc vòng xoay chạy, nút Cancel của bản Rust vẫn bấm được. Dòng `runtime_limitations` trong manifest của từng map vẫn ghi "first timeline pose" cho tới lần tái sinh map kế tiếp.
+
+## Kiểm tra luật, bot và thuật toán — 2026-12-22
+
+- `RULES.md` ghi luật lấy từ ActionScript; `TEST_REPORT.md` ghi test cho từng luật, số liệu mô phỏng và rủi ro còn lại.
+- Đã sửa 19 chỗ lệch với bản gốc (X-01 đến X-19). Lớp của địch nay bốc độc lập nên có thể trùng, thay cho cách chia đều mô tả ở phần trên.
+- Bot cướp cờ đi theo `AI.as`. Ô hành động của bot trên 13 map xuất lại đúng bề rộng (`tools/resvg_exports/export_map_actions.py`).
+- `sfh_tools matches` và `sfh_tools replay` chạy trận toàn bot theo seed; app có `--match-seed`.
+
+Giới hạn: trên map `street`, bot không lên được từ tầng dưới nên `ctf` luôn 0–0. Dữ liệu gốc cho kết quả này, nhưng chưa rõ Flash có như vậy không.

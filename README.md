@@ -66,6 +66,13 @@ python tools/validate_assets.py --report artifacts/asset-validation.json
 cargo run -p sfh_tools -- audit assets 9000 artifacts/map-mode-audit.json
 ```
 
+Mô phỏng bot đấu bot và phát lại một trận theo seed (luật ở [RULES.md](RULES.md), kết quả ở [TEST_REPORT.md](TEST_REPORT.md)):
+
+```powershell
+cargo run --release --locked -p sfh_tools -- matches assets --games 1820 --threads 6
+cargo run --release --locked -p sfh_tools -- replay assets --map gorge --mode ctf --seed 100350
+```
+
 Chạy kiểm tra cửa sổ với asset thật, tự chụp ảnh và thoát:
 
 ```powershell
