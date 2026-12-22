@@ -114,6 +114,8 @@ pub(super) fn draw_scoreboard(
     draw_rows(ui, commands, game, SCORE_ORIGIN);
 }
 
+/// Room for a hero name on Battle Results, left of the level.
+const POSTGAME_NAME_WIDTH: f32 = 166.;
 /// MatchSettings.showScores / ScoreBar: exported timeline frames retain
 /// the source blue/orange/FFA row shapes and DefineEditText typography.
 pub(super) fn draw_rows(ui: &OriginalUi, commands: &mut Commands, game: &Match, origin: [f32; 2]) {
@@ -271,14 +273,19 @@ fn summary(ui: &mut OriginalUi, commands: &mut Commands, game: &Match, profile: 
         {
             ui.hero_portrait(commands, hero, rect);
         }
-        ui.source_field(
+        if let Some(entity) = ui.source_field(
             commands,
             "postgame",
             &format!("squad{index}.txt_name"),
             &hero.name,
             [0., 0.],
             112.,
-        );
+        ) {
+            // The name field runs under the level, so stop short of "Lv 30".
+            commands
+                .entity(entity)
+                .insert(ui_theme::FitWidth(POSTGAME_NAME_WIDTH));
+        }
         if let Some(entity) = ui.source_field(
             commands,
             "postgame",
