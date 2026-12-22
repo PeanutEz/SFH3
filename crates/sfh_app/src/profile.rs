@@ -2293,9 +2293,15 @@ mod tests {
     #[test]
     fn version_three_profiles_keep_names_levels_and_balance_when_opened() {
         let dir = TestDir::new("version-three-hud");
-        let bytes = include_bytes!("../../../artifacts/reference-fixtures/healthy.json");
-        fs::write(dir.file(), bytes).unwrap();
-        let original: Profile = serde_json::from_slice(bytes).unwrap();
+        let mut original = Profile {
+            credits: 4321,
+            ..Default::default()
+        };
+        original.heroes[0].name = "Renamed".into();
+        original.heroes[0].level = 17;
+        let mut document = serde_json::to_value(&original).unwrap();
+        document["version"] = serde_json::json!(3);
+        fs::write(dir.file(), serde_json::to_vec(&document).unwrap()).unwrap();
         let store = ProfileStore::load_at(dir.file());
         assert!(store.warning.is_none(), "{:?}", store.warning);
         assert_eq!(store.profile.version, SAVE_VERSION);
