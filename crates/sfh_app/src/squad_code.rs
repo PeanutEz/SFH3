@@ -12,7 +12,7 @@ fn invalid() -> io::Error {
     )
 }
 fn perks(kind: i32) -> Vec<String> {
-    include_str!("../../../SFH3_datas/scripts/Stats_Perks.as")
+    include_str!("source_tables/Stats_Perks.txt")
         .lines()
         .filter_map(|line| {
             let tail = line.trim().strip_prefix("addItem(")?;

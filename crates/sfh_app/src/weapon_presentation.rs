@@ -262,8 +262,9 @@ mod tests {
     }
     #[test]
     fn rarity_text_colors_and_special_descriptions_follow_source_switch() {
-        let source = include_str!("../../../SFH3_datas/scripts/Stats_Guns.as");
+        let source = crate::original_script("Stats_Guns");
         for rarity in 0..6 {
+            let Some(source) = &source else { break };
             assert!(source.contains(&format!("txt.text = \"{}\"", rarity_name(rarity))));
             assert!(source.contains(&format!("txt.textColor = {}", rarity_color(rarity))));
         }
@@ -280,7 +281,7 @@ mod tests {
     #[test]
     fn dual_weapon_icons_use_itembox_two_gun_frame_and_blueprints_keep_one_gun() {
         // ItemBox.InitGun places gun2 (behind) and a rotated gun for type 4.
-        let item_box = include_str!("../../../SFH3_datas/scripts/ItemBox.as");
+        let item_box = crate::original_script("ItemBox");
         for line in [
             "this.cont.item.gotoAndStop(\"gun2\");",
             "this.cont.item.gun.rotation = 8;",
@@ -289,6 +290,7 @@ mod tests {
             "this.cont.item.gun2.reg_menu.x * this.cont.item.gun2.scaleX + 15;",
             "this.cont.item.gun2.reg_menu.y * this.cont.item.gun2.scaleY - 8;",
         ] {
+            let Some(item_box) = &item_box else { break };
             assert!(item_box.contains(line), "{line}");
         }
         let duals: Vec<_> = catalog()

@@ -60,7 +60,7 @@ pub fn attachment_catalog() -> &'static [AttachmentDefinition] {
     static CATALOG: OnceLock<Vec<AttachmentDefinition>> = OnceLock::new();
     CATALOG.get_or_init(|| {
         calls(
-            include_str!("../../../SFH3_datas/scripts/Stats_Perks.as"),
+            include_str!("source_tables/Stats_Perks.txt"),
             "         addItem(",
         )
         .into_iter()
@@ -187,7 +187,7 @@ pub struct AchievementDefinition {
 pub fn achievement_catalog() -> &'static [AchievementDefinition] {
     static CATALOG: OnceLock<Vec<AchievementDefinition>> = OnceLock::new();
     CATALOG.get_or_init(|| {
-        let source = include_str!("../../../SFH3_datas/scripts/Stats_Achievements.as");
+        let source = include_str!("source_tables/Stats_Achievements.txt");
         let order = calls(source, "         achOrder.push(")
             .into_iter()
             .flatten()
@@ -352,7 +352,7 @@ pub fn weapon_catalog() -> &'static [WeaponDefinition] {
     static CATALOG: OnceLock<Vec<WeaponDefinition>> = OnceLock::new();
     CATALOG.get_or_init(|| {
         calls(
-            include_str!("../../../SFH3_datas/scripts/Stats_Guns.as"),
+            include_str!("source_tables/Stats_Guns.txt"),
             "         addItem(",
         )
         .into_iter()
@@ -616,13 +616,13 @@ fn generate_hero(
         ),
     };
     let perks = calls(
-        include_str!("../../../SFH3_datas/scripts/Stats_Perks.as"),
+        include_str!("source_tables/Stats_Perks.txt"),
         "         addItem(",
     );
     // Stats_Classes.newHero: name, trait, flaw, streak, appearance; only then
     // UnitInfo.RandomPerks. Keep these independent draws on the saved stream.
     let random_names = calls(
-        include_str!("../../../SFH3_datas/scripts/MatchSettings.as"),
+        include_str!("source_tables/MatchSettings.txt"),
         "         heroNames.push(",
     )
     .into_iter()
@@ -716,7 +716,7 @@ fn generate_hero(
 }
 
 pub(super) fn apply_unique_hero(hero: &mut HeroRecord, unique_id: &str) {
-    let source = include_str!("../../../SFH3_datas/scripts/Stats_Classes.as");
+    let source = include_str!("source_tables/Stats_Classes.txt");
     let marker = format!("case \"{unique_id}\":");
     let Some(section) = source
         .split(&marker)
@@ -815,7 +815,7 @@ pub fn source_hero_template(
     level: u32,
     seed: u64,
 ) -> std::io::Result<SourceHeroTemplate> {
-    let source = include_str!("../../../SFH3_datas/scripts/Stats_Classes.as");
+    let source = include_str!("source_tables/Stats_Classes.txt");
     let marker = format!("case \"{specific}\":");
     let section = if specific.is_empty() {
         ""
@@ -878,7 +878,7 @@ pub fn source_hero_template(
     }
     if section.contains("UT.randEl(MatchSettings.evilNames)") {
         let names = calls(
-            include_str!("../../../SFH3_datas/scripts/MatchSettings.as"),
+            include_str!("source_tables/MatchSettings.txt"),
             "         evilNames.push(",
         )
         .into_iter()
@@ -1019,7 +1019,7 @@ pub(super) struct MissionRewards {
 pub(super) fn mission_rewards() -> &'static [MissionRewards] {
     static REWARDS: OnceLock<Vec<MissionRewards>> = OnceLock::new();
     REWARDS.get_or_init(|| {
-        let src = include_str!("../../../SFH3_datas/scripts/Stats_Missions.as");
+        let src = include_str!("source_tables/Stats_Missions.txt");
         let pool: Vec<String> = calls(src, "         rewards.push(")
             .into_iter()
             .flatten()

@@ -213,7 +213,7 @@ pub(super) fn slot_equipment_definition(id: &str) -> Option<&'static AttachmentD
         .find(|d| d.id == id)
 }
 fn source_perks() -> Vec<Vec<String>> {
-    include_str!("../../../SFH3_datas/scripts/Stats_Perks.as")
+    include_str!("source_tables/Stats_Perks.txt")
         .lines()
         .filter_map(|line| line.trim().strip_prefix("addItem(")?.strip_suffix(");"))
         .map(|line| {

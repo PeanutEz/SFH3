@@ -4475,8 +4475,11 @@ mod hud_tests {
     #[test]
     fn every_store_armor_has_its_own_underscore_art_distinct_from_the_skill_icon() {
         // ItemBox.as:391-395: armorPerk boxes with an armorname show perk.gotoAndStop("_"+sprite).
-        let source = include_str!("../../../SFH3_datas/scripts/ItemBox.as");
-        assert!(source.contains("this.cont.item.perk.gotoAndStop(\"_\" + this.perkInfo.sprite);"));
+        if let Some(source) = crate::original_script("ItemBox") {
+            assert!(
+                source.contains("this.cont.item.perk.gotoAndStop(\"_\" + this.perkInfo.sprite);")
+            );
+        }
         let perks: Perks =
             serde_json::from_str(include_str!("../../../assets/derived/scripts/perks.json"))
                 .unwrap();
@@ -4559,7 +4562,9 @@ mod hud_tests {
         );
         assert_eq!(hud_text_style("txt_ammo"), (1, 0, 13.));
         assert_eq!(hud_text_style("txt_hp"), (-1, 1, 15.));
-        let source = include_str!("../../../SFH3_datas/scripts/Hud.as");
+        let Some(source) = crate::original_script("Hud") else {
+            return;
+        };
         assert!(source.contains("this.txt_spare.text = \"00\" + _curGun.spareAmmo"));
     }
 }

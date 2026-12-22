@@ -1,0 +1,282 @@
+         unitInfo.cls = cls;
+            unitInfo.cls = "eng";
+            unitInfo.cls = specific;
+         unitInfo.name = UT.randEl(MatchSettings.heroNames);
+            unitInfo.name = name;
+         unitInfo.trait = UT.randEl(Stats_Classes.itemOb[unitInfo.cls].traits);
+         unitInfo.flaw = UT.randEl(Stats_Perks.flawAr).id;
+         unitInfo.streak = UT.randEl(Stats_Classes.itemOb[unitInfo.cls].streaks);
+         unitInfo.level = 1;
+         unitInfo.primary = null;
+         unitInfo.secondary = null;
+         unitInfo.weaponMod = null;
+         unitInfo.armorMod = null;
+         unitInfo.exp = 0;
+         unitInfo.status = 400;
+         unitInfo.color = UT.irand(1,6);
+         unitInfo.face = UT.irand(1,3);
+         unitInfo.skin = UT.irand(1,8);
+         unitInfo.hair = UT.irand(1,12);
+         unitInfo.head = UT.randEl(Stats_Classes.itemOb[unitInfo.cls].frames);
+         unitInfo.body = UT.randEl(Stats_Classes.itemOb[unitInfo.cls].frames);
+            case "justin":
+               unitInfo.name = "Justin";
+               unitInfo.cls = "nin";
+               unitInfo.color = 1;
+               unitInfo.trait = "bomb";
+               unitInfo.streak = "dualtur";
+               unitInfo.head = unitInfo.body = 242;
+               unitInfo.primary = new GunInfo("Intervention",1,3);
+               unitInfo.secondary = new GunInfo("Desert Eagle",1,3);
+               unitInfo.weaponMod = UT.randEl(Stats_Perks.weapAr).id;
+               unitInfo.armorMod = UT.randEl(Stats_Perks.armorAr).id;
+               unitInfo.RandomPerks();
+               break;
+            case "mike":
+               unitInfo.name = "Mike";
+               unitInfo.cls = "mer";
+               unitInfo.color = 1;
+               unitInfo.trait = "bomb";
+               unitInfo.streak = "rockettur";
+               unitInfo.head = unitInfo.body = 241;
+               unitInfo.primary = new GunInfo("R870",1,3);
+               unitInfo.secondary = new GunInfo("Katana",1,3);
+               unitInfo.weaponMod = UT.randEl(Stats_Perks.weapAr).id;
+               unitInfo.armorMod = UT.randEl(Stats_Perks.armorAr).id;
+               unitInfo.RandomPerks();
+               break;
+            case "eNin":
+               unitInfo.name = UT.randEl(MatchSettings.evilNames);
+               unitInfo.cls = "nin";
+               unitInfo.color = 4;
+               unitInfo.trait = "stealth_";
+               unitInfo.streak = "smoke";
+               unitInfo.head = unitInfo.body = Stats_Classes.itemOb[unitInfo.cls].frames[0];
+               randEquips = true;
+               unitInfo.RandomPerks();
+               break;
+            case "eMer":
+               unitInfo.name = UT.randEl(MatchSettings.evilNames);
+               unitInfo.cls = "mer";
+               unitInfo.trait = "boots";
+               unitInfo.streak = "akimbo";
+               unitInfo.head = unitInfo.body = Stats_Classes.itemOb[unitInfo.cls].frames[1];
+               randEquips = true;
+               unitInfo.RandomPerks();
+               break;
+            case "eMed":
+               unitInfo.name = UT.randEl(MatchSettings.evilNames);
+               unitInfo.cls = "med";
+               unitInfo.color = 6;
+               unitInfo.trait = "aura";
+               unitInfo.streak = "armor";
+               unitInfo.head = Stats_Classes.itemOb[unitInfo.cls].frames[0];
+               unitInfo.body = Stats_Classes.itemOb[unitInfo.cls].frames[1];
+               unitInfo.extra.skills = {
+                  "regen1":1,
+                  "regen2":1,
+                  "streak_":1
+               };
+               randEquips = true;
+               unitInfo.RandomPerks();
+               break;
+            case "eEli0":
+            case "eEli1":
+            case "eEli2":
+            case "eEli3":
+            case "eEli4":
+               unitInfo.name = UT.randEl(MatchSettings.evilNames);
+               unitInfo.cls = "eli";
+               unitInfo.color = [2,6,5,1,3][num];
+               unitInfo.trait = "coating_";
+               unitInfo.streak = UT.randEl(Stats_Classes.itemOb[unitInfo.cls].streaks);
+               unitInfo.head = unitInfo.body = Stats_Classes.itemOb[unitInfo.cls].frames[1];
+               unitInfo.primary = new GunInfo(Stats_Guns.typeAr[10][num].id,1,0);
+               unitInfo.secondary = Stats_Classes.getRandomWeapon(unitInfo.cls,"secondary");
+               unitInfo.weaponMod = UT.randEl(Stats_Perks.weapAr).id;
+               unitInfo.armorMod = UT.randEl(Stats_Perks.armorAr).id;
+               unitInfo.RandomPerks();
+               break;
+            case "eSni":
+               unitInfo.name = UT.randEl(MatchSettings.evilNames);
+               unitInfo.cls = "sni";
+               unitInfo.color = 4;
+               unitInfo.trait = "magnet";
+               unitInfo.streak = UT.randEl(Stats_Classes.itemOb[unitInfo.cls].streaks);
+               unitInfo.head = unitInfo.body = Stats_Classes.itemOb[unitInfo.cls].frames[0];
+               unitInfo.primary = new GunInfo("Intervention",1,3);
+               unitInfo.secondary = new GunInfo("Desert Eagle",1,3);
+               unitInfo.weaponMod = UT.randEl(Stats_Perks.weapAr).id;
+               unitInfo.armorMod = UT.randEl(Stats_Perks.armorAr).id;
+               unitInfo.RandomPerks();
+               break;
+            case "enemy":
+               unitInfo.name = UT.randEl(MatchSettings.evilNames);
+               randEquips = true;
+               unitInfo.RandomPerks();
+               break;
+            case "$eng":
+               unitInfo.name = "Nathan";
+               unitInfo.cls = "eng";
+               unitInfo.trait = "turret2";
+               unitInfo.flaw = "status0";
+               unitInfo.streak = "rockettur";
+               unitInfo.color = 2;
+               unitInfo.head = unitInfo.body = 161;
+               unitInfo.perks = [];
+               unitInfo.perks.push(["aim1","regen1",0]);
+               unitInfo.perks.push(["aim2","regen2",0]);
+               unitInfo.perks.push(["aim3","luck1",0]);
+               unitInfo.unique = true;
+               break;
+            case "$sni":
+               unitInfo.name = "Jyn";
+               unitInfo.cls = "sni";
+               unitInfo.trait = "magnet";
+               unitInfo.flaw = "detect0";
+               unitInfo.streak = "wallhack";
+               unitInfo.color = 4;
+               unitInfo.head = unitInfo.body = 171;
+               unitInfo.perks = [];
+               unitInfo.perks.push(["focus","length1",0]);
+               unitInfo.perks.push(["killsteal","streak1",0]);
+               unitInfo.perks.push(["sacrifice","streak2",0]);
+               unitInfo.unique = true;
+               break;
+            case "$jug":
+               unitInfo.name = "Tower";
+               unitInfo.cls = "jug";
+               unitInfo.trait = "deflect";
+               unitInfo.flaw = "tired0";
+               unitInfo.streak = "element";
+               unitInfo.color = 4;
+               unitInfo.head = unitInfo.body = 181;
+               unitInfo.perks = [];
+               unitInfo.perks.push(["burn1","status1",0]);
+               unitInfo.perks.push(["explo1","will",0]);
+               unitInfo.perks.push(["head1","adren",0]);
+               unitInfo.unique = true;
+               break;
+            case "$mer":
+               unitInfo.name = "Dex";
+               unitInfo.cls = "mer";
+               unitInfo.trait = "boots";
+               unitInfo.flaw = "streak0";
+               unitInfo.streak = "akimbo";
+               unitInfo.color = 1;
+               unitInfo.head = unitInfo.body = 191;
+               unitInfo.perks = [];
+               unitInfo.perks.push(["pickup1","theif",0]);
+               unitInfo.perks.push(["rage","will",0]);
+               unitInfo.perks.push(["sacrifice","self1",0]);
+               unitInfo.unique = true;
+               break;
+            case "$med":
+               unitInfo.name = "Mayday";
+               unitInfo.cls = "med";
+               unitInfo.trait = "aura";
+               unitInfo.flaw = "head0";
+               unitInfo.streak = "heal";
+               unitInfo.color = 5;
+               unitInfo.head = unitInfo.body = 201;
+               unitInfo.perks = [];
+               unitInfo.perks.push(["regen1","detect1",0]);
+               unitInfo.perks.push(["regen2","exp1",0]);
+               unitInfo.perks.push(["adren","gold1",0]);
+               unitInfo.unique = true;
+               break;
+            case "$gun":
+               unitInfo.name = "Calamity";
+               unitInfo.cls = "gun";
+               unitInfo.trait = "gunplay";
+               unitInfo.flaw = "detect0";
+               unitInfo.streak = "rofboost";
+               unitInfo.color = 6;
+               unitInfo.head = unitInfo.body = 211;
+               unitInfo.perks = [];
+               unitInfo.perks.push(["streak2","spawn1",0]);
+               unitInfo.perks.push(["focus","gold1",0]);
+               unitInfo.perks.push(["sacrifice","length1",0]);
+               unitInfo.unique = true;
+               break;
+            case "$eli":
+               unitInfo.name = "Fatale";
+               unitInfo.cls = "eli";
+               unitInfo.trait = "energy";
+               unitInfo.flaw = "pickup0";
+               unitInfo.streak = "firebeam";
+               unitInfo.color = 2;
+               unitInfo.head = unitInfo.body = 221;
+               unitInfo.perks = [];
+               unitInfo.perks.push(["self1","will",0]);
+               unitInfo.perks.push(["status1","explo1",0]);
+               unitInfo.perks.push(["burn1","head1",0]);
+               unitInfo.unique = true;
+               break;
+            case "$nin":
+               unitInfo.name = "Evelynn";
+               unitInfo.cls = "nin";
+               unitInfo.trait = "stealth";
+               unitInfo.flaw = "aim0";
+               unitInfo.streak = "shuriken";
+               unitInfo.color = 4;
+               unitInfo.head = unitInfo.body = 231;
+               unitInfo.perks = [];
+               unitInfo.perks.push(["damage1","killsteal",0]);
+               unitInfo.perks.push(["luck1","rage",0]);
+               unitInfo.perks.push(["adren","sacrifice",0]);
+               unitInfo.unique = true;
+               break;
+            case "$akq":
+               unitInfo.name = "Rusty";
+               unitInfo.cls = "akq";
+               unitInfo.trait = "tired1";
+               unitInfo.flaw = "luck0";
+               unitInfo.streak = "mirror";
+               unitInfo.color = 5;
+               unitInfo.head = unitInfo.body = 251;
+               unitInfo.perks = [];
+               unitInfo.perks.push(["proof","boots",0]);
+               unitInfo.perks.push(["dodge","deflect",0]);
+               unitInfo.perks.push(["stealth","bomb",0]);
+               unitInfo.unique = true;
+               break;
+            case "starter1":
+               unitInfo.name = "Wesley";
+               unitInfo.cls = "eng";
+               unitInfo.trait = "tired1";
+               unitInfo.flaw = "detect0";
+               unitInfo.streak = "dualtur";
+               unitInfo.streak = "aimbot";
+               unitInfo.color = 3;
+               unitInfo.face = 3;
+               unitInfo.skin = 2;
+               unitInfo.hair = 13;
+               unitInfo.head = unitInfo.body = Stats_Classes.itemOb[unitInfo.cls].frames[0];
+               unitInfo.perks = [];
+               unitInfo.perks.push(["gold1","exp1",0]);
+               unitInfo.perks.push(["regen1","regen2",0]);
+               unitInfo.perks.push(["aim1","aim3",0]);
+               break;
+            case "starter2":
+               unitInfo.name = "Sanchez";
+               unitInfo.cls = "gun";
+               unitInfo.trait = "inspire";
+               unitInfo.flaw = "regen0";
+               unitInfo.streak = "critboost";
+               unitInfo.color = 1;
+               unitInfo.face = 1;
+               unitInfo.skin = 4;
+               unitInfo.hair = 1;
+               unitInfo.head = unitInfo.body = Stats_Classes.itemOb[unitInfo.cls].frames[1];
+               unitInfo.perks = [];
+               unitInfo.perks.push(["exp1","tired1",0]);
+               unitInfo.perks.push(["status1","luck1",0]);
+               unitInfo.perks.push(["tired1","length1",0]);
+               break;
+               unitInfo.RandomPerks();
+            unitInfo.primary = Stats_Classes.getRandomWeapon(unitInfo.cls,"primary");
+            unitInfo.secondary = Stats_Classes.getRandomWeapon(unitInfo.cls,"secondary");
+            unitInfo.weaponMod = UT.randEl(Stats_Perks.weapAr).id;
+            unitInfo.armorMod = UT.randEl(Stats_Perks.armorAr).id;
+         unitInfo.InitStats();

@@ -865,6 +865,20 @@ fn load_map(root: &std::path::Path, manifest: &str) -> Result<(MapDef, World), S
     let world = try_load_world(root, &map)?;
     Ok((map, world))
 }
+/// An original script for tests that compare with it. `SFH3_datas` is not in
+/// git, so those comparisons are skipped where the folder is missing.
+#[cfg(test)]
+fn original_script(name: &str) -> Option<String> {
+    let path = format!(
+        "{}/../../SFH3_datas/scripts/{name}.as",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    let text = std::fs::read_to_string(path).ok();
+    if text.is_none() {
+        println!("skipped: SFH3_datas/scripts/{name}.as is not on this machine");
+    }
+    text
+}
 #[cfg(test)]
 fn load_world(root: &std::path::Path, map: &MapDef) -> World {
     try_load_world(root, map).unwrap()

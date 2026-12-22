@@ -5,3 +5,10 @@
 **/__pycache__/
 *.pyc
 /artifacts/
+
+# Kept on this machine only: the original game and AI agent files.
+/SFH3_datas/
+/.agents/
+/.claude/
+/AGENTS.md
+/CLAUDE.md

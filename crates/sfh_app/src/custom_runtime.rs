@@ -213,7 +213,9 @@ mod tests {
             settings.difficulty = index as u8 + 1;
             assert_eq!(settings.level(), expected);
         }
-        let source = include_str!("../../../SFH3_datas/scripts/Stats_Misc.as");
+        let Some(source) = crate::original_script("Stats_Misc") else {
+            return;
+        };
         for definition in MODIFIERS {
             assert!(source.contains(&format!("case \"{}\":", definition.id)));
             assert!(source.contains(&format!("ob.name = \"{}\"", definition.name)));
