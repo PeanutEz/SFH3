@@ -530,3 +530,12 @@ Bản trước sập khi mở trên máy Windows 11, 16 GB RAM, RTX 3060 với `
 Đã chạy 9 lần không sập, gồm menu và một trận trên Frigate. Đỉnh bộ nhớ cam kết còn 6,7–7,5 GB vì app vẫn nạp toàn bộ ảnh lúc mở; chưa thử trên máy 8 GB RAM hay GPU khác. Bản đóng gói ngày 2026-11-03 chưa có sửa đổi này.
 
 `on_demand_art.rs` giữ bốn nhóm hoạt cảnh lớn (nhân vật ở title, kết trận và lên cấp, khung máy quay thưởng, nâng cấp ở Workshop) chỉ khi màn hình cần đến; ảnh cắt cảnh chỉ nạp khi cắt cảnh chạy. Đo 12 giây mỗi lần, cùng máy: title giảm từ 5,3 xuống 4,3 GB khi ổn định (đỉnh 6,4 xuống 5,1 GB), trong trận từ 5,4 xuống 4,3 GB (đỉnh 6,6 xuống 5,6 GB). Các ảnh còn lại vẫn nạp lúc mở.
+
+## Thoát game và báo lỗi — 2026-12-22
+
+- Esc ở Title hỏi "Quit game?", bắt đầu ở Cancel (`dialog_ui.rs`). App gốc không có phần này.
+- File lưu hỏng, bị mất hoặc từ bản mới hơn: hộp thoại phải bấm OK, có đường dẫn thư mục.
+- Thông báo trong menu có nền đục, tối đa hai dòng, nằm trên dòng gợi ý nhiệm vụ đầu.
+- Thiếu tài nguyên: cửa sổ báo lỗi riêng (`startup_error.rs`); chạy với `--capture`, `--frames` hoặc `--smoke-test` thì chỉ in lỗi và thoát mã 1.
+
+Đã thử bằng phím trên Windows. Chưa thử chuột thật, macOS, Linux. File tài nguyên có nhưng hỏng vẫn làm game dừng đột ngột.

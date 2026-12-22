@@ -1503,7 +1503,6 @@ pub fn input(
     game: &mut Match,
     keys: &ButtonInput<KeyCode>,
     mouse: &ButtonInput<MouseButton>,
-    commands: &mut Commands,
 ) {
     if ui.page != "deploy" {
         ui.deploy_slots = None;
@@ -4832,8 +4831,7 @@ mod source_purchase_flow_tests {
                     move |mut ui: ResMut<OriginalUi>,
                           mut game: ResMut<Match>,
                           mut save: ResMut<SaveGame>,
-                          mut menu: ResMut<Frontend>,
-                          mut commands: Commands| {
+                          mut menu: ResMut<Frontend>| {
                         ui.page = "store".into();
                         ui.category = Some(3);
                         if attachment {
@@ -4868,7 +4866,6 @@ mod source_purchase_flow_tests {
                             &mut game,
                             &ButtonInput::<KeyCode>::default(),
                             &mouse,
-                            &mut commands,
                         );
                     },
                 )

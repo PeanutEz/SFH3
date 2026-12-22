@@ -35,6 +35,7 @@ mod profile;
 mod radar;
 mod ragdoll;
 mod squad_code;
+mod startup_error;
 mod weapon_presentation;
 use frontend::*;
 
@@ -470,6 +471,20 @@ enum LabelKind {
     Killfeed,
 }
 
+fn render_plugin() -> bevy::render::RenderPlugin {
+    use bevy::render::settings::{Backends, WgpuSettings};
+    let mut render_settings = WgpuSettings::default();
+    if cfg!(target_os = "windows") && Backends::from_env().is_none() {
+        // On the tested Radeon 780M driver, DX12 draws menu sprites using
+        // incorrect transforms. Vulkan renders the same assets correctly.
+        render_settings.backends = Some(Backends::VULKAN);
+    }
+    bevy::render::RenderPlugin {
+        render_creation: render_settings.into(),
+        ..default()
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let mut options = Options::default();
@@ -562,23 +577,15 @@ fn main() {
         options.asset_root = beside.filter(|path| path.is_dir()).unwrap_or(local);
     }
     options.asset_root = std::fs::canonicalize(&options.asset_root).unwrap_or(options.asset_root);
-    for relative in [
-        "derived/scripts/factory.json",
-        "derived/scripts/ui.json",
-        "derived/fonts/QTypeSquare-Bold.ttf",
-        "derived/fonts/QTypeSquare-Book.ttf",
-        "derived/fonts/QTypeSquare-Light.ttf",
-        "derived/fonts/QTypeSquare-BlackMajuscles.ttf",
-        "derived/fonts/QTypeSquare-Medium.ttf",
-        "derived/fonts/Xoireqe.ttf",
-    ] {
-        if !options.asset_root.join(relative).is_file() {
-            eprintln!(
-                "Missing game asset {relative} in {}. Extract the full package and keep assets beside SFH3-Rust.exe.",
-                options.asset_root.display()
-            );
-            std::process::exit(1);
+    let missing = startup_error::missing_assets(&options.asset_root);
+    if !missing.is_empty() {
+        let message = startup_error::missing_assets_message(&options.asset_root, &missing);
+        eprintln!("{message}");
+        // Scripted runs must fail at once instead of waiting for a person.
+        if !options.smoke && options.capture.is_none() && options.frames.is_none() {
+            startup_error::show(message, render_plugin());
         }
+        std::process::exit(1);
     }
     if options.smoke && options.frames.is_none() {
         options.frames = Some(240);
@@ -600,16 +607,6 @@ fn main() {
         .map(|p| profile::ProfileStore::load_at(p.clone()))
         .unwrap_or_else(profile::ProfileStore::load);
     println!("SFH_PROFILE {}", store.path().display());
-    use bevy::render::{
-        RenderPlugin,
-        settings::{Backends, WgpuSettings},
-    };
-    let mut render_settings = WgpuSettings::default();
-    if cfg!(target_os = "windows") && Backends::from_env().is_none() {
-        // On the tested Radeon 780M driver, DX12 draws menu sprites using
-        // incorrect transforms. Vulkan renders the same assets correctly.
-        render_settings.backends = Some(Backends::VULKAN);
-    }
     App::new()
         .add_plugins(asset_reader::WholeFileAssets(options.asset_root.clone()))
         .insert_resource(SaveGame(store))
@@ -618,10 +615,7 @@ fn main() {
         .insert_resource(Time::<Fixed>::from_hz(30.0))
         .add_plugins(
             DefaultPlugins
-                .set(RenderPlugin {
-                    render_creation: render_settings.into(),
-                    ..default()
-                })
+                .set(render_plugin())
                 .set(AssetPlugin {
                     file_path: asset_path,
                     ..default()
@@ -1768,7 +1762,6 @@ fn collect_input(
                 &mut game,
                 &keys,
                 &mouse,
-                &mut commands,
             );
             if let Some(request) = original.cinematic_request.take() {
                 if let Some(player) = cinematic.as_mut() {
@@ -1793,7 +1786,6 @@ fn collect_input(
                 &mut game,
                 &keys,
                 &mouse,
-                &mut commands,
             );
             if let Some(request) = original.cinematic_request.take() {
                 if let Some(player) = cinematic.as_mut() {
@@ -1908,7 +1900,6 @@ fn collect_input(
             &mut game,
             &keys,
             &mouse,
-            &mut commands,
         );
         game.input = Input::default();
         game.queued_fire = false;
