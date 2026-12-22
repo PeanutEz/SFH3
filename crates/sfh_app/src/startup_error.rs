@@ -2,6 +2,7 @@
 //! Uses Bevy's built-in font because the game's own files may be the problem.
 use bevy::{app::AppExit, prelude::*};
 use std::path::Path;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 /// Files the game cannot start without. Optional catalogs are not listed.
 const REQUIRED: [&str; 14] = [
@@ -39,6 +40,42 @@ pub fn missing_assets_message(root: &Path, missing: &[&str]) -> String {
     format!(
         "The game cannot start because some of its files are missing.\n\nMissing: {}{more}\nLooked in: {folder}\n\nExtract the whole package again and keep the \"assets\" folder next to the game.",
         missing.first().copied().unwrap_or("assets"),
+    )
+}
+
+/// Set for a normal start by a player. Scripted runs and tests panic instead.
+static WINDOW_ON_FAILURE: AtomicBool = AtomicBool::new(false);
+
+pub fn show_window_on_failure() {
+    WINDOW_ON_FAILURE.store(true, Ordering::Relaxed);
+}
+
+/// Stops the game because a file it needs is damaged. A process can open only
+/// one Bevy window, so the message is shown by a second copy of the game.
+pub fn fail(problem: String) -> ! {
+    if !WINDOW_ON_FAILURE.load(Ordering::Relaxed) {
+        panic!("{problem}");
+    }
+    let message = damaged_message(&problem);
+    eprintln!("{message}");
+    if let Ok(game) = std::env::current_exe() {
+        let shown = std::process::Command::new(game)
+            .args([SHOW_ERROR, &message])
+            .spawn();
+        if let Err(error) = shown {
+            eprintln!("Cannot show the message window: {error}");
+        }
+    }
+    std::process::exit(1)
+}
+
+/// Command line option that only shows the message after it.
+pub const SHOW_ERROR: &str = "--show-error";
+
+fn damaged_message(problem: &str) -> String {
+    format!(
+        "The game had to stop because one of its files is damaged.\n\n{}\n\nExtract the whole package again, then start the game.",
+        problem.replace(r"\\?\", "")
     )
 }
 
@@ -92,6 +129,13 @@ mod tests {
         assert!(text.contains(&empty.display().to_string()));
         let long = missing_assets_message(Path::new(r"\\?\C:\Games"), &missing);
         assert!(long.contains(r"Looked in: C:\Games"));
+    }
+
+    #[test]
+    fn damaged_file_message_hides_the_windows_path_prefix() {
+        let text = damaged_message(r"Invalid \\?\C:\Games\ui.json: expected value");
+        assert!(text.contains(r"Invalid C:\Games\ui.json: expected value"));
+        assert!(text.contains("Extract the whole package again"));
     }
 
     #[test]
