@@ -18,7 +18,7 @@ Tái tạo asset từ dữ liệu nguồn:
 ./run.ps1 -PrepareAssets
 ```
 
-Dependencies/cách chuyển đổi nằm trong [hướng dẫn asset](tools/ASSET-CONVERTER.md). Đóng gói bằng `./package.ps1`; thêm `-NoBuild` để dùng executable vừa biên dịch, hoặc `-Release` để build release.
+Dependencies/cách chuyển đổi nằm trong [hướng dẫn asset](tools/ASSET-CONVERTER.md). Gói cho ba hệ điều hành: [25 — Đóng gói](docs/25-packaging.md). Trên Windows, đóng gói bằng `./package.ps1`; thêm `-NoBuild` để dùng executable vừa biên dịch, hoặc `-Release` để build release.
 
 Bản gửi một file là `artifacts/packages/SFH3-Portable.exe`. Lần đầu mở, launcher tự giải nén vào `%LOCALAPPDATA%/SFH3-Rust/packages`, sau đó chạy game. Các lần mở sau dùng lại bộ assets đã giải nén. Máy nhận cần Windows 64-bit, một backend đồ họa phù hợp và khoảng 4 GB trống ngoài dung lượng file tải về.
 
