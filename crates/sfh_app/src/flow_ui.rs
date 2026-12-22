@@ -222,7 +222,7 @@ pub(super) fn recruit(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profil
     // GetItem.InitHire uses its original 800x600 stage. Preserve the source
     // letterbox, silhouette, banner and button geometry instead of stretching
     // the middle strip vertically to fill the window.
-    picture(ui, c, screen, 119.5);
+    prompt_plate(ui, c, screen);
     ui.source_field(
         c,
         "recruit_modal",
@@ -246,7 +246,7 @@ pub(super) fn recruit(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profil
         121.,
     );
     modal_hits(ui);
-    if afford {
+    if afford && !ui.prompt_waiting() {
         ui.hits.push(Hit {
             rect: getitem_button(ui, "recruit_modal", "bt_hire", GETITEM_LEFT),
             action: Action::Recruit,
@@ -267,8 +267,8 @@ pub(super) fn recruit_rect(rect: [f32; 4]) -> [f32; 4] {
 /// The frame bakes its black bands, ink banner, grey field and answer
 /// buttons; txt_title is Xoireqe 25 px #ffcc00, centred.
 fn getitem_frame(ui: &OriginalUi, c: &mut Commands, id: &str, title: &str) {
-    if let Some(image) = ui.images.get(id).cloned() {
-        ui.image(c, &image, [0., 0., 800., 600.], 119.5);
+    if ui.images.contains_key(id) {
+        prompt_plate(ui, c, id);
     } else {
         ui.plate_at(
             c,
@@ -287,6 +287,150 @@ fn getitem_button(ui: &OriginalUi, id: &str, name: &str, fallback: [f32; 4]) -> 
         .map(|n| [n.x, n.y, n.width, n.height])
         .unwrap_or(fallback)
 }
+/// GetItem (symbol2408) plays from the prompt's label to its `stop()` frame
+/// with the spinner (2390) where the answer button appears at the end.
+pub(super) struct Prompt {
+    key: String,
+    opened: u32,
+    frames: u32,
+    waiting: bool,
+}
+impl OriginalUi {
+    /// The open popup still shows its spinner: only No/Cancel can be used.
+    pub(super) fn prompt_waiting(&self) -> bool {
+        self.prompt.as_ref().is_some_and(|p| p.waiting)
+    }
+    /// Let the spinner of the open popup run out.
+    #[cfg(test)]
+    pub(crate) fn finish_prompt(&mut self) {
+        let prompt = self.prompt.as_mut().expect("a popup is open");
+        assert!(prompt.waiting, "the spinner is turning");
+        prompt.opened = self.animation_tick.wrapping_sub(prompt.frames);
+        advance_prompt(self);
+        assert!(!self.prompt_waiting() && self.dirty);
+    }
+}
+/// GetItem.setSell: sell3 6-90, sell2 46-90, sell1 71-90, sell0 90.
+fn gun_sell_frames(rarity: u8) -> u32 {
+    match rarity {
+        2 => 45,
+        3 => 85,
+        _ => 20,
+    }
+}
+/// Stats_Perks type 9 is slot machine junk.
+fn perk_sell_frames(kind: u8) -> u32 {
+    if kind == 9 { 1 } else { 45 }
+}
+/// The popup the current state shows, and how many frames its spinner turns.
+fn open_prompt(ui: &OriginalUi, p: &profile::Profile) -> Option<(String, u32)> {
+    use profile::RewardNotice as N;
+    if let Some(hero) = ui.dismiss_pending {
+        return Some((format!("fire {hero}"), 21)); // 150-170
+    }
+    if let Some(notice) = ui.reward_notice(p) {
+        let item = match notice {
+            N::Item { item_id } => p.item(*item_id),
+            N::HeldItem { item } => Some(item),
+            _ => None,
+        };
+        let frames = match item {
+            Some(item) if ui.reward_sell_confirm => gun_sell_frames(item.rarity),
+            Some(_) => return None, // `get` stops at once.
+            None => 13,             // unlock 124-136
+        };
+        let key = format!("{} {notice:?} {}", p.pending_rewards.len(), frames);
+        return Some((key, frames));
+    }
+    if let Some((question, action)) = &ui.confirm {
+        let frames = match action {
+            Action::Sell => gun_sell_frames(
+                ui.selected_item
+                    .and_then(|id| p.item(id))
+                    .map_or(1, |item| item.rarity),
+            ),
+            Action::SellAttachment => perk_sell_frames(
+                ui.selected_attachment
+                    .and_then(|id| p.attachment(id))
+                    .and_then(|item| item.definition())
+                    .map_or(0, |perk| perk.kind),
+            ),
+            Action::Buy | Action::BuyAttachment => 13, // 92-104
+            _ => 14,                                   // build 108-121
+        };
+        return Some((question.clone(), frames));
+    }
+    (ui.recruiting && p.credits >= p.hire_price()).then(|| ("hire".into(), 10)) // 138-147
+}
+/// Restart the spinner when another popup opens; keep it across redraws.
+pub(super) fn keep_prompt(ui: &mut OriginalUi, previous: Option<Prompt>, p: &profile::Profile) {
+    ui.prompt = open_prompt(ui, p).map(|(key, frames)| match previous {
+        Some(previous) if previous.key == key => previous,
+        _ => Prompt {
+            key,
+            opened: ui.animation_tick,
+            frames,
+            waiting: true,
+        },
+    });
+}
+/// Redraw with the answer button once the timeline reached its stop frame.
+pub(super) fn advance_prompt(ui: &mut OriginalUi) {
+    let tick = ui.animation_tick;
+    if let Some(prompt) = &mut ui.prompt
+        && prompt.waiting
+        && tick.wrapping_sub(prompt.opened) >= prompt.frames
+    {
+        prompt.waiting = false;
+        ui.dirty = true;
+    }
+}
+/// A GetItem plate. While waiting, the baked answer button (and its label) is
+/// left out: the field behind it is flat, 0x545454 at alpha 191.
+pub(super) fn prompt_plate(ui: &OriginalUi, c: &mut Commands, id: &str) {
+    const Z: f32 = 119.5;
+    let Some(image) = ui.images.get(id).cloned() else {
+        return;
+    };
+    if !ui.prompt_waiting() {
+        ui.image(c, &image, [0., 0., 800., 600.], Z);
+        return;
+    }
+    // Spinner placements: 335.45,466.3 and 384.95,468.35 on `unlock`.
+    let (hole, centre) = if id == "new_class_modal" {
+        ([334., 447., 112., 40.], [384.95, 468.35])
+    } else {
+        ([284., 447., 112., 40.], [335.45, 466.3])
+    };
+    let (right, bottom) = (hole[0] + hole[2], hole[1] + hole[3]);
+    for [x, y, w, h] in [
+        [0., 0., 800., hole[1]],
+        [0., bottom, 800., 600. - bottom],
+        [0., hole[1], hole[0], hole[3]],
+        [right, hole[1], 800. - right, hole[3]],
+    ] {
+        c.spawn((
+            Sprite {
+                image: image.clone(),
+                custom_size: Some(Vec2::new(w, h)),
+                // Plates hold two pixels per stage unit.
+                rect: Some(Rect::new(x * 2., y * 2., (x + w) * 2., (y + h) * 2.)),
+                ..default()
+            },
+            xy(x + w * 0.5, y + h * 0.5, Z),
+            OriginalUiArt,
+        ));
+    }
+    ui.plate_at(c, hole, Color::srgba_u8(84, 84, 84, 191), Z);
+    if let (Some(image), Some(piece), Some(prompt)) = (
+        ui.images.get("getitem_spinner"),
+        ui.screens.get("getitem_spinner"),
+        &ui.prompt,
+    ) {
+        let place = xy(centre[0], centre[1], 121.).translation;
+        menu_actor::draw_spinning(c, image, piece, place, prompt.opened, ui.animation_tick);
+    }
+}
 const GETITEM_LEFT: [f32; 4] = [285.6, 448.35, 108.2, 37.];
 const GETITEM_RIGHT: [f32; 4] = [396.65, 448.35, 108.2, 37.];
 pub(super) fn overlays(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profile, m: &Frontend) {
@@ -301,7 +445,9 @@ pub(super) fn overlays(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profi
             if frame == 1 {
                 ui.plate_at(c, [0., 30., 800., 42.], Color::BLACK, 114.);
             }
-            picture(ui, c, &format!("menu_tutorial_{frame}"), 115.);
+            let id = format!("menu_tutorial_{frame}");
+            picture(ui, c, &id, 115.);
+            menu_actor::draw_tutorial_hands(c, ui, &id, 115.1);
             if frame == 3 {
                 ui.hits.push(Hit {
                     rect: [0., 520., 175., 51.],
@@ -400,10 +546,12 @@ fn item_prompt(
     };
     let yes = getitem_button(ui, id, yes, GETITEM_LEFT);
     let no = getitem_button(ui, id, no, GETITEM_RIGHT);
-    ui.hits.push(Hit {
-        rect: yes,
-        action: Action::Confirmed(Box::new(action.clone())),
-    });
+    if !ui.prompt_waiting() {
+        ui.hits.push(Hit {
+            rect: yes,
+            action: Action::Confirmed(Box::new(action.clone())),
+        });
+    }
     ui.hits.push(Hit {
         rect: no,
         action: Action::ConfirmNo,
@@ -427,10 +575,12 @@ fn confirm_popup(ui: &mut OriginalUi, c: &mut Commands, question: &str, action: 
     modal_hits(ui);
     let yes = getitem_button(ui, id, "bt_build", GETITEM_LEFT);
     let no = getitem_button(ui, id, "bt_cancel", GETITEM_RIGHT);
-    ui.hits.push(Hit {
-        rect: yes,
-        action: Action::Confirmed(Box::new(action)),
-    });
+    if !ui.prompt_waiting() {
+        ui.hits.push(Hit {
+            rect: yes,
+            action: Action::Confirmed(Box::new(action)),
+        });
+    }
     ui.hits.push(Hit {
         rect: no,
         action: Action::ConfirmNo,
@@ -611,6 +761,9 @@ fn reward_popup(
             ]
         };
         for (i, (name, action)) in buttons.into_iter().enumerate() {
+            if i == 0 && ui.prompt_waiting() {
+                continue;
+            }
             let rect = getitem_button(
                 ui,
                 frame,
@@ -619,7 +772,7 @@ fn reward_popup(
             );
             ui.hits.push(Hit { rect, action });
         }
-    } else {
+    } else if !ui.prompt_waiting() {
         let rect = getitem_button(ui, frame, "bt_okay", [335.6, 448.4, 108.2, 37.]);
         ui.hits.push(Hit {
             rect,
