@@ -676,6 +676,7 @@ fn main() {
                 squad_preview_background,
                 gameplay_actor::present,
                 show_menu,
+                original_ui::on_demand::stream,
                 original_ui::animate_progress,
                 original_ui::advance_slots,
                 original_ui::render,
@@ -1397,6 +1398,9 @@ fn setup(
     if let Some(item) = options.preview_item {
         original.preview_item(item, &save.0.profile);
     }
+    // Queue the first page's art now so the loading screen waits for it.
+    let first_page = original.page.clone();
+    original.stream_art(&assets, Screen::Menu, &first_page);
     commands.insert_resource(original);
     commands.insert_resource(content);
     let camera = world

@@ -322,7 +322,12 @@ impl Plugin for CinematicsPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<CinematicPlayer>()
             .add_systems(Startup, setup)
-            .add_systems(PreUpdate, advance.before(crate::collect_input))
+            .add_systems(
+                PreUpdate,
+                (stream_assets, advance)
+                    .chain()
+                    .before(crate::collect_input),
+            )
             .add_systems(
                 PostUpdate,
                 (render, audio)
@@ -347,7 +352,23 @@ struct CinematicArt(usize);
 #[derive(Component)]
 struct CinematicMusic;
 const LAYERS: usize = 40;
-fn setup(mut commands: Commands, assets: Res<AssetServer>, player: Res<CinematicPlayer>) {
+/// About 240 MB of scene art stays loaded only while a cinematic plays.
+fn stream_assets(
+    mut commands: Commands,
+    assets: Res<AssetServer>,
+    player: Res<CinematicPlayer>,
+    loaded: Option<Res<CinematicAssets>>,
+) {
+    if !player.is_active() {
+        // `audio` clears the key once it has stopped the soundtrack.
+        if loaded.is_some_and(|art| art.music_key.is_none()) {
+            commands.remove_resource::<CinematicAssets>();
+        }
+        return;
+    }
+    if loaded.is_some() {
+        return;
+    }
     let load = |art: &Art| crate::asset_reader::display_texture(&assets, art.image.clone());
     commands.insert_resource(CinematicAssets {
         scenes: player.catalog.scenes.iter().map(|s| load(&s.art)).collect(),
@@ -363,6 +384,8 @@ fn setup(mut commands: Commands, assets: Res<AssetServer>, player: Res<Cinematic
         scene_pieces: player.catalog.scene_pieces.iter().map(load).collect(),
         music_key: None,
     });
+}
+fn setup(mut commands: Commands) {
     for index in 0..LAYERS {
         commands.spawn((
             Sprite::default(),
@@ -570,6 +593,8 @@ fn render(
     for (slot, mut sprite, mut transform, mut visible) in &mut sprites {
         let Some(layer) = layers.get(slot.0) else {
             *visible = Visibility::Hidden;
+            // A hidden sprite must not keep a scene texture in memory.
+            sprite.image = Handle::default();
             continue;
         };
         let [_, _, width, height] = layer.bounds;
@@ -583,7 +608,7 @@ fn render(
 fn audio(
     mut commands: Commands,
     mut player: ResMut<CinematicPlayer>,
-    mut handles: ResMut<CinematicAssets>,
+    handles: Option<ResMut<CinematicAssets>>,
     assets: Res<AssetServer>,
     game: Res<Match>,
     save: Res<SaveGame>,
@@ -594,6 +619,7 @@ fn audio(
             music::play_source_sound(&mut commands, &assets, sound);
         }
     }
+    let Some(mut handles) = handles else { return };
     let next = player
         .music_cue()
         .map(|(id, offset)| (id, offset, game.muted || !save.0.profile.settings.music));
