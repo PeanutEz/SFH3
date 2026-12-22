@@ -89,34 +89,10 @@ pub(super) fn chrome(
     );
     c.entity(entity)
         .insert(progression_ui::AnimatedValue::MenuFunds);
-    // Options (Menu.as:2507 bt_back): the optionsTut plate bakes the back
-    // arrow (symbol 2584); the regular Options plate needs the same piece.
-    if let Some(i) = ui
-        .hits
-        .iter()
-        .position(|h| h.rect[1] > 565. && matches!(h.action, Action::Back))
-    {
-        let rect = ui
-            .screens
-            .get("optionsTut")
-            .and_then(|s| s.nodes.iter().find(|n| n.name == "bt_back"))
-            .map(|n| [n.x, n.y, n.width, n.height])
-            .unwrap_or([59.95, 573.85, 64.75, 28.05]);
-        ui.hits[i].rect = rect;
-        if let (Some(image), Some(piece)) = (
-            ui.images.get("options_back").cloned(),
-            ui.screens.get("options_back"),
-        ) {
-            // Piece origin (-0.45, 0) under bt_back's matrix (60.4, 573.85).
-            ui.image(
-                c,
-                &image,
-                [rect[0], rect[1], piece.width, piece.height],
-                z + 0.05,
-            );
-        }
-    }
 }
+
+/// Where Deploy and the pickers bake their BACK button (Menu.as bt_back).
+const BACK_RECT: [f32; 4] = [17.1, 3.6, 64.8, 28.1];
 
 fn picture(ui: &OriginalUi, c: &mut Commands, id: &str, z: f32) {
     if let Some(im) = ui.images.get(id) {
@@ -179,8 +155,17 @@ pub(super) fn options(ui: &mut OriginalUi, c: &mut Commands, p: &profile::Profil
             );
         }
     }
+    // The source puts BACK in the footer, over the medal, tips and credits
+    // icons. Use the top left corner like every other screen with a BACK.
+    if let (Some(image), Some(art)) = (
+        ui.images.get("options_back"),
+        ui.screens.get("options_back"),
+    ) {
+        let [x, y, ..] = BACK_RECT;
+        ui.image(c, image, [x, y, art.width, art.height], z + 0.1);
+    }
     ui.hits.push(Hit {
-        rect: [59.95, 573.85, 64.75, 28.05],
+        rect: BACK_RECT,
         action: Action::Back,
     });
     if ui.reset_pending {
