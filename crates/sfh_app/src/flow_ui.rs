@@ -22,14 +22,16 @@ pub(super) fn chrome(
     ui: &mut OriginalUi,
     c: &mut Commands,
     p: &profile::Profile,
-    _page: &str,
+    page: &str,
     _early: bool,
 ) {
     // Menu's footer occludes heroCont while it slides below y=572.
     // Portraits are runtime sprites, so the still plate alone cannot do this.
     let z = 118.;
-    if let (Some(image), Some(piece)) =
-        (ui.images.get("menu_footer"), ui.screens.get("menu_footer"))
+    // The Options plate has its own footer: only the gear, and room for BACK.
+    if page != "options"
+        && let (Some(image), Some(piece)) =
+            (ui.images.get("menu_footer"), ui.screens.get("menu_footer"))
     {
         ui.image(
             c,
@@ -415,7 +417,7 @@ fn confirm_popup(ui: &mut OriginalUi, c: &mut Commands, question: &str, action: 
     getitem_frame(ui, c, id, question);
     if let Action::Blueprint(weapon_id) = &action {
         // item2 "blueprint" frame (ItemContainer 2345), as on the reward popup.
-        let key = format!("mission_item_blueprint_{weapon_id}");
+        let key = mission_ui::blueprint_art(weapon_id);
         if let (Some(image), Some(piece)) = (ui.images.get(&key).cloned(), ui.screens.get(&key)) {
             let scale = (230. / piece.width).min(120. / piece.height);
             let (w, h) = (piece.width * scale, piece.height * scale);
@@ -555,7 +557,7 @@ fn reward_popup(
             .iter()
             .find(|h| h.id == *hero_id)
             .map(|h| format!("mission_item_class3_{}", h.class_id)),
-        N::Blueprint { weapon_id } => Some(format!("mission_item_blueprint_{weapon_id}")),
+        N::Blueprint { weapon_id } => Some(mission_ui::blueprint_art(weapon_id)),
         _ => None,
     }
     .and_then(|id| {
