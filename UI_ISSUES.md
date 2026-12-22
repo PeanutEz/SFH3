@@ -33,7 +33,7 @@ Phần dùng chung: `ui_theme::FitWidth` thu hẹp chữ dài ở mọi màn hì
 
 | Màn hình | Vấn đề | Lý do |
 |---|---|---|
-| Options | "Lights and Glows" không có tác dụng | Cần quyết định ẩn hay làm thật |
+| Options | "Lights and Glows" không có tác dụng | Bản gốc cũng vậy: `Arena.toggleLights` tìm các clip tên "light", nhưng không map nào trong SWF có clip tên đó |
 | Máy quay thưởng | Có chữ "..." ở chỗ nút bên trái khi kho đầy | Có thể nằm sẵn trong ảnh gốc, chưa xác minh |
 | Đổi tên hero | Chỉ nhận chữ và số không dấu; gõ tiếng Việt thì bị bỏ qua, không báo | Chưa kiểm tra phông gốc có đủ dấu tiếng Việt không |
 | Trong trận | Tên trên đầu nhân vật nhỏ; tên phe xanh trên nền trời xanh khó đọc | Theo màu và cỡ bản gốc |

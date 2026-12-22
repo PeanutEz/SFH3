@@ -76,7 +76,8 @@ Khảo sát ngày 2026-12-22, commit `95a5deb1`. Đã sửa F-01, giảm bộ nh
 | Đổi hero khi chết | `Hud.as:505-535`; `main.rs:1895-1935` | Chưa rõ | P1 | Dễ |
 | Tạm dừng, xác nhận thoát, đổi nhạc | `Hud.as:416-500`; `original_ui.rs` | Chưa rõ | P1 | Dễ |
 | Tự dừng khi cửa sổ mất focus | `Game.as` flashDeactivate; `main.rs:1732` | Chưa rõ | P1 | Dễ |
-| Glow, blend, cảnh động như Flash | BC 16, 22: bevel, blend, cảnh động chưa đủ | Một phần | P2 | Khó |
+| Cảnh động trên bản đồ | `Arena.as:650-656`, symbol 3454; `map_decor.rs`. Đã xem trên game thật ở Factory, Caves, Temple, Frigate, Volcano | Một phần (dung nham lớn 15 hình/giây) | P2 | Trung bình |
+| Glow, blend như Flash | BC 16, 22: bevel, blend chưa đủ | Một phần | P2 | Khó |
 | Kết trận, XP, tiền, lên cấp | `PostGame.as`; `results_ui.rs`, `progression_ui.rs` | Chưa rõ | P1 | Dễ |
 | Ending và credits | `Game.as` destroy; `cinematics.rs:134` | Chưa rõ | P1 | Dễ |
 
