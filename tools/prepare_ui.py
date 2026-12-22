@@ -36,6 +36,10 @@ def plate_raster(content,filename):
     p.raster(p.ET.tostring(root),asset_path(filename))
 
 
+# Deliberate change from the source: the DISMISS label (2407) is red on its red
+# button and cannot be read, so it gets the white of the CANCEL label beside it.
+LEGIBLE_TEXT={2407:'#ffffff'}
+
 def button(sid,state=1):
     code, data = p.LIB.definitions[sid]
     pos = 5 if code == 34 else 2
@@ -189,7 +193,7 @@ PROMOTIONAL_NAMES = {'_logo1','_logo2','_logo1b','_logo2b','logo1','logo2',
                      'bt_youtube','bt_facebook','bt_twitter','bt_akq','bt_akqhero','adknight'}
 class UIScene(p.Scene):
     def __init__(self, screen):
-        super().__init__(); self.early=screen.startswith('early_');self.screen=screen.removeprefix('early_');self.text_tint=None;self.node_path='';self.button_states={}
+        super().__init__(); self.early=screen.startswith('early_');self.screen=screen.removeprefix('early_');self.text_tint=None;self.node_path='';self.button_states={};self.button_colors={}
 
     def leaf(self,sid,color,ratio=0):
         return super().leaf(sid,color,ratio)
@@ -322,7 +326,9 @@ class UIScene(p.Scene):
                 p.apply_color(inner,c.get('color_transform',p.IDENTITY_COLOR))
                 inner=self.blur_wrapper(c,inner)
                 wrap=p.element('g',transform='matrix('+ ' '.join(map(str,c['matrix']))+')'); wrap.append(inner)
-                if p.LIB.definitions[c['symbol']][0] in (7,34):wrap.set('data-ui-button',self.node_path)
+                if p.LIB.definitions[c['symbol']][0] in (7,34):
+                    wrap.set('data-ui-button',self.node_path)
+                    self.button_colors[self.node_path]=c.get('color_transform',p.IDENTITY_COLOR)
                 self.node_path=old_path
                 clips=[(end,key) for end,key in clips if end>=c['depth']]
                 if c.get('clip_depth'):
@@ -339,7 +345,7 @@ class UIScene(p.Scene):
             return group
         if code==37: return p.element('g')
         if code in (11,33):
-            return static_text_art(sid,self.text_tint)
+            return static_text_art(sid,LEGIBLE_TEXT.get(sid,self.text_tint))
         if code in (6,21,35,36,20,90):
             files=list((p.SOURCE/'images').glob(f'{sid}.*'))
             if not files:return p.element('g')
@@ -964,8 +970,10 @@ def title_actor_art():
     return pieces
 
 
-def hover_art(screens):
+def hover_art(screens,tinted_only=False):
     """Raster exact SWF over/down states as small composited plate patches.
+
+    `tinted_only` limits the work to buttons whose placement has its own tint.
 
     Replacing the up-state subtree before rasterizing also removes its pixels
     when the down state shrinks. Keeping the scene behind the button prevents
@@ -983,6 +991,8 @@ def hover_art(screens):
             sid=node['symbol'];name=node['name'];mat=node['matrix']
             target=next((g for g in content.iter() if g.get('data-ui-button')==name),None)
             if target is None:continue
+            tint=scene.button_colors.get(name,p.IDENTITY_COLOR)
+            if tinted_only and tint==p.IDENTITY_COLOR:continue
             boxes=[p.transformed_bounds(ui_bounds(child['symbol']),compose(mat,child['matrix']))
                    for state in (1,2,4) for child in button(sid,state)]
             if not boxes:continue
@@ -997,6 +1007,8 @@ def hover_art(screens):
             for state,label in ((2,'over'),(4,'down')):
                 state_scene=UIScene(screen['id']);state_scene.button_states[sid]=state
                 art=state_scene.render(sid)
+                # The placement's own tint colors every SimpleButton state.
+                p.apply_color(art,tint)
                 # Menu.Init colors the current navigation tab gold. The same
                 # inherited transform applies to every SimpleButton state.
                 selected={'heroesInv':'heroes','workshopInv':'workshop','deploy':'missions',

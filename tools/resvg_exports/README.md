@@ -24,6 +24,7 @@ Run each from the project root: `python tools/resvg_exports/<script>.py .`
 | export_campaign.py | campaign pieces: mission dots without the pulse, `mission_ring_1..52` (symbol 2160) and the `campaign` record in ui.json |
 | export_hire_poses.py | `hire` / `hire_akimbo` poses (Menu actor 2090 frames 63-102 / 254-285) in menu_actors.json, no rasterizing |
 | export_deploy.py | frames/ui_deploy.png, ui_deploy_picker.png and the early_ variants: hangar bg spot for the picker, CAPTAIN marker left to the runtime |
+| export_hover_buttons.py | images/ui_hover_*_{over,down}.png of the buttons whose placement has its own tint (Resume, Quit, Recruit, Dismiss...); images/ui_dismiss_modal.png with a white DISMISS label |
 | export_fire2.py | `fire2` clips for isDual weapons (melee stab, second dual pistol) in weapons.json, their arm atlases, gameplay_actors.json and the Engineer entry of class_weapons.json |
 
 Delete any `assets/derived/shapes/ui_*.svg` intermediates the rasterizer leaves.
