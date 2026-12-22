@@ -575,13 +575,15 @@ fn main() {
         return;
     }
     if options.asset_root.as_os_str().is_empty() {
-        let local = PathBuf::from("assets");
-        let beside = std::env::current_exe()
-            .ok()
-            .and_then(|p| p.parent().map(|x| x.join("assets")));
         // A portable build must use the assets shipped with that executable,
         // even when a shortcut starts it from an older SFH3 installation.
-        options.asset_root = beside.filter(|path| path.is_dir()).unwrap_or(local);
+        // A macOS app keeps them in Contents/Resources.
+        let exe = std::env::current_exe().unwrap_or_default();
+        options.asset_root = ["assets", "../Resources/assets"]
+            .into_iter()
+            .filter_map(|place| Some(exe.parent()?.join(place)))
+            .find(|path| path.is_dir())
+            .unwrap_or_else(|| "assets".into());
     }
     options.asset_root = std::fs::canonicalize(&options.asset_root).unwrap_or(options.asset_root);
     let missing = startup_error::missing_assets(&options.asset_root);
