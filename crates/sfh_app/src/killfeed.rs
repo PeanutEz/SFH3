@@ -77,6 +77,12 @@ impl Feed {
                     // A delayed projectile carries its lethal weapon through the core
                     // hit context. Hazards/status deaths have no weapon metadata.
                     let weapon = weapon
+                        .map(|name| match name {
+                            // Stats_Guns.as:508-513 display names.
+                            "turret" => "Shotgun Turret",
+                            "sentry" => "Rocket Sentry",
+                            name => name,
+                        })
                         .map(|name| format!(" [{name}] "))
                         .unwrap_or_else(|| " ".into());
                     if unit == attacker {

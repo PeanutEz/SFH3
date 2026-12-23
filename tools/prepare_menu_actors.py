@@ -9,6 +9,8 @@ import copy
 import hashlib
 import json
 import math
+import os
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
 import prepare_assets as p
@@ -19,6 +21,27 @@ CLASSES = [('med',1),('eli',21),('gun',41),('nin',61),('eng',81),('sni',101),('j
 BODY_SYMBOLS = {'arm':357,'forearm':479,'hand':588,'shin':1080,'leg':1361,'foot':1189,'body':1545,'waist':1714}
 POSES = {'hire':(63,102),'hire_akimbo':(254,285),'idle':(4,61),'idle_post':(4,61),'levelup':(103,132),'injured':(133,191),'idle_akimbo':(194,252),'tired':(286,344),'idle_undermount':(346,404),'critical':(406,464),'idle_launcher':(466,524)}
 FONT_FILES = {'20_QTypeSquare-Book.ttf':'QTypeSquare-Book.ttf','2053_Xoireqe.ttf':'Xoireqe.ttf','2350_QTypeSquare-Light.ttf':'QTypeSquare-Light.ttf','23_QTypeSquare-BlackMajuscles.ttf':'QTypeSquare-BlackMajuscles.ttf','16_QTypeSquare-Medium.ttf':'QTypeSquare-Medium.ttf'}
+
+
+# File names hash the vector art, so a change to the drawing step alone needs
+# SFH_REDRAW_PARTS=1 to replace images that already exist.
+REDRAW = bool(os.environ.get('SFH_REDRAW_PARTS'))
+PENDING = {}
+
+
+def queue_part(path, svg):
+    if path not in PENDING and (REDRAW or not path.exists()):
+        PENDING[path] = svg
+
+
+def draw_pending():
+    """Draw the queued part images; every caller of part_record ends with this."""
+    jobs = [(svg, path) for path, svg in PENDING.items() if svg is not None]
+    with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as pool:
+        for _ in pool.map(lambda job: p.raster_seamless(*job), jobs):
+            pass
+    PENDING.update((path, None) for path in list(PENDING))
+    print('Drew', len(jobs), 'part images', flush=True)
 
 
 def merge_bounds(boxes):
@@ -77,7 +100,7 @@ def part_record(sid,frame=1,skin=1,face=1,hair=1,head=81,icon_class='eng',skip=(
     key=hashlib.sha256(data).hexdigest()[:20]
     filename=f'menu_actors_part_{key}.png'
     path=asset_path(filename)
-    if not path.exists():p.raster(data,path)
+    queue_part(path,data)
     return {'texture':asset_ref(filename),'width':width,'height':height,'pivot':[-x0,-y0],'density':DENSITY,'pixel_width':width*DENSITY,'pixel_height':height*DENSITY,'source_symbol':sid,'source_frame':frame}
 
 
@@ -157,6 +180,7 @@ def main():
             for status_frame in range(1,5):catalog['roster_icons'][f'Wesley:{status_frame}']=part_record(2076,status_frame,head=83,skin=2,face=3,hair=13,icon_class='eng')
         p.dump(asset_path('menu_actors.json'),catalog)
         print('MENU costume frame',frame,flush=True)
+    draw_pending()
     p.dump(asset_path('menu_actors.json'),catalog)
     print('MENU actor extraction complete',len(catalog['body_parts']),'body records',len(catalog['roster_icons']),'roster icons',flush=True)
 

@@ -1,9 +1,9 @@
 {
   "texture": "derived/sprites/gameplay_actors_gun_7790cb4a08016bb8ebe0.png",
-  "width": 72.33333333333333,
+  "width": 72.0,
   "height": 35.0,
   "pivot": [
-    10.333333333333336,
+    10.0,
     4.666666666666668
   ]
 }

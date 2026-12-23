@@ -499,6 +499,21 @@ def svg_canvas(width, height, content, offset=(0, 0)):
     return ET.tostring(root)
 
 
+def raster_seamless(svg, path):
+    """Draw at 8x without per-shape anti-aliasing, then average.
+
+    Anti-aliased neighbours each cover only part of a shared edge pixel, which
+    leaves see-through seams (skin colour showing between two hair colours).
+    """
+    helper = ROOT / "target" / "debug" / "sfh_tools.exe"
+    if not helper.exists():
+        raise RuntimeError("Build the SVG renderer first: cargo build -p sfh_tools")
+    with tempfile.TemporaryDirectory() as folder:
+        svg_path = Path(folder) / "part.svg"
+        svg_path.write_bytes(svg)
+        subprocess.run([str(helper), "rasterize", str(svg_path), str(path), "--seamless"], check=True, capture_output=True)
+
+
 def raster(svg, path, resvg=False):
     if resvg or b'feGaussianBlur' in svg:
         helper = ROOT / "target" / "debug" / "sfh_tools.exe"
@@ -515,10 +530,7 @@ def raster(svg, path, resvg=False):
 
 
 def svg_to_png(*, bytestring, output_width=None, output_height=None):
-    """Never send source blur/glow to CairoSVG, which silently ignores them."""
-    if b'feGaussianBlur' not in bytestring:
-        return cairosvg.svg2png(bytestring=bytestring, output_width=output_width,
-                               output_height=output_height)
+    """PNG bytes of a vector drawing, optionally scaled to an output size."""
     root = ET.fromstring(bytestring)
     if output_width is not None: root.set('width', str(output_width))
     if output_height is not None: root.set('height', str(output_height))
@@ -526,7 +538,7 @@ def svg_to_png(*, bytestring, output_width=None, output_height=None):
     work.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=work) as temp:
         output = Path(temp) / 'render.png'
-        raster(ET.tostring(root), output, resvg=True)
+        raster_seamless(ET.tostring(root), output)
         return output.read_bytes()
 
 

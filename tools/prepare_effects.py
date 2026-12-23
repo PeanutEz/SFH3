@@ -138,6 +138,12 @@ def weapon_effects():
         result.append({'id': args[1], **effects, 'no_blood': bool(extra.get('noBlood', False))})
     return result
 
+def rotation_counts():
+    """BH frame scripts set `rotate`; setup() caches rotate-1 poses of the clip."""
+    text = (p.SOURCE / 'scripts/BH.as').read_text(encoding='utf8')
+    return {int(frame): max(0, int(value) - 1) for frame, value in re.findall(
+        r'function frame(\d+)\(\)[^{]*\{\s*this\.rotate = (\d+);', text)}
+
 def effect_canvas(bh_frame, placement):
     """Keep every animation pose inside a stable atlas cell and registration.
 
@@ -160,20 +166,35 @@ def piece(sid,frame,filename,skip=()):
     box=p.bounds(sid,frame);width=math.ceil(box[1]-box[0]+4);height=math.ceil(box[3]-box[2]+4)
     pivot=[2-box[0],2-box[2]]
     scene=p.Scene(skip_names=skip)
-    p.raster(p.svg_canvas(width,height,scene.render(sid,frame),offset=pivot),asset_path(filename))
+    p.raster_seamless(p.svg_canvas(width,height,scene.render(sid,frame),offset=pivot),asset_path(filename))
     return {'texture':asset_ref(filename),'width':width,'height':height,'pivot':pivot}
+
+def turret_art():
+    turrets=[]
+    for name,sid in [('turret',3532),('sentry',3564)]:
+        frame=p.named_frame(sid,'idle');head=next(c for c in p.frames(sid)[0][frame-1] if c.get('name')=='head')
+        base=piece(sid,frame,f'{name}_base.png',skip=('head','mc_hp','txt_level','txt_name'))
+        top=piece(head['symbol'],1,f'{name}_head.png')
+        fire=[piece(head['symbol'],i,f'{name}_head_fire{i}.png') for i in range(2,len(p.frames(head['symbol'])[0])+1)]
+        turrets.append({'id':name,'base':base,'head':top,'fire':fire,'head_anchor':head['matrix'][4:6],'source_symbol':sid,'source_frame':frame,'head_symbol':head['symbol']})
+    return turrets
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--metadata-only', action='store_true')
+    parser.add_argument('--metadata-only', action='store_true',
+                        help='Refresh weapon rules, rotations and turrets; keep the effect atlases')
     options = parser.parse_args()
     if options.metadata_only:
         catalog = p.json.loads(asset_path('effects.json').read_text(encoding='utf8'))
         catalog['weapon_effects'] = weapon_effects()
+        rotations = rotation_counts()
+        for record in catalog['effects']:
+            record['rotations'] = rotations[record['bh_source_frame']]
+        catalog['turrets'] = turret_art()
         p.dump(asset_path('effects.json'), catalog)
         print('Combat effect metadata', len(catalog['weapon_effects']), flush=True)
         return
-    records=[]
+    records=[];rotations=rotation_counts()
     skip={'nothing','bigText','expText','pickups','radar'}
     for label in p.frames(4189)[1]:
         name=label['name']
@@ -189,14 +210,8 @@ def main():
         filename=f'effect_{frame}_{name}.png';texture=f'effect_{frame}_{name}_first.png';atlas.save(asset_path(filename));atlas.crop((0,0,width,height)).save(asset_path(texture))
         labels=p.frames(sid)[1]
         animations={label['name']:{'frames':list(range(label['frame']-1,labels[i+1]['frame']-1 if i+1<len(labels) else count)),'fps':30} for i,label in enumerate(labels)}
-        records.append({'id':name,'texture':asset_ref(texture),'atlas':asset_ref(filename),'width':width,'height':height,'cell_width':width,'cell_height':height,'columns':cols,'rows':atlas.height//height,'pivot':pivot,'canvas_offset':offset,'frames':list(range(count)),'animations':animations,'fps':30,'source_symbol':sid,'bh_source_frame':frame,'source_matrix':placement['matrix'],'source_filters':placement.get('filters',[])})
+        records.append({'id':name,'texture':asset_ref(texture),'atlas':asset_ref(filename),'width':width,'height':height,'cell_width':width,'cell_height':height,'columns':cols,'rows':atlas.height//height,'pivot':pivot,'canvas_offset':offset,'frames':list(range(count)),'animations':animations,'fps':30,'source_symbol':sid,'bh_source_frame':frame,'rotations':rotations[frame],'source_matrix':placement['matrix'],'source_filters':placement.get('filters',[])})
         print('Effect',name,count,flush=True)
-    turrets=[]
-    for name,sid in [('turret',3532),('sentry',3564)]:
-        frame=p.named_frame(sid,'idle');head=next(c for c in p.frames(sid)[0][frame-1] if c.get('name')=='head')
-        base=piece(sid,frame,f'{name}_base.png',skip=('head','mc_hp','txt_level','txt_name'))
-        top=piece(head['symbol'],1,f'{name}_head.png')
-        turrets.append({'id':name,'base':base,'head':top,'head_anchor':head['matrix'][4:6],'source_symbol':sid,'source_frame':frame,'head_symbol':head['symbol']})
-    p.dump(asset_path('effects.json'),{'schema_version':1,'effects':records,'turrets':turrets,'weapon_effects':weapon_effects(),'fidelity_notes':['Original BH MC timeline geometry and canvas transforms; runtime rotation and lifespan remain separate.','BH MC placement ColorTransform then filter list order are retained, including blur, ColorMatrix and outer/inner glow. Atlas padding includes nested and parent filter extents without moving the source registration.','Gaussian variance approximates repeated Flash box blur; exact Flash kernel, compositing and pixel parity remain unverified. Turrets use original idle base and separate rotating head.','Bullet.as references mud_splash/leaf_splash, but neither clip exists in the exported BH timeline. Base weapon impact and available snowSplash remain source-derived.']})
+    p.dump(asset_path('effects.json'),{'schema_version':1,'effects':records,'turrets':turret_art(),'weapon_effects':weapon_effects(),'fidelity_notes':['Original BH MC timeline geometry and canvas transforms; runtime rotation and lifespan remain separate.','BH MC placement ColorTransform then filter list order are retained, including blur, ColorMatrix and outer/inner glow. Atlas padding includes nested and parent filter extents without moving the source registration.','Gaussian variance approximates repeated Flash box blur; exact Flash kernel, compositing and pixel parity remain unverified. Turrets use original idle base and separate rotating head.','Bullet.as references mud_splash/leaf_splash, but neither clip exists in the exported BH timeline. Base weapon impact and available snowSplash remain source-derived.']})
 
 if __name__=='__main__':main()
