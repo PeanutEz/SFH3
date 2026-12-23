@@ -100,6 +100,212 @@ mod tests {
         assert_eq!(w.impact_origin, None);
     }
 
+    fn named(name: &str) -> WeaponId {
+        WeaponId::catalog()
+            .into_iter()
+            .find(|id| id.stats(0, 0, 0).name == name)
+            .unwrap()
+    }
+    /// Unit 0 holds `name` and shoots right; unit 1 survives, cannot act and
+    /// stands `gap` pixels away.
+    fn duel(name: &str, skills: &[&str], gap: f64) -> World {
+        let mut w = arena();
+        w.units[0].configure_hero(HeroConfig {
+            primary: named(name),
+            skills: skills.iter().map(|s| s.to_string()).collect(),
+            ..HeroConfig::default()
+        });
+        w.units[1].configure_hero(HeroConfig {
+            no_shoot: true,
+            ..HeroConfig::default()
+        });
+        w.units[1].pos.x = w.units[0].pos.x + gap;
+        w
+    }
+    /// One tick with the trigger held; returns that tick's events.
+    fn hold(w: &mut World) -> Vec<Event> {
+        for u in &mut w.units {
+            u.spawn_ticks = 0;
+            u.armor = 0.;
+            u.hp = 1e9;
+        }
+        w.units[1].status.frozen = 90;
+        let aim = Vec2::new(w.units[0].pos.x + 700., w.units[0].shoulder().y);
+        w.step(Input {
+            fire: true,
+            aim,
+            ..Input::default()
+        });
+        w.events.clone()
+    }
+    fn shot_ticks(w: &mut World, ticks: usize) -> Vec<usize> {
+        (0..ticks)
+            .filter(|_| hold(w).iter().any(|e| matches!(e, Event::Shot { .. })))
+            .collect()
+    }
+    fn impacts(events: &[Event]) -> Vec<(BulletImpactTarget, Vec2, Vec2)> {
+        events
+            .iter()
+            .filter_map(|event| match event {
+                Event::BulletImpact {
+                    target,
+                    pos,
+                    effect_pos,
+                    ..
+                } => Some((target.clone(), *pos, *effect_pos)),
+                _ => None,
+            })
+            .collect()
+    }
+    #[test]
+    fn burst_module_fires_at_source_ticks_for_guns_and_melee() {
+        // Guns.as counts burstDelay down in the shooting frame itself.
+        for name in ["TAC 45", "Katana"] {
+            let mut w = duel(name, &["burst"], 900.);
+            assert_eq!(shot_ticks(&mut w, 7), [0, 2, 5], "{name}");
+        }
+    }
+    #[test]
+    fn auto_trigger_turns_a_native_burst_gun_into_steady_fire() {
+        let burst = duel("ARX 160", &[], 900.);
+        assert!(burst.units[0].gun_stats().burst > 0);
+        let auto = duel("ARX 160", &["auto"], 900.);
+        let gun = auto.units[0].gun_stats();
+        assert!(gun.automatic);
+        assert_eq!(gun.burst, 0);
+    }
+    #[test]
+    fn a_jammed_shot_still_flashes_and_ejects_its_casing() {
+        for seed in 0..400 {
+            let mut w = duel("AK12", &[], 900.);
+            w.units[0].hero.primary_rarity = 4;
+            assert!(w.units[0].gun_stats().jam > 0.);
+            w.set_seed(seed);
+            let events = hold(&mut w);
+            if !events
+                .iter()
+                .any(|e| matches!(e, Event::BigText { id: "jam", .. }))
+            {
+                continue;
+            }
+            assert!(events.iter().any(|e| matches!(e, Event::Shell { .. })));
+            assert!(events
+                .iter()
+                .any(|e| matches!(e, Event::FireFlash { unit: 0, .. })));
+            assert!(!events.iter().any(|e| matches!(e, Event::Muzzle { .. })));
+            return;
+        }
+        panic!("no seed jammed the AK12");
+    }
+    #[test]
+    fn a_point_blank_projectile_hits_on_creation_and_in_its_first_frame() {
+        for (name, clear) in [("SMAWG", 300.), ("Flame Thrower", 110.)] {
+            let mut w = duel(name, &[], 18.);
+            let hits = impacts(&hold(&mut w));
+            assert_eq!(hits.len(), 2, "{name}: {hits:?}");
+            let mut w = duel(name, &[], clear);
+            let mut total = impacts(&hold(&mut w)).len();
+            assert_eq!(total, 0, "{name} reached {clear}px at once");
+            w.units[0].ammo = 0;
+            for _ in 0..12 {
+                hold(&mut w);
+                total += impacts(&w.events).len();
+            }
+            assert_eq!(total, 1, "{name}");
+        }
+    }
+    #[test]
+    fn flames_burn_out_where_they_hit() {
+        let mut w = duel("Flame Thrower", &[], 100.);
+        for _ in 0..12 {
+            let events = hold(&mut w);
+            if let Some((_, pos, _)) = impacts(&events).first() {
+                assert!(events
+                    .iter()
+                    .any(|e| matches!(e, Event::EffectAt { pos: at, id: "FT", .. } if at == pos)));
+                return;
+            }
+        }
+        panic!("the flame never hit");
+    }
+    #[test]
+    fn a_reflecting_target_sparks_at_the_contact_point() {
+        let mut w = duel("XM8A1", &[], 200.);
+        w.units[1].status.reflect = 90;
+        // Only shots at the side the target aims at bounce.
+        w.units[1].aim = w.units[0].shoulder();
+        let events = hold(&mut w);
+        let contact = impacts(&events)
+            .into_iter()
+            .map(|(_, pos, _)| pos)
+            .find(|pos| pos.x > w.units[0].pos.x + 150.);
+        let contact = contact.expect("the shot reached the target");
+        assert!(events.iter().any(|e| matches!(
+            e,
+            Event::Effect { pos, id: "bulletspark", .. } if *pos == contact
+        )));
+    }
+    #[test]
+    fn corpses_stop_rockets_one_step_back_and_hold_sticky_grenades() {
+        let run = |name: &str, ticks: usize| {
+            let mut w = duel(name, &[], 900.);
+            let corpse = Vec2::new(w.units[0].pos.x + 200., w.units[0].shoulder().y);
+            (0..ticks).find_map(|tick| {
+                if tick > 0 {
+                    w.units[0].ammo = 0;
+                }
+                w.corpses = vec![corpse];
+                impacts(&hold(&mut w))
+                    .into_iter()
+                    .find(|hit| hit.0 == BulletImpactTarget::Corpse)
+                    .map(|hit| (tick, hit))
+            })
+        };
+        let (_, (_, pos, effect)) = run("SMAWG", 30).unwrap();
+        assert!(((pos.x - effect.x).hypot(pos.y - effect.y) - 5.).abs() < 0.2);
+        let (tick, _) = run("GL06", 80).unwrap();
+        assert!(tick >= 45, "GL06 went off on contact, tick {tick}");
+    }
+    #[test]
+    fn turrets_smoke_and_hit_with_their_own_effects() {
+        for (streak, weapon) in [("dualtur", "turret"), ("rockettur", "sentry")] {
+            let mut w = arena();
+            w.units[0].configure_hero(HeroConfig {
+                streak: Some(streak.into()),
+                no_shoot: true,
+                ..HeroConfig::default()
+            });
+            w.units[1].configure_hero(HeroConfig {
+                no_shoot: true,
+                ..HeroConfig::default()
+            });
+            w.units[1].pos.x = w.units[0].pos.x + 200.;
+            w.units[0].spawn_ticks = 0;
+            w.units[0].streak_charge = 99.;
+            assert!(w.activate_skill(0));
+            let (mut smoke, mut hit) = (false, false);
+            for _ in 0..90 {
+                w.units[1].spawn_ticks = 0;
+                w.units[1].hp = 1e9;
+                w.units[1].status.frozen = 90;
+                w.step(Input::default());
+                for event in &w.events {
+                    match event {
+                        Event::Muzzle { weapon: id, .. } => {
+                            assert_eq!(*id, weapon);
+                            smoke = true;
+                        }
+                        Event::BulletImpact { weapon: id, .. } => {
+                            assert_eq!(*id, weapon);
+                            hit = true;
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            assert!(smoke && hit, "{weapon}: smoke {smoke}, hit {hit}");
+        }
+    }
     #[test]
     fn countdown_uses_actual_player_aim_and_does_not_fire() {
         let mut w = arena();
@@ -2070,10 +2276,16 @@ pub struct Projectile {
     pub age_ticks: u32,
     pub frame: u32,
     pub stuck_to: Option<usize>,
+    /// Last known torso of the ragdoll a grenade is stuck to.
+    pub(super) stuck_corpse: Option<Vec2>,
     pub stuck: bool,
     pub(super) stuck_offset: Vec2,
     pub fuse_ticks: u32,
     pub reflected: bool,
+    /// Bullet_Proj_Frames keeps one random BH rotation for its whole flight.
+    pub(super) pose: u32,
+    /// Bullet.remove: it hit something, but the current frame still finishes.
+    pub(super) spent: bool,
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct Turret {
@@ -2083,6 +2295,8 @@ pub struct Turret {
     pub health: f64,
     pub ticks: u32,
     pub deploy_ticks: u32,
+    /// World::tick of the last shot, for MC.head's fire animation.
+    pub shot_tick: Option<u64>,
     /// Head direction in radians (Killstreak_Turret.rot); shots follow it.
     pub rot: f64,
     /// Killstreak_Turret.active: false while falling to the ground.
@@ -2297,6 +2511,7 @@ impl World {
                     health: ClassId::Juggernaut.stats(hero.level, 400).health * heavy,
                     ticks: (duration(360) as f64 * heavy) as u32,
                     deploy_ticks: 33,
+                    shot_tick: None,
                     rot: 0.,
                     active: false,
                     target: None,
@@ -2708,289 +2923,360 @@ impl World {
             u.status.ice = 60;
         }
     }
-    fn spawn_reflected_projectile(&mut self, p: &Projectile, owner: usize, angle: f64) {
-        self.events.push(Event::Muzzle {
-            pos: p.pos,
-            weapon: p.stats.name,
-        });
-        let speed = if p.stats.projectile == "Proj_Frames" {
-            10.
-        } else {
-            5.
-        };
-        self.projectiles.push(Projectile {
-            pos: p.pos,
-            velocity: Vec2::new(angle.cos() * speed, angle.sin() * speed),
+    /// Bullet_Proj_* constructor, once the muzzle sweep has reached `pos`.
+    #[expect(clippy::too_many_arguments)]
+    pub(super) fn launch_projectile(
+        &mut self,
+        owner: usize,
+        weapon: WeaponId,
+        gun: WeaponStats,
+        pos: Vec2,
+        angle: f64,
+        distance: f64,
+        range: f64,
+    ) {
+        let damage = gun.damage / gun.pellets.max(1) as f64;
+        let p = self.new_projectile(owner, weapon, gun, pos, angle, distance, range, damage);
+        self.projectiles.push(p);
+    }
+    #[expect(clippy::too_many_arguments)]
+    fn new_projectile(
+        &mut self,
+        owner: usize,
+        weapon: WeaponId,
+        gun: WeaponStats,
+        pos: Vec2,
+        angle: f64,
+        distance: f64,
+        range: f64,
+        damage: f64,
+    ) -> Projectile {
+        let mut p = Projectile {
+            pos,
+            velocity: Vec2::new(angle.cos() * 10., angle.sin() * 10.),
             owner,
-            weapon: p.weapon,
-            distance: 0.,
-            travel: Vec2::default(),
-            remaining: p.stats.range,
-            damage: p.damage,
-            stats: p.stats,
-            visual_id: p.visual_id,
+            weapon,
+            distance,
+            travel: Vec2::new(angle.cos().abs() * distance, angle.sin().abs() * distance),
+            remaining: range - distance,
+            damage,
+            stats: gun,
+            visual_id: gun.projectile_visual(),
             age_ticks: 0,
             frame: 1,
-            stuck_to: None,
             stuck: false,
+            stuck_to: None,
+            stuck_corpse: None,
             stuck_offset: Vec2::default(),
             fuse_ticks: 0,
-            reflected: true,
+            reflected: false,
+            pose: 0,
+            spent: false,
+        };
+        // The sweep stopped inside something. All classes but Stick call
+        // doHitEffect here, at the full 10px velocity, and EnterFrame still
+        // runs this frame, so a point-blank shot hits twice. A grenade sticks
+        // with no offset.
+        let hit = self.bullet_hit(owner, pos, false);
+        if hit.any() {
+            if gun.projectile == "Proj_Stick" {
+                self.stick_projectile(&mut p, hit);
+                p.stuck_offset = Vec2::default();
+            } else {
+                self.projectile_hit(&mut p, hit);
+            }
+        }
+        if gun.projectile == "Proj_Frames" {
+            p.pose = (self.random() * 6.) as u32;
+        } else {
+            p.velocity.x *= 0.5;
+            p.velocity.y *= 0.5;
+        }
+        p
+    }
+    fn stick_projectile(&mut self, p: &mut Projectile, hit: rays::BulletHit) {
+        p.stuck = true;
+        p.fuse_ticks = 0;
+        p.stuck_to = hit.unit.map(|h| h.0);
+        p.stuck_corpse = hit.corpse.map(|c| self.corpses[c]);
+        if let Some(anchor) = p.stuck_to.map(|i| self.units[i].pos).or(p.stuck_corpse) {
+            p.stuck_offset = Vec2::new(p.pos.x - anchor.x, p.pos.y - anchor.y);
+        }
+    }
+    /// Bullet.doHitEffect for the projectile classes: effects at the contact,
+    /// one velocity step back, then damage and checkSplash.
+    fn projectile_hit(&mut self, p: &mut Projectile, hit: rays::BulletHit) {
+        let gun = p.stats;
+        let contact = p.pos;
+        let victim = hit.unit.map(|h| h.0);
+        if let Some(i) = victim {
+            if let Some(angle) = self.reflection_angle(i, contact, p.velocity, gun) {
+                // An already reflected bullet returns before any effect and
+                // is not removed.
+                if p.reflected {
+                    return;
+                }
+                self.reflect_projectile(p, i, angle);
+            }
+        }
+        p.pos = Vec2::new(contact.x - p.velocity.x, contact.y - p.velocity.y);
+        p.spent = true;
+        if hit.corpse.is_some() || p.stuck_corpse.is_some() {
+            let shooter = self.units[p.owner].pos;
+            self.corpse_impact(hit.corpse, contact, p.pos, shooter, gun);
+        }
+        self.record_bullet_impact(contact, p.pos, gun, victim, hit.turret, hit.wall);
+        if hit.wall {
+            self.record_wall_hit(p.owner, contact, gun);
+        }
+        if let Some((i, headshot)) = hit.unit {
+            self.weapon_hit_at(i, p.owner, gun, p.damage, headshot, p.pos);
+        }
+        if let Some(i) = hit.turret {
+            self.turrets[i].health -= p.damage;
+        }
+        if gun.splash > 0. {
+            self.explode(p.pos, p.owner, p.damage, gun, victim);
+        }
+    }
+    fn reflect_projectile(&mut self, p: &Projectile, owner: usize, angle: f64) {
+        let gun = p.stats;
+        // The reflected bullet is a new Bullet with distance 0.
+        let pos = self.bullet_origin(
+            owner,
+            WeaponStats {
+                muzzle_x: 0.,
+                ..gun
+            },
+            p.pos,
+            angle,
+        );
+        self.events.push(Event::Muzzle {
+            pos,
+            weapon: gun.name,
         });
+        let range = self.bullet_range(gun.range);
+        let mut reflected =
+            self.new_projectile(owner, p.weapon, gun, pos, angle, 0., range, p.damage);
+        reflected.reflected = true;
+        self.projectiles.push(reflected);
+        self.reflect_feedback(p.pos);
     }
     pub(super) fn update_projectiles(&mut self) {
-        let active = std::mem::take(&mut self.projectiles);
-        for mut p in active {
-            if p.owner >= self.units.len() {
-                continue;
+        let mut flying = Vec::new();
+        // Game.bullets grows while it is walked, so a bullet reflected in this
+        // frame also moves in this frame. A reflected bullet never reflects.
+        loop {
+            let active = std::mem::take(&mut self.projectiles);
+            if active.is_empty() {
+                break;
             }
-            let gun = p.stats;
-            let kind = gun.projectile;
-            let steps = gun.params.first().copied().unwrap_or(1.).ceil().max(1.) as u32;
-            p.age_ticks += 1;
-            if p.stuck {
-                if let Some(i) = p.stuck_to {
-                    p.pos = Vec2::new(
-                        self.units[i].pos.x + p.stuck_offset.x,
-                        self.units[i].pos.y + p.stuck_offset.y,
-                    );
+            for p in active {
+                flying.extend(self.step_projectile(p));
+            }
+        }
+        self.projectiles = flying;
+    }
+    /// One Bullet_Proj_*.EnterFrame. None once the bullet is removed.
+    fn step_projectile(&mut self, mut p: Projectile) -> Option<Projectile> {
+        if p.owner >= self.units.len() {
+            return None;
+        }
+        let gun = p.stats;
+        let kind = gun.projectile;
+        let steps = gun.params.first().copied().unwrap_or(1.).ceil().max(1.) as u32;
+        p.age_ticks += 1;
+        if p.stuck {
+            self.step_stuck_projectile(&mut p);
+            return (!p.spent).then_some(p);
+        }
+        p.velocity.y += gun.params.get(1).copied().unwrap_or(0.) * 0.1;
+        if kind == "Proj_Follow" {
+            let radius = gun.params.get(2).copied().unwrap_or(180.);
+            let turn = gun.params.get(3).copied().unwrap_or(3.).to_radians();
+            let mut rotation = p.velocity.y.atan2(p.velocity.x);
+            for (i, u) in self.units.iter().enumerate() {
+                let target = Vec2::new(u.pos.x, u.pos.y - 40.);
+                if self.enemies(p.owner, i) && !u.dead && p.pos.distance(target) < radius {
+                    let angle = (target.y - p.pos.y).atan2(target.x - p.pos.x);
+                    let delta = (angle - rotation).sin().atan2((angle - rotation).cos());
+                    // UT.rotateDirection chooses -1 even for exact alignment.
+                    rotation += if delta > 0. { turn } else { -turn };
                 }
-                // Bullet_Proj_Stick.as:72 re-creates the grenade effect on the
-                // unit/corpse it is stuck to until the fuse expires.
+            }
+            p.velocity = Vec2::new(rotation.cos() * 5., rotation.sin() * 5.);
+        }
+        if kind == "Proj_Frames" && p.frame >= 15 {
+            return None;
+        }
+        for _ in 0..steps {
+            let old = p.pos;
+            let to = Vec2::new(old.x + p.velocity.x * 2., old.y + p.velocity.y * 2.);
+            // Bullet_Proj_Basic/Follow/Stick/Bounce spawn their effect at
+            // the step origin before advancing; Bullet_Proj_Frames moves
+            // one velocity step first and paints its own bitmap there.
+            // SD.graphPart (Stats_Misc default 2) duplicates that call one
+            // velocity step later; the renderer drops `detail` when the
+            // particle setting is Low.
+            if kind == "Proj_Frames" {
+                self.events.push(Event::Paint {
+                    pos: Vec2::new(old.x + p.velocity.x, old.y + p.velocity.y),
+                    id: p.visual_id,
+                    frame: p.frame.saturating_sub(1),
+                    pose: p.pose,
+                    detail: false,
+                });
+            } else {
                 self.events.push(Event::Effect {
-                    pos: p.pos,
+                    pos: old,
                     id: p.visual_id,
                     detail: false,
                 });
-                p.fuse_ticks += 1;
-                let fuse = (gun.params.get(2).copied().unwrap_or(1.5) * 30.) as u32;
-                if p.fuse_ticks >= fuse {
-                    let turret = self.projectile_collision(p.owner, p.pos, false).1;
-                    self.record_bullet_impact(
-                        p.pos,
-                        Vec2::new(p.pos.x - p.velocity.x, p.pos.y - p.velocity.y),
-                        gun,
-                        p.stuck_to,
-                        turret,
-                        p.stuck_to.is_none() && turret.is_none(),
-                    );
-                    if let Some(i) = p.stuck_to {
-                        if let Some(angle) = self.reflection_angle(i, p.pos, p.velocity, gun) {
-                            if p.reflected {
-                                continue;
-                            }
-                            self.spawn_reflected_projectile(&p, i, angle);
-                        }
-                        self.weapon_hit(i, p.owner, gun, p.damage, false);
-                    }
-                    if gun.splash > 0. {
-                        self.explode(p.pos, p.owner, p.damage, gun, p.stuck_to);
-                    }
-                } else {
-                    self.projectiles.push(p);
-                }
-                continue;
-            }
-            p.velocity.y += gun.params.get(1).copied().unwrap_or(0.) * 0.1;
-            if kind == "Proj_Follow" {
-                let radius = gun.params.get(2).copied().unwrap_or(180.);
-                let turn = gun.params.get(3).copied().unwrap_or(3.).to_radians();
-                let mut rotation = p.velocity.y.atan2(p.velocity.x);
-                for (i, u) in self.units.iter().enumerate() {
-                    let target = Vec2::new(u.pos.x, u.pos.y - 40.);
-                    if self.enemies(p.owner, i) && !u.dead && p.pos.distance(target) < radius {
-                        let angle = (target.y - p.pos.y).atan2(target.x - p.pos.x);
-                        let delta = (angle - rotation).sin().atan2((angle - rotation).cos());
-                        // UT.rotateDirection chooses -1 even for exact alignment.
-                        rotation += if delta > 0. { turn } else { -turn };
-                    }
-                }
-                p.velocity = Vec2::new(rotation.cos() * 5., rotation.sin() * 5.);
-            }
-            if kind == "Proj_Frames" && p.frame >= 15 {
-                continue;
-            }
-            let mut removed = false;
-            for _ in 0..steps {
-                let old = p.pos;
-                let to = Vec2::new(old.x + p.velocity.x * 2., old.y + p.velocity.y * 2.);
-                // Bullet_Proj_Basic/Follow/Stick/Bounce spawn their effect at
-                // the step origin before advancing; Bullet_Proj_Frames moves
-                // one velocity step first and paints its own bitmap there.
-                // SD.graphPart (Stats_Misc default 2) duplicates that call one
-                // velocity step later; the renderer drops `detail` when the
-                // particle setting is Low.
-                if kind == "Proj_Frames" {
-                    self.events.push(Event::Paint {
-                        pos: Vec2::new(old.x + p.velocity.x, old.y + p.velocity.y),
-                        id: p.visual_id,
-                        frame: p.frame.saturating_sub(1),
-                        detail: false,
-                    });
-                } else {
-                    self.events.push(Event::Effect {
-                        pos: old,
-                        id: p.visual_id,
-                        detail: false,
-                    });
-                    self.events.push(Event::Effect {
-                        pos: Vec2::new(old.x + p.velocity.x, old.y + p.velocity.y),
-                        id: p.visual_id,
-                        detail: true,
-                    });
-                }
-                p.pos = to;
-                // Original projectiles test only after their two velocity
-                // advances, not a continuous sweep through intervening pixels.
-                let old_distance = p.distance;
-                p.travel.x += p.velocity.x.abs() * 2.;
-                p.travel.y += p.velocity.y.abs() * 2.;
-                p.distance = p.travel.x.hypot(p.travel.y);
-                p.remaining -= p.distance - old_distance;
-                let can_hit = if kind == "Proj_Frames" {
-                    p.frame = (p.frame + 1).min(15);
-                    // The graphPart repaint uses the already advanced frame.
-                    self.events.push(Event::Paint {
-                        pos: to,
-                        id: p.visual_id,
-                        frame: p.frame - 1,
-                        detail: true,
-                    });
-                    p.frame < 15 - gun.params.get(2).copied().unwrap_or(1.) as u32
-                } else {
-                    true
-                };
-                let (hit, turret_hit, wall_hit) = if can_hit {
-                    self.projectile_collision(p.owner, to, kind == "Proj_Bounce")
-                } else {
-                    (None, None, false)
-                };
-                let victim = hit.map(|h| h.0);
-                let endpoint = to;
-                self.tracers.push(Tracer {
-                    from: old,
-                    to: endpoint,
-                    team: self.units[p.owner].team,
-                    // Proj_* paints its original bitmap/effect; no yellow line.
-                    life: 1,
-                    segments: vec![],
-                    layers: vec![],
+                self.events.push(Event::Effect {
+                    pos: Vec2::new(old.x + p.velocity.x, old.y + p.velocity.y),
+                    id: p.visual_id,
+                    detail: true,
                 });
-                let mut collision = victim.is_some() || turret_hit.is_some() || wall_hit;
-                if !collision && can_hit {
-                    if let Some(corpse) = self.corpse_at(endpoint) {
-                        // Bullet.doHitEffect "corpse": back up one step and stop.
-                        let shooter = self.units[p.owner].pos;
-                        self.corpse_impact(corpse, endpoint, shooter, gun);
-                        p.pos.x -= p.velocity.x;
-                        p.pos.y -= p.velocity.y;
-                        if gun.splash > 0. {
-                            self.explode(p.pos, p.owner, p.damage, gun, None);
-                        }
-                        removed = true;
-                        collision = true;
-                    }
-                }
-                if removed {
-                    break;
-                }
-                if wall_hit {
-                    self.record_wall_hit(p.owner, endpoint, gun);
-                }
-                if collision {
-                    if kind == "Proj_Stick" {
-                        p.stuck = true;
-                        p.stuck_to = victim;
-                        p.fuse_ticks = 0;
-                        if let Some(i) = victim {
-                            p.stuck_offset = Vec2::new(
-                                p.pos.x - self.units[i].pos.x,
-                                p.pos.y - self.units[i].pos.y,
-                            );
-                        }
-                    } else {
-                        self.record_bullet_impact(
-                            endpoint,
-                            Vec2::new(endpoint.x - p.velocity.x, endpoint.y - p.velocity.y),
-                            gun,
-                            victim,
-                            turret_hit,
-                            wall_hit,
-                        );
-                        if let Some(i) = victim {
-                            if let Some(angle) = self.reflection_angle(i, endpoint, p.velocity, gun)
-                            {
-                                if p.reflected {
-                                    removed = true;
-                                    break;
-                                }
-                                self.spawn_reflected_projectile(&p, i, angle);
-                            }
-                            self.weapon_hit_at(
-                                i,
-                                p.owner,
-                                gun,
-                                p.damage,
-                                hit.is_some_and(|h| h.1),
-                                endpoint,
-                            );
-                        }
-                        if let Some(i) = turret_hit {
-                            self.turrets[i].health -= p.damage;
-                        }
-                        p.pos.x -= p.velocity.x;
-                        p.pos.y -= p.velocity.y;
-                        if gun.splash > 0. {
-                            self.explode(p.pos, p.owner, p.damage, gun, victim);
-                        }
-                        removed = true;
-                    }
-                    break;
-                }
-                if kind == "Proj_Bounce" && self.mask.solid(p.pos.x, p.pos.y) {
-                    // Bullet_Proj_Bounce probes down/up/right/left independently.
-                    for off_y in [15., -15.] {
-                        if self.mask.solid(p.pos.x, p.pos.y + off_y) {
-                            p.pos.y -= p.velocity.y * 4.;
-                            p.velocity.y *= -0.5;
-                            p.velocity.x *= 0.8;
-                        }
-                    }
-                    for off_x in [10., -10.] {
-                        if self.mask.solid(p.pos.x + off_x, p.pos.y - 10.) {
-                            p.pos.x -= p.velocity.x * 2.;
-                            p.velocity.x *= -0.6;
-                            p.velocity.y *= 0.7;
-                        }
-                    }
-                }
-                if p.pos.x < 0.
-                    || p.pos.x > self.mask.width as f64
-                    || p.pos.y < 0.
-                    || p.pos.y > self.mask.height as f64
-                {
-                    removed = true;
-                    break;
-                }
             }
-            if !removed
-                && kind == "Proj_Bounce"
-                && p.age_ticks >= (gun.params.get(2).copied().unwrap_or(1.5) * 30.) as u32
-            {
-                // Bullet_Proj_Bounce forces a wall-style hit at fuse expiry.
-                self.record_bullet_impact(p.pos, p.pos, gun, None, None, true);
-                if gun.splash > 0. {
-                    self.explode(p.pos, p.owner, p.damage, gun, None);
+            p.pos = to;
+            // Original projectiles test only after their two velocity
+            // advances, not a continuous sweep through intervening pixels.
+            let old_distance = p.distance;
+            p.travel.x += p.velocity.x.abs() * 2.;
+            p.travel.y += p.velocity.y.abs() * 2.;
+            p.distance = p.travel.x.hypot(p.travel.y);
+            p.remaining -= p.distance - old_distance;
+            let can_hit = if kind == "Proj_Frames" {
+                p.frame = (p.frame + 1).min(15);
+                // The graphPart repaint uses the already advanced frame.
+                self.events.push(Event::Paint {
+                    pos: to,
+                    id: p.visual_id,
+                    frame: p.frame - 1,
+                    pose: p.pose,
+                    detail: true,
+                });
+                p.frame < 15 - gun.params.get(2).copied().unwrap_or(1.) as u32
+            } else {
+                true
+            };
+            self.tracers.push(Tracer {
+                from: old,
+                to,
+                team: self.units[p.owner].team,
+                // Proj_* paints its original bitmap/effect; no yellow line.
+                life: 1,
+                segments: vec![],
+                layers: vec![],
+            });
+            let hit = if can_hit {
+                self.bullet_hit(p.owner, to, kind == "Proj_Bounce")
+            } else {
+                rays::BulletHit::default()
+            };
+            if hit.any() {
+                if kind == "Proj_Stick" {
+                    self.stick_projectile(&mut p, hit);
+                } else {
+                    if kind == "Proj_Frames" {
+                        self.events.push(Event::EffectAt {
+                            pos: to,
+                            id: p.visual_id,
+                            frame: p.frame - 1,
+                        });
+                    }
+                    self.projectile_hit(&mut p, hit);
                 }
-                removed = true;
+                break;
             }
-            if !removed && matches!(kind, "Proj_Basic" | "Proj_Follow") && p.remaining <= 0. {
-                removed = true;
-            }
-            if !removed {
-                self.projectiles.push(p);
+            if kind == "Proj_Bounce" && self.mask.solid(p.pos.x, p.pos.y) {
+                // Bullet_Proj_Bounce probes down/up/right/left independently.
+                for off_y in [15., -15.] {
+                    if self.mask.solid(p.pos.x, p.pos.y + off_y) {
+                        p.pos.y -= p.velocity.y * 4.;
+                        p.velocity.y *= -0.5;
+                        p.velocity.x *= 0.8;
+                    }
+                }
+                for off_x in [10., -10.] {
+                    if self.mask.solid(p.pos.x + off_x, p.pos.y - 10.) {
+                        p.pos.x -= p.velocity.x * 2.;
+                        p.velocity.x *= -0.6;
+                        p.velocity.y *= 0.7;
+                    }
+                }
             }
         }
+        if kind == "Proj_Bounce"
+            && p.age_ticks == (gun.params.get(2).copied().unwrap_or(1.5) * 30.) as u32
+            && !p.spent
+        {
+            // Bullet_Proj_Bounce forces a wall-style hit at fuse expiry.
+            let wall = rays::BulletHit {
+                wall: true,
+                ..Default::default()
+            };
+            self.projectile_hit(&mut p, wall);
+        }
+        let outside = p.pos.x < 0.
+            || p.pos.x > self.mask.width as f64
+            || p.pos.y < 0.
+            || p.pos.y > self.mask.height as f64;
+        let expired = matches!(kind, "Proj_Basic" | "Proj_Follow") && p.remaining <= 0.;
+        (!p.spent && !outside && !expired).then_some(p)
+    }
+    /// Bullet_Proj_Stick after its hit: follow the unit or its ragdoll,
+    /// re-create the grenade effect each frame, explode when the fuse ends.
+    fn step_stuck_projectile(&mut self, p: &mut Projectile) {
+        if let Some(i) = p.stuck_to {
+            let anchor = self.units[i].pos;
+            if self.units[i].dead {
+                // hitObject = hitObject.dead, with the offset kept.
+                p.stuck_to = None;
+                p.stuck_corpse = Some(anchor);
+            } else {
+                p.pos = Vec2::new(anchor.x + p.stuck_offset.x, anchor.y + p.stuck_offset.y);
+            }
+        }
+        // World::corpses is rebuilt every tick, so its indices move; follow
+        // the ragdoll nearest to where this one was.
+        let corpse = p.stuck_corpse.and_then(|last| {
+            (0..self.corpses.len())
+                .filter(|c| self.corpses[*c].distance(last) < 80.)
+                .min_by(|a, b| {
+                    let far = |c: usize| self.corpses[c].distance(last);
+                    far(*a).total_cmp(&far(*b))
+                })
+        });
+        if let Some(c) = corpse {
+            let torso = self.corpses[c];
+            p.stuck_corpse = Some(torso);
+            p.pos = Vec2::new(torso.x + p.stuck_offset.x, torso.y + p.stuck_offset.y);
+        }
+        self.events.push(Event::Effect {
+            pos: p.pos,
+            id: p.visual_id,
+            detail: false,
+        });
+        p.fuse_ticks += 1;
+        let fuse = (p.stats.params.get(2).copied().unwrap_or(1.5) * 30.) as u32;
+        if p.fuse_ticks < fuse {
+            return;
+        }
+        let unit = p.stuck_to.map(|i| (i, false));
+        let turret = if unit.is_none() && p.stuck_corpse.is_none() {
+            self.projectile_collision(p.owner, p.pos, false).1
+        } else {
+            None
+        };
+        let hit = rays::BulletHit {
+            unit,
+            turret,
+            wall: unit.is_none() && turret.is_none() && p.stuck_corpse.is_none(),
+            corpse,
+        };
+        self.projectile_hit(p, hit);
+        p.spent = true;
     }
     pub(super) fn explode(
         &mut self,
@@ -3034,6 +3320,8 @@ impl World {
     /// Killstreak_Turret.EnterFrame.
     pub(super) fn update_turrets(&mut self) {
         let active = std::mem::take(&mut self.turrets);
+        // Bullets test every turret, so they leave once the list is whole.
+        let mut shots = Vec::new();
         for mut t in active {
             let owner = t.owner;
             if self.units[owner].dead || t.health <= 0. || t.fc >= t.ticks {
@@ -3140,75 +3428,83 @@ impl World {
             }
             if t.target.is_some() && t.shoot_timer as f64 > delay {
                 t.shoot_timer = 0;
-                let origin = Vec2::new(t.pos.x, t.pos.y - 40.);
-                // Killstreak_Turret.as:195-198: rot = MC.head.rotation - 90, no flip.
+                t.shot_tick = Some(self.tick);
+                // Killstreak_Turret.as:195-198: rot = MC.head.rotation - 90, no
+                // flip, at MC.head.y (symbols 3532 and 3564).
                 self.events.push(Event::Shell {
-                    pos: origin,
+                    pos: Vec2::new(t.pos.x, t.pos.y - if t.rocket { 53.3 } else { 46.8 }),
                     rot: t.rot.to_degrees() - 90.,
                     flip: 0.,
                     weapon: if t.rocket { "sentry" } else { "turret" },
                 });
-                let level = self.units[owner].hero.level;
-                if t.rocket {
-                    self.events.push(Event::Sound {
-                        id: "S_Panzer",
-                        pos: Some(t.pos),
-                    });
-                    let angle = t.rot + (self.random() * 10. - 5.).to_radians();
-                    // "sentry": dmg 45, Bullet_Proj_Follow, explosive but no splash.
-                    let mut stats = WeaponId::Panzer.stats(level, 0, 0);
-                    stats.damage = 45. * self.level_multiplier(owner) * upgrade_damage;
-                    stats.splash = 0.;
-                    stats.no_head = true;
-                    stats.no_crit = true;
-                    stats.projectile = "Proj_Follow";
-                    stats.params = &[2., 0., 160., 7.];
-                    stats.is_turret = true;
-                    let travel = range + ((self.random() * 7.).floor() - 3.) * 10.;
-                    self.projectiles.push(Projectile {
-                        pos: origin,
-                        velocity: Vec2::new(angle.cos() * 5., angle.sin() * 5.),
-                        owner,
-                        weapon: WeaponId::Panzer,
-                        distance: 0.,
-                        travel: Vec2::default(),
-                        remaining: travel,
-                        damage: stats.damage,
-                        stats,
-                        visual_id: "gas_rocket",
-                        age_ticks: 0,
-                        frame: 1,
-                        stuck: false,
-                        stuck_to: None,
-                        stuck_offset: Vec2::default(),
-                        fuse_ticks: 0,
-                        reflected: false,
-                    });
-                } else {
-                    self.events.push(Event::Sound {
-                        id: "S_TAC12",
-                        pos: Some(t.pos),
-                    });
-                    // "turret": dmg 65 over multiShots 5.
-                    for _ in 0..5 {
-                        let angle = t.rot + (self.random() * 10. - 5.).to_radians();
-                        let mut stats = WeaponId::R870.stats(level, 0, 0);
-                        stats.is_turret = true;
-                        let travel = range + ((self.random() * 7.).floor() - 3.) * 10.;
-                        self.trace_ray(
-                            owner,
-                            WeaponId::R870,
-                            stats,
-                            origin,
-                            angle,
-                            travel,
-                            13. * self.level_multiplier(owner) * upgrade_damage,
-                            false,
-                        );
-                    }
-                }
+                self.events.push(Event::Sound {
+                    id: if t.rocket { "S_Panzer" } else { "S_TAC12" },
+                    pos: Some(t.pos),
+                });
+                shots.push((t.owner, t.rocket, t.pos, t.rot, range, upgrade_damage));
             }
             self.turrets.push(t);
+        }
+        for (owner, rocket, pos, rot, range, upgrade_damage) in shots {
+            self.fire_turret(owner, rocket, pos, rot, range, upgrade_damage);
+        }
+    }
+    /// The "turret" and "sentry" bullets: from y-40 with extra.noUnit (no yOff)
+    /// and distance 5, so up to six 5px steps before effShoot.
+    fn fire_turret(
+        &mut self,
+        owner: usize,
+        rocket: bool,
+        pos: Vec2,
+        rot: f64,
+        range: f64,
+        upgrade_damage: f64,
+    ) {
+        let level = self.units[owner].hero.level;
+        let multiplier = self.level_multiplier(owner) * upgrade_damage;
+        let head = Vec2::new(pos.x, pos.y - 40.);
+        let (id, mut stats, shots) = if rocket {
+            // "sentry": dmg 45, Bullet_Proj_Follow, explosive but no splash.
+            let mut stats = WeaponId::Panzer.stats(level, 0, 0);
+            stats.name = "sentry";
+            stats.damage = 45. * multiplier;
+            stats.splash = 0.;
+            stats.no_head = true;
+            stats.no_crit = true;
+            stats.projectile = "Proj_Follow";
+            stats.params = &[2., 0., 160., 7.];
+            (WeaponId::Panzer, stats, 1)
+        } else {
+            // "turret": dmg 65 over multiShots 5.
+            let mut stats = WeaponId::R870.stats(level, 0, 0);
+            stats.name = "turret";
+            (WeaponId::R870, stats, 5)
+        };
+        stats.is_turret = true;
+        // Type 11 keeps addItem's default force.
+        stats.corpse_force = 3.;
+        for _ in 0..shots {
+            let angle = rot + (self.random() * 10. - 5.).to_radians();
+            let origin = self.muzzle_sweep(owner, head, angle, 5);
+            self.events.push(Event::Muzzle {
+                pos: origin,
+                weapon: stats.name,
+            });
+            let travel = self.bullet_range(range);
+            if rocket {
+                self.launch_projectile(owner, id, stats, origin, angle, 25., travel);
+            } else {
+                self.trace_ray(
+                    owner,
+                    id,
+                    stats,
+                    origin,
+                    angle,
+                    travel,
+                    13. * multiplier,
+                    false,
+                );
+            }
         }
     }
 }

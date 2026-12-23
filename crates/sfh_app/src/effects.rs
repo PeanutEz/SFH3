@@ -57,6 +57,36 @@ mod tests {
     }
 
     #[test]
+    fn a_spent_flame_resumes_at_its_projectile_frame() {
+        let mut world = world();
+        world.tick = 50;
+        world.events.push(Event::EffectAt {
+            pos: Point::new(10., 20.),
+            id: "FT",
+            frame: 4,
+        });
+        assert_eq!(trail_bursts(&world, 0)[0].start, 46);
+    }
+    #[test]
+    fn shipped_catalog_has_source_rotations_and_turret_firing_frames() {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../assets/derived/scripts/effects.json"
+        );
+        let catalog: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let effects = catalog["effects"].as_array().unwrap();
+        assert!(effects.iter().all(|e| e["rotations"].is_u64()));
+        // Some clips are cached in two poses, others in three.
+        for poses in [2, 3] {
+            assert!(effects.iter().any(|e| e["rotations"] == poses));
+        }
+        for turret in catalog["turrets"].as_array().unwrap() {
+            assert_eq!(turret["fire"].as_array().unwrap().len(), 6);
+        }
+    }
+
+    #[test]
     fn team_skill_bursts_target_living_allies_and_ffa_only_the_caster() {
         let mut world = world();
         world.config.team_size = 2;
@@ -149,12 +179,14 @@ mod tests {
             pos: Point::new(30., 20.),
             id: "acid",
             frame: 3,
+            pose: 1,
             detail: false,
         });
         world.events.push(Event::Paint {
             pos: Point::new(40., 20.),
             id: "acid",
             frame: 4,
+            pose: 1,
             detail: true,
         });
         let all = trail_bursts(&world, 2);
@@ -170,8 +202,8 @@ mod tests {
         assert_eq!(
             projectile_paints(&world, 2),
             vec![
-                ("acid".into(), Point::new(30., 20.), 3),
-                ("acid".into(), Point::new(40., 20.), 4),
+                ("acid".into(), Point::new(30., 20.), 3, 1),
+                ("acid".into(), Point::new(40., 20.), 4, 1),
             ]
         );
         assert_eq!(projectile_paints(&world, 0).len(), 1);
@@ -504,8 +536,8 @@ mod tests {
             [
                 "bigsmoke",
                 "beam",
-                "snowSplash",
                 "bulletspark",
+                "snowSplash",
                 "bulletspark",
                 "bulletsparkIce"
             ]
@@ -526,6 +558,13 @@ struct Definition {
     columns: u32,
     rows: u32,
     pivot: [f32; 2],
+    #[serde(default)]
+    canvas_offset: [f32; 2],
+    #[serde(default)]
+    source_matrix: Option<[f32; 6]>,
+    /// BH rotAmt: 0, or the number of cached rotations of this clip.
+    #[serde(default)]
+    rotations: u32,
     frames: Vec<usize>,
     #[serde(default)]
     animations: HashMap<String, EffectClip>,
@@ -542,6 +581,9 @@ struct TurretDef {
     id: String,
     base: TurretPart,
     head: TurretPart,
+    /// MC.head frames 2 to 7, played once by gotoAndPlay(2) on each shot.
+    #[serde(default)]
+    fire: Vec<TurretPart>,
     head_anchor: [f32; 2],
 }
 #[derive(Deserialize)]
@@ -578,11 +620,17 @@ struct TurretArt {
     definition: TurretDef,
     base: Handle<Image>,
     head: Handle<Image>,
+    fire: Vec<Handle<Image>>,
 }
+/// One bitscreen.paint call: clip, position, zero-based frame, pose.
+type Paint = (String, Point, u64, u32);
 struct Burst {
     id: String,
     pos: Point,
     start: u64,
+    /// Effect.rotation: which of BH's cached rotations was drawn, as a
+    /// random number below 6 (the clips have none, 2 or 3).
+    pose: u32,
 }
 
 // Unit.useKillstreak and Status.heal/repair use these exact BH clips and offsets.
@@ -606,6 +654,7 @@ fn event_bursts(world: &World) -> Vec<Burst> {
             id: id.into(),
             pos,
             start: world.tick,
+            pose: 0,
         });
     };
     for event in &world.events {
@@ -691,6 +740,13 @@ fn trail_bursts(world: &World, particles: u8) -> Vec<Burst> {
                 id: (*id).into(),
                 pos: *pos,
                 start: world.tick,
+                pose: 0,
+            }),
+            Event::EffectAt { pos, id, frame } => Some(Burst {
+                id: (*id).into(),
+                pos: *pos,
+                start: world.tick.saturating_sub(*frame as u64),
+                pose: 0,
             }),
             _ => None,
         })
@@ -699,7 +755,7 @@ fn trail_bursts(world: &World, particles: u8) -> Vec<Burst> {
 
 /// Bullet_Proj_Frames.as:32-45 bitscreen.paint of the projectile animation.
 /// The bit screen is cleared every frame, so these last one tick only.
-fn projectile_paints(world: &World, particles: u8) -> Vec<(String, Point, u64)> {
+fn projectile_paints(world: &World, particles: u8) -> Vec<Paint> {
     world
         .events
         .iter()
@@ -708,8 +764,9 @@ fn projectile_paints(world: &World, particles: u8) -> Vec<(String, Point, u64)> 
                 pos,
                 id,
                 frame,
+                pose,
                 detail,
-            } if !detail || particles > 0 => Some(((*id).into(), *pos, *frame as u64)),
+            } if !detail || particles > 0 => Some(((*id).into(), *pos, *frame as u64, *pose)),
             _ => None,
         })
         .collect()
@@ -732,6 +789,7 @@ fn combat_bursts(
                 id: id.into(),
                 pos,
                 start: world.tick,
+                pose: 0,
             });
         }
     };
@@ -767,19 +825,19 @@ fn combat_bursts(
                     BulletImpactTarget::Turret => push("bulletspark", *pos),
                     // Bullet.doHitEffect "corpse": bloodmist when gore is on.
                     BulletImpactTarget::Corpse => {
-                        if blood > 0 && !effect.no_blood {
+                        // Unlike a living unit, noBlood is not checked here.
+                        if blood > 0 {
                             push("bloodmist", *pos);
                         }
                     }
-                    BulletImpactTarget::Wall { color } => {
-                        // BH has snowSplash. mud_splash/leaf_splash are stale
-                        // names in Bullet.as with no clip in this SWF export.
-                        if *color == 0xffffff && particles > 0 {
-                            push("snowSplash", *effect_pos);
-                        }
-                    }
+                    BulletImpactTarget::Wall { .. } => {}
                 }
                 push(&effect.hit, *effect_pos);
+                // BH has snowSplash, drawn over effHit. mud_splash/leaf_splash
+                // are stale names in Bullet.as with no clip in this SWF export.
+                if particles > 0 && *target == (BulletImpactTarget::Wall { color: 0xffffff }) {
+                    push("snowSplash", *effect_pos);
+                }
             }
             _ => {}
         }
@@ -788,7 +846,7 @@ fn combat_bursts(
 }
 
 /// Status.EnterFrame bitscreen.paint calls: one frame drawn this tick only.
-fn status_paints(world: &World) -> Vec<(String, Point, u64)> {
+fn status_paints(world: &World) -> Vec<Paint> {
     let mut paints = Vec::new();
     let blink = |ticks: u32| ticks > 10 || ticks % 2 == 1;
     for u in world.units.iter().filter(|u| !u.dead) {
@@ -799,7 +857,7 @@ fn status_paints(world: &World) -> Vec<(String, Point, u64)> {
             .as_ref()
             .map_or(world.tick, |_| u.status_frame);
         if status.frozen > 0 {
-            paints.push(("ice".into(), at(30.), 0));
+            paints.push(("ice".into(), at(30.), 0, 0));
         }
         if status.invisibility >= 0.7 {
             continue;
@@ -810,17 +868,17 @@ fn status_paints(world: &World) -> Vec<(String, Point, u64)> {
             (status.akimbo, "lightningRed"),
         ] {
             if ticks > 0 && blink(ticks) {
-                paints.push((id.into(), at(30.), fc % 6));
+                paints.push((id.into(), at(30.), fc % 6, 0));
             }
         }
         if status.tag > 0 {
-            paints.push(("scan".into(), at(30.), 0));
+            paints.push(("scan".into(), at(30.), 0, 0));
         }
         if status.reflect > 0 && blink(status.reflect) {
-            paints.push(("tankFire".into(), at(40.), fc % 11));
+            paints.push(("tankFire".into(), at(40.), fc % 11, 0));
         }
         if status.element > 0 && blink(status.element) {
-            paints.push(("tankIce".into(), at(40.), fc % 13));
+            paints.push(("tankIce".into(), at(40.), fc % 13, 0));
         }
     }
     paints
@@ -844,6 +902,7 @@ fn unit_cosmetics(effects: &mut Effects, world: &World) {
                     id: "snowSplash".into(),
                     pos: Point::new(u.pos.x, u.pos.y - 4.),
                     start: tick,
+                    pose: 0,
                 })
             }
             // Unit.as:601-626: embers over the two hard-coded launch pads.
@@ -890,6 +949,10 @@ fn shell_velocity(rot: f64, flip: f64, jitter: [f64; 2]) -> Point {
     )
 }
 fn step_shells(effects: &mut Effects, world: &World, particles: u8) {
+    // Particle plays the casing's spin from frame 1 and loops it.
+    for shell in &mut effects.shells {
+        shell.frame += 1;
+    }
     for event in &world.events {
         let Event::Shell {
             pos,
@@ -915,17 +978,12 @@ fn step_shells(effects: &mut Effects, world: &World, particles: u8) {
                 random(&mut effects.seed) * 30. - 15.,
             ],
         );
-        let frames = effects
-            .animation_lengths
-            .get(&("shell".into(), sub.clone()))
-            .copied();
-        let frame = (random(&mut effects.seed) * frames.unwrap_or(1) as f64) as usize;
         effects.shells.push(Shell {
             pos: *pos,
             speed,
             hit_count: 0,
             sub,
-            frame,
+            frame: 0,
         });
     }
     let solid = |p: Point| world.mask.solid(p.x, p.y);
@@ -999,17 +1057,12 @@ fn line_art(world: &World) -> Vec<Line> {
         ));
     }
     for effect in &world.ray_effects {
-        for (index, path) in effect.paths.iter().enumerate() {
-            // The Rail Gun constructor draws both secondary paths with line2's
-            // style. EnterFrame switches the third path to its pale blue core.
-            let style = if effect.kind == "Line_Electric" && effect.age_ticks == 0 && index == 2 {
-                &effect.paths[1]
-            } else {
-                path
-            };
+        let first = effect.first.iter().map(|path| (path, 1.));
+        let aged = effect.paths.iter().map(|path| (path, effect.alpha));
+        for (path, fade) in first.chain(aged) {
             for pair in path.points.windows(2).filter(|pair| pair[0] != pair[1]) {
-                let alpha = (style.opacity * effect.alpha).clamp(0., 1.);
-                lines.push((pair[0], pair[1], style.width, style.color, alpha));
+                let alpha = (path.opacity * fade).clamp(0., 1.);
+                lines.push((pair[0], pair[1], path.width, path.color, alpha));
             }
         }
     }
@@ -1040,6 +1093,7 @@ fn status_bursts(world: &World) -> Vec<Burst> {
                 id: id.into(),
                 pos: Point::new(x, y),
                 start: world.tick,
+                pose: 0,
             });
         };
         // Status.EnterFrame: elemental emitters run each source frame, blinking
@@ -1088,7 +1142,7 @@ pub struct Effects {
     turrets: HashMap<String, TurretArt>,
     bursts: Vec<Burst>,
     /// bitscreen.paint images valid for the current tick only.
-    paints: Vec<(String, Point, u64)>,
+    paints: Vec<Paint>,
     last_tick: u64,
     match_id: String,
     ambient: ambient::Ambient,
@@ -1168,12 +1222,18 @@ impl Effects {
             .map(|definition| {
                 let base = assets.load(definition.base.texture.clone());
                 let head = assets.load(definition.head.texture.clone());
+                let fire = definition
+                    .fire
+                    .iter()
+                    .map(|part| assets.load(part.texture.clone()))
+                    .collect();
                 (
                     definition.id.clone(),
                     TurretArt {
                         definition,
                         base,
                         head,
+                        fire,
                     },
                 )
             })
@@ -1213,6 +1273,14 @@ impl Effects {
     pub(super) fn take_final_tracers(&mut self) -> Vec<sfh_core::Tracer> {
         std::mem::take(&mut self.final_tracers)
     }
+    /// BH.setup caches `rotations` copies of a clip, 360/rotations apart.
+    fn pose_angle(&self, id: &str, pose: u32) -> f32 {
+        let rotations = self.art.get(id).map_or(0, |a| a.definition.rotations);
+        if rotations < 2 {
+            return 0.;
+        }
+        (pose % rotations) as f32 * std::f32::consts::TAU / rotations as f32
+    }
     fn sprite(
         &self,
         commands: &mut Commands,
@@ -1249,14 +1317,19 @@ impl Effects {
             return;
         }
         let frame = frames[source_frame % frames.len()];
-        let offset = Vec2::new(
-            d.cell_width as f32 * 0.5 - d.pivot[0],
-            d.cell_height as f32 * 0.5 - d.pivot[1],
-        );
+        // BH.setup rotates MC about its own registration, then BitScreen
+        // centres the unrotated bitmap (the pivot) on the position.
+        let registration = d.source_matrix.map_or(Vec2::from(d.pivot), |m| {
+            Vec2::new(d.canvas_offset[0] + m[4], d.canvas_offset[1] + m[5])
+        });
+        let offset = Vec2::new(d.cell_width as f32, d.cell_height as f32) * 0.5 - registration;
         let (sin, cos) = angle.sin_cos();
         let position = Vec2::new(
-            (pos.x - camera.x) as f32 + offset.x * cos - offset.y * sin,
-            (pos.y - camera.y) as f32 + offset.x * sin + offset.y * cos,
+            (pos.x - camera.x) as f32 + registration.x - d.pivot[0] + offset.x * cos
+                - offset.y * sin,
+            (pos.y - camera.y) as f32 + registration.y - d.pivot[1]
+                + offset.x * sin
+                + offset.y * cos,
         );
         let position = if buff_bitmap(id) || projectile_bitmap(id) {
             // BitScreen.copyPixels places the bitmap on the source pixel grid.
@@ -1307,6 +1380,7 @@ pub fn collect(
         effects.combat_evidence = CombatEvidence::default();
     }
     let particles = save.0.profile.settings.graph_particles;
+    let kept = effects.bursts.len();
     step_shells(&mut effects, &game.world, particles);
     effects.last_tick = game.world.tick;
     effects.match_id = game.match_id.clone();
@@ -1347,6 +1421,7 @@ pub fn collect(
                 id: format!("exp_{glyph}"),
                 pos: Point::new(x + i as f64 * 8., y),
                 start: tick,
+                pose: 0,
             });
         }
     }
@@ -1384,6 +1459,11 @@ pub fn collect(
         .filter(|b| b.id.starts_with("bulletspark"))
         .count() as u64;
     effects.bursts.extend(combat);
+    // Effect picks irand(0, rotAmt - 1) in its constructor.
+    let Effects { bursts, seed, .. } = &mut *effects;
+    for burst in &mut bursts[kept..] {
+        burst.pose = (random(seed) * 6.) as u32;
+    }
     let tick = game.world.tick;
     let lengths = effects.animation_lengths.clone();
     effects.bursts.retain(|b| {
@@ -1450,13 +1530,13 @@ pub fn present(
             21. + i as f32 * 0.0001,
         );
     }
-    for (i, (id, pos, frame)) in effects.paints.iter().enumerate() {
+    for (i, (id, pos, frame, pose)) in effects.paints.iter().enumerate() {
         effects.sprite(
             &mut commands,
             id,
             *pos,
             *frame,
-            0.,
+            effects.pose_angle(id, *pose),
             game.camera,
             23. + i as f32 * 0.0001,
         );
@@ -1479,14 +1559,7 @@ pub fn present(
             } else {
                 tick - burst.start
             },
-            // BH's gas_rocket frame sets rotate = 3, so Effect selects
-            // one of the two distinct cached poses (0 or 180 degrees).
-            if burst.id == "gas_rocket" {
-                let sample = burst.pos.x.to_bits() ^ burst.pos.y.to_bits() ^ burst.start;
-                ((sample.count_ones() & 1) as f32) * std::f32::consts::PI
-            } else {
-                0.
-            },
+            effects.pose_angle(&burst.id, burst.pose),
             game.camera,
             if text_motion(&burst.id).is_some() {
                 60.
@@ -1517,9 +1590,16 @@ pub fn present(
         // Killstreak_Turret: MC.head.rotation follows the simulated rot.
         let angle = turret.rot as f32;
         let (sin, cos) = angle.sin_cos();
+        let (head, image) = turret
+            .shot_tick
+            .and_then(|shot| {
+                let frame = tick.saturating_sub(shot) as usize;
+                d.fire.get(frame).zip(art.fire.get(frame))
+            })
+            .unwrap_or((&d.head, &art.head));
         let offset = [
-            d.head.width * 0.5 - d.head.pivot[0],
-            d.head.height * 0.5 - d.head.pivot[1],
+            head.width * 0.5 - head.pivot[0],
+            head.height * 0.5 - head.pivot[1],
         ];
         let mut transform = xy(
             (turret.pos.x - game.camera.x) as f32 + d.head_anchor[0] + offset[0] * cos
@@ -1531,7 +1611,7 @@ pub fn present(
             9. + i as f32 * 0.0001,
         );
         transform.rotation = Quat::from_rotation_z(-angle - std::f32::consts::FRAC_PI_2);
-        commands.spawn((Sprite::from_image(art.head.clone()), transform, FxArt));
+        commands.spawn((Sprite::from_image(image.clone()), transform, FxArt));
     }
     // Game.lineCont belongs to arena.midCont, below the front scenery
     // (map_decor) and the BitScreen bitmap.

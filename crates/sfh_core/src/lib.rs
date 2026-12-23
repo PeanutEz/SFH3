@@ -573,6 +573,19 @@ pub enum Event {
         flip: f64,
         weapon: &'static str,
     },
+    /// Guns.shoot's BevelFilter on the shooter, for one frame. `rot` is the
+    /// aim in degrees.
+    FireFlash {
+        unit: usize,
+        rot: f64,
+    },
+    /// Game.createEffectAtFrame: a flame, ice or acid shot burns out where it
+    /// hit, from its current (zero-based) animation frame.
+    EffectAt {
+        pos: Vec2,
+        id: &'static str,
+        frame: u32,
+    },
     /// Bullet.doHitEffect samples armor/material before applying damage.
     BulletImpact {
         pos: Vec2,
@@ -596,6 +609,8 @@ pub enum Event {
         pos: Vec2,
         id: &'static str,
         frame: u32,
+        /// Random draw below 6; the clip's rotation is `pose % rotations`.
+        pose: u32,
         detail: bool,
     },
     Shot {
@@ -808,7 +823,8 @@ impl WeaponStats {
             _ => 1.,
         };
         damage *= rarity_mult;
-        range *= rarity_mult;
+        // Stats_Guns.range is a uint of 10px steps: every multiplier truncates.
+        range = (range / 10. * rarity_mult).trunc() * 10.;
         aim *= rarity_mult;
         rps *= rarity_mult;
         if upgrades & 1 != 0 {
@@ -1134,6 +1150,12 @@ impl Unit {
         };
         let mut g = self.loadout[self.weapon_slot].stats(level, rarity, upgrades);
         let h = &self.hero;
+        // Guns.shoot:558 checks skills.burst itself, so the Burst Module also
+        // reaches melee, the secondary and Gun Game (Stats_Guns.burst = 3).
+        let burst = if g.burst == 0 { 3 } else { g.burst };
+        if h.has("burst") {
+            g.burst = burst;
+        }
         // Guns.as:61-74: Gun Game skips setGunMods; the primary gets infSpare
         // and noAmmo when it has no clip or no clip spare.
         if self.gun_game {
@@ -1172,23 +1194,19 @@ impl Unit {
                 g.splash *= 1.2;
             }
             if h.has("range") {
-                g.range *= 1.2;
+                g.range = (g.range / 10. * 1.2).trunc() * 10.;
             }
             if h.has("auto") && self.weapon_slot == 0 {
                 g.damage *= 0.8;
                 g.automatic = true;
+                // fireType 1 replaces the burst type of e.g. the MTAR.
+                if !h.has("burst") {
+                    g.burst = 0;
+                }
             }
-            // Guns.setGunMods: the damage/fireType change is primary-only, but
-            // Guns.shoot checks skills.burst for every slot with curGun.burst
-            // (Stats_Guns default 3, 5 on some Custom rarities).
-            if h.has("burst") {
-                if self.weapon_slot == 0 {
-                    g.damage *= 0.65;
-                    g.automatic = false;
-                }
-                if g.burst == 0 {
-                    g.burst = 3;
-                }
+            if h.has("burst") && self.weapon_slot == 0 {
+                g.damage *= 0.65;
+                g.automatic = false;
             }
             if h.has("ammo1") {
                 g.capacity = (g.capacity as f64 * 1.3) as u32;
@@ -2709,30 +2727,6 @@ impl World {
         if gun.reflect_frames > 0 {
             self.units[index].status.reflect = gun.reflect_frames;
         }
-        if self.config.custom_modifier != "ammo" && gun.jam > 0. && self.random() < gun.jam {
-            let pos = Vec2::new(self.units[index].pos.x, self.units[index].pos.y - 52.);
-            self.events.push(Event::BigText { pos, id: "jam" });
-            let duration = self.reload_duration(id);
-            let u = &mut self.units[index];
-            u.ammo_fraction += gun.consume;
-            let used = u.ammo_fraction.floor() as u32;
-            u.ammo_fraction -= used as f64;
-            u.ammo = u.ammo.saturating_sub(used);
-            u.cooldown = gun.cooldown;
-            // Guns.as:552-566 reveal the shooter and arm the burst before the
-            // jam roll; manualReload(true) then makes the forced shots fail.
-            u.status.stealth_delay = 10;
-            u.status.stealth = 0;
-            u.burst_remaining = 0;
-            if !gun.automatic {
-                u.fire_latch = true;
-            }
-            if u.spare_ammo > 0 || gun.infinite_spare {
-                u.reload_ticks = duration;
-                self.events.push(Event::Reload { unit: index });
-            }
-            return;
-        }
         let (origin, aim_pivot) =
             if let Some(registration) = self.units[index].source_weapon_registration {
                 // Guns.makeBullet omits arm1.x from the bullet origin, while
@@ -2756,10 +2750,11 @@ impl World {
         let angle = (aim.y - aim_pivot.y).atan2(aim.x - aim_pivot.x);
         let shots = gun.pellets.max(1);
         let damage = gun.damage / shots as f64;
-        // Guns.as:575-581: one casing per shoot call, 28px along the aim.
+        // Guns.as:575-581: one casing per shoot call, 28px along the aim from
+        // unit.x (not arm1.x). It leaves before the jam roll.
         self.events.push(Event::Shell {
             pos: Vec2::new(
-                aim_pivot.x + angle.cos() * 28.,
+                shot_position.x + angle.cos() * 28.,
                 aim_pivot.y + angle.sin() * 28.,
             ),
             rot: angle.to_degrees(),
@@ -2770,6 +2765,72 @@ impl World {
             },
             weapon: gun.name,
         });
+        // Guns.as:582-585: one frame of BevelFilter on the shooter, melee too.
+        self.events.push(Event::FireFlash {
+            unit: index,
+            rot: angle.to_degrees(),
+        });
+        let fire_duration = self.weapon_timing(id).fire_ticks;
+        let reload_duration = self.reload_duration(id);
+        let u = &mut self.units[index];
+        u.status.stealth_delay = 10;
+        u.status.stealth = 0;
+        u.fire_ticks = fire_duration;
+        // Guns.shoot: setFrame("fire") appends "2" while dualFire is set, then
+        // isDual weapons flip dualFire, so melee stabs/slashes alternate.
+        u.fire_alt = u.dual_fire;
+        if id.source().extra("isDual", 0.) > 0. {
+            u.dual_fire = !u.dual_fire;
+        }
+        // Guns.shootDelay is a uint: each multiplier truncates in source order.
+        let mut delay = gun.cooldown;
+        if u.status.rage_ticks > 0 || u.hero.has("boots") && u.hp / u.hp_max < 0.4 {
+            delay = (delay as f64 * 0.75) as u32;
+        }
+        if u.status.aim_boost > 0 {
+            delay = (delay as f64 * 0.6) as u32;
+        }
+        if u.hero.has("rof1") {
+            delay = (delay as f64 * 0.85) as u32;
+        }
+        let forced = u.burst_remaining > 0;
+        if gun.burst > 0 && !forced {
+            u.burst_remaining = gun.burst;
+        }
+        u.burst_remaining = u.burst_remaining.saturating_sub(1);
+        if !gun.automatic || gun.burst > 0 {
+            u.fire_latch = true;
+        }
+        // Guns.EnterFrame runs after AI's shoot() in the same frame, so the
+        // 3-frame burstTimer loses one before the second shot (0, 2, 5, ...).
+        // The forced shots start inside EnterFrame, after that frame's
+        // shootDelay step, so the next normal shot waits one frame longer.
+        u.cooldown = match (u.burst_remaining > 0, forced) {
+            (true, false) => 2,
+            (true, true) => 3,
+            (false, false) => delay,
+            (false, true) => delay + 1,
+        };
+        if self.config.custom_modifier != "ammo"
+            && gun.jam > 0.
+            && !gun.no_ammo
+            && self.random() < gun.jam
+        {
+            let pos = Vec2::new(self.units[index].pos.x, self.units[index].pos.y - 52.);
+            self.events.push(Event::BigText { pos, id: "jam" });
+            let u = &mut self.units[index];
+            u.ammo_fraction += gun.consume;
+            let used = u.ammo_fraction.floor() as u32;
+            u.ammo_fraction -= used as f64;
+            u.ammo = u.ammo.saturating_sub(used);
+            // manualReload(true); reloading makes the forced burst shots fail.
+            if u.spare_ammo > 0 || gun.infinite_spare {
+                u.burst_remaining = 0;
+                u.reload_ticks = reload_duration;
+                self.events.push(Event::Reload { unit: index });
+            }
+            return;
+        }
         // Guns.shoot: Ghost Weapon adds one extra makeBullet (even for
         // shotguns) when the clip still holds 2x consume after the first use.
         let unlimited = self.config.custom_modifier == "ammo";
@@ -2788,44 +2849,16 @@ impl World {
                     pos: origin,
                     weapon: gun.name,
                 });
-                let range = (gun.range + ((self.random() * 7.).floor() - 3.) * 10.).max(0.);
+                let range = self.bullet_range(gun.range);
                 if gun.is_projectile() {
                     let muzzle_distance =
                         (gun.muzzle_x * self.units[index].size_scale()).floor() * 5.;
-                    let speed = if gun.projectile == "Proj_Frames" {
-                        10.
-                    } else {
-                        5.
-                    };
-                    self.projectiles.push(Projectile {
-                        pos: origin,
-                        velocity: Vec2::new(angle.cos() * speed, angle.sin() * speed),
-                        owner: index,
-                        weapon: id,
-                        distance: muzzle_distance,
-                        travel: Vec2::new(
-                            angle.cos().abs() * muzzle_distance,
-                            angle.sin().abs() * muzzle_distance,
-                        ),
-                        remaining: range - muzzle_distance,
-                        damage,
-                        stats: gun,
-                        visual_id: gun.projectile_visual(),
-                        age_ticks: 0,
-                        frame: 1,
-                        stuck: false,
-                        stuck_to: None,
-                        stuck_offset: Vec2::default(),
-                        fuse_ticks: 0,
-                        reflected: false,
-                    });
+                    self.launch_projectile(index, id, gun, origin, angle, muzzle_distance, range);
                 } else {
                     self.fire_ray(index, id, origin, angle, range, damage);
                 }
             }
         }
-        let fire_duration = self.weapon_timing(id).fire_ticks;
-        let reload_duration = self.reload_duration(id);
         let is_human = self.is_human(index);
         let u = &mut self.units[index];
         if !id.is_melee() && self.config.custom_modifier != "ammo" && !gun.no_ammo {
@@ -2834,10 +2867,6 @@ impl World {
             u.ammo_fraction -= used as f64;
             u.ammo = u.ammo.saturating_sub(used);
         }
-        if gun.burst > 0 && u.burst_remaining == 0 {
-            u.burst_remaining = gun.burst;
-        }
-        u.burst_remaining = u.burst_remaining.saturating_sub(1);
         // Guns.as:657: shoot() ends with checkReload(), so the shot that empties
         // the clip starts the reload at once instead of after shootDelay.
         let reload_now = u.ammo == 0
@@ -2852,37 +2881,13 @@ impl World {
             // of the burst is lost rather than resumed after the reload.
             u.burst_remaining = 0;
         }
-        if !gun.automatic && u.burst_remaining == 0 {
-            u.fire_latch = true;
-        }
-        // Guns.shootDelay is a uint: each multiplier truncates in source order.
-        let mut delay = gun.cooldown;
-        if u.status.rage_ticks > 0 || u.hero.has("boots") && u.hp / u.hp_max < 0.4 {
-            delay = (delay as f64 * 0.75) as u32;
-        }
-        if u.status.aim_boost > 0 {
-            delay = (delay as f64 * 0.6) as u32;
-        }
-        if u.hero.has("rof1") {
-            delay = (delay as f64 * 0.85) as u32;
-        }
-        u.cooldown = if u.burst_remaining > 0 { 3 } else { delay };
         u.status.focus_ticks = 0;
-        u.status.stealth_delay = 10;
-        u.status.stealth = 0;
-        u.fire_ticks = fire_duration;
         // Guns.as:627-642: elemental shots continue every tick, but their
         // soundFrames timer suppresses repeated playback for nine frames.
         let sound_interval = id.source().extra("soundFrames", 0.) as u32;
         let play_sound = sound_interval == 0 || u.sound_frames == 0;
         if play_sound && sound_interval > 0 {
             u.sound_frames = sound_interval;
-        }
-        // Guns.shoot: setFrame("fire") appends "2" while dualFire is set, then
-        // isDual weapons flip dualFire, so melee stabs/slashes alternate.
-        u.fire_alt = u.dual_fire;
-        if id.source().extra("isDual", 0.) > 0. {
-            u.dual_fire = !u.dual_fire;
         }
         if is_human && !u.hero.has("aim1") && u.recoil < gun.recoil * 1.7 {
             u.recoil += 0.3;
@@ -2929,58 +2934,69 @@ impl World {
         // then actors in unit order, then shootable killstreaks).
         let dir = Vec2::new(angle.cos(), angle.sin());
         let mut endpoint = origin;
-        let mut hit = None;
-        let mut turret_hit = None;
-        let mut wall_hit = false;
-        let mut corpse_hit = None;
+        let mut hit = rays::BulletHit::default();
         for _ in 0..(range / 10.).floor() as u32 {
             endpoint.x += dir.x * 10.;
             endpoint.y += dir.y * 10.;
-            let collision = self.bullet_collision(index, endpoint);
-            hit = collision.0;
-            turret_hit = collision.1;
-            wall_hit = collision.2;
-            if hit.is_some() || turret_hit.is_some() || wall_hit {
-                break;
-            }
-            if let Some(corpse) = self.corpse_at(endpoint) {
-                corpse_hit = Some(corpse);
+            hit = self.bullet_hit(index, endpoint, false);
+            if hit.any() {
                 break;
             }
         }
-        if let Some(corpse) = corpse_hit {
-            let shooter = self.units[index].pos;
-            self.corpse_impact(corpse, endpoint, shooter, gun);
-        }
-        // Bullet.doHitEffect backs basic/melee up one 10px step, other
-        // line classes half a step on actor hits and none on wall hits.
-        let retreat = if hit.is_some() || turret_hit.is_some() || wall_hit {
-            if matches!(gun.projectile, "Line_Basic" | "Melee_Basic") {
-                10.
-            } else if hit.is_some() || turret_hit.is_some() {
-                5.
-            } else {
-                0.
-            }
+        let velocity = Vec2::new(dir.x * 10., dir.y * 10.);
+        let bounce = hit
+            .unit
+            .and_then(|(victim, _)| self.reflection_angle(victim, endpoint, velocity, gun));
+        // Bullet.as:143-146: an already reflected bullet that meets another
+        // reflector leaves doHitEffect before any effect or damage.
+        let absorbed = reflected && bounce.is_some();
+        // Bullet.doHitEffect backs basic/melee up one 10px step, other line
+        // classes half a step on units and turrets, none on walls and corpses.
+        let retreat = if !hit.any() || absorbed {
+            0.
+        } else if matches!(gun.projectile, "Line_Basic" | "Melee_Basic") {
+            10.
+        } else if hit.unit.is_some() || hit.turret.is_some() {
+            5.
         } else {
             0.
         };
         let visual_endpoint = Vec2::new(endpoint.x - dir.x * retreat, endpoint.y - dir.y * retreat);
-        self.record_bullet_impact(
-            endpoint,
-            visual_endpoint,
-            gun,
-            hit.map(|h| h.0),
-            turret_hit,
-            wall_hit,
-        );
+        if let (Some((victim, _)), Some(bounce), false) = (hit.unit, bounce, absorbed) {
+            // The reflected bullet is a new Bullet with distance 0: yOff, one
+            // 5px step and effShoot, then its own range roll.
+            let from = self.bullet_origin(
+                victim,
+                WeaponStats {
+                    muzzle_x: 0.,
+                    ..gun
+                },
+                endpoint,
+                bounce,
+            );
+            self.events.push(Event::Muzzle {
+                pos: from,
+                weapon: gun.name,
+            });
+            let range = self.bullet_range(gun.range);
+            self.trace_ray(victim, id, gun, from, bounce, range, damage, true);
+            self.reflect_feedback(endpoint);
+        }
+        if !absorbed {
+            if let Some(corpse) = hit.corpse {
+                let shooter = self.units[index].pos;
+                self.corpse_impact(Some(corpse), endpoint, visual_endpoint, shooter, gun);
+            }
+            self.record_bullet_impact(
+                endpoint,
+                visual_endpoint,
+                gun,
+                hit.unit.map(|h| h.0),
+                hit.turret,
+                hit.wall,
+            );
+        }
         self.add_basic_tracer(index, gun, origin, visual_endpoint);
-        if let Some(i) = turret_hit {
-            self.turrets[i].health -= damage;
-        }
-        if wall_hit {
-            self.record_wall_hit(index, endpoint, gun);
-        }
         self.add_ray_effect(
             index,
             gun,
@@ -2990,33 +3006,29 @@ impl World {
             } else {
                 visual_endpoint
             },
-            hit.is_some() || turret_hit.is_some() || wall_hit,
+            hit.unit.is_some() || hit.turret.is_some() || hit.wall,
             range,
         );
-        if let Some((victim, headshot)) = hit {
-            if let Some(bounce) = self.reflection_angle(
-                victim,
-                endpoint,
-                Vec2::new(angle.cos() * 10., angle.sin() * 10.),
-                gun,
-            ) {
-                if reflected {
-                    return;
-                }
-                self.events.push(Event::Muzzle {
-                    pos: endpoint,
-                    weapon: gun.name,
-                });
-                self.trace_ray(victim, id, gun, endpoint, bounce, range, damage, true);
-            }
-            self.weapon_hit_at(victim, index, gun, damage, headshot, endpoint);
-            if gun.splash > 0. {
-                self.explode(endpoint, index, damage, gun, Some(victim));
-            }
-        } else if gun.splash > 0. && (turret_hit.is_some() || wall_hit) {
-            // Bullet.doHitEffect also calls checkSplash for wall/turret hits.
-            self.explode(endpoint, index, damage, gun, None);
+        if absorbed || !hit.any() {
+            return;
         }
+        if let Some(i) = hit.turret {
+            self.turrets[i].health -= damage;
+        }
+        if hit.wall {
+            self.record_wall_hit(index, endpoint, gun);
+        }
+        if let Some((victim, headshot)) = hit.unit {
+            self.weapon_hit_at(victim, index, gun, damage, headshot, visual_endpoint);
+        }
+        // Bullet.doHitEffect ends with checkSplash at the retreated position.
+        if gun.splash > 0. {
+            self.explode(visual_endpoint, index, damage, gun, hit.unit.map(|h| h.0));
+        }
+    }
+    /// Bullet.maxDist: the range plus UT.irand(-3, 3) steps of 10px.
+    fn bullet_range(&mut self, range: f64) -> f64 {
+        (range + ((self.random() * 7.).floor() - 3.) * 10.).max(0.)
     }
     fn weapon_hit_at(
         &mut self,

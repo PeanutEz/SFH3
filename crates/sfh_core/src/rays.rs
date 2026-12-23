@@ -17,7 +17,24 @@ pub struct RayEffect {
     pub alpha: f64,
     pub age_ticks: u32,
     pub paths: Vec<RayPath>,
+    /// The constructor's own stroke. EnterFrame draws the aged one over it in
+    /// the same frame, so both show once.
+    pub first: Vec<RayPath>,
     bend: Option<[Vec2; 7]>,
+}
+/// What Bullet.hitTestAll found at one sample; at most one field is set.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub(super) struct BulletHit {
+    /// The victim and whether the head was hit.
+    pub unit: Option<(usize, bool)>,
+    pub turret: Option<usize>,
+    pub wall: bool,
+    pub corpse: Option<usize>,
+}
+impl BulletHit {
+    pub(super) fn any(&self) -> bool {
+        self.unit.is_some() || self.turret.is_some() || self.wall || self.corpse.is_some()
+    }
 }
 impl World {
     pub(super) fn record_bullet_impact(
@@ -57,11 +74,14 @@ impl World {
         self.corpses.iter().position(|c| c.distance(point) < 30.)
     }
     /// Bullet.doHitEffect "corpse" + PhysWorld.hitCorpse. Splash weapons
-    /// push from the hit point, others from the shooter.
+    /// push from the hit point, others from the shooter. The blood appears at
+    /// the contact, effHit at the retreated `effect_pos`. `corpse` is None
+    /// when a stuck grenade's ragdoll has already been removed.
     pub(super) fn corpse_impact(
         &mut self,
-        corpse: usize,
+        corpse: Option<usize>,
         pos: Vec2,
+        effect_pos: Vec2,
         shooter: Vec2,
         gun: WeaponStats,
     ) {
@@ -72,29 +92,39 @@ impl World {
                 1.
             };
         let from = if gun.splash > 0. {
-            Vec2::new(pos.x, pos.y + 40.)
+            Vec2::new(effect_pos.x, effect_pos.y + 40.)
         } else {
             shooter
         };
         self.events.push(Event::BulletImpact {
             pos,
-            effect_pos: pos,
+            effect_pos,
             weapon: gun.name,
             target: BulletImpactTarget::Corpse,
         });
-        self.events.push(Event::CorpseHit {
-            corpse,
-            pos,
-            from,
-            force,
-        });
+        if let Some(corpse) = corpse {
+            self.events.push(Event::CorpseHit {
+                corpse,
+                pos,
+                from,
+                force,
+            });
+        }
     }
-    pub(super) fn bullet_collision(
-        &self,
-        index: usize,
-        point: Vec2,
-    ) -> (Option<(usize, bool)>, Option<usize>, bool) {
-        self.projectile_collision(index, point, false)
+    /// Bullet.hitTestAll in source order: wall, enemies, ragdolls, turrets.
+    pub(super) fn bullet_hit(&self, index: usize, point: Vec2, physical: bool) -> BulletHit {
+        let (unit, turret, wall) = self.projectile_collision(index, point, physical);
+        let corpse = if unit.is_none() && !wall {
+            self.corpse_at(point)
+        } else {
+            None
+        };
+        BulletHit {
+            unit,
+            turret: turret.filter(|_| corpse.is_none()),
+            wall,
+            corpse,
+        }
     }
     pub(super) fn projectile_collision(
         &self,
@@ -146,14 +176,15 @@ impl World {
             shoulder.x - angle.sin() * gun.muzzle_y * scale * flip,
             shoulder.y + angle.cos() * gun.muzzle_y * scale * flip,
         );
-        let dir = Vec2::new(angle.cos(), angle.sin());
-        let distance = ((gun.muzzle_x * scale).floor() + 1.) * 5.;
+        self.muzzle_sweep(index, base, angle, (gun.muzzle_x * scale).floor() as u32)
+    }
+    /// The inclusive 5px loop of Bullet's constructor, stopping at a hit.
+    pub(super) fn muzzle_sweep(&self, index: usize, base: Vec2, angle: f64, steps: u32) -> Vec2 {
         let mut endpoint = base;
-        for _ in 0..(distance / 5.) as u32 {
-            endpoint.x += dir.x * 5.;
-            endpoint.y += dir.y * 5.;
-            let (unit, turret, wall) = self.bullet_collision(index, endpoint);
-            if unit.is_some() || turret.is_some() || wall {
+        for _ in 0..=steps {
+            endpoint.x += angle.cos() * 5.;
+            endpoint.y += angle.sin() * 5.;
+            if self.bullet_hit(index, endpoint, false).any() {
                 break;
             }
         }
@@ -248,13 +279,21 @@ impl World {
         let angle = (center.y - pre.y).atan2(center.x - pre.x)
             + std::f64::consts::PI
             + (self.random() * 20. - 10.).to_radians();
-        // Bullet.as:150 plays a random S_Reflect1..3 on screen.
+        Some(angle)
+    }
+    /// Bullet.as:149-150, after the reflected bullet exists: one of
+    /// S_Reflect1..3 and an extra spark at the contact.
+    pub(super) fn reflect_feedback(&mut self, hit: Vec2) {
         let cue = ["S_Reflect1", "S_Reflect2", "S_Reflect3"][(self.random() * 3.) as usize % 3];
         self.events.push(Event::Sound {
             id: cue,
             pos: Some(hit),
         });
-        Some(angle)
+        self.events.push(Event::Effect {
+            pos: hit,
+            id: "bulletspark",
+            detail: false,
+        });
     }
     pub(super) fn add_ray_effect(
         &mut self,
@@ -278,6 +317,7 @@ impl World {
             alpha: 1.,
             age_ticks: 0,
             paths: vec![],
+            first: vec![],
             bend: None,
         };
         let distance = from.distance(to);
@@ -433,6 +473,18 @@ impl World {
     pub(super) fn update_ray_effects(&mut self) {
         let active = std::mem::take(&mut self.ray_effects);
         for mut effect in active {
+            effect.first.clear();
+            // Line_Laser and Line_Zapper draw nothing in their constructor.
+            if effect.age_ticks == 0 && !matches!(effect.kind, "Line_Laser" | "Line_Zapper") {
+                effect.first.clone_from(&effect.paths);
+                if let ("Line_Electric", [_, second, third]) =
+                    (effect.kind, effect.first.as_mut_slice())
+                {
+                    // The constructor uses line2's style for the third path.
+                    (third.width, third.color, third.opacity) =
+                        (second.width, second.color, second.opacity);
+                }
+            }
             effect.age_ticks += 1;
             match effect.kind {
                 "Line_Bend" => {
@@ -708,11 +760,11 @@ mod tests {
         let i = (200 * 1000 + 110) * 4;
         w.mask.pixels[i..i + 4].copy_from_slice(&[0, 0, 0, 255]);
         assert!(!w.mask.solid(110., 200.));
-        assert!(w.bullet_collision(0, Vec2::new(110., 200.)).2);
+        assert!(w.bullet_hit(0, Vec2::new(110., 200.), false).wall);
         w.units.push(Unit::new(Vec2::new(140., 270.), 1));
-        assert_eq!(w.bullet_collision(0, Vec2::new(125., 240.)).0, None);
+        assert_eq!(w.bullet_hit(0, Vec2::new(125., 240.), false).unit, None);
         assert_eq!(
-            w.bullet_collision(0, Vec2::new(130., 240.)).0,
+            w.bullet_hit(0, Vec2::new(130., 240.), false).unit,
             Some((1, false))
         );
     }
@@ -795,6 +847,7 @@ mod tests {
                     id,
                     frame,
                     detail,
+                    ..
                 } if *id == "acid" => Some((*pos, *frame, *detail)),
                 _ => None,
             })

@@ -764,6 +764,26 @@ pub(super) fn present(
                 (u.pos.x - game.camera.x) as f32,
                 (u.pos.y - game.camera.y) as f32,
             ];
+            // SD.graphPart: 2 lights every shooter, 1 only the focused unit.
+            let particles = save
+                .as_ref()
+                .map_or(2, |save| save.0.profile.settings.graph_particles);
+            let lit = particles >= 2 || particles == 1 && index == game.world.controlled_unit;
+            let flash = game
+                .world
+                .events
+                .iter()
+                .rev()
+                .find_map(|event| match event {
+                    sfh_core::Event::FireFlash { unit, rot } if lit && *unit == index => {
+                        // Math.random() < 0.5 between the two highlight colours.
+                        let bright = (rot.to_bits() ^ game.world.tick)
+                            .count_ones()
+                            .is_multiple_of(2);
+                        Some(status_filters::fire_flash(*rot as f32, bright))
+                    }
+                    _ => None,
+                });
             let (filtered, replace_actor) = status_filters::render(
                 filter_cache.entry(index).or_default(),
                 game.world.tick,
@@ -773,6 +793,7 @@ pub(super) fn present(
                 game.world.juggernaut == Some(index),
                 save.as_ref()
                     .is_none_or(|save| save.0.profile.settings.graph_glow),
+                flash,
                 &unit_parts,
                 &actors.images,
                 &mut images,

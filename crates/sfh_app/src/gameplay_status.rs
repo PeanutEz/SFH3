@@ -7,13 +7,16 @@ use super::*;
 use image::Pixel;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-struct GlowFilter {
+pub(super) struct GlowFilter {
     color: [u8; 3],
     alpha: f32,
     blur: f32,
     strength: f32,
     inner: bool,
     horizontal_blur: bool,
+    /// Inner BevelFilter light angle in degrees: `color` on the lit edge,
+    /// half black on the other, 7px apart.
+    bevel: Option<f32>,
 }
 
 fn filter(color: u32, alpha: f32, blur: f32, strength: f32, inner: bool) -> GlowFilter {
@@ -24,6 +27,17 @@ fn filter(color: u32, alpha: f32, blur: f32, strength: f32, inner: bool) -> Glow
         strength,
         inner,
         horizontal_blur: false,
+        bevel: None,
+    }
+}
+
+/// Guns.as:582-585, pushed by each shot for one frame: BevelFilter(7,
+/// aimRoation + 90, highlight, 1, 0, 0.5, 10, 10, 1, 1). `aim` is in degrees
+/// from the x axis (source rotation - 90), so the muzzle side lights up.
+pub(super) fn fire_flash(aim: f32, bright: bool) -> GlowFilter {
+    GlowFilter {
+        bevel: Some(aim + 180.),
+        ..filter(if bright { 0xffffcc } else { 0xffff99 }, 1., 10., 1., true)
     }
 }
 
@@ -330,6 +344,37 @@ fn filtered_pixels(mask: &PoseMask, filters: &[GlowFilter]) -> image::RgbaImage 
                 };
                 box_blur(&alpha, spec.blur, mask.density)
             });
+        if let Some(angle) = spec.bevel {
+            let (sin, cos) = angle.to_radians().sin_cos();
+            let shift = 7. * mask.density;
+            let (dx, dy) = ((cos * shift).round() as i32, (sin * shift).round() as i32);
+            let at = |x: i32, y: i32| {
+                u32::try_from(x)
+                    .ok()
+                    .zip(u32::try_from(y).ok())
+                    .and_then(|(x, y)| blurred.get_pixel_checked(x, y))
+                    .map_or(0., |p| p[0] as f32 / 255.)
+            };
+            for (x, y, pixel) in current.enumerate_pixels_mut() {
+                if pixel[3] == 0 {
+                    continue;
+                }
+                let (x, y) = (x as i32, y as i32);
+                // Positive on the edge the light comes from.
+                let slope = (at(x + dx, y + dy) - at(x - dx, y - dy)) * spec.strength;
+                let (tint, mix) = if slope > 0. {
+                    (spec.color, slope.min(1.) * spec.alpha)
+                } else {
+                    ([0; 3], (-slope).min(1.) * 0.5)
+                };
+                for channel in 0..3 {
+                    pixel[channel] = (pixel[channel] as f32 * (1. - mix)
+                        + tint[channel] as f32 * mix)
+                        .round() as u8;
+                }
+            }
+            continue;
+        }
         for (x, y, pixel) in current.enumerate_pixels_mut() {
             let blur = blurred.get_pixel(x, y)[0] as f32 / 255.;
             if spec.inner {
@@ -389,13 +434,16 @@ pub(super) fn render(
     armor_max: f32,
     juggernaut: bool,
     graph_glow: bool,
+    flash: Option<GlowFilter>,
     parts: &[Placement],
     textures: &HashMap<String, Handle<Image>>,
     images: &mut Assets<Image>,
     anchor: [f32; 2],
     opacity: f32,
 ) -> (Vec<(Sprite, Transform)>, bool) {
-    let filters = filters(status, armor, armor_max, juggernaut, graph_glow);
+    // shoot() runs before Status.EnterFrame pushes its filters.
+    let mut filters = filters(status, armor, armor_max, juggernaut, graph_glow);
+    filters.splice(0..0, flash);
     if filters.is_empty() || opacity <= 0. {
         return (Vec::new(), false);
     }
@@ -639,6 +687,7 @@ mod tests {
             100.,
             false,
             true,
+            None,
             &parts,
             &textures,
             &mut images,
@@ -657,6 +706,7 @@ mod tests {
                 100.,
                 false,
                 true,
+                None,
                 &parts,
                 &textures,
                 &mut images,
@@ -670,6 +720,17 @@ mod tests {
                 "each actor owns one fixed filter image slot"
             );
         }
+    }
+    #[test]
+    fn a_shot_lights_the_muzzle_side_and_shades_the_back() {
+        // Aiming right: the right edge takes the highlight colour.
+        let flash = fire_flash(0., true);
+        assert_eq!(flash.color, [255, 255, 204]);
+        let result = filtered_pixels(&square_mask(), &[flash]);
+        assert!(result.get_pixel(63, 40)[0] > 150);
+        assert!(result.get_pixel(16, 40)[0] < 60);
+        assert_eq!(result.get_pixel(40, 40).0, [70, 100, 120, 255]);
+        assert_eq!(result.get_pixel(10, 40)[3], 0, "inner: no halo");
     }
     #[test]
     fn dodge_blurs_whole_actor_horizontally_without_dark_fringe() {
