@@ -592240,55 +592240,55 @@
     "659:TAC 45:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_91ae5655eecf72b5a120.png",
       "width": 32.666666666666664,
-      "height": 12.0,
+      "height": 11.666666666666666,
       "pivot": [
         1.0,
-        1.333333333333333
+        1.0
       ]
     },
     "659:TAC 45:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_91ae5655eecf72b5a120.png",
       "width": 32.666666666666664,
-      "height": 12.0,
+      "height": 11.666666666666666,
       "pivot": [
         1.0,
-        1.333333333333333
+        1.0
       ]
     },
     "659:TAC 45:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_91ae5655eecf72b5a120.png",
       "width": 32.666666666666664,
-      "height": 12.0,
+      "height": 11.666666666666666,
       "pivot": [
         1.0,
-        1.333333333333333
+        1.0
       ]
     },
     "659:TAC 45:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_b6ae4e465d912c36bd98.png",
       "width": 32.666666666666664,
-      "height": 12.0,
+      "height": 11.666666666666666,
       "pivot": [
         1.0,
-        1.333333333333333
+        1.0
       ]
     },
     "659:TAC 45:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_2c289d8557e26df30120.png",
       "width": 32.666666666666664,
-      "height": 12.0,
+      "height": 11.666666666666666,
       "pivot": [
         1.0,
-        1.333333333333333
+        1.0
       ]
     },
     "659:TAC 45:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_42274c92ca43bfbd3a10.png",
       "width": 32.666666666666664,
-      "height": 12.0,
+      "height": 11.666666666666666,
       "pivot": [
         1.0,
-        1.333333333333333
+        1.0
       ]
     },
     "844:TAC 45:0:0": {
@@ -592725,8 +592725,8 @@
     },
     "844:P99:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_8d801bb3de7c0bce432f.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592734,8 +592734,8 @@
     },
     "844:P99:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_eac8f50aca5289d62dec.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592743,8 +592743,8 @@
     },
     "844:P99:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_8d801bb3de7c0bce432f.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592752,8 +592752,8 @@
     },
     "844:P99:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_eac8f50aca5289d62dec.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592761,8 +592761,8 @@
     },
     "844:P99:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_8d801bb3de7c0bce432f.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592770,8 +592770,8 @@
     },
     "844:P99:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_eac8f50aca5289d62dec.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592779,8 +592779,8 @@
     },
     "844:P99:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_bf1fb4bc09f05887fbd2.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592788,8 +592788,8 @@
     },
     "844:P99:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_6dfff64efd800cade861.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592797,8 +592797,8 @@
     },
     "844:P99:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_e504a215403a6369aabb.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592806,8 +592806,8 @@
     },
     "844:P99:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_5351229cb8dc01b6eec6.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592815,8 +592815,8 @@
     },
     "844:P99:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_6b3117d9f003eef86e47.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -592824,8 +592824,8 @@
     },
     "844:P99:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_003f7e590cb4400d8a83.png",
-      "width": 52.333333333333336,
-      "height": 26.666666666666668,
+      "width": 52.0,
+      "height": 26.333333333333332,
       "pivot": [
         14.0,
         14.333333333333332
@@ -593212,7 +593212,7 @@
     "620:Bizon:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_ba66c303e0a9d9200dd0.png",
       "width": 33.0,
-      "height": 18.0,
+      "height": 17.666666666666668,
       "pivot": [
         23.0,
         7.666666666666666
@@ -593221,7 +593221,7 @@
     "620:Bizon:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_ba66c303e0a9d9200dd0.png",
       "width": 33.0,
-      "height": 18.0,
+      "height": 17.666666666666668,
       "pivot": [
         23.0,
         7.666666666666666
@@ -593230,7 +593230,7 @@
     "620:Bizon:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_ba66c303e0a9d9200dd0.png",
       "width": 33.0,
-      "height": 18.0,
+      "height": 17.666666666666668,
       "pivot": [
         23.0,
         7.666666666666666
@@ -593248,7 +593248,7 @@
     "620:Bizon:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_da7f07fcbe401a44c120.png",
       "width": 33.0,
-      "height": 18.0,
+      "height": 17.666666666666668,
       "pivot": [
         23.0,
         7.666666666666666
@@ -593257,7 +593257,7 @@
     "620:Bizon:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_3895aab13811034db46c.png",
       "width": 33.0,
-      "height": 18.0,
+      "height": 17.666666666666668,
       "pivot": [
         23.0,
         7.666666666666666
@@ -593427,7 +593427,7 @@
     },
     "844:Vector:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_50dd25f59623e6456bd5.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 44.0,
       "pivot": [
         32.0,
@@ -593436,7 +593436,7 @@
     },
     "844:Vector:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_737f1bb3ddc6d4498b29.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 34.666666666666664,
       "pivot": [
         32.0,
@@ -593445,7 +593445,7 @@
     },
     "844:Vector:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_50dd25f59623e6456bd5.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 44.0,
       "pivot": [
         32.0,
@@ -593454,7 +593454,7 @@
     },
     "844:Vector:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_737f1bb3ddc6d4498b29.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 34.666666666666664,
       "pivot": [
         32.0,
@@ -593463,7 +593463,7 @@
     },
     "844:Vector:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_50dd25f59623e6456bd5.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 44.0,
       "pivot": [
         32.0,
@@ -593472,7 +593472,7 @@
     },
     "844:Vector:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_737f1bb3ddc6d4498b29.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 34.666666666666664,
       "pivot": [
         32.0,
@@ -593481,7 +593481,7 @@
     },
     "844:Vector:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_732a3ffeb966fd54a120.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 44.0,
       "pivot": [
         32.0,
@@ -593490,7 +593490,7 @@
     },
     "844:Vector:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_85b14757a582d53c961a.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 34.666666666666664,
       "pivot": [
         32.0,
@@ -593499,7 +593499,7 @@
     },
     "844:Vector:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_98be9e78b7e1abdec52f.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 44.0,
       "pivot": [
         32.0,
@@ -593508,7 +593508,7 @@
     },
     "844:Vector:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_8d825d671b8b45565f7c.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 34.666666666666664,
       "pivot": [
         32.0,
@@ -593517,7 +593517,7 @@
     },
     "844:Vector:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_1a9bcb4c6b26392a59e8.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 44.0,
       "pivot": [
         32.0,
@@ -593526,7 +593526,7 @@
     },
     "844:Vector:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_604186f306904c5b511e.png",
-      "width": 64.33333333333333,
+      "width": 64.0,
       "height": 34.666666666666664,
       "pivot": [
         32.0,
@@ -594345,7 +594345,7 @@
     },
     "844:Katana:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_2fbd98b4d8f07bc16b7b.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594354,7 +594354,7 @@
     },
     "844:Katana:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_2fbd98b4d8f07bc16b7b.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594363,7 +594363,7 @@
     },
     "844:Katana:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_2fbd98b4d8f07bc16b7b.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594372,7 +594372,7 @@
     },
     "844:Katana:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_2fbd98b4d8f07bc16b7b.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594381,7 +594381,7 @@
     },
     "844:Katana:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_2fbd98b4d8f07bc16b7b.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594390,7 +594390,7 @@
     },
     "844:Katana:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_2fbd98b4d8f07bc16b7b.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594399,7 +594399,7 @@
     },
     "844:Katana:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_d5d6a4ce7eb1ea40f2b8.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594408,7 +594408,7 @@
     },
     "844:Katana:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_d5d6a4ce7eb1ea40f2b8.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594417,7 +594417,7 @@
     },
     "844:Katana:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_cb28a19cd636a6a099d0.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594426,7 +594426,7 @@
     },
     "844:Katana:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_cb28a19cd636a6a099d0.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594435,7 +594435,7 @@
     },
     "844:Katana:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_b76a30ef8cc700a20abe.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594444,7 +594444,7 @@
     },
     "844:Katana:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_b76a30ef8cc700a20abe.png",
-      "width": 92.33333333333333,
+      "width": 93.33333333333333,
       "height": 11.0,
       "pivot": [
         19.666666666666664,
@@ -594453,110 +594453,110 @@
     },
     "844:Stun Baton:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_4f6be71af17560ca2b4b.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "844:Stun Baton:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_4f6be71af17560ca2b4b.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "844:Stun Baton:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_4f6be71af17560ca2b4b.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "844:Stun Baton:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_4f6be71af17560ca2b4b.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "844:Stun Baton:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_4f6be71af17560ca2b4b.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "844:Stun Baton:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_4f6be71af17560ca2b4b.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "844:Stun Baton:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_18812eaaa01a99c78cab.png",
-      "width": 96.66666666666667,
-      "height": 32.0,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.0
+        16.333333333333332
       ]
     },
     "844:Stun Baton:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_18812eaaa01a99c78cab.png",
-      "width": 96.66666666666667,
-      "height": 32.0,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.0
+        16.333333333333332
       ]
     },
     "844:Stun Baton:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_cfd1dbac3666805c2268.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "844:Stun Baton:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_cfd1dbac3666805c2268.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "844:Stun Baton:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_bbfe2b9686ad1d4e3b19.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "844:Stun Baton:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_bbfe2b9686ad1d4e3b19.png",
-      "width": 96.66666666666667,
-      "height": 31.666666666666668,
+      "width": 97.0,
+      "height": 32.666666666666664,
       "pivot": [
         19.666666666666664,
-        16.333333333333332
+        16.666666666666668
       ]
     },
     "620:Honey Badger:0:0": {
@@ -595479,7 +595479,7 @@
     },
     "844:BM9:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_1b5d2f4c04c5e1f22bcd.png",
-      "width": 35.0,
+      "width": 34.666666666666664,
       "height": 25.333333333333332,
       "pivot": [
         12.666666666666664,
@@ -595488,7 +595488,7 @@
     },
     "844:BM9:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_a2205f32735ac22ed92d.png",
-      "width": 35.0,
+      "width": 34.666666666666664,
       "height": 25.333333333333332,
       "pivot": [
         12.666666666666664,
@@ -595515,7 +595515,7 @@
     },
     "844:BM9:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_a35f20b62c1a2fd6a06e.png",
-      "width": 35.0,
+      "width": 34.666666666666664,
       "height": 31.666666666666668,
       "pivot": [
         12.666666666666664,
@@ -595524,7 +595524,7 @@
     },
     "844:BM9:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_ceaf7481ba7a4fb9f5e9.png",
-      "width": 35.0,
+      "width": 34.666666666666664,
       "height": 31.666666666666668,
       "pivot": [
         12.666666666666664,
@@ -595533,7 +595533,7 @@
     },
     "844:BM9:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_7d2a1a743360aeb2a0cd.png",
-      "width": 54.666666666666664,
+      "width": 54.333333333333336,
       "height": 35.0,
       "pivot": [
         32.33333333333333,
@@ -595542,7 +595542,7 @@
     },
     "844:BM9:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_ff3673e9c9b652bee65b.png",
-      "width": 54.666666666666664,
+      "width": 54.333333333333336,
       "height": 35.0,
       "pivot": [
         32.33333333333333,
@@ -595551,7 +595551,7 @@
     },
     "844:BM9:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_301de9be0a68a3277f86.png",
-      "width": 35.0,
+      "width": 34.666666666666664,
       "height": 25.333333333333332,
       "pivot": [
         12.666666666666664,
@@ -595560,7 +595560,7 @@
     },
     "844:BM9:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_d04fe1136890e2226ee8.png",
-      "width": 35.0,
+      "width": 34.666666666666664,
       "height": 25.333333333333332,
       "pivot": [
         12.666666666666664,
@@ -595569,7 +595569,7 @@
     },
     "844:BM9:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_09978d8923c4da782f2c.png",
-      "width": 35.0,
+      "width": 34.666666666666664,
       "height": 25.333333333333332,
       "pivot": [
         12.666666666666664,
@@ -595578,7 +595578,7 @@
     },
     "844:BM9:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_974a1072360b0883b1f0.png",
-      "width": 35.0,
+      "width": 34.666666666666664,
       "height": 25.333333333333332,
       "pivot": [
         12.666666666666664,
@@ -595696,7 +595696,7 @@
     "844:Sawed-Off:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_fd34728febc8e96586f3.png",
       "width": 53.333333333333336,
-      "height": 28.333333333333332,
+      "height": 28.0,
       "pivot": [
         13.333333333333336,
         17.0
@@ -595705,7 +595705,7 @@
     "844:Sawed-Off:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_fd34728febc8e96586f3.png",
       "width": 53.333333333333336,
-      "height": 28.333333333333332,
+      "height": 28.0,
       "pivot": [
         13.333333333333336,
         17.0
@@ -595714,7 +595714,7 @@
     "844:Sawed-Off:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_a380b7f08c9d1235d63f.png",
       "width": 53.333333333333336,
-      "height": 37.0,
+      "height": 36.666666666666664,
       "pivot": [
         13.333333333333336,
         25.666666666666664
@@ -595723,7 +595723,7 @@
     "844:Sawed-Off:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_a380b7f08c9d1235d63f.png",
       "width": 53.333333333333336,
-      "height": 37.0,
+      "height": 36.666666666666664,
       "pivot": [
         13.333333333333336,
         25.666666666666664
@@ -595732,7 +595732,7 @@
     "844:Sawed-Off:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_d6b56bff8b5f0f1992a1.png",
       "width": 60.0,
-      "height": 28.333333333333332,
+      "height": 28.0,
       "pivot": [
         13.333333333333336,
         17.0
@@ -595741,7 +595741,7 @@
     "844:Sawed-Off:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_d6b56bff8b5f0f1992a1.png",
       "width": 60.0,
-      "height": 28.333333333333332,
+      "height": 28.0,
       "pivot": [
         13.333333333333336,
         17.0
@@ -595750,7 +595750,7 @@
     "844:Sawed-Off:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_3feca456f7aeac092b2a.png",
       "width": 60.0,
-      "height": 37.0,
+      "height": 36.666666666666664,
       "pivot": [
         13.333333333333336,
         25.666666666666664
@@ -595759,7 +595759,7 @@
     "844:Sawed-Off:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_3feca456f7aeac092b2a.png",
       "width": 60.0,
-      "height": 37.0,
+      "height": 36.666666666666664,
       "pivot": [
         13.333333333333336,
         25.666666666666664
@@ -595768,7 +595768,7 @@
     "844:Sawed-Off:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_bdbce9837d8a25f29607.png",
       "width": 53.333333333333336,
-      "height": 28.333333333333332,
+      "height": 28.0,
       "pivot": [
         13.333333333333336,
         17.0
@@ -595777,7 +595777,7 @@
     "844:Sawed-Off:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_bdbce9837d8a25f29607.png",
       "width": 53.333333333333336,
-      "height": 28.333333333333332,
+      "height": 28.0,
       "pivot": [
         13.333333333333336,
         17.0
@@ -595786,7 +595786,7 @@
     "844:Sawed-Off:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_6b8d2123c01115bf92bf.png",
       "width": 53.333333333333336,
-      "height": 28.333333333333332,
+      "height": 28.0,
       "pivot": [
         13.333333333333336,
         17.0
@@ -595795,7 +595795,7 @@
     "844:Sawed-Off:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_6b8d2123c01115bf92bf.png",
       "width": 53.333333333333336,
-      "height": 28.333333333333332,
+      "height": 28.0,
       "pivot": [
         13.333333333333336,
         17.0
@@ -596451,8 +596451,8 @@
     },
     "844:Lynx:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_50633073b50b1bb6bad0.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596460,8 +596460,8 @@
     },
     "844:Lynx:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_13042c6318ecccb692d5.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596469,8 +596469,8 @@
     },
     "844:Lynx:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_c8a3eaefb578f1ed36db.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596478,8 +596478,8 @@
     },
     "844:Lynx:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_47b217ac7d77c96546d3.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596487,8 +596487,8 @@
     },
     "844:Lynx:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_f7e4eca055f51dbdfa26.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596496,8 +596496,8 @@
     },
     "844:Lynx:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_cff69def4958d6d9e741.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596505,7 +596505,7 @@
     },
     "844:Lynx:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_077da89e06b8785de78b.png",
-      "width": 91.66666666666667,
+      "width": 91.33333333333333,
       "height": 39.0,
       "pivot": [
         27.333333333333336,
@@ -596514,8 +596514,8 @@
     },
     "844:Lynx:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_2530896810f9ad5d4677.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596523,8 +596523,8 @@
     },
     "844:Lynx:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_83a36be4f31ca92f924f.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596532,8 +596532,8 @@
     },
     "844:Lynx:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_4715e245ccb048529c90.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596541,8 +596541,8 @@
     },
     "844:Lynx:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_a8bb384db71a0db0c41f.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596550,8 +596550,8 @@
     },
     "844:Lynx:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_4c13e0afcecf90dfa2af.png",
-      "width": 91.66666666666667,
-      "height": 38.333333333333336,
+      "width": 91.33333333333333,
+      "height": 38.0,
       "pivot": [
         27.333333333333336,
         27.0
@@ -596560,7 +596560,7 @@
     "620:L115:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_7c24629ec9f0dc3793a0.png",
       "width": 15.333333333333334,
-      "height": 20.333333333333332,
+      "height": 20.0,
       "pivot": [
         7.666666666666668,
         9.0
@@ -596569,7 +596569,7 @@
     "620:L115:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_7c24629ec9f0dc3793a0.png",
       "width": 15.333333333333334,
-      "height": 20.333333333333332,
+      "height": 20.0,
       "pivot": [
         7.666666666666668,
         9.0
@@ -596578,7 +596578,7 @@
     "620:L115:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_7c24629ec9f0dc3793a0.png",
       "width": 15.333333333333334,
-      "height": 20.333333333333332,
+      "height": 20.0,
       "pivot": [
         7.666666666666668,
         9.0
@@ -596587,7 +596587,7 @@
     "620:L115:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_7c24629ec9f0dc3793a0.png",
       "width": 15.333333333333334,
-      "height": 20.333333333333332,
+      "height": 20.0,
       "pivot": [
         7.666666666666668,
         9.0
@@ -596596,7 +596596,7 @@
     "620:L115:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_88b31a16da063117d4e1.png",
       "width": 15.333333333333334,
-      "height": 20.333333333333332,
+      "height": 20.0,
       "pivot": [
         7.666666666666668,
         9.0
@@ -596605,7 +596605,7 @@
     "620:L115:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_d9a064a7356ee4dbc485.png",
       "width": 15.333333333333334,
-      "height": 20.333333333333332,
+      "height": 20.0,
       "pivot": [
         7.666666666666668,
         9.0
@@ -597585,109 +597585,109 @@
     },
     "844:DB12:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_289f3343332eee1a8db8.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 30.666666666666668,
       "pivot": [
-        25.333333333333336,
+        25.0,
         20.666666666666664
       ]
     },
     "844:DB12:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_289f3343332eee1a8db8.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 30.666666666666668,
       "pivot": [
-        25.333333333333336,
+        25.0,
         20.666666666666664
       ]
     },
     "844:DB12:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_ce2116e577f65a8acd0a.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 37.666666666666664,
       "pivot": [
-        25.333333333333336,
+        25.0,
         27.666666666666668
       ]
     },
     "844:DB12:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_ce2116e577f65a8acd0a.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 37.666666666666664,
       "pivot": [
-        25.333333333333336,
+        25.0,
         27.666666666666668
       ]
     },
     "844:DB12:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_c0a22205772b9e7237a9.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 32.333333333333336,
       "pivot": [
-        25.333333333333336,
+        25.0,
         20.666666666666664
       ]
     },
     "844:DB12:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_c0a22205772b9e7237a9.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 32.333333333333336,
       "pivot": [
-        25.333333333333336,
+        25.0,
         20.666666666666664
       ]
     },
     "844:DB12:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_6daf92549c3fb22acaa5.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 39.333333333333336,
       "pivot": [
-        25.333333333333336,
+        25.0,
         27.666666666666668
       ]
     },
     "844:DB12:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_6daf92549c3fb22acaa5.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 39.333333333333336,
       "pivot": [
-        25.333333333333336,
+        25.0,
         27.666666666666668
       ]
     },
     "844:DB12:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_11e93bfdbdd1d02fd048.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 30.666666666666668,
       "pivot": [
-        25.333333333333336,
+        25.0,
         20.666666666666664
       ]
     },
     "844:DB12:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_11e93bfdbdd1d02fd048.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 30.666666666666668,
       "pivot": [
-        25.333333333333336,
+        25.0,
         20.666666666666664
       ]
     },
     "844:DB12:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_7dc435363eaac785556e.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 30.666666666666668,
       "pivot": [
-        25.333333333333336,
+        25.0,
         20.666666666666664
       ]
     },
     "844:DB12:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_7dc435363eaac785556e.png",
-      "width": 78.33333333333333,
+      "width": 78.0,
       "height": 30.666666666666668,
       "pivot": [
-        25.333333333333336,
+        25.0,
         20.666666666666664
       ]
     },
@@ -598233,163 +598233,163 @@
     },
     "844:SAW:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_49a960764e72dca67a24.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 35.0,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_49a960764e72dca67a24.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 35.0,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_c69bf4a1d97286746a70.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 35.0,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_c69bf4a1d97286746a70.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 35.0,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_148cbb2259c06396f609.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 37.333333333333336,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_148cbb2259c06396f609.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 37.333333333333336,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_098e710352044d30e3ba.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 37.333333333333336,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_098e710352044d30e3ba.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 37.333333333333336,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_97ba7a43db02b9ca276f.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 35.0,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_97ba7a43db02b9ca276f.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 35.0,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_7790cb4a08016bb8ebe0.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 35.0,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "844:SAW:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_7790cb4a08016bb8ebe0.png",
-      "width": 72.33333333333333,
+      "width": 72.0,
       "height": 35.0,
       "pivot": [
-        10.333333333333336,
+        10.0,
         4.666666666666668
       ]
     },
     "620:HMG50:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_378dc07e510736ba565e.png",
-      "width": 23.0,
+      "width": 22.666666666666668,
       "height": 23.333333333333332,
       "pivot": [
-        14.666666666666666,
+        14.333333333333334,
         5.0
       ]
     },
     "620:HMG50:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_378dc07e510736ba565e.png",
-      "width": 23.0,
+      "width": 22.666666666666668,
       "height": 23.333333333333332,
       "pivot": [
-        14.666666666666666,
+        14.333333333333334,
         5.0
       ]
     },
     "620:HMG50:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_378dc07e510736ba565e.png",
-      "width": 23.0,
+      "width": 22.666666666666668,
       "height": 23.333333333333332,
       "pivot": [
-        14.666666666666666,
+        14.333333333333334,
         5.0
       ]
     },
     "620:HMG50:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_547b43bd3c940c88429d.png",
-      "width": 23.0,
+      "width": 22.666666666666668,
       "height": 23.333333333333332,
       "pivot": [
-        14.666666666666666,
+        14.333333333333334,
         5.0
       ]
     },
     "620:HMG50:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_7bb7aca0ea67d67805b5.png",
-      "width": 23.0,
+      "width": 22.666666666666668,
       "height": 23.333333333333332,
       "pivot": [
-        14.666666666666666,
+        14.333333333333334,
         5.0
       ]
     },
     "620:HMG50:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_0e7e7b6e8b63bd3ca41f.png",
-      "width": 23.0,
+      "width": 22.666666666666668,
       "height": 23.333333333333332,
       "pivot": [
-        14.666666666666666,
+        14.333333333333334,
         5.0
       ]
     },
@@ -598989,109 +598989,109 @@
     },
     "844:SMAWG:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_f96662d5fc5af3728267.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 39.333333333333336,
       "pivot": [
-        59.333333333333336,
+        59.0,
         26.666666666666664
       ]
     },
     "844:SMAWG:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_f96662d5fc5af3728267.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 39.333333333333336,
       "pivot": [
-        59.333333333333336,
+        59.0,
         26.666666666666664
       ]
     },
     "844:SMAWG:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_1fac11cbf12b471f4077.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 44.666666666666664,
       "pivot": [
-        59.333333333333336,
+        59.0,
         32.0
       ]
     },
     "844:SMAWG:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_1fac11cbf12b471f4077.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 44.666666666666664,
       "pivot": [
-        59.333333333333336,
+        59.0,
         32.0
       ]
     },
     "844:SMAWG:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_b82f1f8d3a832b03dd01.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 39.333333333333336,
       "pivot": [
-        59.333333333333336,
+        59.0,
         26.666666666666664
       ]
     },
     "844:SMAWG:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_b82f1f8d3a832b03dd01.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 39.333333333333336,
       "pivot": [
-        59.333333333333336,
+        59.0,
         26.666666666666664
       ]
     },
     "844:SMAWG:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_0b56604cd638a1434dff.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 44.666666666666664,
       "pivot": [
-        59.333333333333336,
+        59.0,
         32.0
       ]
     },
     "844:SMAWG:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_0b56604cd638a1434dff.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 44.666666666666664,
       "pivot": [
-        59.333333333333336,
+        59.0,
         32.0
       ]
     },
     "844:SMAWG:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_1eed1ca02b584534dd7e.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 39.333333333333336,
       "pivot": [
-        59.333333333333336,
+        59.0,
         26.666666666666664
       ]
     },
     "844:SMAWG:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_1eed1ca02b584534dd7e.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 39.333333333333336,
       "pivot": [
-        59.333333333333336,
+        59.0,
         26.666666666666664
       ]
     },
     "844:SMAWG:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_06c9d428d1134c3f6906.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 39.333333333333336,
       "pivot": [
-        59.333333333333336,
+        59.0,
         26.666666666666664
       ]
     },
     "844:SMAWG:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_06c9d428d1134c3f6906.png",
-      "width": 88.0,
+      "width": 87.66666666666667,
       "height": 39.333333333333336,
       "pivot": [
-        59.333333333333336,
+        59.0,
         26.666666666666664
       ]
     },
@@ -599259,8 +599259,8 @@
     },
     "844:Panzer:0:0": {
       "texture": "derived/sprites/gameplay_actors_gun_8e6e3bef4828a9857a67.png",
-      "width": 88.66666666666667,
-      "height": 44.0,
+      "width": 88.33333333333333,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599268,8 +599268,8 @@
     },
     "844:Panzer:0:1": {
       "texture": "derived/sprites/gameplay_actors_gun_8e6e3bef4828a9857a67.png",
-      "width": 88.66666666666667,
-      "height": 44.0,
+      "width": 88.33333333333333,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599278,7 +599278,7 @@
     "844:Panzer:1:0": {
       "texture": "derived/sprites/gameplay_actors_gun_5ab29325cb3e413cb608.png",
       "width": 113.0,
-      "height": 44.0,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599287,7 +599287,7 @@
     "844:Panzer:1:1": {
       "texture": "derived/sprites/gameplay_actors_gun_5ab29325cb3e413cb608.png",
       "width": 113.0,
-      "height": 44.0,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599295,8 +599295,8 @@
     },
     "844:Panzer:2:0": {
       "texture": "derived/sprites/gameplay_actors_gun_5213d2a4e1c3105c8f9f.png",
-      "width": 88.66666666666667,
-      "height": 44.0,
+      "width": 88.33333333333333,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599304,8 +599304,8 @@
     },
     "844:Panzer:2:1": {
       "texture": "derived/sprites/gameplay_actors_gun_5213d2a4e1c3105c8f9f.png",
-      "width": 88.66666666666667,
-      "height": 44.0,
+      "width": 88.33333333333333,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599314,7 +599314,7 @@
     "844:Panzer:3:0": {
       "texture": "derived/sprites/gameplay_actors_gun_2ca1b0cbfb7adf72396f.png",
       "width": 113.0,
-      "height": 44.0,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599323,7 +599323,7 @@
     "844:Panzer:3:1": {
       "texture": "derived/sprites/gameplay_actors_gun_2ca1b0cbfb7adf72396f.png",
       "width": 113.0,
-      "height": 44.0,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599331,8 +599331,8 @@
     },
     "844:Panzer:4:0": {
       "texture": "derived/sprites/gameplay_actors_gun_9661cf41dcfe97b567a9.png",
-      "width": 88.66666666666667,
-      "height": 44.0,
+      "width": 88.33333333333333,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599340,8 +599340,8 @@
     },
     "844:Panzer:4:1": {
       "texture": "derived/sprites/gameplay_actors_gun_9661cf41dcfe97b567a9.png",
-      "width": 88.66666666666667,
-      "height": 44.0,
+      "width": 88.33333333333333,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599349,8 +599349,8 @@
     },
     "844:Panzer:5:0": {
       "texture": "derived/sprites/gameplay_actors_gun_1cfb9015dae72d6936ca.png",
-      "width": 88.66666666666667,
-      "height": 44.0,
+      "width": 88.33333333333333,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -599358,8 +599358,8 @@
     },
     "844:Panzer:5:1": {
       "texture": "derived/sprites/gameplay_actors_gun_1cfb9015dae72d6936ca.png",
-      "width": 88.66666666666667,
-      "height": 44.0,
+      "width": 88.33333333333333,
+      "height": 43.666666666666664,
       "pivot": [
         59.333333333333336,
         29.666666666666668
@@ -610161,15 +610161,15 @@
     },
     "P99:0:844": {
       "texture": "derived/sprites/weapon_variants_p99_r0_native.png",
-      "width": 55.0,
-      "height": 29.333333333333332,
+      "width": 54.666666666666664,
+      "height": 29.0,
       "pivot": [
         15.333333333333336,
         15.666666666666668
       ],
       "density": 3,
-      "pixel_width": 165,
-      "pixel_height": 88
+      "pixel_width": 164,
+      "pixel_height": 87
     },
     "P99:0:1362": {
       "texture": "derived/sprites/weapon_variants_p99_r0_holster.png",
@@ -610187,15 +610187,15 @@
     },
     "P99:1:844": {
       "texture": "derived/sprites/weapon_variants_p99_r1_native.png",
-      "width": 55.0,
-      "height": 29.333333333333332,
+      "width": 54.666666666666664,
+      "height": 29.0,
       "pivot": [
         15.333333333333336,
         15.666666666666668
       ],
       "density": 3,
-      "pixel_width": 165,
-      "pixel_height": 88
+      "pixel_width": 164,
+      "pixel_height": 87
     },
     "P99:1:1362": {
       "texture": "derived/sprites/weapon_variants_p99_r1_holster.png",
@@ -610213,15 +610213,15 @@
     },
     "P99:2:844": {
       "texture": "derived/sprites/weapon_variants_p99_r2_native.png",
-      "width": 55.0,
-      "height": 29.333333333333332,
+      "width": 54.666666666666664,
+      "height": 29.0,
       "pivot": [
         15.333333333333336,
         15.666666666666668
       ],
       "density": 3,
-      "pixel_width": 165,
-      "pixel_height": 88
+      "pixel_width": 164,
+      "pixel_height": 87
     },
     "P99:2:1362": {
       "texture": "derived/sprites/weapon_variants_p99_r2_holster.png",
@@ -610239,15 +610239,15 @@
     },
     "P99:3:844": {
       "texture": "derived/sprites/weapon_variants_p99_r3_native.png",
-      "width": 55.0,
-      "height": 29.333333333333332,
+      "width": 54.666666666666664,
+      "height": 29.0,
       "pivot": [
         15.333333333333336,
         15.666666666666668
       ],
       "density": 3,
-      "pixel_width": 165,
-      "pixel_height": 88
+      "pixel_width": 164,
+      "pixel_height": 87
     },
     "P99:3:1362": {
       "texture": "derived/sprites/weapon_variants_p99_r3_holster.png",
@@ -610265,15 +610265,15 @@
     },
     "P99:4:844": {
       "texture": "derived/sprites/weapon_variants_p99_r4_native.png",
-      "width": 55.0,
-      "height": 29.333333333333332,
+      "width": 54.666666666666664,
+      "height": 29.0,
       "pivot": [
         15.333333333333336,
         15.666666666666668
       ],
       "density": 3,
-      "pixel_width": 165,
-      "pixel_height": 88
+      "pixel_width": 164,
+      "pixel_height": 87
     },
     "P99:4:1362": {
       "texture": "derived/sprites/weapon_variants_p99_r4_holster.png",
@@ -610291,15 +610291,15 @@
     },
     "P99:5:844": {
       "texture": "derived/sprites/weapon_variants_p99_r5_native.png",
-      "width": 55.0,
-      "height": 29.333333333333332,
+      "width": 54.666666666666664,
+      "height": 29.0,
       "pivot": [
         15.333333333333336,
         15.666666666666668
       ],
       "density": 3,
-      "pixel_width": 165,
-      "pixel_height": 88
+      "pixel_width": 164,
+      "pixel_height": 87
     },
     "P99:5:1362": {
       "texture": "derived/sprites/weapon_variants_p99_r5_holster.png",
@@ -610785,156 +610785,156 @@
     },
     "Vector:0:844": {
       "texture": "derived/sprites/weapon_variants_vector_r0_native.png",
-      "width": 67.0,
+      "width": 66.66666666666667,
       "height": 46.666666666666664,
       "pivot": [
         33.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 201,
+      "pixel_width": 200,
       "pixel_height": 140
     },
     "Vector:0:1362": {
       "texture": "derived/sprites/weapon_variants_vector_r0_holster.png",
-      "width": 54.666666666666664,
+      "width": 54.333333333333336,
       "height": 39.333333333333336,
       "pivot": [
         21.666666666666668,
         15.0
       ],
       "density": 3,
-      "pixel_width": 164,
+      "pixel_width": 163,
       "pixel_height": 118,
       "source_symbol": 1362,
       "source_frame": 217
     },
     "Vector:1:844": {
       "texture": "derived/sprites/weapon_variants_vector_r1_native.png",
-      "width": 67.0,
+      "width": 66.66666666666667,
       "height": 46.666666666666664,
       "pivot": [
         33.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 201,
+      "pixel_width": 200,
       "pixel_height": 140
     },
     "Vector:1:1362": {
       "texture": "derived/sprites/weapon_variants_vector_r1_holster.png",
-      "width": 54.666666666666664,
+      "width": 54.333333333333336,
       "height": 39.333333333333336,
       "pivot": [
         21.666666666666668,
         15.0
       ],
       "density": 3,
-      "pixel_width": 164,
+      "pixel_width": 163,
       "pixel_height": 118,
       "source_symbol": 1362,
       "source_frame": 218
     },
     "Vector:2:844": {
       "texture": "derived/sprites/weapon_variants_vector_r2_native.png",
-      "width": 67.0,
+      "width": 66.66666666666667,
       "height": 46.666666666666664,
       "pivot": [
         33.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 201,
+      "pixel_width": 200,
       "pixel_height": 140
     },
     "Vector:2:1362": {
       "texture": "derived/sprites/weapon_variants_vector_r2_holster.png",
-      "width": 54.666666666666664,
+      "width": 54.333333333333336,
       "height": 39.333333333333336,
       "pivot": [
         21.666666666666668,
         15.0
       ],
       "density": 3,
-      "pixel_width": 164,
+      "pixel_width": 163,
       "pixel_height": 118,
       "source_symbol": 1362,
       "source_frame": 219
     },
     "Vector:3:844": {
       "texture": "derived/sprites/weapon_variants_vector_r3_native.png",
-      "width": 67.0,
+      "width": 66.66666666666667,
       "height": 46.666666666666664,
       "pivot": [
         33.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 201,
+      "pixel_width": 200,
       "pixel_height": 140
     },
     "Vector:3:1362": {
       "texture": "derived/sprites/weapon_variants_vector_r3_holster.png",
-      "width": 54.666666666666664,
+      "width": 54.333333333333336,
       "height": 39.333333333333336,
       "pivot": [
         21.666666666666668,
         15.0
       ],
       "density": 3,
-      "pixel_width": 164,
+      "pixel_width": 163,
       "pixel_height": 118,
       "source_symbol": 1362,
       "source_frame": 220
     },
     "Vector:4:844": {
       "texture": "derived/sprites/weapon_variants_vector_r4_native.png",
-      "width": 67.0,
+      "width": 66.66666666666667,
       "height": 46.666666666666664,
       "pivot": [
         33.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 201,
+      "pixel_width": 200,
       "pixel_height": 140
     },
     "Vector:4:1362": {
       "texture": "derived/sprites/weapon_variants_vector_r4_holster.png",
-      "width": 54.666666666666664,
+      "width": 54.333333333333336,
       "height": 39.333333333333336,
       "pivot": [
         21.666666666666668,
         15.0
       ],
       "density": 3,
-      "pixel_width": 164,
+      "pixel_width": 163,
       "pixel_height": 118,
       "source_symbol": 1362,
       "source_frame": 217
     },
     "Vector:5:844": {
       "texture": "derived/sprites/weapon_variants_vector_r5_native.png",
-      "width": 67.0,
+      "width": 66.66666666666667,
       "height": 46.666666666666664,
       "pivot": [
         33.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 201,
+      "pixel_width": 200,
       "pixel_height": 140
     },
     "Vector:5:1362": {
       "texture": "derived/sprites/weapon_variants_vector_r5_holster.png",
-      "width": 54.666666666666664,
+      "width": 54.333333333333336,
       "height": 39.333333333333336,
       "pivot": [
         21.666666666666668,
         15.0
       ],
       "density": 3,
-      "pixel_width": 164,
+      "pixel_width": 163,
       "pixel_height": 118,
       "source_symbol": 1362,
       "source_frame": 217
@@ -611421,15 +611421,15 @@
     },
     "Knife:0:1362": {
       "texture": "derived/sprites/weapon_variants_knife_r0_holster.png",
-      "width": 43.666666666666664,
-      "height": 15.666666666666666,
+      "width": 43.333333333333336,
+      "height": 15.333333333333334,
       "pivot": [
         13.666666666666668,
-        10.666666666666668
+        10.333333333333332
       ],
       "density": 3,
-      "pixel_width": 131,
-      "pixel_height": 47,
+      "pixel_width": 130,
+      "pixel_height": 46,
       "source_symbol": 1362,
       "source_frame": 267
     },
@@ -611447,15 +611447,15 @@
     },
     "Knife:1:1362": {
       "texture": "derived/sprites/weapon_variants_knife_r1_holster.png",
-      "width": 43.666666666666664,
-      "height": 15.666666666666666,
+      "width": 43.333333333333336,
+      "height": 15.333333333333334,
       "pivot": [
         13.666666666666668,
-        10.666666666666668
+        10.333333333333332
       ],
       "density": 3,
-      "pixel_width": 131,
-      "pixel_height": 47,
+      "pixel_width": 130,
+      "pixel_height": 46,
       "source_symbol": 1362,
       "source_frame": 268
     },
@@ -611473,15 +611473,15 @@
     },
     "Knife:2:1362": {
       "texture": "derived/sprites/weapon_variants_knife_r2_holster.png",
-      "width": 43.666666666666664,
-      "height": 15.666666666666666,
+      "width": 43.333333333333336,
+      "height": 15.333333333333334,
       "pivot": [
         13.666666666666668,
-        10.666666666666668
+        10.333333333333332
       ],
       "density": 3,
-      "pixel_width": 131,
-      "pixel_height": 47,
+      "pixel_width": 130,
+      "pixel_height": 46,
       "source_symbol": 1362,
       "source_frame": 269
     },
@@ -611499,15 +611499,15 @@
     },
     "Knife:3:1362": {
       "texture": "derived/sprites/weapon_variants_knife_r3_holster.png",
-      "width": 43.666666666666664,
-      "height": 15.666666666666666,
+      "width": 43.333333333333336,
+      "height": 15.333333333333334,
       "pivot": [
         13.666666666666668,
-        10.666666666666668
+        10.333333333333332
       ],
       "density": 3,
-      "pixel_width": 131,
-      "pixel_height": 47,
+      "pixel_width": 130,
+      "pixel_height": 46,
       "source_symbol": 1362,
       "source_frame": 270
     },
@@ -611525,15 +611525,15 @@
     },
     "Knife:4:1362": {
       "texture": "derived/sprites/weapon_variants_knife_r4_holster.png",
-      "width": 43.666666666666664,
-      "height": 15.666666666666666,
+      "width": 43.333333333333336,
+      "height": 15.333333333333334,
       "pivot": [
         13.666666666666668,
-        10.666666666666668
+        10.333333333333332
       ],
       "density": 3,
-      "pixel_width": 131,
-      "pixel_height": 47,
+      "pixel_width": 130,
+      "pixel_height": 46,
       "source_symbol": 1362,
       "source_frame": 267
     },
@@ -611551,15 +611551,15 @@
     },
     "Knife:5:1362": {
       "texture": "derived/sprites/weapon_variants_knife_r5_holster.png",
-      "width": 43.666666666666664,
-      "height": 15.666666666666666,
+      "width": 43.333333333333336,
+      "height": 15.333333333333334,
       "pivot": [
         13.666666666666668,
-        10.666666666666668
+        10.333333333333332
       ],
       "density": 3,
-      "pixel_width": 131,
-      "pixel_height": 47,
+      "pixel_width": 130,
+      "pixel_height": 46,
       "source_symbol": 1362,
       "source_frame": 267
     },
@@ -611655,14 +611655,14 @@
     },
     "Club:3:1362": {
       "texture": "derived/sprites/weapon_variants_club_r3_holster.png",
-      "width": 73.66666666666667,
+      "width": 73.33333333333333,
       "height": 21.333333333333332,
       "pivot": [
-        20.333333333333332,
+        20.0,
         14.666666666666668
       ],
       "density": 3,
-      "pixel_width": 221,
+      "pixel_width": 220,
       "pixel_height": 64,
       "source_symbol": 1362,
       "source_frame": 285
@@ -611877,313 +611877,313 @@
     },
     "Katana:0:844": {
       "texture": "derived/sprites/weapon_variants_katana_r0_native.png",
-      "width": 95.0,
+      "width": 96.0,
       "height": 13.666666666666666,
       "pivot": [
         21.0,
         7.0
       ],
       "density": 3,
-      "pixel_width": 285,
+      "pixel_width": 288,
       "pixel_height": 41
     },
     "Katana:0:1362": {
       "texture": "derived/sprites/weapon_variants_katana_r0_holster.png",
-      "width": 77.0,
+      "width": 77.66666666666667,
       "height": 12.0,
       "pivot": [
         20.333333333333332,
         7.666666666666668
       ],
       "density": 3,
-      "pixel_width": 231,
+      "pixel_width": 233,
       "pixel_height": 36,
       "source_symbol": 1362,
       "source_frame": 262
     },
     "Katana:1:844": {
       "texture": "derived/sprites/weapon_variants_katana_r1_native.png",
-      "width": 95.0,
+      "width": 96.0,
       "height": 13.666666666666666,
       "pivot": [
         21.0,
         7.0
       ],
       "density": 3,
-      "pixel_width": 285,
+      "pixel_width": 288,
       "pixel_height": 41
     },
     "Katana:1:1362": {
       "texture": "derived/sprites/weapon_variants_katana_r1_holster.png",
-      "width": 77.0,
+      "width": 77.66666666666667,
       "height": 12.0,
       "pivot": [
         20.333333333333332,
         7.666666666666668
       ],
       "density": 3,
-      "pixel_width": 231,
+      "pixel_width": 233,
       "pixel_height": 36,
       "source_symbol": 1362,
       "source_frame": 263
     },
     "Katana:2:844": {
       "texture": "derived/sprites/weapon_variants_katana_r2_native.png",
-      "width": 95.0,
+      "width": 96.0,
       "height": 13.666666666666666,
       "pivot": [
         21.0,
         7.0
       ],
       "density": 3,
-      "pixel_width": 285,
+      "pixel_width": 288,
       "pixel_height": 41
     },
     "Katana:2:1362": {
       "texture": "derived/sprites/weapon_variants_katana_r2_holster.png",
-      "width": 77.0,
+      "width": 77.66666666666667,
       "height": 12.0,
       "pivot": [
         20.333333333333332,
         7.666666666666668
       ],
       "density": 3,
-      "pixel_width": 231,
+      "pixel_width": 233,
       "pixel_height": 36,
       "source_symbol": 1362,
       "source_frame": 264
     },
     "Katana:3:844": {
       "texture": "derived/sprites/weapon_variants_katana_r3_native.png",
-      "width": 95.0,
+      "width": 96.0,
       "height": 13.666666666666666,
       "pivot": [
         21.0,
         7.0
       ],
       "density": 3,
-      "pixel_width": 285,
+      "pixel_width": 288,
       "pixel_height": 41
     },
     "Katana:3:1362": {
       "texture": "derived/sprites/weapon_variants_katana_r3_holster.png",
-      "width": 77.0,
+      "width": 77.66666666666667,
       "height": 12.0,
       "pivot": [
         20.333333333333332,
         7.666666666666668
       ],
       "density": 3,
-      "pixel_width": 231,
+      "pixel_width": 233,
       "pixel_height": 36,
       "source_symbol": 1362,
       "source_frame": 265
     },
     "Katana:4:844": {
       "texture": "derived/sprites/weapon_variants_katana_r4_native.png",
-      "width": 95.0,
+      "width": 96.0,
       "height": 13.666666666666666,
       "pivot": [
         21.0,
         7.0
       ],
       "density": 3,
-      "pixel_width": 285,
+      "pixel_width": 288,
       "pixel_height": 41
     },
     "Katana:4:1362": {
       "texture": "derived/sprites/weapon_variants_katana_r4_holster.png",
-      "width": 77.0,
+      "width": 77.66666666666667,
       "height": 12.0,
       "pivot": [
         20.333333333333332,
         7.666666666666668
       ],
       "density": 3,
-      "pixel_width": 231,
+      "pixel_width": 233,
       "pixel_height": 36,
       "source_symbol": 1362,
       "source_frame": 262
     },
     "Katana:5:844": {
       "texture": "derived/sprites/weapon_variants_katana_r5_native.png",
-      "width": 95.0,
+      "width": 96.0,
       "height": 13.666666666666666,
       "pivot": [
         21.0,
         7.0
       ],
       "density": 3,
-      "pixel_width": 285,
+      "pixel_width": 288,
       "pixel_height": 41
     },
     "Katana:5:1362": {
       "texture": "derived/sprites/weapon_variants_katana_r5_holster.png",
-      "width": 77.0,
+      "width": 77.66666666666667,
       "height": 12.0,
       "pivot": [
         20.333333333333332,
         7.666666666666668
       ],
       "density": 3,
-      "pixel_width": 231,
+      "pixel_width": 233,
       "pixel_height": 36,
       "source_symbol": 1362,
       "source_frame": 262
     },
     "Stun Baton:0:844": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r0_native.png",
-      "width": 99.33333333333333,
-      "height": 34.333333333333336,
+      "width": 99.66666666666667,
+      "height": 35.333333333333336,
       "pivot": [
         21.0,
-        17.666666666666668
+        18.0
       ],
       "density": 3,
-      "pixel_width": 298,
-      "pixel_height": 103
+      "pixel_width": 299,
+      "pixel_height": 106
     },
     "Stun Baton:0:1362": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r0_holster.png",
-      "width": 80.33333333333333,
-      "height": 28.333333333333332,
+      "width": 80.66666666666667,
+      "height": 29.0,
       "pivot": [
         20.333333333333332,
-        16.0
+        16.333333333333332
       ],
       "density": 3,
-      "pixel_width": 241,
-      "pixel_height": 85,
+      "pixel_width": 242,
+      "pixel_height": 87,
       "source_symbol": 1362,
       "source_frame": 277
     },
     "Stun Baton:1:844": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r1_native.png",
-      "width": 99.33333333333333,
-      "height": 34.333333333333336,
+      "width": 99.66666666666667,
+      "height": 35.333333333333336,
       "pivot": [
         21.0,
-        17.666666666666668
+        18.0
       ],
       "density": 3,
-      "pixel_width": 298,
-      "pixel_height": 103
+      "pixel_width": 299,
+      "pixel_height": 106
     },
     "Stun Baton:1:1362": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r1_holster.png",
-      "width": 80.33333333333333,
-      "height": 28.333333333333332,
+      "width": 80.66666666666667,
+      "height": 29.0,
       "pivot": [
         20.333333333333332,
-        16.0
+        16.333333333333332
       ],
       "density": 3,
-      "pixel_width": 241,
-      "pixel_height": 85,
+      "pixel_width": 242,
+      "pixel_height": 87,
       "source_symbol": 1362,
       "source_frame": 278
     },
     "Stun Baton:2:844": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r2_native.png",
-      "width": 99.33333333333333,
-      "height": 34.333333333333336,
+      "width": 99.66666666666667,
+      "height": 35.333333333333336,
       "pivot": [
         21.0,
-        17.666666666666668
+        18.0
       ],
       "density": 3,
-      "pixel_width": 298,
-      "pixel_height": 103
+      "pixel_width": 299,
+      "pixel_height": 106
     },
     "Stun Baton:2:1362": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r2_holster.png",
-      "width": 80.33333333333333,
-      "height": 28.333333333333332,
+      "width": 80.66666666666667,
+      "height": 29.0,
       "pivot": [
         20.333333333333332,
-        16.0
+        16.333333333333332
       ],
       "density": 3,
-      "pixel_width": 241,
-      "pixel_height": 85,
+      "pixel_width": 242,
+      "pixel_height": 87,
       "source_symbol": 1362,
       "source_frame": 279
     },
     "Stun Baton:3:844": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r3_native.png",
-      "width": 99.33333333333333,
-      "height": 34.666666666666664,
+      "width": 99.66666666666667,
+      "height": 35.333333333333336,
       "pivot": [
         21.0,
-        17.333333333333332
+        17.666666666666668
       ],
       "density": 3,
-      "pixel_width": 298,
-      "pixel_height": 104
+      "pixel_width": 299,
+      "pixel_height": 106
     },
     "Stun Baton:3:1362": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r3_holster.png",
-      "width": 80.33333333333333,
-      "height": 28.333333333333332,
+      "width": 80.66666666666667,
+      "height": 29.0,
       "pivot": [
         20.333333333333332,
-        15.666666666666668
+        16.0
       ],
       "density": 3,
-      "pixel_width": 241,
-      "pixel_height": 85,
+      "pixel_width": 242,
+      "pixel_height": 87,
       "source_symbol": 1362,
       "source_frame": 280
     },
     "Stun Baton:4:844": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r4_native.png",
-      "width": 99.33333333333333,
-      "height": 34.333333333333336,
+      "width": 99.66666666666667,
+      "height": 35.333333333333336,
       "pivot": [
         21.0,
-        17.666666666666668
+        18.0
       ],
       "density": 3,
-      "pixel_width": 298,
-      "pixel_height": 103
+      "pixel_width": 299,
+      "pixel_height": 106
     },
     "Stun Baton:4:1362": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r4_holster.png",
-      "width": 80.33333333333333,
-      "height": 28.333333333333332,
+      "width": 80.66666666666667,
+      "height": 29.0,
       "pivot": [
         20.333333333333332,
-        16.0
+        16.333333333333332
       ],
       "density": 3,
-      "pixel_width": 241,
-      "pixel_height": 85,
+      "pixel_width": 242,
+      "pixel_height": 87,
       "source_symbol": 1362,
       "source_frame": 277
     },
     "Stun Baton:5:844": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r5_native.png",
-      "width": 99.33333333333333,
-      "height": 34.333333333333336,
+      "width": 99.66666666666667,
+      "height": 35.333333333333336,
       "pivot": [
         21.0,
-        17.666666666666668
+        18.0
       ],
       "density": 3,
-      "pixel_width": 298,
-      "pixel_height": 103
+      "pixel_width": 299,
+      "pixel_height": 106
     },
     "Stun Baton:5:1362": {
       "texture": "derived/sprites/weapon_variants_stunbaton_r5_holster.png",
-      "width": 80.33333333333333,
-      "height": 28.333333333333332,
+      "width": 80.66666666666667,
+      "height": 29.0,
       "pivot": [
         20.333333333333332,
-        16.0
+        16.333333333333332
       ],
       "density": 3,
-      "pixel_width": 241,
-      "pixel_height": 85,
+      "pixel_width": 242,
+      "pixel_height": 87,
       "source_symbol": 1362,
       "source_frame": 277
     },
@@ -612201,14 +612201,14 @@
     },
     "Honey Badger:0:1362": {
       "texture": "derived/sprites/weapon_variants_honeybadger_r0_holster.png",
-      "width": 62.666666666666664,
+      "width": 62.333333333333336,
       "height": 30.333333333333332,
       "pivot": [
         20.0,
         11.0
       ],
       "density": 3,
-      "pixel_width": 188,
+      "pixel_width": 187,
       "pixel_height": 91,
       "source_symbol": 1362,
       "source_frame": 2
@@ -612227,14 +612227,14 @@
     },
     "Honey Badger:1:1362": {
       "texture": "derived/sprites/weapon_variants_honeybadger_r1_holster.png",
-      "width": 62.666666666666664,
+      "width": 62.333333333333336,
       "height": 33.333333333333336,
       "pivot": [
         20.0,
         14.0
       ],
       "density": 3,
-      "pixel_width": 188,
+      "pixel_width": 187,
       "pixel_height": 100,
       "source_symbol": 1362,
       "source_frame": 3
@@ -612253,14 +612253,14 @@
     },
     "Honey Badger:2:1362": {
       "texture": "derived/sprites/weapon_variants_honeybadger_r2_holster.png",
-      "width": 62.666666666666664,
+      "width": 62.333333333333336,
       "height": 30.333333333333332,
       "pivot": [
         20.0,
         11.0
       ],
       "density": 3,
-      "pixel_width": 188,
+      "pixel_width": 187,
       "pixel_height": 91,
       "source_symbol": 1362,
       "source_frame": 4
@@ -612279,14 +612279,14 @@
     },
     "Honey Badger:3:1362": {
       "texture": "derived/sprites/weapon_variants_honeybadger_r3_holster.png",
-      "width": 62.666666666666664,
+      "width": 62.333333333333336,
       "height": 33.333333333333336,
       "pivot": [
         20.0,
         14.0
       ],
       "density": 3,
-      "pixel_width": 188,
+      "pixel_width": 187,
       "pixel_height": 100,
       "source_symbol": 1362,
       "source_frame": 5
@@ -612305,14 +612305,14 @@
     },
     "Honey Badger:4:1362": {
       "texture": "derived/sprites/weapon_variants_honeybadger_r4_holster.png",
-      "width": 62.666666666666664,
+      "width": 62.333333333333336,
       "height": 30.333333333333332,
       "pivot": [
         20.0,
         11.0
       ],
       "density": 3,
-      "pixel_width": 188,
+      "pixel_width": 187,
       "pixel_height": 91,
       "source_symbol": 1362,
       "source_frame": 2
@@ -612331,14 +612331,14 @@
     },
     "Honey Badger:5:1362": {
       "texture": "derived/sprites/weapon_variants_honeybadger_r5_holster.png",
-      "width": 62.666666666666664,
+      "width": 62.333333333333336,
       "height": 30.333333333333332,
       "pivot": [
         20.0,
         11.0
       ],
       "density": 3,
-      "pixel_width": 188,
+      "pixel_width": 187,
       "pixel_height": 91,
       "source_symbol": 1362,
       "source_frame": 2
@@ -612670,14 +612670,14 @@
     "FAL OSW:0:1362": {
       "texture": "derived/sprites/weapon_variants_falosw_r0_holster.png",
       "width": 63.333333333333336,
-      "height": 30.666666666666668,
+      "height": 30.333333333333332,
       "pivot": [
         20.333333333333332,
-        11.333333333333332
+        11.0
       ],
       "density": 3,
       "pixel_width": 190,
-      "pixel_height": 92,
+      "pixel_height": 91,
       "source_symbol": 1362,
       "source_frame": 17
     },
@@ -612722,14 +612722,14 @@
     "FAL OSW:2:1362": {
       "texture": "derived/sprites/weapon_variants_falosw_r2_holster.png",
       "width": 83.0,
-      "height": 30.666666666666668,
+      "height": 30.333333333333332,
       "pivot": [
         20.333333333333332,
-        11.333333333333332
+        11.0
       ],
       "density": 3,
       "pixel_width": 249,
-      "pixel_height": 92,
+      "pixel_height": 91,
       "source_symbol": 1362,
       "source_frame": 19
     },
@@ -612774,14 +612774,14 @@
     "FAL OSW:4:1362": {
       "texture": "derived/sprites/weapon_variants_falosw_r4_holster.png",
       "width": 63.333333333333336,
-      "height": 30.666666666666668,
+      "height": 30.333333333333332,
       "pivot": [
         20.333333333333332,
-        11.333333333333332
+        11.0
       ],
       "density": 3,
       "pixel_width": 190,
-      "pixel_height": 92,
+      "pixel_height": 91,
       "source_symbol": 1362,
       "source_frame": 17
     },
@@ -612800,14 +612800,14 @@
     "FAL OSW:5:1362": {
       "texture": "derived/sprites/weapon_variants_falosw_r5_holster.png",
       "width": 63.333333333333336,
-      "height": 30.666666666666668,
+      "height": 30.333333333333332,
       "pivot": [
         20.333333333333332,
-        11.333333333333332
+        11.0
       ],
       "density": 3,
       "pixel_width": 190,
-      "pixel_height": 92,
+      "pixel_height": 91,
       "source_symbol": 1362,
       "source_frame": 17
     },
@@ -612969,26 +612969,26 @@
     },
     "BM9:0:844": {
       "texture": "derived/sprites/weapon_variants_bm9_r0_native.png",
-      "width": 37.666666666666664,
+      "width": 37.333333333333336,
       "height": 28.0,
       "pivot": [
         14.0,
         16.0
       ],
       "density": 3,
-      "pixel_width": 113,
+      "pixel_width": 112,
       "pixel_height": 84
     },
     "BM9:0:1362": {
       "texture": "derived/sprites/weapon_variants_bm9_r0_holster.png",
-      "width": 31.0,
+      "width": 30.666666666666668,
       "height": 23.666666666666668,
       "pivot": [
         6.0,
         10.333333333333332
       ],
       "density": 3,
-      "pixel_width": 93,
+      "pixel_width": 92,
       "pixel_height": 71,
       "source_symbol": 1362,
       "source_frame": 187
@@ -613021,104 +613021,104 @@
     },
     "BM9:2:844": {
       "texture": "derived/sprites/weapon_variants_bm9_r2_native.png",
-      "width": 37.666666666666664,
+      "width": 37.333333333333336,
       "height": 34.333333333333336,
       "pivot": [
         14.0,
         22.333333333333332
       ],
       "density": 3,
-      "pixel_width": 113,
+      "pixel_width": 112,
       "pixel_height": 103
     },
     "BM9:2:1362": {
       "texture": "derived/sprites/weapon_variants_bm9_r2_holster.png",
-      "width": 31.0,
+      "width": 30.666666666666668,
       "height": 28.666666666666668,
       "pivot": [
         6.0,
         15.333333333333332
       ],
       "density": 3,
-      "pixel_width": 93,
+      "pixel_width": 92,
       "pixel_height": 86,
       "source_symbol": 1362,
       "source_frame": 189
     },
     "BM9:3:844": {
       "texture": "derived/sprites/weapon_variants_bm9_r3_native.png",
-      "width": 57.333333333333336,
+      "width": 57.0,
       "height": 37.666666666666664,
       "pivot": [
         33.666666666666664,
         22.333333333333332
       ],
       "density": 3,
-      "pixel_width": 172,
+      "pixel_width": 171,
       "pixel_height": 113
     },
     "BM9:3:1362": {
       "texture": "derived/sprites/weapon_variants_bm9_r3_holster.png",
-      "width": 46.666666666666664,
+      "width": 46.333333333333336,
       "height": 31.0,
       "pivot": [
         21.666666666666668,
         15.333333333333332
       ],
       "density": 3,
-      "pixel_width": 140,
+      "pixel_width": 139,
       "pixel_height": 93,
       "source_symbol": 1362,
       "source_frame": 190
     },
     "BM9:4:844": {
       "texture": "derived/sprites/weapon_variants_bm9_r4_native.png",
-      "width": 37.666666666666664,
+      "width": 37.333333333333336,
       "height": 28.0,
       "pivot": [
         14.0,
         16.0
       ],
       "density": 3,
-      "pixel_width": 113,
+      "pixel_width": 112,
       "pixel_height": 84
     },
     "BM9:4:1362": {
       "texture": "derived/sprites/weapon_variants_bm9_r4_holster.png",
-      "width": 31.0,
+      "width": 30.666666666666668,
       "height": 23.666666666666668,
       "pivot": [
         6.0,
         10.333333333333332
       ],
       "density": 3,
-      "pixel_width": 93,
+      "pixel_width": 92,
       "pixel_height": 71,
       "source_symbol": 1362,
       "source_frame": 187
     },
     "BM9:5:844": {
       "texture": "derived/sprites/weapon_variants_bm9_r5_native.png",
-      "width": 37.666666666666664,
+      "width": 37.333333333333336,
       "height": 28.0,
       "pivot": [
         14.0,
         16.0
       ],
       "density": 3,
-      "pixel_width": 113,
+      "pixel_width": 112,
       "pixel_height": 84
     },
     "BM9:5:1362": {
       "texture": "derived/sprites/weapon_variants_bm9_r5_holster.png",
-      "width": 31.0,
+      "width": 30.666666666666668,
       "height": 23.666666666666668,
       "pivot": [
         6.0,
         10.333333333333332
       ],
       "density": 3,
-      "pixel_width": 93,
+      "pixel_width": 92,
       "pixel_height": 71,
       "source_symbol": 1362,
       "source_frame": 187
@@ -613282,14 +613282,14 @@
     "Sawed-Off:0:844": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r0_native.png",
       "width": 56.0,
-      "height": 31.0,
+      "height": 30.666666666666668,
       "pivot": [
         14.666666666666664,
         18.333333333333332
       ],
       "density": 3,
       "pixel_width": 168,
-      "pixel_height": 93
+      "pixel_height": 92
     },
     "Sawed-Off:0:1362": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r0_holster.png",
@@ -613308,14 +613308,14 @@
     "Sawed-Off:1:844": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r1_native.png",
       "width": 56.0,
-      "height": 39.666666666666664,
+      "height": 39.333333333333336,
       "pivot": [
         14.666666666666664,
         27.0
       ],
       "density": 3,
       "pixel_width": 168,
-      "pixel_height": 119
+      "pixel_height": 118
     },
     "Sawed-Off:1:1362": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r1_holster.png",
@@ -613334,14 +613334,14 @@
     "Sawed-Off:2:844": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r2_native.png",
       "width": 62.666666666666664,
-      "height": 31.0,
+      "height": 30.666666666666668,
       "pivot": [
         14.666666666666664,
         18.333333333333332
       ],
       "density": 3,
       "pixel_width": 188,
-      "pixel_height": 93
+      "pixel_height": 92
     },
     "Sawed-Off:2:1362": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r2_holster.png",
@@ -613360,14 +613360,14 @@
     "Sawed-Off:3:844": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r3_native.png",
       "width": 62.666666666666664,
-      "height": 39.666666666666664,
+      "height": 39.333333333333336,
       "pivot": [
         14.666666666666664,
         27.0
       ],
       "density": 3,
       "pixel_width": 188,
-      "pixel_height": 119
+      "pixel_height": 118
     },
     "Sawed-Off:3:1362": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r3_holster.png",
@@ -613386,14 +613386,14 @@
     "Sawed-Off:4:844": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r4_native.png",
       "width": 56.0,
-      "height": 31.0,
+      "height": 30.666666666666668,
       "pivot": [
         14.666666666666664,
         18.333333333333332
       ],
       "density": 3,
       "pixel_width": 168,
-      "pixel_height": 93
+      "pixel_height": 92
     },
     "Sawed-Off:4:1362": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r4_holster.png",
@@ -613412,14 +613412,14 @@
     "Sawed-Off:5:844": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r5_native.png",
       "width": 56.0,
-      "height": 31.0,
+      "height": 30.666666666666668,
       "pivot": [
         14.666666666666664,
         18.333333333333332
       ],
       "density": 3,
       "pixel_width": 168,
-      "pixel_height": 93
+      "pixel_height": 92
     },
     "Sawed-Off:5:1362": {
       "texture": "derived/sprites/weapon_variants_sawedoff_r5_holster.png",
@@ -613761,14 +613761,14 @@
     },
     "Intervention:0:1362": {
       "texture": "derived/sprites/weapon_variants_intervention_r0_holster.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 31.333333333333332,
       "pivot": [
-        20.666666666666668,
+        20.333333333333332,
         16.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 94,
       "source_symbol": 1362,
       "source_frame": 62
@@ -613787,14 +613787,14 @@
     },
     "Intervention:1:1362": {
       "texture": "derived/sprites/weapon_variants_intervention_r1_holster.png",
-      "width": 85.66666666666667,
+      "width": 85.33333333333333,
       "height": 31.333333333333332,
       "pivot": [
-        20.666666666666668,
+        20.333333333333332,
         16.0
       ],
       "density": 3,
-      "pixel_width": 257,
+      "pixel_width": 256,
       "pixel_height": 94,
       "source_symbol": 1362,
       "source_frame": 63
@@ -613813,14 +613813,14 @@
     },
     "Intervention:2:1362": {
       "texture": "derived/sprites/weapon_variants_intervention_r2_holster.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 32.666666666666664,
       "pivot": [
-        20.666666666666668,
+        20.333333333333332,
         16.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 98,
       "source_symbol": 1362,
       "source_frame": 64
@@ -613839,14 +613839,14 @@
     },
     "Intervention:3:1362": {
       "texture": "derived/sprites/weapon_variants_intervention_r3_holster.png",
-      "width": 85.66666666666667,
+      "width": 85.33333333333333,
       "height": 32.666666666666664,
       "pivot": [
-        20.666666666666668,
+        20.333333333333332,
         16.0
       ],
       "density": 3,
-      "pixel_width": 257,
+      "pixel_width": 256,
       "pixel_height": 98,
       "source_symbol": 1362,
       "source_frame": 65
@@ -613865,14 +613865,14 @@
     },
     "Intervention:4:1362": {
       "texture": "derived/sprites/weapon_variants_intervention_r4_holster.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 31.333333333333332,
       "pivot": [
-        20.666666666666668,
+        20.333333333333332,
         16.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 94,
       "source_symbol": 1362,
       "source_frame": 62
@@ -613891,29 +613891,29 @@
     },
     "Intervention:5:1362": {
       "texture": "derived/sprites/weapon_variants_intervention_r5_holster.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 31.333333333333332,
       "pivot": [
-        20.666666666666668,
+        20.333333333333332,
         16.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 94,
       "source_symbol": 1362,
       "source_frame": 62
     },
     "Lynx:0:844": {
       "texture": "derived/sprites/weapon_variants_lynx_r0_native.png",
-      "width": 94.33333333333333,
-      "height": 41.0,
+      "width": 94.0,
+      "height": 40.666666666666664,
       "pivot": [
         28.666666666666664,
         28.333333333333332
       ],
       "density": 3,
-      "pixel_width": 283,
-      "pixel_height": 123
+      "pixel_width": 282,
+      "pixel_height": 122
     },
     "Lynx:0:1362": {
       "texture": "derived/sprites/weapon_variants_lynx_r0_holster.png",
@@ -613931,15 +613931,15 @@
     },
     "Lynx:1:844": {
       "texture": "derived/sprites/weapon_variants_lynx_r1_native.png",
-      "width": 94.33333333333333,
-      "height": 41.0,
+      "width": 94.0,
+      "height": 40.666666666666664,
       "pivot": [
         28.666666666666664,
         28.333333333333332
       ],
       "density": 3,
-      "pixel_width": 283,
-      "pixel_height": 123
+      "pixel_width": 282,
+      "pixel_height": 122
     },
     "Lynx:1:1362": {
       "texture": "derived/sprites/weapon_variants_lynx_r1_holster.png",
@@ -613957,15 +613957,15 @@
     },
     "Lynx:2:844": {
       "texture": "derived/sprites/weapon_variants_lynx_r2_native.png",
-      "width": 94.33333333333333,
-      "height": 41.0,
+      "width": 94.0,
+      "height": 40.666666666666664,
       "pivot": [
         28.666666666666664,
         28.333333333333332
       ],
       "density": 3,
-      "pixel_width": 283,
-      "pixel_height": 123
+      "pixel_width": 282,
+      "pixel_height": 122
     },
     "Lynx:2:1362": {
       "texture": "derived/sprites/weapon_variants_lynx_r2_holster.png",
@@ -613983,14 +613983,14 @@
     },
     "Lynx:3:844": {
       "texture": "derived/sprites/weapon_variants_lynx_r3_native.png",
-      "width": 94.33333333333333,
+      "width": 94.0,
       "height": 41.666666666666664,
       "pivot": [
         28.666666666666664,
         28.333333333333332
       ],
       "density": 3,
-      "pixel_width": 283,
+      "pixel_width": 282,
       "pixel_height": 125
     },
     "Lynx:3:1362": {
@@ -614009,15 +614009,15 @@
     },
     "Lynx:4:844": {
       "texture": "derived/sprites/weapon_variants_lynx_r4_native.png",
-      "width": 94.33333333333333,
-      "height": 41.0,
+      "width": 94.0,
+      "height": 40.666666666666664,
       "pivot": [
         28.666666666666664,
         28.333333333333332
       ],
       "density": 3,
-      "pixel_width": 283,
-      "pixel_height": 123
+      "pixel_width": 282,
+      "pixel_height": 122
     },
     "Lynx:4:1362": {
       "texture": "derived/sprites/weapon_variants_lynx_r4_holster.png",
@@ -614035,15 +614035,15 @@
     },
     "Lynx:5:844": {
       "texture": "derived/sprites/weapon_variants_lynx_r5_native.png",
-      "width": 94.33333333333333,
-      "height": 41.0,
+      "width": 94.0,
+      "height": 40.666666666666664,
       "pivot": [
         28.666666666666664,
         28.333333333333332
       ],
       "density": 3,
-      "pixel_width": 283,
-      "pixel_height": 123
+      "pixel_width": 282,
+      "pixel_height": 122
     },
     "Lynx:5:1362": {
       "texture": "derived/sprites/weapon_variants_lynx_r5_holster.png",
@@ -614230,14 +614230,14 @@
     "MK14:0:1362": {
       "texture": "derived/sprites/weapon_variants_mk14_r0_holster.png",
       "width": 75.0,
-      "height": 25.666666666666668,
+      "height": 25.333333333333332,
       "pivot": [
         21.0,
-        10.333333333333332
+        10.0
       ],
       "density": 3,
       "pixel_width": 225,
-      "pixel_height": 77,
+      "pixel_height": 76,
       "source_symbol": 1362,
       "source_frame": 67
     },
@@ -614282,14 +614282,14 @@
     "MK14:2:1362": {
       "texture": "derived/sprites/weapon_variants_mk14_r2_holster.png",
       "width": 75.0,
-      "height": 27.0,
+      "height": 26.666666666666668,
       "pivot": [
         21.0,
-        10.333333333333332
+        10.0
       ],
       "density": 3,
       "pixel_width": 225,
-      "pixel_height": 81,
+      "pixel_height": 80,
       "source_symbol": 1362,
       "source_frame": 69
     },
@@ -614334,14 +614334,14 @@
     "MK14:4:1362": {
       "texture": "derived/sprites/weapon_variants_mk14_r4_holster.png",
       "width": 75.0,
-      "height": 25.666666666666668,
+      "height": 25.333333333333332,
       "pivot": [
         21.0,
-        10.333333333333332
+        10.0
       ],
       "density": 3,
       "pixel_width": 225,
-      "pixel_height": 77,
+      "pixel_height": 76,
       "source_symbol": 1362,
       "source_frame": 67
     },
@@ -614360,14 +614360,14 @@
     "MK14:5:1362": {
       "texture": "derived/sprites/weapon_variants_mk14_r5_holster.png",
       "width": 75.0,
-      "height": 25.666666666666668,
+      "height": 25.333333333333332,
       "pivot": [
         21.0,
-        10.333333333333332
+        10.0
       ],
       "density": 3,
       "pixel_width": 225,
-      "pixel_height": 77,
+      "pixel_height": 76,
       "source_symbol": 1362,
       "source_frame": 67
     },
@@ -614437,14 +614437,14 @@
     },
     "G36R:2:1362": {
       "texture": "derived/sprites/weapon_variants_g36r_r2_holster.png",
-      "width": 87.0,
+      "width": 87.33333333333333,
       "height": 33.333333333333336,
       "pivot": [
         20.666666666666668,
         16.666666666666668
       ],
       "density": 3,
-      "pixel_width": 261,
+      "pixel_width": 262,
       "pixel_height": 100,
       "source_symbol": 1362,
       "source_frame": 74
@@ -614463,14 +614463,14 @@
     },
     "G36R:3:1362": {
       "texture": "derived/sprites/weapon_variants_g36r_r3_holster.png",
-      "width": 87.0,
+      "width": 87.33333333333333,
       "height": 33.333333333333336,
       "pivot": [
         20.666666666666668,
         16.666666666666668
       ],
       "density": 3,
-      "pixel_width": 261,
+      "pixel_width": 262,
       "pixel_height": 100,
       "source_symbol": 1362,
       "source_frame": 75
@@ -614905,14 +614905,14 @@
     },
     "MTS 255:2:1362": {
       "texture": "derived/sprites/weapon_variants_mts255_r2_holster.png",
-      "width": 72.66666666666667,
+      "width": 72.33333333333333,
       "height": 27.666666666666668,
       "pivot": [
         18.333333333333332,
         12.0
       ],
       "density": 3,
-      "pixel_width": 218,
+      "pixel_width": 217,
       "pixel_height": 83,
       "source_symbol": 1362,
       "source_frame": 44
@@ -614931,14 +614931,14 @@
     },
     "MTS 255:3:1362": {
       "texture": "derived/sprites/weapon_variants_mts255_r3_holster.png",
-      "width": 72.66666666666667,
+      "width": 72.33333333333333,
       "height": 31.666666666666668,
       "pivot": [
         18.333333333333332,
         16.0
       ],
       "density": 3,
-      "pixel_width": 218,
+      "pixel_width": 217,
       "pixel_height": 95,
       "source_symbol": 1362,
       "source_frame": 45
@@ -614997,14 +614997,14 @@
     },
     "DB12:0:844": {
       "texture": "derived/sprites/weapon_variants_db12_r0_native.png",
-      "width": 81.0,
+      "width": 80.66666666666667,
       "height": 33.333333333333336,
       "pivot": [
-        26.666666666666664,
+        26.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 243,
+      "pixel_width": 242,
       "pixel_height": 100
     },
     "DB12:0:1362": {
@@ -615023,14 +615023,14 @@
     },
     "DB12:1:844": {
       "texture": "derived/sprites/weapon_variants_db12_r1_native.png",
-      "width": 81.0,
+      "width": 80.66666666666667,
       "height": 40.333333333333336,
       "pivot": [
-        26.666666666666664,
+        26.333333333333336,
         29.0
       ],
       "density": 3,
-      "pixel_width": 243,
+      "pixel_width": 242,
       "pixel_height": 121
     },
     "DB12:1:1362": {
@@ -615049,14 +615049,14 @@
     },
     "DB12:2:844": {
       "texture": "derived/sprites/weapon_variants_db12_r2_native.png",
-      "width": 81.0,
+      "width": 80.66666666666667,
       "height": 35.0,
       "pivot": [
-        26.666666666666664,
+        26.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 243,
+      "pixel_width": 242,
       "pixel_height": 105
     },
     "DB12:2:1362": {
@@ -615075,14 +615075,14 @@
     },
     "DB12:3:844": {
       "texture": "derived/sprites/weapon_variants_db12_r3_native.png",
-      "width": 81.0,
+      "width": 80.66666666666667,
       "height": 42.0,
       "pivot": [
-        26.666666666666664,
+        26.333333333333336,
         29.0
       ],
       "density": 3,
-      "pixel_width": 243,
+      "pixel_width": 242,
       "pixel_height": 126
     },
     "DB12:3:1362": {
@@ -615101,14 +615101,14 @@
     },
     "DB12:4:844": {
       "texture": "derived/sprites/weapon_variants_db12_r4_native.png",
-      "width": 81.0,
+      "width": 80.66666666666667,
       "height": 33.333333333333336,
       "pivot": [
-        26.666666666666664,
+        26.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 243,
+      "pixel_width": 242,
       "pixel_height": 100
     },
     "DB12:4:1362": {
@@ -615127,14 +615127,14 @@
     },
     "DB12:5:844": {
       "texture": "derived/sprites/weapon_variants_db12_r5_native.png",
-      "width": 81.0,
+      "width": 80.66666666666667,
       "height": 33.333333333333336,
       "pivot": [
-        26.666666666666664,
+        26.333333333333336,
         22.0
       ],
       "density": 3,
-      "pixel_width": 243,
+      "pixel_width": 242,
       "pixel_height": 100
     },
     "DB12:5:1362": {
@@ -615465,14 +615465,14 @@
     },
     "SAW:0:844": {
       "texture": "derived/sprites/weapon_variants_saw_r0_native.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 37.666666666666664,
       "pivot": [
-        11.666666666666664,
+        11.333333333333336,
         6.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 113
     },
     "SAW:0:1362": {
@@ -615491,14 +615491,14 @@
     },
     "SAW:1:844": {
       "texture": "derived/sprites/weapon_variants_saw_r1_native.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 37.666666666666664,
       "pivot": [
-        11.666666666666664,
+        11.333333333333336,
         6.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 113
     },
     "SAW:1:1362": {
@@ -615517,14 +615517,14 @@
     },
     "SAW:2:844": {
       "texture": "derived/sprites/weapon_variants_saw_r2_native.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 40.0,
       "pivot": [
-        11.666666666666664,
+        11.333333333333336,
         6.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 120
     },
     "SAW:2:1362": {
@@ -615543,14 +615543,14 @@
     },
     "SAW:3:844": {
       "texture": "derived/sprites/weapon_variants_saw_r3_native.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 40.0,
       "pivot": [
-        11.666666666666664,
+        11.333333333333336,
         6.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 120
     },
     "SAW:3:1362": {
@@ -615569,14 +615569,14 @@
     },
     "SAW:4:844": {
       "texture": "derived/sprites/weapon_variants_saw_r4_native.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 37.666666666666664,
       "pivot": [
-        11.666666666666664,
+        11.333333333333336,
         6.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 113
     },
     "SAW:4:1362": {
@@ -615595,14 +615595,14 @@
     },
     "SAW:5:844": {
       "texture": "derived/sprites/weapon_variants_saw_r5_native.png",
-      "width": 75.0,
+      "width": 74.66666666666667,
       "height": 37.666666666666664,
       "pivot": [
-        11.666666666666664,
+        11.333333333333336,
         6.0
       ],
       "density": 3,
-      "pixel_width": 225,
+      "pixel_width": 224,
       "pixel_height": 113
     },
     "SAW:5:1362": {
@@ -616089,14 +616089,14 @@
     },
     "SMAWG:0:844": {
       "texture": "derived/sprites/weapon_variants_smawg_r0_native.png",
-      "width": 90.66666666666667,
+      "width": 90.33333333333333,
       "height": 42.0,
       "pivot": [
-        60.666666666666664,
+        60.333333333333336,
         28.0
       ],
       "density": 3,
-      "pixel_width": 272,
+      "pixel_width": 271,
       "pixel_height": 126
     },
     "SMAWG:0:1362": {
@@ -616115,14 +616115,14 @@
     },
     "SMAWG:1:844": {
       "texture": "derived/sprites/weapon_variants_smawg_r1_native.png",
-      "width": 90.66666666666667,
+      "width": 90.33333333333333,
       "height": 47.333333333333336,
       "pivot": [
-        60.666666666666664,
+        60.333333333333336,
         33.333333333333336
       ],
       "density": 3,
-      "pixel_width": 272,
+      "pixel_width": 271,
       "pixel_height": 142
     },
     "SMAWG:1:1362": {
@@ -616141,14 +616141,14 @@
     },
     "SMAWG:2:844": {
       "texture": "derived/sprites/weapon_variants_smawg_r2_native.png",
-      "width": 90.66666666666667,
+      "width": 90.33333333333333,
       "height": 42.0,
       "pivot": [
-        60.666666666666664,
+        60.333333333333336,
         28.0
       ],
       "density": 3,
-      "pixel_width": 272,
+      "pixel_width": 271,
       "pixel_height": 126
     },
     "SMAWG:2:1362": {
@@ -616167,14 +616167,14 @@
     },
     "SMAWG:3:844": {
       "texture": "derived/sprites/weapon_variants_smawg_r3_native.png",
-      "width": 90.66666666666667,
+      "width": 90.33333333333333,
       "height": 47.333333333333336,
       "pivot": [
-        60.666666666666664,
+        60.333333333333336,
         33.333333333333336
       ],
       "density": 3,
-      "pixel_width": 272,
+      "pixel_width": 271,
       "pixel_height": 142
     },
     "SMAWG:3:1362": {
@@ -616193,14 +616193,14 @@
     },
     "SMAWG:4:844": {
       "texture": "derived/sprites/weapon_variants_smawg_r4_native.png",
-      "width": 90.66666666666667,
+      "width": 90.33333333333333,
       "height": 42.0,
       "pivot": [
-        60.666666666666664,
+        60.333333333333336,
         28.0
       ],
       "density": 3,
-      "pixel_width": 272,
+      "pixel_width": 271,
       "pixel_height": 126
     },
     "SMAWG:4:1362": {
@@ -616219,14 +616219,14 @@
     },
     "SMAWG:5:844": {
       "texture": "derived/sprites/weapon_variants_smawg_r5_native.png",
-      "width": 90.66666666666667,
+      "width": 90.33333333333333,
       "height": 42.0,
       "pivot": [
-        60.666666666666664,
+        60.333333333333336,
         28.0
       ],
       "density": 3,
-      "pixel_width": 272,
+      "pixel_width": 271,
       "pixel_height": 126
     },
     "SMAWG:5:1362": {
@@ -616401,157 +616401,157 @@
     },
     "Panzer:0:844": {
       "texture": "derived/sprites/weapon_variants_panzer_r0_native.png",
-      "width": 91.33333333333333,
-      "height": 46.666666666666664,
+      "width": 91.0,
+      "height": 46.333333333333336,
       "pivot": [
         60.666666666666664,
         31.0
       ],
       "density": 3,
-      "pixel_width": 274,
-      "pixel_height": 140
+      "pixel_width": 273,
+      "pixel_height": 139
     },
     "Panzer:0:1362": {
       "texture": "derived/sprites/weapon_variants_panzer_r0_holster.png",
       "width": 73.66666666666667,
-      "height": 38.333333333333336,
+      "height": 38.0,
       "pivot": [
         24.333333333333332,
         16.333333333333332
       ],
       "density": 3,
       "pixel_width": 221,
-      "pixel_height": 115,
+      "pixel_height": 114,
       "source_symbol": 1362,
       "source_frame": 117
     },
     "Panzer:1:844": {
       "texture": "derived/sprites/weapon_variants_panzer_r1_native.png",
       "width": 115.66666666666667,
-      "height": 46.666666666666664,
+      "height": 46.333333333333336,
       "pivot": [
         60.666666666666664,
         31.0
       ],
       "density": 3,
       "pixel_width": 347,
-      "pixel_height": 140
+      "pixel_height": 139
     },
     "Panzer:1:1362": {
       "texture": "derived/sprites/weapon_variants_panzer_r1_holster.png",
       "width": 93.0,
-      "height": 38.333333333333336,
+      "height": 38.0,
       "pivot": [
         24.333333333333332,
         16.333333333333332
       ],
       "density": 3,
       "pixel_width": 279,
-      "pixel_height": 115,
+      "pixel_height": 114,
       "source_symbol": 1362,
       "source_frame": 118
     },
     "Panzer:2:844": {
       "texture": "derived/sprites/weapon_variants_panzer_r2_native.png",
-      "width": 91.33333333333333,
-      "height": 46.666666666666664,
+      "width": 91.0,
+      "height": 46.333333333333336,
       "pivot": [
         60.666666666666664,
         31.0
       ],
       "density": 3,
-      "pixel_width": 274,
-      "pixel_height": 140
+      "pixel_width": 273,
+      "pixel_height": 139
     },
     "Panzer:2:1362": {
       "texture": "derived/sprites/weapon_variants_panzer_r2_holster.png",
       "width": 73.66666666666667,
-      "height": 38.333333333333336,
+      "height": 38.0,
       "pivot": [
         24.333333333333332,
         16.333333333333332
       ],
       "density": 3,
       "pixel_width": 221,
-      "pixel_height": 115,
+      "pixel_height": 114,
       "source_symbol": 1362,
       "source_frame": 119
     },
     "Panzer:3:844": {
       "texture": "derived/sprites/weapon_variants_panzer_r3_native.png",
       "width": 115.66666666666667,
-      "height": 46.666666666666664,
+      "height": 46.333333333333336,
       "pivot": [
         60.666666666666664,
         31.0
       ],
       "density": 3,
       "pixel_width": 347,
-      "pixel_height": 140
+      "pixel_height": 139
     },
     "Panzer:3:1362": {
       "texture": "derived/sprites/weapon_variants_panzer_r3_holster.png",
       "width": 93.0,
-      "height": 38.333333333333336,
+      "height": 38.0,
       "pivot": [
         24.333333333333332,
         16.333333333333332
       ],
       "density": 3,
       "pixel_width": 279,
-      "pixel_height": 115,
+      "pixel_height": 114,
       "source_symbol": 1362,
       "source_frame": 120
     },
     "Panzer:4:844": {
       "texture": "derived/sprites/weapon_variants_panzer_r4_native.png",
-      "width": 91.33333333333333,
-      "height": 46.666666666666664,
+      "width": 91.0,
+      "height": 46.333333333333336,
       "pivot": [
         60.666666666666664,
         31.0
       ],
       "density": 3,
-      "pixel_width": 274,
-      "pixel_height": 140
+      "pixel_width": 273,
+      "pixel_height": 139
     },
     "Panzer:4:1362": {
       "texture": "derived/sprites/weapon_variants_panzer_r4_holster.png",
       "width": 73.66666666666667,
-      "height": 38.333333333333336,
+      "height": 38.0,
       "pivot": [
         24.333333333333332,
         16.333333333333332
       ],
       "density": 3,
       "pixel_width": 221,
-      "pixel_height": 115,
+      "pixel_height": 114,
       "source_symbol": 1362,
       "source_frame": 117
     },
     "Panzer:5:844": {
       "texture": "derived/sprites/weapon_variants_panzer_r5_native.png",
-      "width": 91.33333333333333,
-      "height": 46.666666666666664,
+      "width": 91.0,
+      "height": 46.333333333333336,
       "pivot": [
         60.666666666666664,
         31.0
       ],
       "density": 3,
-      "pixel_width": 274,
-      "pixel_height": 140
+      "pixel_width": 273,
+      "pixel_height": 139
     },
     "Panzer:5:1362": {
       "texture": "derived/sprites/weapon_variants_panzer_r5_holster.png",
       "width": 73.66666666666667,
-      "height": 38.333333333333336,
+      "height": 38.0,
       "pivot": [
         24.333333333333332,
         16.333333333333332
       ],
       "density": 3,
       "pixel_width": 221,
-      "pixel_height": 115,
+      "pixel_height": 114,
       "source_symbol": 1362,
       "source_frame": 117
     },
@@ -616570,14 +616570,14 @@
     "GL06:0:1362": {
       "texture": "derived/sprites/weapon_variants_gl06_r0_holster.png",
       "width": 60.333333333333336,
-      "height": 27.0,
+      "height": 26.666666666666668,
       "pivot": [
         21.0,
         12.666666666666668
       ],
       "density": 3,
       "pixel_width": 181,
-      "pixel_height": 81,
+      "pixel_height": 80,
       "source_symbol": 1362,
       "source_frame": 132
     },
@@ -616596,14 +616596,14 @@
     "GL06:1:1362": {
       "texture": "derived/sprites/weapon_variants_gl06_r1_holster.png",
       "width": 60.333333333333336,
-      "height": 32.333333333333336,
+      "height": 32.0,
       "pivot": [
         21.0,
         18.0
       ],
       "density": 3,
       "pixel_width": 181,
-      "pixel_height": 97,
+      "pixel_height": 96,
       "source_symbol": 1362,
       "source_frame": 133
     },
@@ -616674,14 +616674,14 @@
     "GL06:4:1362": {
       "texture": "derived/sprites/weapon_variants_gl06_r4_holster.png",
       "width": 60.333333333333336,
-      "height": 27.0,
+      "height": 26.666666666666668,
       "pivot": [
         21.0,
         12.666666666666668
       ],
       "density": 3,
       "pixel_width": 181,
-      "pixel_height": 81,
+      "pixel_height": 80,
       "source_symbol": 1362,
       "source_frame": 132
     },
@@ -616700,14 +616700,14 @@
     "GL06:5:1362": {
       "texture": "derived/sprites/weapon_variants_gl06_r5_holster.png",
       "width": 60.333333333333336,
-      "height": 27.0,
+      "height": 26.666666666666668,
       "pivot": [
         21.0,
         12.666666666666668
       ],
       "density": 3,
       "pixel_width": 181,
-      "pixel_height": 81,
+      "pixel_height": 80,
       "source_symbol": 1362,
       "source_frame": 132
     },
@@ -617662,14 +617662,14 @@
     "Ion Cannon:0:1362": {
       "texture": "derived/sprites/weapon_variants_ioncannon_r0_holster.png",
       "width": 64.33333333333333,
-      "height": 29.0,
+      "height": 28.666666666666668,
       "pivot": [
         22.333333333333332,
-        14.333333333333332
+        14.0
       ],
       "density": 3,
       "pixel_width": 193,
-      "pixel_height": 87,
+      "pixel_height": 86,
       "source_symbol": 1362,
       "source_frame": 162
     },
@@ -617714,14 +617714,14 @@
     "Ion Cannon:2:1362": {
       "texture": "derived/sprites/weapon_variants_ioncannon_r2_holster.png",
       "width": 64.33333333333333,
-      "height": 29.0,
+      "height": 28.666666666666668,
       "pivot": [
         22.333333333333332,
-        14.333333333333332
+        14.0
       ],
       "density": 3,
       "pixel_width": 193,
-      "pixel_height": 87,
+      "pixel_height": 86,
       "source_symbol": 1362,
       "source_frame": 164
     },
@@ -617766,14 +617766,14 @@
     "Ion Cannon:4:1362": {
       "texture": "derived/sprites/weapon_variants_ioncannon_r4_holster.png",
       "width": 64.33333333333333,
-      "height": 29.0,
+      "height": 28.666666666666668,
       "pivot": [
         22.333333333333332,
-        14.333333333333332
+        14.0
       ],
       "density": 3,
       "pixel_width": 193,
-      "pixel_height": 87,
+      "pixel_height": 86,
       "source_symbol": 1362,
       "source_frame": 162
     },
@@ -617792,14 +617792,14 @@
     "Ion Cannon:5:1362": {
       "texture": "derived/sprites/weapon_variants_ioncannon_r5_holster.png",
       "width": 64.33333333333333,
-      "height": 29.0,
+      "height": 28.666666666666668,
       "pivot": [
         22.333333333333332,
-        14.333333333333332
+        14.0
       ],
       "density": 3,
       "pixel_width": 193,
-      "pixel_height": 87,
+      "pixel_height": 86,
       "source_symbol": 1362,
       "source_frame": 162
     },
@@ -618441,14 +618441,14 @@
     },
     "Betsy:0:1362": {
       "texture": "derived/sprites/weapon_variants_betsy_r0_holster.png",
-      "width": 68.0,
+      "width": 67.66666666666667,
       "height": 36.333333333333336,
       "pivot": [
-        14.333333333333332,
+        14.0,
         16.666666666666668
       ],
       "density": 3,
-      "pixel_width": 204,
+      "pixel_width": 203,
       "pixel_height": 109,
       "source_symbol": 1362,
       "source_frame": 107
@@ -618467,14 +618467,14 @@
     },
     "Betsy:1:1362": {
       "texture": "derived/sprites/weapon_variants_betsy_r1_holster.png",
-      "width": 68.0,
+      "width": 67.66666666666667,
       "height": 36.333333333333336,
       "pivot": [
-        14.333333333333332,
+        14.0,
         16.666666666666668
       ],
       "density": 3,
-      "pixel_width": 204,
+      "pixel_width": 203,
       "pixel_height": 109,
       "source_symbol": 1362,
       "source_frame": 108
@@ -618493,14 +618493,14 @@
     },
     "Betsy:2:1362": {
       "texture": "derived/sprites/weapon_variants_betsy_r2_holster.png",
-      "width": 68.0,
+      "width": 67.66666666666667,
       "height": 36.333333333333336,
       "pivot": [
-        14.333333333333332,
+        14.0,
         16.666666666666668
       ],
       "density": 3,
-      "pixel_width": 204,
+      "pixel_width": 203,
       "pixel_height": 109,
       "source_symbol": 1362,
       "source_frame": 109
@@ -618519,14 +618519,14 @@
     },
     "Betsy:3:1362": {
       "texture": "derived/sprites/weapon_variants_betsy_r3_holster.png",
-      "width": 68.0,
+      "width": 67.66666666666667,
       "height": 36.333333333333336,
       "pivot": [
-        14.333333333333332,
+        14.0,
         16.666666666666668
       ],
       "density": 3,
-      "pixel_width": 204,
+      "pixel_width": 203,
       "pixel_height": 109,
       "source_symbol": 1362,
       "source_frame": 110
@@ -618545,14 +618545,14 @@
     },
     "Betsy:4:1362": {
       "texture": "derived/sprites/weapon_variants_betsy_r4_holster.png",
-      "width": 68.0,
+      "width": 67.66666666666667,
       "height": 36.333333333333336,
       "pivot": [
-        14.333333333333332,
+        14.0,
         16.666666666666668
       ],
       "density": 3,
-      "pixel_width": 204,
+      "pixel_width": 203,
       "pixel_height": 109,
       "source_symbol": 1362,
       "source_frame": 107
@@ -618571,14 +618571,14 @@
     },
     "Betsy:5:1362": {
       "texture": "derived/sprites/weapon_variants_betsy_r5_holster.png",
-      "width": 68.0,
+      "width": 67.66666666666667,
       "height": 36.333333333333336,
       "pivot": [
-        14.333333333333332,
+        14.0,
         16.666666666666668
       ],
       "density": 3,
-      "pixel_width": 204,
+      "pixel_width": 203,
       "pixel_height": 109,
       "source_symbol": 1362,
       "source_frame": 107

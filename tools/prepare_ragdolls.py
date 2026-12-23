@@ -32,7 +32,7 @@ def main():
             script=(p.SOURCE/f'scripts/{name}.as').read_text();sid=int(re.search(r'symbol="symbol(\d+)"',script)[1])
             box=p.bounds(sid,skin);width=math.ceil(box[1]-box[0]+4);height=math.ceil(box[3]-box[2]+4);pivot=[2-box[0],2-box[2]]
             filename=f'ragdoll_{cls}_{name.lower()}.png';content=p.Scene(skin_frame=skin,skip_names=('gun','gun2')).render(sid,skin,skin=True)
-            p.raster(p.svg_canvas(width,height,content,offset=pivot),asset_path(filename))
+            p.raster_seamless(p.svg_canvas(width,height,content,offset=pivot),asset_path(filename))
             textures[name]={'texture':asset_ref(filename),'width':width,'height':height,'pivot':pivot,'source_symbol':sid,'source_frame':skin}
         classes.append({'id':cls,'parts':textures})
     # Keep PhysActor's own display lists, rather than freezing UnitMC's last
@@ -60,6 +60,7 @@ def main():
                 nodes.append(node)
             frames.append(nodes)
         rigs[name]=frames
+    menu.draw_pending()
     gameplay=json.loads((asset_path('gameplay_actors.json')).read_text(encoding='utf8'))
     p.dump(asset_path('ragdolls.json'),{'schema_version':2,'parts':parts,'joints':joints,'draw_order':order,'classes':classes,'rigs':rigs,'cosmetic_parts':cosmetic_parts,'holster_parts':gameplay.get('holster_parts',{}),'secondary_slots':gameplay.get('secondary_slots',{}),'world_units_per_pixel':1/30,'spawn_anchor_offset':[0,-40],'lifetime_source_ticks':150,'fixture':{'density':1,'friction':0.5,'restitution':0.2,'group_index':-1},'fidelity_notes':['Exact PhysActor createPart/createJoint declarations and original class corpse textures. Rotation_pi and constraint limits multiply by pi; spawn x/y positions multiply by unit class scale and mirror by facing.','Phys display lists retain saved body/head/color/face/hair/skin selectors and holster placements. Runtime uses an articulated constraint solver; original Box2D numerical parity remains unverified.']})
     print('Ragdoll source',len(parts),'parts',len(joints),'joints',len(classes),'classes')

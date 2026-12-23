@@ -18,6 +18,9 @@ import prepare_menu_actors as menu
 from prepare_catalog_weapons import events
 
 
+REDRAWN = set()
+
+
 @lru_cache(None)
 def callbacks(sid):
     return events(sid)
@@ -44,7 +47,8 @@ def weapon_part(sid, weapon, rarity, hidden=False):
     filename = f'gameplay_actors_gun_{digest}.png'
     target = asset_path(filename)
     metadata = asset_path(target.with_suffix('.json').name)
-    if not target.exists() or not metadata.exists():
+    if (menu.REDRAW and target not in REDRAWN) or not target.exists() or not metadata.exists():
+        REDRAWN.add(target)
         data = p.svg_to_png(bytestring=svg, output_width=width * 3, output_height=height * 3)
         image = p.Image.open(io.BytesIO(data)).convert('RGBA')
         box = image.getbbox()
@@ -205,6 +209,7 @@ def main():
         'Runtime selects saved body/head/color/face/skin/hair for every body, sleeve, hand and head part.',
         'Gun rarity frames and clip callbacks are preserved; source inputs are never rewritten.',
         'Unnamed weapon timeline children retain original muzzle flashes, shells and melee trails, including nested animation frames.']
+    menu.draw_pending()
     p.dump(asset_path('gameplay_actors.json'),result)
 
 
@@ -215,6 +220,7 @@ if __name__ == '__main__':
         path = asset_path('gameplay_actors.json')
         catalog = json.loads(path.read_text(encoding='utf8'))
         complete_carried_flags(catalog)
+        menu.draw_pending()
         p.dump(path, catalog)
     else:
         main()
