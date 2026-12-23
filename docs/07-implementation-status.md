@@ -578,3 +578,10 @@ Giới hạn: trên map `street`, bot không lên được từ tầng dưới n
 ## Tự chuyển sang nhiệm vụ mới — 2026-12-22
 
 Thắng nhiệm vụ mới nhất thì nhiệm vụ vừa mở được chọn (`PostGame.as:345-360`); mở lại game cũng chọn nhiệm vụ mới nhất (`SD.as:355`). Trước đây bản Rust giữ nhiệm vụ cũ, nên sau nhiệm vụ 1 trang Deploy chỉ có một ô và không có nút START. Nếu người chơi tự chọn lại nhiệm vụ 1 trước khi thắng nhiệm vụ 2 thì START vẫn ẩn, đúng như `Menu.as:1639`.
+
+## Hiệu ứng khi bắn và vệt trên tóc — 2026-12-23
+
+- Sửa 20 nhóm lệch hiệu ứng bắn so với ActionScript; bảng, số đo và giới hạn nằm trong `VFX_REPORT.md`. Vài mục đổi cả gameplay: đạn bay sát nòng trúng hai lần, Burst Module và Auto Trigger, tầm bắn cắt theo bội số 10 px.
+- Ảnh nhân vật và súng được vẽ bằng `sfh_tools rasterize --seamless` nên không còn đường hở giữa hai mảng màu (vệt vàng trên tóc).
+
+Giới hạn: kỳ vọng tính lại từ ActionScript, chưa so với Flash chạy thật.
